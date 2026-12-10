@@ -1,0 +1,205 @@
+<!-- ... existing code ... -->
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen w-full flex flex-col overflow-x-hidden">
+
+  <!-- Conteneur principal plein écran de la plateforme -->
+  <main class="w-full min-h-screen flex-1 flex flex-col bg-white relative">
+    
+    <!-- En-tête professionnel plein écran avec Logo SVG E-learning Comptabilité -->
+    <header class="w-full bg-gradient-to-br from-[#0a192f] via-[#0f294a] to-[#163a63] text-white px-4 py-8 sm:px-10 lg:px-16 text-center relative overflow-hidden">
+      <div class="max-w-7xl mx-auto">
+        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 text-amber-200 text-xs font-medium px-3.5 py-1 rounded-full mb-5">
+          <span id="header-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="header-status-text">Inscriptions Ouvertes • Accès Immédiat aux Supports & Cas Pratiques</span>
+        </div>
+
+        <!-- Logo E-learning Comptabilité (Triple-clic discret pour accès administrateur) -->
+        <div class="flex flex-col items-center justify-center mb-3">
+          <div id="secret-logo-trigger" title="E-learning Comptabilité" class="bg-white rounded-2xl p-3 shadow-lg border border-amber-300/40 mb-3 inline-flex items-center justify-center cursor-pointer select-none transition-transform active:scale-95">
+            <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo E-learning Comptabilité">
+              <defs>
+                <linearGradient id="navyGrad" x1="20" y1="25" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1e3a8a"/>
+                  <stop offset="55%" stop-color="#0f294a"/>
+                  <stop offset="100%" stop-color="#091526"/>
+                </linearGradient>
+                <linearGradient id="goldGrad" x1="30" y1="10" x2="90" y2="85" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fcd34d"/>
+                  <stop offset="50%" stop-color="#f59e0b"/>
+                  <stop offset="100%" stop-color="#b45309"/>
+                </linearGradient>
+              </defs>
+              <!-- Bouclier / Cadre académique arrondi -->
+              <rect x="14" y="14" width="92" height="92" rx="22" fill="#f8fafc" stroke="url(#navyGrad)" stroke-width="3"/>
+              <!-- Toque de diplômé en haut -->
+              <path d="M60 22L28 35L60 48L92 35L60 22Z" fill="url(#navyGrad)"/>
+              <path d="M41 41.5V51C41 55.5 49.5 59 60 59C70.5 59 79 55.5 79 51V41.5L60 49.5L41 41.5Z" fill="#1e40af"/>
+              <!-- Pompon doré -->
+              <path d="M88 36.5V52" stroke="url(#goldGrad)" stroke-width="2.8" stroke-linecap="round"/>
+              <circle cx="88" cy="53.5" r="3" fill="url(#goldGrad)"/>
+              <!-- Barres de graphique financier croissant -->
+              <rect x="34" y="75" width="10" height="16" rx="2.5" fill="#1e3a8a"/>
+              <rect x="49" y="68" width="10" height="23" rx="2.5" fill="#0284c7"/>
+              <rect x="64" y="61" width="10" height="30" rx="2.5" fill="url(#goldGrad)"/>
+              <rect x="79" y="54" width="10" height="37" rx="2.5" fill="url(#navyGrad)"/>
+              <!-- Livre ouvert / Base comptable -->
+              <path d="M26 92C38 89 50 91 60 96C70 91 82 89 94 92V98C82 95 70 97 60 101C50 97 38 95 26 98V92Z" fill="url(#goldGrad)"/>
+            </svg>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+            <span class="text-amber-400">E-learning</span> <span class="text-white">Comptabilité</span>
+          </h1>
+          <p class="text-[11px] sm:text-xs uppercase tracking-[0.24em] text-sky-200/90 font-bold mt-1">
+            Académie & Ressources Pédagogiques SYSCOHADA
+          </p>
+        </div>
+
+        <p class="text-slate-300 text-xs sm:text-sm max-w-2xl mx-auto mt-3 leading-relaxed">
+          Maîtrisez la comptabilité générale selon le SYSCOHADA révisé, l'élaboration des états financiers, la fiscalité pratique et Excel appliqué à la finance.
+        </p>
+      </div>
+    </header>
+
+    <!-- ÉCRAN DE VERROUILLAGE PLEIN ÉCRAN (Affiché lorsque le site est verrouillé) -->
+    <section id="locked-screen" class="hidden flex-1 w-full flex flex-col items-center justify-center p-6 sm:p-12 text-center bg-gradient-to-b from-slate-50 to-white space-y-6">
+      <div class="w-20 h-20 mx-auto rounded-3xl bg-amber-500/10 border-2 border-amber-400/40 flex items-center justify-center text-amber-600 shadow-inner">
+        <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+        </svg>
+      </div>
+      <div class="max-w-lg mx-auto space-y-2.5">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-full">
+          Mise à jour pédagogique en cours
+        </span>
+        <h2 class="text-xl sm:text-3xl font-extrabold text-slate-900">
+          E-learning Comptabilité — Portail Temporairement Verrouillé
+        </h2>
+        <p class="text-sm text-slate-600 leading-relaxed pt-1">
+          Nos supports de cours et études de cas SYSCOHADA sont en cours d'actualisation. Pour toute inscription urgente ou demande de programme, contactez notre secrétariat pédagogique sur WhatsApp.
+        </p>
+      </div>
+      <div class="w-full max-w-sm mx-auto pt-2 space-y-4">
+        <button type="button" onclick="openEmergencyWhatsApp()" class="w-full py-3.5 px-5 rounded-xl font-bold text-sm sm:text-base bg-[#25d366] hover:bg-[#20bd5a] text-white transition-all cursor-pointer shadow-md flex items-center justify-center gap-2.5">
+          <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span>Contacter le Secrétariat Pédagogique</span>
+        </button>
+
+        <!-- Accès rapide de déverrouillage par code PIN directement sur l'écran verrouillé -->
+        <form onsubmit="unlockDirectlyFromScreen(event)" class="pt-4 border-t border-slate-200/80">
+          <div class="flex items-center gap-2">
+            <input type="password" id="lockscreen-pin-input" maxlength="12" placeholder="Code d'accès" autocomplete="off"
+              class="flex-1 px-3.5 py-2.5 text-center text-xs font-bold tracking-widest rounded-xl border border-slate-200 bg-white focus:border-[#0f294a] focus:outline-none text-slate-800">
+            <button type="submit" class="px-4 py-2.5 rounded-xl font-bold text-xs bg-[#0f294a] hover:bg-blue-950 text-white cursor-pointer transition shadow-xs">
+              Déverrouiller
+            </button>
+          </div>
+          <p id="lockscreen-pin-error" class="hidden text-xs text-rose-600 font-semibold mt-1.5">
+            Code d'accès invalide.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- CONTENU PUBLIC PLEIN ÉCRAN DE LA PLATEFORME -->
+    <div id="store-content" class="flex-1 w-full max-w-7xl mx-auto px-4 py-8 sm:px-8 lg:px-12 space-y-10">
+
+      <!-- 1. NOS PARCOURS DE FORMATION (4 piliers) -->
+      <section>
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-900 bg-blue-100 px-2.5 py-0.5 rounded-full">
+              Programme Pédagogique
+            </span>
+            <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 mt-1">Nos Parcours de Formation en Comptabilité</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- ... existing code ... -->
+      <!-- 4. ÉTAPE 1 : PAIEMENT MOBILE MONEY (Aucun numéro en clair sur la page) -->
+      <section>
+        <div class="flex items-center gap-3 mb-4">
+          <span class="bg-[#0f294a] text-white w-7 h-7 rounded-full inline-flex items-center justify-center text-sm font-bold shrink-0">1</span>
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-800">Réglez votre inscription via Mobile Money</h3>
+            <p class="text-xs text-slate-500">Formation choisie : <strong id="pay-summary-name" class="text-slate-900">Maîtrise SYSCOHADA & États Financiers</strong> — <strong id="pay-summary-price" class="text-blue-900">15 000 FCFA</strong></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+<!-- ... existing code ... -->
+    </div>
+
+    <!-- Pied de page plein écran sobre sans aucun bouton ou texte d'administration visible -->
+    <footer class="w-full py-5 px-6 text-xs text-slate-400 border-t border-slate-100 bg-slate-50/80 text-center mt-auto">
+      <span>&copy; 2026 <strong>E-learning Comptabilité</strong> — Formation Professionnelle & Ressources Pédagogiques SYSCOHADA.</span>
+    </footer>
+
+  </main>
+
+  <!-- MODALE SECRÈTE 1 : CONNEXION PAR CODE PIN (Accessible via Ctrl+Shift+L ou triple-clic sur le logo) -->
+<!-- ... existing code ... -->
+    window.closeAdminDashboard = function() {
+      document.getElementById("admin-dashboard-modal").classList.add("hidden");
+    };
+
+    window.unlockDirectlyFromScreen = async function(event) {
+      event.preventDefault();
+      const input = document.getElementById("lockscreen-pin-input");
+      const err = document.getElementById("lockscreen-pin-error");
+      if (!input) return;
+
+      if (input.value.trim() === adminPin) {
+        err.classList.add("hidden");
+        input.value = "";
+        isAdminAuthenticated = true;
+        isSiteLocked = false;
+        applyLockStateToUI();
+        await persistAdminSettings();
+        document.getElementById("admin-dashboard-modal").classList.remove("hidden");
+        renderActivityLogs();
+      } else {
+        err.classList.remove("hidden");
+      }
+    };
+
+    window.updateAdminPin = async function() {
+<!-- ... existing code ... -->
+    // Raccourci clavier secret Ctrl+Shift+L
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === "L" || e.key === "l")) {
+        e.preventDefault();
+        openSecretAdminAccess();
+      }
+    });
+
+    // Triple-clic discret sur le logo pour ouvrir l'accès sécurisé sur ordinateur et mobile
+    let logoClickCount = 0;
+    let logoClickTimer = null;
+    const secretLogoEl = document.getElementById("secret-logo-trigger");
+    if (secretLogoEl) {
+      secretLogoEl.addEventListener("click", () => {
+        logoClickCount++;
+        clearTimeout(logoClickTimer);
+        if (logoClickCount >= 3) {
+          logoClickCount = 0;
+          openSecretAdminAccess();
+        } else {
+          logoClickTimer = setTimeout(() => {
+            logoClickCount = 0;
+          }, 650);
+        }
+      });
+    }
+
+    // =========================================================================
+    // 6. INTERACTIONS PÉDAGOGIQUES, PAIEMENTS & WHATSAPP
+    // =========================================================================
+<!-- ... existing code ... -->
