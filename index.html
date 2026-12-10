@@ -1,4 +1,39 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>E-learning Comptabilité — Académie SYSCOHADA & Ressources Pratiques</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Empêche le double-tap zoom mobile sur les déclencheurs secrets */
+    .secret-trigger {
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* Filigrane diagonal pour protéger les extraits de cours */
+    .watermark-overlay {
+      background-image: repeating-linear-gradient(
+        -28deg,
+        rgba(15, 23, 42, 0.045) 0px,
+        rgba(15, 23, 42, 0.045) 1px,
+        transparent 1px,
+        transparent 44px
+      );
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
     ::-webkit-scrollbar-thumb {
       background: #cbd5e1;
       border-radius: 9999px;
@@ -7,199 +42,943 @@
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen w-full flex flex-col overflow-x-hidden">
 
-  <!-- Conteneur principal plein écran de la plateforme -->
+  <!-- CONTENEUR PRINCIPAL PLEIN ÉCRAN -->
   <main class="w-full min-h-screen flex-1 flex flex-col bg-white relative">
-    
-    <!-- En-tête professionnel plein écran avec Logo SVG E-learning Comptabilité -->
-    <header class="w-full bg-gradient-to-br from-[#0a192f] via-[#0f294a] to-[#163a63] text-white px-4 py-8 sm:px-10 lg:px-16 text-center relative overflow-hidden">
+
+    <!-- EN-TÊTE ACADÉMIQUE PLEIN ÉCRAN -->
+    <header class="w-full bg-gradient-to-br from-[#09111e] via-[#0f172a] to-[#1e293b] text-white px-4 py-8 sm:px-10 lg:px-16 text-center relative overflow-hidden border-b border-amber-500/20">
       <div class="max-w-7xl mx-auto">
-        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 text-amber-200 text-xs font-medium px-3.5 py-1 rounded-full mb-5">
+        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-amber-400/25 text-amber-300 text-xs font-medium px-3.5 py-1 rounded-full mb-5">
           <span id="header-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="header-status-text">Inscriptions Ouvertes • Accès Immédiat aux Supports & Cas Pratiques</span>
+          <span id="header-status-text">Session Ouverte • Supports SYSCOHADA Révisé & Cas Pratiques</span>
         </div>
 
-        <!-- Logo E-learning Comptabilité (Triple-clic discret pour accès administrateur) -->
+        <!-- Logo SVG Académique & Comptable (Déclencheur secret appui long 2s ou 5 clics rapides) -->
         <div class="flex flex-col items-center justify-center mb-3">
-          <div id="secret-logo-trigger" title="E-learning Comptabilité" class="bg-white rounded-2xl p-3 shadow-lg border border-amber-300/40 mb-3 inline-flex items-center justify-center cursor-pointer select-none transition-transform active:scale-95">
+          <div id="secret-logo-trigger" class="secret-trigger bg-white rounded-2xl p-3 shadow-xl border-2 border-amber-500/40 mb-3 inline-flex items-center justify-center cursor-pointer transition-transform active:scale-95">
             <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo E-learning Comptabilité">
               <defs>
-                <linearGradient id="navyGrad" x1="20" y1="25" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#1e3a8a"/>
-                  <stop offset="55%" stop-color="#0f294a"/>
-                  <stop offset="100%" stop-color="#091526"/>
+                <linearGradient id="navyGrad" x1="15" y1="15" x2="105" y2="105" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1e293b"/>
+                  <stop offset="55%" stop-color="#0f172a"/>
+                  <stop offset="100%" stop-color="#020617"/>
                 </linearGradient>
-                <linearGradient id="goldGrad" x1="30" y1="10" x2="90" y2="85" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#fcd34d"/>
-                  <stop offset="50%" stop-color="#f59e0b"/>
+                <linearGradient id="goldGrad" x1="25" y1="15" x2="95" y2="95" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fbbf24"/>
+                  <stop offset="55%" stop-color="#d97706"/>
                   <stop offset="100%" stop-color="#b45309"/>
                 </linearGradient>
               </defs>
-              <!-- Bouclier / Cadre académique arrondi -->
-              <rect x="14" y="14" width="92" height="92" rx="22" fill="#f8fafc" stroke="url(#navyGrad)" stroke-width="3"/>
-              <!-- Toque de diplômé en haut -->
-              <path d="M60 22L28 35L60 48L92 35L60 22Z" fill="url(#navyGrad)"/>
-              <path d="M41 41.5V51C41 55.5 49.5 59 60 59C70.5 59 79 55.5 79 51V41.5L60 49.5L41 41.5Z" fill="#1e40af"/>
+              <!-- Cadre académique arrondi -->
+              <rect x="12" y="12" width="96" height="96" rx="22" fill="#f8fafc" stroke="url(#navyGrad)" stroke-width="3.5"/>
+              <!-- Toque de diplômé -->
+              <path d="M60 20L26 34L60 48L94 34L60 20Z" fill="url(#navyGrad)"/>
+              <path d="M40 40.5V50.5C40 55.2 49 59 60 59C71 59 80 55.2 80 50.5V40.5L60 49L40 40.5Z" fill="#1e293b"/>
               <!-- Pompon doré -->
-              <path d="M88 36.5V52" stroke="url(#goldGrad)" stroke-width="2.8" stroke-linecap="round"/>
-              <circle cx="88" cy="53.5" r="3" fill="url(#goldGrad)"/>
-              <!-- Barres de graphique financier croissant -->
-              <rect x="34" y="75" width="10" height="16" rx="2.5" fill="#1e3a8a"/>
-              <rect x="49" y="68" width="10" height="23" rx="2.5" fill="#0284c7"/>
-              <rect x="64" y="61" width="10" height="30" rx="2.5" fill="url(#goldGrad)"/>
-              <rect x="79" y="54" width="10" height="37" rx="2.5" fill="url(#navyGrad)"/>
-              <!-- Livre ouvert / Base comptable -->
-              <path d="M26 92C38 89 50 91 60 96C70 91 82 89 94 92V98C82 95 70 97 60 101C50 97 38 95 26 98V92Z" fill="url(#goldGrad)"/>
+              <path d="M90 35.5V51.5" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="90" cy="53.5" r="3.2" fill="url(#goldGrad)"/>
+              <!-- Barres de croissance financière -->
+              <rect x="33" y="75" width="10" height="16" rx="2.5" fill="#334155"/>
+              <rect x="48" y="68" width="10" height="23" rx="2.5" fill="url(#navyGrad)"/>
+              <rect x="63" y="60" width="10" height="31" rx="2.5" fill="url(#goldGrad)"/>
+              <rect x="78" y="52" width="10" height="39" rx="2.5" fill="url(#navyGrad)"/>
+              <!-- Livre ouvert comptable -->
+              <path d="M25 92C37 89 49 91 60 96.5C71 91 83 89 95 92V99C83 96 71 98 60 102.5C49 98 37 96 25 99V92Z" fill="url(#goldGrad)"/>
             </svg>
           </div>
           <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
             <span class="text-amber-400">E-learning</span> <span class="text-white">Comptabilité</span>
           </h1>
-          <p class="text-[11px] sm:text-xs uppercase tracking-[0.24em] text-sky-200/90 font-bold mt-1">
-            Académie & Ressources Pédagogiques SYSCOHADA
+          <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-amber-200/80 font-bold mt-1">
+            Formation Professionnelle • SYSCOHADA Révisé & Fiscalité
           </p>
         </div>
 
         <p class="text-slate-300 text-xs sm:text-sm max-w-2xl mx-auto mt-3 leading-relaxed">
-          Maîtrisez la comptabilité générale selon le SYSCOHADA révisé, l'élaboration des états financiers, la fiscalité pratique et Excel appliqué à la finance.
+          Développez vos compétences opérationnelles en comptabilité générale, montage de la liasse fiscale, gestion de la paie et automatisation comptable sur Excel.
         </p>
       </div>
     </header>
 
-    <!-- ÉCRAN DE VERROUILLAGE PLEIN ÉCRAN (Affiché lorsque le site est verrouillé) -->
-    <section id="locked-screen" class="hidden flex-1 w-full flex flex-col items-center justify-center p-6 sm:p-12 text-center bg-gradient-to-b from-slate-50 to-white space-y-6">
-      <div class="w-20 h-20 mx-auto rounded-3xl bg-amber-500/10 border-2 border-amber-400/40 flex items-center justify-center text-amber-600 shadow-inner">
-        <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <!-- ÉCRAN DE VERROUILLAGE PLEIN ÉCRAN (100% propre, sans aucun champ visible pour les visiteurs) -->
+    <section id="locked-screen" class="hidden flex-1 w-full flex flex-col items-center justify-center p-6 sm:p-12 text-center bg-gradient-to-b from-slate-50 via-white to-slate-100 space-y-6">
+      <!-- Icône Cadenas (Déclencheur secret appui long 2s ou 5 clics rapides) -->
+      <div id="secret-lock-trigger" class="secret-trigger w-24 h-24 mx-auto rounded-3xl bg-[#0f172a] border-2 border-amber-500/50 flex items-center justify-center text-amber-400 shadow-xl cursor-pointer transition-transform active:scale-95">
+        <svg class="w-11 h-11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
         </svg>
       </div>
-      <div class="max-w-lg mx-auto space-y-2.5">
-        <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-full">
-          Mise à jour pédagogique en cours
+
+      <div class="max-w-lg mx-auto space-y-3">
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-200 px-3.5 py-1 rounded-full">
+          Maintenance & Actualisation Pédagogique
         </span>
-        <h2 class="text-xl sm:text-3xl font-extrabold text-slate-900">
-          E-learning Comptabilité — Portail Temporairement Verrouillé
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          Portail Temporairement Verrouillé
         </h2>
-        <p class="text-sm text-slate-600 leading-relaxed pt-1">
-          Nos supports de cours et études de cas SYSCOHADA sont en cours d'actualisation. Pour toute inscription urgente ou demande de programme, contactez notre secrétariat pédagogique sur WhatsApp.
+        <p class="text-sm text-slate-600 leading-relaxed">
+          La plateforme <strong>E-learning Comptabilité</strong> est actuellement en cours de mise à jour (nouveaux cas pratiques SYSCOHADA & modèles fiscaux). Pour toute demande urgente ou inscription directe, contactez notre secrétariat sur WhatsApp.
         </p>
       </div>
-      <div class="w-full max-w-sm mx-auto pt-2 space-y-4">
-        <button type="button" onclick="openEmergencyWhatsApp()" class="w-full py-3.5 px-5 rounded-xl font-bold text-sm sm:text-base bg-[#25d366] hover:bg-[#20bd5a] text-white transition-all cursor-pointer shadow-md flex items-center justify-center gap-2.5">
+
+      <div class="w-full max-w-sm mx-auto pt-2">
+        <button type="button" onclick="openEmergencyWhatsApp()" class="w-full py-3.5 px-5 rounded-xl font-bold text-sm sm:text-base bg-[#25d366] hover:bg-[#20bd5a] text-white transition-all cursor-pointer shadow-lg flex items-center justify-center gap-2.5">
           <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
             <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
           </svg>
-          <span>Contacter le Secrétariat Pédagogique</span>
+          <span>Contacter le Secrétariat WhatsApp</span>
         </button>
-
-        <!-- Accès rapide de déverrouillage par code PIN directement sur l'écran verrouillé -->
-        <form onsubmit="unlockDirectlyFromScreen(event)" class="pt-4 border-t border-slate-200/80">
-          <div class="flex items-center gap-2">
-            <input type="password" id="lockscreen-pin-input" maxlength="12" placeholder="Code d'accès" autocomplete="off"
-              class="flex-1 px-3.5 py-2.5 text-center text-xs font-bold tracking-widest rounded-xl border border-slate-200 bg-white focus:border-[#0f294a] focus:outline-none text-slate-800">
-            <button type="submit" class="px-4 py-2.5 rounded-xl font-bold text-xs bg-[#0f294a] hover:bg-blue-950 text-white cursor-pointer transition shadow-xs">
-              Déverrouiller
-            </button>
-          </div>
-          <p id="lockscreen-pin-error" class="hidden text-xs text-rose-600 font-semibold mt-1.5">
-            Code d'accès invalide.
-          </p>
-        </form>
       </div>
     </section>
 
     <!-- CONTENU PUBLIC PLEIN ÉCRAN DE LA PLATEFORME -->
     <div id="store-content" class="flex-1 w-full max-w-7xl mx-auto px-4 py-8 sm:px-8 lg:px-12 space-y-10">
 
-      <!-- 1. NOS PARCOURS DE FORMATION (4 piliers) -->
+      <!-- 1. LES 4 PARCOURS DE FORMATION -->
       <section>
-        <div class="flex items-center justify-between mb-4">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-900 bg-blue-100 px-2.5 py-0.5 rounded-full">
-              Programme Pédagogique
-            </span>
-            <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 mt-1">Nos Parcours de Formation en Comptabilité</h2>
-          </div>
+        <div class="mb-5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-200 px-2.5 py-0.5 rounded-full">
+            Catalogue Pédagogique
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5">Nos 4 Parcours de Formation en Comptabilité</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Des cursus orientés pratique avec corrigés détaillés et fichiers prêts à l'emploi en entreprise.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-<!-- ... existing code ... -->
-      <!-- 4. ÉTAPE 1 : PAIEMENT MOBILE MONEY (Aucun numéro en clair sur la page) -->
-      <section>
-        <div class="flex items-center gap-3 mb-4">
-          <span class="bg-[#0f294a] text-white w-7 h-7 rounded-full inline-flex items-center justify-center text-sm font-bold shrink-0">1</span>
+          <!-- Parcours 1 -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:border-[#0f172a] hover:shadow-md transition-all">
+            <div class="w-10 h-10 rounded-xl bg-[#0f172a] text-amber-400 flex items-center justify-center font-bold text-lg mb-3">
+              01
+            </div>
+            <h3 class="font-bold text-slate-900 text-base mb-1.5">Comptabilité Générale SYSCOHADA</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Plan comptable révisé, écritures courantes (achats, ventes, trésorerie, TVA), rapprochements bancaires et travaux d'inventaire.
+            </p>
+          </div>
+
+          <!-- Parcours 2 -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:border-[#0f172a] hover:shadow-md transition-all">
+            <div class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center font-bold text-lg mb-3">
+              02
+            </div>
+            <h3 class="font-bold text-slate-900 text-base mb-1.5">États Financiers & Liasse Fiscale</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Élaboration complète du Bilan, Compte de Résultat, TFT (Tableau des Flux de Trésorerie) et Notes Annexes conformes.
+            </p>
+          </div>
+
+          <!-- Parcours 3 -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:border-[#0f172a] hover:shadow-md transition-all">
+            <div class="w-10 h-10 rounded-xl bg-[#0f172a] text-amber-400 flex items-center justify-center font-bold text-lg mb-3">
+              03
+            </div>
+            <h3 class="font-bold text-slate-900 text-base mb-1.5">Gestion de la Paie & Fiscalité</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Calcul des bulletins de paie, cotisations sociales CNPS, retenues fiscales (ITS, FDFP), déclarations mensuelles et annuelles.
+            </p>
+          </div>
+
+          <!-- Parcours 4 -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:border-[#0f172a] hover:shadow-md transition-all">
+            <div class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center font-bold text-lg mb-3">
+              04
+            </div>
+            <h3 class="font-bold text-slate-900 text-base mb-1.5">Excel pour Comptables & Audit</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Tableaux de bord financiers, grand-livre automatisé, contrôle des balances, tableaux croisés dynamiques et piste d'audit.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. SÉLECTEUR INTERACTIF DE MODULES & APERÇU PROTÉGÉ PAR FILIGRANE -->
+      <section class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+        <div class="bg-[#0f172a] text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h3 class="text-base sm:text-lg font-bold text-slate-800">Réglez votre inscription via Mobile Money</h3>
-            <p class="text-xs text-slate-500">Formation choisie : <strong id="pay-summary-name" class="text-slate-900">Maîtrise SYSCOHADA & États Financiers</strong> — <strong id="pay-summary-price" class="text-blue-900">15 000 FCFA</strong></p>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Espace Démonstration</span>
+            <h2 class="text-base sm:text-lg font-extrabold">Sélectionnez un Module & Consultez un Extrait</h2>
+          </div>
+          <div id="module-selector-buttons" class="flex flex-wrap gap-2">
+            <!-- Généré dynamiquement en JS -->
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Colonne gauche : Détails du module sélectionné -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="inline-flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold px-3 py-1 rounded-full">
+              <span id="selected-module-badge">Module Certifiant</span>
+            </div>
+            <h3 id="selected-module-title" class="text-xl font-extrabold text-slate-900">
+              Pack Complet SYSCOHADA & États Financiers
+            </h3>
+            <p id="selected-module-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Maîtrisez la comptabilité de A à Z : de la saisie des pièces justificatives jusqu'à l'édition automatique de la liasse fiscale SYSCOHADA révisé.
+            </p>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex items-center justify-between">
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold block">Tarif d'accès intégral</span>
+                <span id="selected-module-price" class="text-2xl font-extrabold text-[#0f172a]">15 000 FCFA</span>
+              </div>
+              <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">
+                Accès à vie + Mises à jour
+              </span>
+            </div>
+
+            <div class="space-y-2 pt-1">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Inclus dans votre espace membre :</p>
+              <ul id="selected-module-includes" class="space-y-2 text-xs sm:text-sm text-slate-700">
+                <!-- Généré dynamiquement -->
+              </ul>
+            </div>
+          </div>
+
+          <!-- Colonne droite : Aperçu interactif par onglets avec filigrane -->
+          <div class="lg:col-span-7">
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden shadow-inner">
+              <!-- Barre d'onglets -->
+              <div class="flex border-b border-slate-200 bg-white px-2 pt-2 gap-1 overflow-x-auto">
+                <button type="button" onclick="switchPreviewTab('cours')" id="tab-btn-cours" class="px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 border-amber-600 text-[#0f172a] bg-amber-50/60 cursor-pointer whitespace-nowrap">
+                  📘 Support de Cours PDF
+                </button>
+                <button type="button" onclick="switchPreviewTab('exercices')" id="tab-btn-exercices" class="px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 border-transparent text-slate-500 hover:text-slate-800 cursor-pointer whitespace-nowrap">
+                  ✍️ Exercices Corrigés
+                </button>
+                <button type="button" onclick="switchPreviewTab('fichiers')" id="tab-btn-fichiers" class="px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 border-transparent text-slate-500 hover:text-slate-800 cursor-pointer whitespace-nowrap">
+                  📊 Cas Pratiques & Excel
+                </button>
+              </div>
+
+              <!-- Zone d'affichage protégée par filigrane -->
+              <div class="relative p-5 sm:p-6 min-h-[260px] watermark-overlay select-none">
+                <!-- Filigrane diagonal central -->
+                <div class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden opacity-15">
+                  <span class="text-xl sm:text-2xl font-black tracking-widest text-slate-900 -rotate-12 whitespace-nowrap border-2 border-slate-900 px-4 py-1 rounded-lg">
+                    APERÇU - E-LEARNING COMPTABILITÉ
+                  </span>
+                </div>
+
+                <div id="preview-tab-content" class="relative z-10 space-y-3">
+                  <!-- Contenu dynamique de l'extrait -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ÉTAPE 1 : PAIEMENT MOBILE MONEY (Aucun numéro en clair sur la page) -->
+      <section class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-7">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="bg-[#0f172a] text-amber-400 w-8 h-8 rounded-full inline-flex items-center justify-center text-sm font-bold shrink-0">1</span>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Réglez votre inscription via Mobile Money</h3>
+            <p class="text-xs text-slate-600">
+              Module sélectionné : <strong id="pay-summary-name" class="text-slate-900">Pack Complet SYSCOHADA & États Financiers</strong> — <strong id="pay-summary-price" class="text-amber-700">15 000 FCFA</strong>
+            </p>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-<!-- ... existing code ... -->
+          <!-- Wave (Lien marchand officiel) -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-xs hover:border-sky-400 transition">
+            <div class="w-11 h-11 mx-auto rounded-full bg-sky-100 text-sky-600 flex items-center justify-center font-extrabold text-base mb-2.5">
+              W
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm mb-1">Wave</h4>
+            <p class="text-[11px] text-slate-500 mb-3">Paiement marchand instantané</p>
+            <button type="button" onclick="payWith('wave')" class="w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm bg-[#1dc4ff] hover:bg-[#14b4ed] text-slate-950 transition cursor-pointer shadow-xs">
+              Payer via Wave
+            </button>
+          </div>
+
+          <!-- Orange Money (USSD encodé sans numéro affiché) -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-xs hover:border-orange-400 transition">
+            <div class="w-11 h-11 mx-auto rounded-full bg-orange-100 text-orange-600 flex items-center justify-center font-extrabold text-base mb-2.5">
+              OM
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm mb-1">Orange Money</h4>
+            <p class="text-[11px] text-slate-500 mb-3">Transfert direct sécurisé</p>
+            <button type="button" onclick="payWith('orange')" class="w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm bg-[#ff7900] hover:bg-[#e56d00] text-white transition cursor-pointer shadow-xs">
+              Payer via Orange Money
+            </button>
+          </div>
+
+          <!-- Trésor Money (USSD encodé sans numéro affiché) -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-xs hover:border-emerald-500 transition">
+            <div class="w-11 h-11 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-base mb-2.5">
+              TM
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm mb-1">Trésor Money</h4>
+            <p class="text-[11px] text-slate-500 mb-3">Paiement mobile national</p>
+            <button type="button" onclick="payWith('tresor')" class="w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm bg-[#008751] hover:bg-[#007344] text-white transition cursor-pointer shadow-xs">
+              Payer via Trésor Money
+            </button>
+          </div>
+        </div>
+
+        <div id="payment-feedback" class="text-xs text-slate-600 bg-white border border-slate-200 rounded-xl px-4 py-3">
+          Sélectionnez votre opérateur ci-dessus pour déclencher le règlement. Aucun numéro personnel n'est requis manuellement.
+        </div>
+      </section>
+
+      <!-- 4. ÉTAPE 2 : CONFIRMATION WHATSAPP & LIVRAISON IMMÉDIATE -->
+      <section class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5 sm:p-7">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="bg-[#0f172a] text-amber-400 w-8 h-8 rounded-full inline-flex items-center justify-center text-sm font-bold shrink-0">2</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Recevez vos supports de formation sur WhatsApp</h3>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-600 mb-4 leading-relaxed">
+          Une fois votre paiement effectué, cliquez sur le bouton ci-dessous pour transmettre votre capture de confirmation. Votre accès complet aux cours PDF, exercices corrigés et classeurs Excel vous est envoyé immédiatement.
+        </p>
+        <button type="button" onclick="openSupportWhatsApp()" class="w-full py-3.5 px-6 rounded-xl font-bold text-sm sm:text-base bg-[#25d366] hover:bg-[#20bd5a] text-white transition cursor-pointer shadow-md flex items-center justify-center gap-2.5">
+          <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span>Confirmer le paiement et recevoir ma formation</span>
+        </button>
+      </section>
+
     </div>
 
-    <!-- Pied de page plein écran sobre sans aucun bouton ou texte d'administration visible -->
-    <footer class="w-full py-5 px-6 text-xs text-slate-400 border-t border-slate-100 bg-slate-50/80 text-center mt-auto">
-      <span>&copy; 2026 <strong>E-learning Comptabilité</strong> — Formation Professionnelle & Ressources Pédagogiques SYSCOHADA.</span>
+    <!-- PIED DE PAGE SOBRE (Aucun bouton ni lien gestionnaire visible) -->
+    <footer class="w-full py-5 px-6 text-xs text-slate-400 border-t border-slate-100 bg-slate-50 text-center mt-auto">
+      <span>&copy; 2026 <strong>E-learning Comptabilité</strong> — Académie & Ressources Pédagogiques SYSCOHADA. Tous droits réservés.</span>
     </footer>
 
   </main>
 
-  <!-- MODALE SECRÈTE 1 : CONNEXION PAR CODE PIN (Accessible via Ctrl+Shift+L ou triple-clic sur le logo) -->
-<!-- ... existing code ... -->
-    window.closeAdminDashboard = function() {
-      document.getElementById("admin-dashboard-modal").classList.add("hidden");
+  <!-- MODALE SECRÈTE 1 : AUTHENTIFICATION PAR CODE PIN -->
+  <div id="admin-pin-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-[#0f172a] text-amber-400 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-slate-900 text-sm">Accès Gestionnaire</h3>
+            <p class="text-[11px] text-slate-500">E-learning Comptabilité</p>
+          </div>
+        </div>
+        <button type="button" onclick="closePinModal()" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <form onsubmit="verifyAdminPin(event)" class="space-y-3">
+        <div>
+          <label for="admin-pin-input" class="block text-xs font-semibold text-slate-600 mb-1">Entrez votre code PIN</label>
+          <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="12" placeholder="••••" autocomplete="off"
+            class="w-full px-4 py-3 text-center text-lg font-extrabold tracking-[0.4em] rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+        </div>
+        <p id="admin-pin-error" class="hidden text-xs text-rose-600 font-semibold text-center">
+          Code PIN incorrect. Veuillez réessayer.
+        </p>
+        <button type="submit" class="w-full py-3 rounded-xl font-bold text-sm bg-[#0f172a] hover:bg-slate-800 text-amber-400 transition cursor-pointer">
+          Déverrouiller le panneau
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODALE SECRÈTE 2 : TABLEAU DE BORD GESTIONNAIRE -->
+  <div id="admin-dashboard-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      <!-- En-tête panneau -->
+      <div class="bg-[#0f172a] text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Contrôle Administrateur</span>
+          <h3 class="text-base sm:text-lg font-extrabold">Gestionnaire — E-learning Comptabilité</h3>
+        </div>
+        <button type="button" onclick="closeAdminDashboard()" class="bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">
+          Fermer ✕
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-6 max-h-[82vh] overflow-y-auto">
+        <!-- Bloc 1 : Verrouillage / Déverrouillage du site -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="admin-lock-badge" class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <h4 id="admin-lock-title" class="font-extrabold text-slate-900 text-sm sm:text-base">Site Actuellement Ouvert</h4>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">
+              Verrouillez le site instantanément pour afficher l'écran de maintenance aux visiteurs.
+            </p>
+          </div>
+          <button type="button" id="toggle-lock-btn" onclick="toggleSiteLock()" class="px-5 py-3 rounded-xl font-bold text-xs sm:text-sm bg-rose-600 hover:bg-rose-700 text-white transition cursor-pointer shrink-0 shadow-xs">
+            🔒 Verrouiller le site
+          </button>
+        </div>
+
+        <!-- Bloc 2 : Alerte SMS vers 079850696 & Modification PIN -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Alerte SMS -->
+          <div class="rounded-2xl border border-amber-200 bg-amber-50/70 p-4 space-y-2.5">
+            <h4 class="font-extrabold text-slate-900 text-sm flex items-center gap-1.5">
+              <span>📲 Alerte Visiteur par SMS</span>
+            </h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Générez instantanément un SMS contenant le rapport d'activité du visiteur actuel vers votre numéro d'alerte.
+            </p>
+            <button type="button" onclick="triggerSmsAlert()" class="w-full py-2.5 px-4 rounded-xl font-bold text-xs bg-amber-600 hover:bg-amber-700 text-white transition cursor-pointer shadow-xs">
+              Envoyer l'alerte SMS maintenant
+            </button>
+          </div>
+
+          <!-- Modifier le code PIN -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-2.5">
+            <h4 class="font-extrabold text-slate-900 text-sm">🔑 Modifier le Code PIN</h4>
+            <div class="flex gap-2">
+              <input type="text" id="new-pin-input" inputmode="numeric" maxlength="12" placeholder="Nouveau PIN"
+                class="flex-1 px-3 py-2 text-xs font-bold rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+              <button type="button" onclick="updateAdminPin()" class="px-4 py-2 rounded-xl font-bold text-xs bg-[#0f172a] text-amber-400 hover:bg-slate-800 cursor-pointer">
+                Enregistrer
+              </button>
+            </div>
+            <p id="pin-update-feedback" class="text-[11px] text-emerald-600 font-semibold hidden">
+              Nouveau code PIN enregistré !
+            </p>
+          </div>
+        </div>
+
+        <!-- Bloc 3 : Journal d'activité des visiteurs en temps réel -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-extrabold text-slate-900 text-sm">👁️ Activité des Visiteurs en Temps Réel</h4>
+            <button type="button" onclick="clearActivityLogs()" class="text-xs font-semibold text-rose-600 hover:underline cursor-pointer">
+              Vider l'historique
+            </button>
+          </div>
+          <div id="activity-logs-container" class="rounded-xl border border-slate-200 divide-y divide-slate-100 max-h-56 overflow-y-auto bg-slate-50/50">
+            <!-- Journaux générés dynamiquement -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURATION ENCODÉE (Aucun numéro affiché en clair dans l'interface)
+    // =========================================================================
+    const CONFIG = {
+      // 0749850696 encodé en Base64 pour Orange Money & Trésor Money
+      encodedPayPhone: "MDc0OTg1MDY5Ng==",
+      // 2250544327910 encodé en Base64 pour WhatsApp
+      encodedWhatsApp: "MjI1MDU0NDMyNzkxMA==",
+      // 079850696 encodé en Base64 pour l'alerte SMS gestionnaire
+      encodedAlertSms: "MDc5ODUwNjk2",
+      waveMerchantUrl: "https://pays.wave.com/mM_ci_ozNewQIzpnmb/c/ci",
+      defaultPin: "2026"
     };
 
-    window.unlockDirectlyFromScreen = async function(event) {
-      event.preventDefault();
-      const input = document.getElementById("lockscreen-pin-input");
-      const err = document.getElementById("lockscreen-pin-error");
-      if (!input) return;
+    const STORAGE_KEYS = {
+      LOCKED: "elc_site_locked_v2",
+      PIN: "elc_admin_pin_v2",
+      LOGS: "elc_visitor_logs_v2"
+    };
 
-      if (input.value.trim() === adminPin) {
-        err.classList.add("hidden");
-        input.value = "";
-        isAdminAuthenticated = true;
-        isSiteLocked = false;
-        applyLockStateToUI();
-        await persistAdminSettings();
-        document.getElementById("admin-dashboard-modal").classList.remove("hidden");
-        renderActivityLogs();
+    // Catalogue des 3 packs de formation interactifs
+    const MODULES = [
+      {
+        id: "syscohada",
+        shortTitle: "SYSCOHADA & Bilans",
+        title: "Pack Complet SYSCOHADA & États Financiers",
+        badge: "Formation N°1 • Best-Seller",
+        priceLabel: "15 000 FCFA",
+        amountRaw: "15000",
+        desc: "Maîtrisez la comptabilité de A à Z : de la saisie des pièces justificatives jusqu'à l'édition automatique de la liasse fiscale SYSCOHADA révisé.",
+        includes: [
+          "Support de cours complet PDF (240 pages illustrées)",
+          "35 exercices d'application avec corrigés détaillés",
+          "Modèle Excel automatisé : Balance, Bilan, Compte de Résultat & TFT",
+          "Guide pratique des écritures de régularisation de fin d'exercice"
+        ],
+        previews: {
+          cours: `
+            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
+              <div class="flex items-center justify-between text-[11px] font-bold text-amber-700">
+                <span>CHAPITRE 4 — TRAVAUX D'INVENTAIRE SYSCOHADA</span>
+                <span>Page 84 / 240</span>
+              </div>
+              <h4 class="font-bold text-slate-900 text-sm">1. Évaluation et comptabilisation des amortissements</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Conformément à l'article 45 de l'Acte Uniforme relatif au Droit Comptable et à l'Information Financière (AUDCIF), l'amortissement consiste à répartir le montant amortissable du bien sur sa durée d'utilité selon un plan prédéfini...
+              </p>
+              <div class="bg-slate-900 text-amber-300 font-mono text-[11px] p-3 rounded-lg">
+                Débit : 6813 Dotations aux amortissements des immob. corporelles<br>
+                Crédit : 2845 Amortissements du matériel de transport
+              </div>
+            </div>
+          `,
+          exercices: `
+            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
+              <span class="text-[11px] font-bold text-blue-900">CAS PRATIQUE N°12 — RAPPROCHEMENT BANCAIRE & TVA</span>
+              <p class="text-xs text-slate-700 font-medium">
+                Énoncé : Au 31/12/2025, le compte 521 Banque présente un solde débiteur de 4 850 000 FCFA tandis que le relevé bancaire affiche 5 120 000 FCFA...
+              </p>
+              <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                <strong>Extrait du corrigé :</strong> Chèque n°408 non encore présenté (+420 000 FCFA) ; Frais de tenue de compte TTC (-17 700 FCFA dont TVA 2 700 FCFA au compte 4454)...
+              </div>
+            </div>
+          `,
+          fichiers: `
+            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2.5">
+              <span class="text-[11px] font-bold text-emerald-700">CLASSEUR EXCEL AUTOMATISÉ (.XLSX)</span>
+              <div class="grid grid-cols-3 gap-2 text-[11px] font-semibold text-center">
+                <div class="p-2.5 rounded-lg bg-slate-100 border border-slate-200">Journal Général</div>
+                <div class="p-2.5 rounded-lg bg-slate-100 border border-slate-200">Balance 6 Colonnes</div>
+                <div class="p-2.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-900">Liasse Fiscale Auto</div>
+              </div>
+              <p class="text-xs text-slate-600">
+                Saisissez simplement vos écritures dans l'onglet Journal : la Balance, le Bilan Actif/Passif et le Compte de Résultat s'équilibrent automatiquement sans macro complexe.
+              </p>
+            </div>
+          `
+        }
+      },
+      {
+        id: "paie",
+        shortTitle: "Paie & Fiscalité",
+        title: "Gestion Pratique de la Paie & Déclarations Fiscales",
+        badge: "Spécial Ressources Humaines & Comptables",
+        priceLabel: "10 000 FCFA",
+        amountRaw: "10000",
+        desc: "Apprenez à établir des bulletins de paie sans erreur, calculer les cotisations CNPS, l'ITS, le FDFP et préparer vos déclarations fiscales.",
+        includes: [
+          "Guide complet de la paie et fiscalité salariale (PDF)",
+          "Simulateur Excel de bulletin de paie automatique",
+          "Modèles de déclarations ITS, CNPS et TVA",
+          "20 études de cas sur les primes, heures supplémentaires et soldes de tout compte"
+        ],
+        previews: {
+          cours: `
+            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
+              <span class="text-[11px] font-bold text-amber-700">MODULE PAIE — DÉTERMINATION DU SALAIRE BRUT IMPOSABLE</span>
+              <h4 class="font-bold text-slate-900 text-sm">Calcul des heures supplémentaires et indemnités</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Les majorations pour heures supplémentaires s'appliquent sur le taux horaire de base (Salaire catégoriel / 173,33h) : +15% de la 41e à la 46e heure, +50% au-delà de la 46e heure...
+              </p>
+            </div>
+          `,
+          exercices: `
+            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
+              <span class="text-[11px] font-bold text-blue-900">EXERCICE CORRIGÉ — BULLETIN D'UN CADRE</span>
+              <p class="text-xs text-slate-700">
+                Salaire de base : 450 000 FCFA | Sursalaire : 150 000 FCFA | Prime de transport : 30 000 FCFA.
+              </p>
+              <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                <strong>Résultat Net à Payer :</strong> Détail complet des retenues salariales (Retraite CNPS 6,3%, ITS) et des charges patronales (Prestations familiales, Accident de travail, FDFP).
+              </div>
+            </div>
+          `,
+          fichiers: `
+            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
+              <span class="text-[11px] font-bold text-emerald-700">OUTIL EXCEL — GÉNÉRATEUR DE BULLETINS & LIVRE DE PAIE</span>
+              <p class="text-xs text-slate-600">
+                Inclut la fiche salarié, l'édition PDF en 1 clic du bulletin individuel et le récapitulatif mensuel pour l'écriture comptable (Comptes 661, 422, 431, 447).
+              </p>
+            </div>
+          `
+        }
+      },
+      {
+        id: "excel",
+        shortTitle: "Excel Comptable",
+        title: "Excel Avancé pour Comptables & Contrôleurs de Gestion",
+        badge: "Productivité & Audit Financier",
+        priceLabel: "10 000 FCFA",
+        amountRaw: "10000",
+        desc: "Automatisez vos analyses de balances, vos tableaux de bord de trésorerie et vos contrôles comptables grâce aux fonctions avancées d'Excel.",
+        includes: [
+          "Manuel pas-à-pas des formules comptables (SOMME.SI.ENS, RECHERCHEX, INDEX/EQUIV)",
+          "5 tableaux de bord financiers prêts à l'emploi",
+          "Outil Excel de lettrage automatique des comptes tiers (401 / 411)",
+          "Exercices pratiques avec fichiers sources et corrigés"
+        ],
+        previews: {
+          cours: `
+            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
+              <span class="text-[11px] font-bold text-amber-700">FICHE TECHNIQUE — CONTRÔLE D'UNE BALANCE GÉNÉRALE</span>
+              <h4 class="font-bold text-slate-900 text-sm">Automatiser le regroupement par classe de comptes</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Utilisez la combinaison GAUCHE() et SOMME.SI.ENS() pour vérifier instantanément l'équilibre entre les comptes de bilan (Classes 1 à 5) et de gestion (Classes 6 à 8).
+              </p>
+            </div>
+          `,
+          exercices: `
+            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
+              <span class="text-[11px] font-bold text-blue-900">ATELIER PRATIQUE — SUIVI DE TRÉSORERIE PRÉVISIONNELLE</span>
+              <p class="text-xs text-slate-700">
+                Construction d'un plan de trésorerie glissant sur 12 mois avec alertes visuelles automatiques en cas de découvert prévisionnel.
+              </p>
+            </div>
+          `,
+          fichiers: `
+            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
+              <span class="text-[11px] font-bold text-emerald-700">PACK DE 5 MODÈLES EXCEL PROFESSIONNELS</span>
+              <p class="text-xs text-slate-600">
+                Tableaux d'amortissement d'emprunts, fiche de stock CUMP/PEPS, suivi des créances clients âgées et tableau de bord de rentabilité.
+              </p>
+            </div>
+          `
+        }
+      }
+    ];
+
+    let selectedModuleIndex = 0;
+    let activePreviewTab = "cours";
+
+    // =========================================================================
+    // 2. GESTION DU VERROUILLAGE ET DES DÉCLENCHEURS SECRETS (MOBILE & PC)
+    // =========================================================================
+    function getStoredPin() {
+      return localStorage.getItem(STORAGE_KEYS.PIN) || CONFIG.defaultPin;
+    }
+
+    function isSiteLocked() {
+      return localStorage.getItem(STORAGE_KEYS.LOCKED) === "true";
+    }
+
+    function applyLockState() {
+      const locked = isSiteLocked();
+      const lockedScreen = document.getElementById("locked-screen");
+      const storeContent = document.getElementById("store-content");
+      const statusDot = document.getElementById("header-status-dot");
+      const statusText = document.getElementById("header-status-text");
+
+      // Mettre à jour l'interface publique
+      if (locked) {
+        lockedScreen.classList.remove("hidden");
+        storeContent.classList.add("hidden");
+        statusDot.className = "w-2 h-2 rounded-full bg-rose-500 animate-pulse";
+        statusText.textContent = "Portail Temporairement Verrouillé • Maintenance Pédagogique";
       } else {
-        err.classList.remove("hidden");
+        lockedScreen.classList.add("hidden");
+        storeContent.classList.remove("hidden");
+        statusDot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+        statusText.textContent = "Session Ouverte • Supports SYSCOHADA Révisé & Cas Pratiques";
       }
-    };
 
-    window.updateAdminPin = async function() {
-<!-- ... existing code ... -->
-    // Raccourci clavier secret Ctrl+Shift+L
-    document.addEventListener("keydown", (e) => {
-      if (e.ctrlKey && e.shiftKey && (e.key === "L" || e.key === "l")) {
-        e.preventDefault();
-        openSecretAdminAccess();
+      // Mettre à jour les contrôles dans le tableau de bord gestionnaire
+      const adminBadge = document.getElementById("admin-lock-badge");
+      const adminTitle = document.getElementById("admin-lock-title");
+      const toggleBtn = document.getElementById("toggle-lock-btn");
+
+      if (locked) {
+        adminBadge.className = "inline-block w-2.5 h-2.5 rounded-full bg-rose-500";
+        adminTitle.textContent = "Site Actuellement Verrouillé";
+        toggleBtn.textContent = "🔓 Déverrouiller le site";
+        toggleBtn.className = "px-5 py-3 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer shrink-0 shadow-xs";
+      } else {
+        adminBadge.className = "inline-block w-2.5 h-2.5 rounded-full bg-emerald-500";
+        adminTitle.textContent = "Site Actuellement Ouvert";
+        toggleBtn.textContent = "🔒 Verrouiller le site";
+        toggleBtn.className = "px-5 py-3 rounded-xl font-bold text-xs sm:text-sm bg-rose-600 hover:bg-rose-700 text-white transition cursor-pointer shrink-0 shadow-xs";
       }
-    });
+    }
 
-    // Triple-clic discret sur le logo pour ouvrir l'accès sécurisé sur ordinateur et mobile
-    let logoClickCount = 0;
-    let logoClickTimer = null;
-    const secretLogoEl = document.getElementById("secret-logo-trigger");
-    if (secretLogoEl) {
-      secretLogoEl.addEventListener("click", () => {
-        logoClickCount++;
-        clearTimeout(logoClickTimer);
-        if (logoClickCount >= 3) {
-          logoClickCount = 0;
-          openSecretAdminAccess();
+    function openPinModal() {
+      const modal = document.getElementById("admin-pin-modal");
+      const input = document.getElementById("admin-pin-input");
+      const error = document.getElementById("admin-pin-error");
+      error.classList.add("hidden");
+      input.value = "";
+      modal.classList.remove("hidden");
+      setTimeout(() => input.focus(), 80);
+    }
+
+    function closePinModal() {
+      document.getElementById("admin-pin-modal").classList.add("hidden");
+    }
+
+    function verifyAdminPin(event) {
+      event.preventDefault();
+      const input = document.getElementById("admin-pin-input");
+      const error = document.getElementById("admin-pin-error");
+      if (input.value.trim() === getStoredPin()) {
+        closePinModal();
+        openAdminDashboard();
+      } else {
+        error.classList.remove("hidden");
+        input.value = "";
+        input.focus();
+      }
+    }
+
+    function openAdminDashboard() {
+      applyLockState();
+      renderActivityLogs();
+      document.getElementById("admin-dashboard-modal").classList.remove("hidden");
+    }
+
+    function closeAdminDashboard() {
+      document.getElementById("admin-dashboard-modal").classList.add("hidden");
+    }
+
+    function toggleSiteLock() {
+      const nextState = !isSiteLocked();
+      localStorage.setItem(STORAGE_KEYS.LOCKED, String(nextState));
+      applyLockState();
+      logVisitorActivity(nextState ? "Gestionnaire : Site verrouillé" : "Gestionnaire : Site déverrouillé");
+    }
+
+    function updateAdminPin() {
+      const newPin = document.getElementById("new-pin-input").value.trim();
+      const feedback = document.getElementById("pin-update-feedback");
+      if (newPin.length >= 4) {
+        localStorage.setItem(STORAGE_KEYS.PIN, newPin);
+        document.getElementById("new-pin-input").value = "";
+        feedback.classList.remove("hidden");
+        setTimeout(() => feedback.classList.add("hidden"), 3000);
+      }
+    }
+
+    // Attache les déclencheurs secrets (Appui long 2s + 5 clics rapides en 3s) sur un élément
+    function attachSecretTriggers(elementId) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+
+      let holdTimer = null;
+      let clickCount = 0;
+      let clickResetTimer = null;
+
+      // a) Appui long de 2 secondes (Mobile & PC)
+      const startHold = () => {
+        clearTimeout(holdTimer);
+        holdTimer = setTimeout(() => {
+          openPinModal();
+        }, 2000);
+      };
+      const cancelHold = () => {
+        clearTimeout(holdTimer);
+      };
+
+      el.addEventListener("touchstart", startHold, { passive: true });
+      el.addEventListener("touchend", cancelHold);
+      el.addEventListener("touchcancel", cancelHold);
+      el.addEventListener("mousedown", startHold);
+      el.addEventListener("mouseup", cancelHold);
+      el.addEventListener("mouseleave", cancelHold);
+
+      // b) 5 clics rapides dans un intervalle de 3 secondes
+      el.addEventListener("click", () => {
+        clickCount++;
+        clearTimeout(clickResetTimer);
+        if (clickCount >= 5) {
+          clickCount = 0;
+          openPinModal();
         } else {
-          logoClickTimer = setTimeout(() => {
-            logoClickCount = 0;
-          }, 650);
+          clickResetTimer = setTimeout(() => {
+            clickCount = 0;
+          }, 3000);
         }
       });
     }
 
+    // c) Raccourci clavier Ctrl + Shift + L
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === "L" || e.key === "l")) {
+        e.preventDefault();
+        openPinModal();
+      }
+    });
+
+    // d) Détection de ?admin ou #admin dans l'URL
+    function checkUrlAdminTrigger() {
+      const search = window.location.search.toLowerCase();
+      const hash = window.location.hash.toLowerCase();
+      if (search.includes("admin") || hash.includes("admin")) {
+        openPinModal();
+      }
+    }
+
     // =========================================================================
-    // 6. INTERACTIONS PÉDAGOGIQUES, PAIEMENTS & WHATSAPP
+    // 3. JOURNAL D'ACTIVITÉ DES VISITEURS & ALERTE SMS (079850696)
     // =========================================================================
-<!-- ... existing code ... -->
+    function getDeviceLabel() {
+      const ua = navigator.userAgent;
+      if (/Android/i.test(ua)) return "Mobile Android";
+      if (/iPhone|iPad|iPod/i.test(ua)) return "iPhone / iPad";
+      return "Ordinateur PC/Mac";
+    }
+
+    function logVisitorActivity(actionLabel) {
+      try {
+        const logs = JSON.parse(localStorage.getItem(STORAGE_KEYS.LOGS) || "[]");
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        const dateStr = now.toLocaleDateString("fr-FR");
+
+        logs.unshift({
+          timestamp: `${dateStr} à ${timeStr}`,
+          device: getDeviceLabel(),
+          action: actionLabel
+        });
+
+        // Conserver les 30 dernières actions
+        localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(logs.slice(0, 30)));
+        renderActivityLogs();
+      } catch (e) {
+        // Ignorer si le stockage est restreint
+      }
+    }
+
+    function renderActivityLogs() {
+      const container = document.getElementById("activity-logs-container");
+      if (!container) return;
+
+      const logs = JSON.parse(localStorage.getItem(STORAGE_KEYS.LOGS) || "[]");
+      if (logs.length === 0) {
+        container.innerHTML = `<p class="p-4 text-xs text-slate-400 text-center">Aucune activité enregistrée pour le moment.</p>`;
+        return;
+      }
+
+      container.innerHTML = logs.map((item) => `
+        <div class="px-4 py-2.5 flex items-center justify-between gap-3 text-xs">
+          <div>
+            <p class="font-bold text-slate-800">${item.action}</p>
+            <p class="text-[11px] text-slate-500">${item.device}</p>
+          </div>
+          <span class="text-[11px] font-mono text-slate-400 shrink-0">${item.timestamp}</span>
+        </div>
+      `).join("");
+    }
+
+    function clearActivityLogs() {
+      localStorage.removeItem(STORAGE_KEYS.LOGS);
+      renderActivityLogs();
+    }
+
+    function triggerSmsAlert() {
+      const alertPhone = atob(CONFIG.encodedAlertSms); // 079850696
+      const logs = JSON.parse(localStorage.getItem(STORAGE_KEYS.LOGS) || "[]");
+      const lastAction = logs[0] ? `${logs[0].action} (${logs[0].device} - ${logs[0].timestamp})` : "Visiteur actif sur E-learning Comptabilité";
+      const smsBody = encodeURIComponent(`Alerte E-learning Comptabilité : ${lastAction}`);
+      window.location.href = `sms:${alertPhone}?body=${smsBody}`;
+    }
+
+    // =========================================================================
+    // 4. INTERACTIONS PÉDAGOGIQUES, PAIEMENTS & WHATSAPP
+    // =========================================================================
+    function renderModuleButtons() {
+      const container = document.getElementById("module-selector-buttons");
+      container.innerHTML = MODULES.map((mod, idx) => {
+        const active = idx === selectedModuleIndex;
+        return `
+          <button type="button" onclick="selectModule(${idx})"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+              active
+                ? "bg-amber-500 text-slate-950 shadow-xs"
+                : "bg-white/10 text-slate-200 hover:bg-white/20"
+            }">
+            ${mod.shortTitle}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectModule(index) {
+      selectedModuleIndex = index;
+      const mod = MODULES[index];
+
+      document.getElementById("selected-module-badge").textContent = mod.badge;
+      document.getElementById("selected-module-title").textContent = mod.title;
+      document.getElementById("selected-module-desc").textContent = mod.desc;
+      document.getElementById("selected-module-price").textContent = mod.priceLabel;
+
+      document.getElementById("pay-summary-name").textContent = mod.title;
+      document.getElementById("pay-summary-price").textContent = mod.priceLabel;
+
+      document.getElementById("selected-module-includes").innerHTML = mod.includes
+        .map((item) => `<li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span>${item}</span></li>`)
+        .join("");
+
+      renderModuleButtons();
+      switchPreviewTab(activePreviewTab, false);
+      logVisitorActivity(`Consultation du module : ${mod.shortTitle}`);
+    }
+
+    function switchPreviewTab(tabKey, shouldLog = true) {
+      activePreviewTab = tabKey;
+      const mod = MODULES[selectedModuleIndex];
+
+      ["cours", "exercices", "fichiers"].forEach((key) => {
+        const btn = document.getElementById(`tab-btn-${key}`);
+        if (key === tabKey) {
+          btn.className = "px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 border-amber-600 text-[#0f172a] bg-amber-50/60 cursor-pointer whitespace-nowrap";
+        } else {
+          btn.className = "px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 border-transparent text-slate-500 hover:text-slate-800 cursor-pointer whitespace-nowrap";
+        }
+      });
+
+      document.getElementById("preview-tab-content").innerHTML = mod.previews[tabKey];
+      if (shouldLog) {
+        logVisitorActivity(`Aperçu extrait (${tabKey.toUpperCase()}) - ${mod.shortTitle}`);
+      }
+    }
+
+    function payWith(provider) {
+      const mod = MODULES[selectedModuleIndex];
+      const targetPhone = atob(CONFIG.encodedPayPhone);
+      const feedback = document.getElementById("payment-feedback");
+
+      logVisitorActivity(`Clic paiement ${provider.toUpperCase()} (${mod.priceLabel})`);
+
+      if (provider === "wave") {
+        feedback.innerHTML = "Redirection vers votre espace de paiement sécurisé <strong>Wave</strong>...";
+        window.open(CONFIG.waveMerchantUrl, "_blank");
+      } else if (provider === "orange") {
+        const ussd = encodeURIComponent(`#144*1*1*${targetPhone}*${mod.amountRaw}#`);
+        feedback.innerHTML = "Lancement du menu de transfert sécurisé <strong>Orange Money</strong> sur votre mobile...";
+        window.location.href = `tel:${ussd}`;
+      } else if (provider === "tresor") {
+        const ussd = encodeURIComponent(`*760#`);
+        feedback.innerHTML = "Ouverture du menu <strong>Trésor Money</strong> sur votre téléphone...";
+        window.location.href = `tel:${ussd}`;
+      }
+    }
+
+    function openSupportWhatsApp() {
+      const mod = MODULES[selectedModuleIndex];
+      const waNumber = atob(CONFIG.encodedWhatsApp);
+      logVisitorActivity(`Ouverture WhatsApp pour validation (${mod.shortTitle})`);
+
+      const message = encodeURIComponent(
+        `Bonjour E-learning Comptabilité, je viens d'effectuer le règlement de ${mod.priceLabel} pour "${mod.title}". Voici ma capture de paiement pour recevoir mes supports :`
+      );
+      window.open(`https://wa.me/${waNumber}?text=${message}`, "_blank");
+    }
+
+    function openEmergencyWhatsApp() {
+      const waNumber = atob(CONFIG.encodedWhatsApp);
+      logVisitorActivity("Clic WhatsApp depuis l'écran verrouillé");
+      const message = encodeURIComponent(
+        "Bonjour E-learning Comptabilité, le portail est actuellement en maintenance. Je souhaite obtenir des informations sur vos formations SYSCOHADA."
+      );
+      window.open(`https://wa.me/${waNumber}?text=${message}`, "_blank");
+    }
+
+    // =========================================================================
+    // 5. INITIALISATION AU CHARGEMENT
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      attachSecretTriggers("secret-logo-trigger");
+      attachSecretTriggers("secret-lock-trigger");
+
+      applyLockState();
+      selectModule(0);
+      logVisitorActivity("Arrivée d'un visiteur sur E-learning Comptabilité");
+      checkUrlAdminTrigger();
+    });
+
+    window.addEventListener("hashchange", checkUrlAdminTrigger);
+  </script>
+</body>
+</html>
