@@ -47,7 +47,17 @@
 
     <!-- EN-TÊTE ACADÉMIQUE PLEIN ÉCRAN -->
     <header class="w-full bg-gradient-to-br from-[#09111e] via-[#0f172a] to-[#1e293b] text-white px-4 py-8 sm:px-10 lg:px-16 text-center relative overflow-hidden border-b border-amber-500/20">
-      <div class="max-w-7xl mx-auto">
+      <div class="max-w-7xl mx-auto relative">
+        <!-- Bouton Espace Admin visible en jaune dans le bandeau noir -->
+        <div class="flex justify-center sm:justify-end mb-4 sm:mb-0 sm:absolute sm:top-0 sm:right-0 z-20">
+          <button type="button" onclick="openPinModal()" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-4 py-2 rounded-xl shadow-lg border border-amber-200 transition-transform active:scale-95 cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+            <span>Espace Admin</span>
+          </button>
+        </div>
+
         <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-amber-400/25 text-amber-300 text-xs font-medium px-3.5 py-1 rounded-full mb-5">
           <span id="header-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span id="header-status-text">Session Ouverte • Supports SYSCOHADA Révisé & Cas Pratiques</span>
@@ -1296,7 +1306,6 @@
       selectModule(0);
       logVisitorActivity("Arrivée d'un visiteur sur E-learning Comptabilité");
       checkUrlAdminTrigger();
-      openAdminDashboard();
     });
 
     window.addEventListener("hashchange", checkUrlAdminTrigger);
