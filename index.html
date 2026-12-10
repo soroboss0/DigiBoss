@@ -293,6 +293,28 @@
             </div>
           </div>
         </div>
+
+        <!-- BIBLIOTHÈQUE DES SUPPORTS DE COURS, CLASSEURS EXCEL & MODÈLES TÉLÉCHARGEABLES -->
+        <div class="border-t border-slate-200 bg-slate-50/80 p-5 sm:p-7 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-100 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                Bibliothèque Pédagogique & Outils Pratiques
+              </span>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">
+                Supports de Cours PDF, Classeurs Excel Automatisés & Modèles Téléchargeables
+              </h3>
+              <p class="text-xs text-slate-600">
+                Téléchargez directement vos outils comptables (Amortissements, Provisions, Rapprochement Bancaire, Liasses SMT, Cours & Exercices) après règlement et saisie de votre référence Mobile Money.
+              </p>
+            </div>
+            <span class="text-xs font-bold text-[#0f172a] bg-amber-300 px-3 py-1.5 rounded-xl shrink-0 self-start sm:self-center">
+              Accès Immédiat après Référence
+            </span>
+          </div>
+
+          <div id="public-course-files-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+        </div>
       </section>
 
       <!-- 3. ÉTAPE 1 : PAIEMENT MOBILE MONEY -->
@@ -929,6 +951,88 @@
     </div>
   </div>
 
+  <!-- MODALE PAIEMENT & TÉLÉCHARGEMENT DES FICHIERS DE COURS / CLASSEURS EXCEL -->
+  <div id="course-file-payment-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border-2 border-amber-400 overflow-hidden my-auto">
+      <div class="bg-[#0f172a] text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">Téléchargement Sécurisé • Support & Outil Excel</span>
+          <h3 class="text-base font-extrabold">Débloquer votre Support Pédagogique</h3>
+        </div>
+        <button type="button" onclick="closeCourseFilePaymentModal()" class="text-slate-300 hover:text-white p-1.5 rounded-lg cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-3.5 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-amber-800" id="modal-cf-module">SYSCOHADA & Bilans</p>
+            <p class="text-xs sm:text-sm font-extrabold text-slate-900 truncate mt-0.5" id="modal-cf-filename">Calcul_Amortissements_Automatise.xlsx</p>
+          </div>
+          <span id="modal-cf-price" class="text-base font-extrabold text-[#0f172a] bg-amber-300 px-3 py-1 rounded-xl shrink-0">10 000 FCFA</span>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-xs font-extrabold text-slate-800">1. Effectuez le règlement Mobile Money :</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <a href="https://pay.wave.com/m/M_ci_oZNewQIzpnmb/c/ci/" target="_blank" rel="noopener noreferrer"
+              class="py-2.5 px-3 rounded-xl font-bold text-xs bg-[#1dc4ff] hover:bg-[#14b4ed] text-slate-950 text-center transition">
+              Payer via Wave
+            </a>
+            <button type="button" onclick="payCourseFileOrangeMoney()"
+              class="py-2.5 px-3 rounded-xl font-bold text-xs bg-[#ff7900] hover:bg-[#e56d00] text-white transition cursor-pointer">
+              Orange Money
+            </button>
+            <button type="button" onclick="payCourseFileTresorMoney()"
+              class="py-2.5 px-3 rounded-xl font-bold text-xs bg-[#008751] hover:bg-[#007344] text-white transition cursor-pointer">
+              Trésor Money
+            </button>
+          </div>
+        </div>
+
+        <form onsubmit="confirmCourseFilePaymentAndDownload(event)" class="space-y-3 border-t border-slate-200 pt-3.5">
+          <p class="text-xs font-extrabold text-slate-800">2. Renseignez la référence de transaction pour lancer le téléchargement :</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="cf-pay-operator" class="block text-[11px] font-bold text-slate-700 mb-1">Opérateur utilisé *</label>
+              <select id="cf-pay-operator" required class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:border-[#0f172a] focus:outline-none">
+                <option value="Orange Money">Orange Money</option>
+                <option value="Wave">Wave</option>
+                <option value="Trésor Money">Trésor Money</option>
+              </select>
+            </div>
+            <div>
+              <label for="cf-pay-phone" class="block text-[11px] font-bold text-slate-700 mb-1">Votre numéro payeur *</label>
+              <input type="tel" id="cf-pay-phone" required placeholder="Ex: 07 08 08 91 04"
+                class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+            </div>
+          </div>
+
+          <div>
+            <label for="cf-pay-ref" class="block text-[11px] font-bold text-slate-700 mb-1">
+              Référence / ID de transaction Mobile Money *
+            </label>
+            <input type="text" id="cf-pay-ref" required minlength="5" placeholder="Ex: PP261210.1845.A92841 ou ID Wave"
+              class="w-full px-3.5 py-2.5 text-xs font-mono font-bold rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+          </div>
+
+          <button type="submit" class="w-full py-3 px-4 rounded-xl font-extrabold text-xs sm:text-sm bg-[#25d366] hover:bg-[#20bd5a] text-white transition cursor-pointer shadow-md">
+            ✅ Valider la référence & Télécharger le fichier
+          </button>
+        </form>
+
+        <div id="cf-unlocked-box" class="hidden rounded-xl bg-emerald-50 border border-emerald-300 p-4 space-y-2.5">
+          <p class="text-xs font-extrabold text-emerald-900">
+            🎉 Référence validée ! Téléchargement lancé automatiquement. Notification transmise au cabinet (07 49 85 06 96).
+          </p>
+          <button type="button" id="cf-redownload-btn" class="w-full py-2.5 px-4 rounded-xl font-extrabold text-xs bg-[#0f172a] text-amber-400 hover:bg-slate-800 cursor-pointer">
+            ⬇️ Relancer le téléchargement du fichier
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODALE 1 : AUTHENTIFICATION PAR CODE PIN -->
   <div id="admin-pin-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-4">
@@ -1128,13 +1232,51 @@
     let pendingStatutFormat = "pdf";
     let isStatutPaymentVerified = false;
     let lastStatutPaymentInfo = null;
+    let pendingCourseFileId = null;
 
     // Inventaire complet des fichiers physiques (Word .doc, véritables classeurs Excel .xlsx & PDF multi-pages)
     const DEFAULT_PHYSICAL_FILES = [
       {
+        id: "file-excel-amortissement",
+        module: "SYSCOHADA & Bilans",
+        price: "10 000 FCFA",
+        amountRaw: "10000",
+        fileName: "Calcul_Amortissements_Lineaire_Degressif_SYSCOHADA.xlsx",
+        fileType: "Classeur Excel (.XLSX) • Plan d'Amortissement & Dotations 681",
+        isExcel: true,
+        excelKey: "amortissement_auto",
+        cloudUrl: "",
+        contentSummary: ""
+      },
+      {
+        id: "file-excel-provision",
+        module: "SYSCOHADA & Bilans",
+        price: "10 000 FCFA",
+        amountRaw: "10000",
+        fileName: "Calcul_Provisions_Depreciations_Clients_Stocks_SYSCOHADA.xlsx",
+        fileType: "Classeur Excel (.XLSX) • Dépréciations Créances 491 & Stocks 39",
+        isExcel: true,
+        excelKey: "provision_auto",
+        cloudUrl: "",
+        contentSummary: ""
+      },
+      {
+        id: "file-excel-rapprochement",
+        module: "SYSCOHADA & Bilans",
+        price: "10 000 FCFA",
+        amountRaw: "10000",
+        fileName: "Etat_Rapprochement_Bancaire_Automatise_SYSCOHADA.xlsx",
+        fileType: "Classeur Excel (.XLSX) • Rapprochement Compte 521 & Relevé",
+        isExcel: true,
+        excelKey: "rapprochement_auto",
+        cloudUrl: "",
+        contentSummary: ""
+      },
+      {
         id: "file-statut-sarlu-word",
         module: "Cabinet Comptable & Juridique",
-        price: "Modèle Standard OHADA",
+        price: "25 000 FCFA",
+        amountRaw: "25000",
         fileName: "Statuts_Standard_SARLU_OHADA_25_Articles.doc",
         fileType: "Document Word (.DOC) • Modèle Complet SARLU (25 Articles)",
         isWord: true,
@@ -1145,7 +1287,8 @@
       {
         id: "file-statut-sarl-word",
         module: "Cabinet Comptable & Juridique",
-        price: "Modèle Standard OHADA",
+        price: "25 000 FCFA",
+        amountRaw: "25000",
         fileName: "Statuts_Standard_SARL_Pluripersonnelle_OHADA_31_Articles.doc",
         fileType: "Document Word (.DOC) • Modèle Complet SARL (31 Articles)",
         isWord: true,
@@ -1157,6 +1300,7 @@
         id: "file-sys-01",
         module: "SYSCOHADA & Bilans",
         price: "15 000 FCFA",
+        amountRaw: "15000",
         fileName: "Cours_Complet_SYSCOHADA_Revise_240p.pdf",
         fileType: "PDF Multi-pages • Cours Complet",
         cloudUrl: "",
@@ -1187,6 +1331,7 @@
         id: "file-sys-02",
         module: "SYSCOHADA & Bilans",
         price: "15 000 FCFA",
+        amountRaw: "15000",
         fileName: "Recueil_35_Exercices_Corriges_SYSCOHADA.pdf",
         fileType: "PDF Multi-pages • 35 Exercices Corrigés",
         cloudUrl: "",
@@ -1196,6 +1341,7 @@
         id: "file-smt-01",
         module: "SYSCOHADA & Bilans",
         price: "15 000 FCFA",
+        amountRaw: "15000",
         fileName: "Liasse_SMT_Automatisee_SYSCOHADA.xlsx",
         fileType: "Classeur Excel (.XLSX) • Liasse SMT Automatisée",
         isExcel: true,
@@ -1207,6 +1353,7 @@
         id: "file-smt-02",
         module: "SYSCOHADA & Bilans",
         price: "15 000 FCFA",
+        amountRaw: "15000",
         fileName: "Liasse_SMT_DGI_Automatisee_Vierge.xlsx",
         fileType: "Classeur Excel (.XLSX) • Modèle Vierge DGI SMT",
         isExcel: true,
@@ -1218,6 +1365,7 @@
         id: "file-paie-01",
         module: "Paie & Fiscalité",
         price: "10 000 FCFA",
+        amountRaw: "10000",
         fileName: "Guide_Pratique_Paie_CNPS_ITS_FDFP_20Cas.pdf",
         fileType: "PDF Multi-pages • Cours + 20 Études de Cas",
         cloudUrl: "",
@@ -1227,6 +1375,7 @@
         id: "file-excel-01",
         module: "Excel Comptable",
         price: "10 000 FCFA",
+        amountRaw: "10000",
         fileName: "Pack_5_Modeles_Excel_Comptables_Audit.xlsx",
         fileType: "Classeur Excel (.XLSX) • 5 Onglets Automatisés",
         isExcel: true,
@@ -1238,6 +1387,7 @@
         id: "file-gest-01",
         module: "Comptabilité de Gestion",
         price: "12 000 FCFA",
+        amountRaw: "12000",
         fileName: "Cours_Complet_Comptabilite_Gestion_Analytique.pdf",
         fileType: "PDF Multi-pages • BEP/BT/BTS à Doctorat",
         cloudUrl: "",
@@ -1247,6 +1397,7 @@
         id: "file-fin-01",
         module: "Gestion Financière",
         price: "12 000 FCFA",
+        amountRaw: "12000",
         fileName: "Cours_Complet_Gestion_Financiere_Analyse_Investissement.pdf",
         fileType: "PDF Multi-pages • Analyse & Choix d'Investissement",
         cloudUrl: "",
@@ -1256,6 +1407,7 @@
         id: "file-soc-01",
         module: "Comptabilité des Sociétés",
         price: "15 000 FCFA",
+        amountRaw: "15000",
         fileName: "Cours_Complet_Comptabilite_Societes_OHADA.pdf",
         fileType: "PDF Multi-pages • Constitution, Résultat, Capital & Fusion",
         cloudUrl: "",
@@ -1265,6 +1417,7 @@
         id: "file-rh-01",
         module: "RH & Communication",
         price: "10 000 FCFA",
+        amountRaw: "10000",
         fileName: "Cours_Complet_GRH_Communication_Professionnelle.pdf",
         fileType: "PDF Multi-pages • GRH, Droit Social & Communication",
         cloudUrl: "",
@@ -1699,7 +1852,8 @@
       custom.push({
         id: "custom-" + Date.now(),
         module: moduleSelect.value,
-        price: "Inclus",
+        price: "10 000 FCFA",
+        amountRaw: "10000",
         fileName: fileName,
         fileType: urlInput.value.trim() ? "Lien Cloud / Drive" : (isXlsx ? "Classeur Excel (.XLSX)" : isDoc ? "Document Word (.DOC)" : "PDF Personnalisé"),
         isExcel: isXlsx,
@@ -1714,7 +1868,8 @@
       nameInput.value = "";
       urlInput.value = "";
       renderAdminPhysicalFiles();
-      showAdminFileFeedback(`Fichier "${fileName}" ajouté au Coffre-Fort !`);
+      renderPublicCourseFiles();
+      showAdminFileFeedback(`Fichier "${fileName}" ajouté au Coffre-Fort et publié dans le volet des cours !`);
     }
 
     // Générateur binaire de véritable fichier PDF 1.4 multi-pages 100% autonome
@@ -1853,7 +2008,77 @@
 
       const wb = XLSX.utils.book_new();
 
-      if (excelKey === "liasse_smt_auto") {
+      if (excelKey === "amortissement_auto") {
+        const wsAmort = XLSX.utils.aoa_to_sheet([
+          ["TABLEAU AUTOMATISE DE CALCUL DES AMORTISSEMENTS (SYSCOHADA REVISE)"],
+          ["Designation du bien", "Vehicule utilitaire Toyota Hilux", "Compte Immobilisation", "245", "Compte Amortissement", "2845"],
+          ["Valeur d'Origine (VO HT)", 18000000, "Duree d'utilite (ans)", 5, "Taux Lineaire", { f: "1/D3" }],
+          ["Mode d'amortissement", "Lineaire & Degressif", "Coeff. Degressif", 2, "Taux Degressif", { f: "F3*D4" }],
+          [],
+          ["Annee", "Base Amortissable", "Taux Lineaire", "Annuites Lineaires", "Cumul Lineaire", "VNC Lineaire", "Taux Degressif", "Annuites Degressives", "VNC Degressive"],
+          [1, { f: "B3" }, { f: "$F$3" }, { f: "B7*C7" }, { f: "D7" }, { f: "B7-E7" }, { f: "$F$4" }, { f: "B7*G7" }, { f: "B7-H7" }],
+          [2, { f: "B3" }, { f: "$F$3" }, { f: "B8*C8" }, { f: "E7+D8" }, { f: "B8-E8" }, { f: "MAX($F$4, 1/4)" }, { f: "I7*G8" }, { f: "I7-H8" }],
+          [3, { f: "B3" }, { f: "$F$3" }, { f: "B9*C9" }, { f: "E8+D9" }, { f: "B9-E9" }, { f: "MAX($F$4, 1/3)" }, { f: "I8*G9" }, { f: "I8-H9" }],
+          [4, { f: "B3" }, { f: "$F$3" }, { f: "B10*C10" }, { f: "E9+D10" }, { f: "B10-E10" }, { f: "1/2" }, { f: "I9*G10" }, { f: "I9-H10" }],
+          [5, { f: "B3" }, { f: "$F$3" }, { f: "B11*C11" }, { f: "E10+D11" }, { f: "B11-E11" }, { f: "1" }, { f: "I10*G11" }, { f: "I10-H11" }],
+          ["TOTAUX", "", "", { f: "SUM(D7:D11)" }, "", "", "", { f: "SUM(H7:H11)" }, ""]
+        ]);
+        XLSX.utils.book_append_sheet(wb, wsAmort, "1_PLAN_AMORTISSEMENT");
+
+        const wsEcritures = XLSX.utils.aoa_to_sheet([
+          ["ECRITURES COMPTABLES AUTOMATIQUES DE DOTATIONS (31/12/N)"],
+          ["Compte Debit", "Intitule Debit", "Compte Credit", "Intitule Credit", "Montant Dotation N"],
+          ["6813", "Dotations aux amortissements des immob. corporelles", "2845", "Amortissements du materiel de transport", { f: "'1_PLAN_AMORTISSEMENT'!D7" }]
+        ]);
+        XLSX.utils.book_append_sheet(wb, wsEcritures, "2_ECRITURES_DOTATIONS");
+      } else if (excelKey === "provision_auto") {
+        const wsClients = XLSX.utils.aoa_to_sheet([
+          ["ETAT AUTOMATISE DES CREANCES DOUTEUSES & DEPRECIATIONS CLIENTS (COMPTES 416 / 491)"],
+          ["Client", "Creance TTC", "Creance HT (TVA 18%)", "Taux Perte %", "Depreciation Necessaire N", "Depreciation Anterieure N-1", "Dotation (6594)", "Reprise (7594)"],
+          ["Societe IVOIRE NEGOCE", 3540000, { f: "B3/1.18" }, 0.40, { f: "C3*D3" }, 800000, { f: "IF(E3>F3, E3-F3, 0)" }, { f: "IF(F3>E3, F3-E3, 0)" }],
+          ["Ets KOUAME & FILS", 2360000, { f: "B4/1.18" }, 0.25, { f: "C4*D4" }, 900000, { f: "IF(E4>F4, E4-F4, 0)" }, { f: "IF(F4>E4, F4-E4, 0)" }],
+          ["Entreprise BAKAYOKO", 1770000, { f: "B5/1.18" }, 0.60, { f: "C5*D5" }, 0, { f: "IF(E5>F5, E5-F5, 0)" }, { f: "IF(F5>E5, F5-E5, 0)" }],
+          ["TOTAUX", { f: "SUM(B3:B5)" }, { f: "SUM(C3:C5)" }, "", { f: "SUM(E3:E5)" }, { f: "SUM(F3:F5)" }, { f: "SUM(G3:G5)" }, { f: "SUM(H3:H5)" }]
+        ]);
+        XLSX.utils.book_append_sheet(wb, wsClients, "1_DEPRECIATIONS_CLIENTS");
+
+        const wsStocks = XLSX.utils.aoa_to_sheet([
+          ["ETAT DES DEPRECIATIONS DES STOCKS (COMPTES 31 / 391)"],
+          ["Reference Stock", "Cout d'Achat / Production", "Valeur Actuelle Inventaire", "Depreciation N", "Depreciation N-1", "Dotation (6593)", "Reprise (7593)"],
+          ["Lot Marchandises A", 4500000, 3900000, { f: "MAX(0, B3-C3)" }, 400000, { f: "IF(D3>E3, D3-E3, 0)" }, { f: "IF(E3>D3, E3-D3, 0)" }],
+          ["Lot Matieres Premieres B", 2800000, 2650000, { f: "MAX(0, B4-C4)" }, 300000, { f: "IF(D4>E4, D4-E4, 0)" }, { f: "IF(E4>D4, E4-D4, 0)" }],
+          ["TOTAUX", { f: "SUM(B3:B4)" }, { f: "SUM(C3:C4)" }, { f: "SUM(D3:D4)" }, { f: "SUM(E3:E4)" }, { f: "SUM(F3:F4)" }, { f: "SUM(G3:G4)" }]
+        ]);
+        XLSX.utils.book_append_sheet(wb, wsStocks, "2_DEPRECIATIONS_STOCKS");
+      } else if (excelKey === "rapprochement_auto") {
+        const wsRapp = XLSX.utils.aoa_to_sheet([
+          ["ETAT DE RAPPROCHEMENT BANCAIRE AUTOMATISE (COMPTE 521 BANQUE / RELEVE BANCAIRE)"],
+          ["COMPTE 521 BANQUE DANS NOS LIVRES", "", "", "COMPTE DE L'ENTREPRISE A LA BANQUE (RELEVE)", "", ""],
+          ["Libelle", "Debit", "Credit", "Libelle", "Debit", "Credit"],
+          ["Solde avant rapprochement (Debiteur)", 4850000, 0, "Solde sur releve bancaire (Crediteur)", 0, 5120000],
+          ["Virement client recu non comptabilise", 650000, 0, "Cheque n°408 fournisseur non encaisse", 420000, 0],
+          ["Interets crediteurs en notre faveur", 45000, 0, "Cheque n°412 loyer non encaisse", 300000, 0],
+          ["Frais de tenue de compte TTC", 0, 17700, "Remise de cheque en cours d'encaissement", 0, 825000],
+          ["Domiciliation facture CIE/SODECI", 0, 142300, "", 0, 0],
+          ["TOTAUX MOUVEMENTS", { f: "SUM(B4:B8)" }, { f: "SUM(C4:C8)" }, "TOTAUX MOUVEMENTS", { f: "SUM(E4:E8)" }, { f: "SUM(F4:F8)" }],
+          ["SOLDE RAPPROCHE (DEBITEUR)", { f: "B9-C9" }, "", "SOLDE RAPPROCHE (CREDITEUR)", "", { f: "F9-E9" }],
+          ["CONTROLE D'EQUILIBRE", { f: "IF(B10=F10, \"RAPPROCHEMENT EQUILIBRE\", \"ECART A VERIFIER\")" }, "", "", "", ""]
+        ]);
+        XLSX.utils.book_append_sheet(wb, wsRapp, "1_RAPPROCHEMENT_BANCAIRE");
+
+        const wsRegul = XLSX.utils.aoa_to_sheet([
+          ["ECRITURES DE REGULARISATION A PASSER EN COMPTABILITE"],
+          ["Compte", "Intitule", "Debit", "Credit"],
+          ["5211", "Banque (Virement client + Interets)", 695000, 0],
+          ["4111", "Clients", 0, 650000],
+          ["771", "Interets crediteurs", 0, 45000],
+          ["631", "Frais bancaires HT", 15000, 0],
+          ["4454", "TVA recuperable sur services", 2700, 0],
+          ["605", "Eau et electricite", 142300, 0],
+          ["5211", "Banque (Frais & Prelevements)", 0, 160000]
+        ]);
+        XLSX.utils.book_append_sheet(wb, wsRegul, "2_ECRITURES_REGULARISATION");
+      } else if (excelKey === "liasse_smt_auto") {
         const wsLivre = XLSX.utils.aoa_to_sheet([
           ["LIASSE SMT AUTOMATISEE SYSCOHADA REVISE — LIVRE DES RECETTES ET DEPENSES"],
           ["Date", "Piece", "Libelle de l'operation", "Ventes / Recettes", "Achats Marchandises", "Fournitures & Services", "Loyers", "Impots & Taxes", "Personnel", "Investissements"],
@@ -1988,8 +2213,126 @@
         closePinModal();
         closeAdminDashboard();
         closeStatutPaymentModal();
+        closeCourseFilePaymentModal();
       }
     });
+
+    // =========================================================================
+    // 2B. BIBLIOTHÈQUE PUBLIQUE DES FICHIERS DE COURS & MODE DE TÉLÉCHARGEMENT STATUT
+    // =========================================================================
+    function renderPublicCourseFiles() {
+      const grid = document.getElementById("public-course-files-grid");
+      if (!grid) return;
+
+      const files = getAllPhysicalFiles();
+      grid.innerHTML = files.map((f) => {
+        const isWordFile = f.isWord || /\.(doc|docx)$/i.test(f.fileName);
+        const badgeColor = f.isExcel
+          ? "bg-emerald-100 text-emerald-800 border-emerald-200"
+          : isWordFile
+            ? "bg-blue-100 text-blue-800 border-blue-200"
+            : "bg-amber-100 text-amber-800 border-amber-200";
+        const formatTag = f.isExcel ? "Excel (.XLSX)" : isWordFile ? "Word (.DOC)" : "PDF Complet";
+
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 flex flex-col justify-between hover:border-[#0f172a] hover:shadow-md transition-all">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md border ${badgeColor}">
+                  ${formatTag}
+                </span>
+                <span class="text-xs font-extrabold text-[#0f172a]">${f.price || "10 000 FCFA"}</span>
+              </div>
+              <h4 class="font-extrabold text-slate-900 text-xs sm:text-sm leading-snug break-words">${f.fileName}</h4>
+              <p class="text-[11px] text-slate-500">${f.module} • ${f.fileType || ""}</p>
+            </div>
+            <button type="button" onclick="initiateCourseFileDownload('${f.id}')"
+              class="mt-3.5 w-full py-2.5 px-3 rounded-xl font-extrabold text-xs bg-[#0f172a] hover:bg-slate-800 text-amber-400 transition cursor-pointer shadow-xs flex items-center justify-center gap-1.5">
+              <span>⬇️ Télécharger ce fichier</span>
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function initiateCourseFileDownload(fileId) {
+      const file = getAllPhysicalFiles().find((item) => item.id === fileId);
+      if (!file) return;
+
+      pendingCourseFileId = fileId;
+      document.getElementById("modal-cf-module").textContent = file.module;
+      document.getElementById("modal-cf-filename").textContent = file.fileName;
+      document.getElementById("modal-cf-price").textContent = file.price || "10 000 FCFA";
+      document.getElementById("cf-unlocked-box").classList.add("hidden");
+      document.getElementById("course-file-payment-modal").classList.remove("hidden");
+      logVisitorActivity(`Demande téléchargement support : ${file.fileName}`);
+    }
+
+    function closeCourseFilePaymentModal() {
+      document.getElementById("course-file-payment-modal").classList.add("hidden");
+    }
+
+    function payCourseFileOrangeMoney() {
+      const file = getAllPhysicalFiles().find((item) => item.id === pendingCourseFileId);
+      const amount = (file && file.amountRaw) ? file.amountRaw : "10000";
+      const targetPhone = atob(CONFIG.encodedPayPhone);
+      const ussd = encodeURIComponent(`#144*1*1*${targetPhone}*${amount}#`);
+      window.location.href = `tel:${ussd}`;
+    }
+
+    function payCourseFileTresorMoney() {
+      const ussd = encodeURIComponent(`*760#`);
+      window.location.href = `tel:${ussd}`;
+    }
+
+    function confirmCourseFilePaymentAndDownload(event) {
+      event.preventDefault();
+      const file = getAllPhysicalFiles().find((item) => item.id === pendingCourseFileId);
+      if (!file) return;
+
+      const operator = document.getElementById("cf-pay-operator").value;
+      const payerPhone = document.getElementById("cf-pay-phone").value.trim();
+      const payRef = document.getElementById("cf-pay-ref").value.trim();
+
+      try {
+        const orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.SAGE_ORDERS) || "[]");
+        orders.unshift({
+          id: "FILE-" + Date.now(),
+          date: new Date().toLocaleString("fr-FR"),
+          pack: `Support : ${file.fileName}`,
+          price: file.price || "10 000 FCFA",
+          name: `Téléchargement Direct (${payerPhone})`,
+          email: `Réf: ${payRef}`,
+          phone: payerPhone,
+          method: operator,
+          proofName: file.module
+        });
+        localStorage.setItem(STORAGE_KEYS.SAGE_ORDERS, JSON.stringify(orders.slice(0, 50)));
+      } catch (e) {}
+
+      logVisitorActivity(`Paiement Support validé (Réf: ${payRef}) — ${file.fileName}`);
+
+      const unlockedBox = document.getElementById("cf-unlocked-box");
+      const redownloadBtn = document.getElementById("cf-redownload-btn");
+      unlockedBox.classList.remove("hidden");
+      if (redownloadBtn) {
+        redownloadBtn.onclick = () => downloadPhysicalFile(file.id);
+      }
+
+      // Déclenche immédiatement le téléchargement du fichier
+      downloadPhysicalFile(file.id);
+
+      // Notifie le cabinet sur WhatsApp
+      const waNum = atob(CONFIG.encodedWhatsApp);
+      const msg = encodeURIComponent(
+        `🔔 ALERTE TÉLÉCHARGEMENT SUPPORT / EXCEL\n\n` +
+        `📄 Fichier : ${file.fileName} (${file.price || "10 000 FCFA"})\n` +
+        `💳 Opérateur : ${operator}\n` +
+        `📱 Téléphone payeur : ${payerPhone}\n` +
+        `🧾 Référence transaction : ${payRef}`
+      );
+      window.open(`https://wa.me/${waNum}?text=${msg}`, "_blank", "noopener,noreferrer");
+    }
 
     function checkUrlAdminTrigger() {
       const params = new URLSearchParams(window.location.search);
@@ -2735,6 +3078,7 @@
       applyLockState();
       renderAcademicLevels();
       selectModule(0);
+      renderPublicCourseFiles();
       updateStatutsPreview();
       logVisitorActivity("Arrivée d'un visiteur sur E-learning Comptabilité");
       checkUrlAdminTrigger();
