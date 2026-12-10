@@ -111,9 +111,8 @@
       </div>
     </header>
 
-    <!-- ÉCRAN DE VERROUILLAGE PLEIN ÉCRAN (100% propre, sans aucun champ visible pour les visiteurs) -->
+    <!-- ÉCRAN DE VERROUILLAGE PLEIN ÉCRAN -->
     <section id="locked-screen" class="hidden flex-1 w-full flex flex-col items-center justify-center p-6 sm:p-12 text-center bg-gradient-to-b from-slate-50 via-white to-slate-100 space-y-6">
-      <!-- Icône Cadenas (Déclencheur secret appui long 2s ou 5 clics rapides) -->
       <div id="secret-lock-trigger" class="secret-trigger w-24 h-24 mx-auto rounded-3xl bg-[#0f172a] border-2 border-amber-500/50 flex items-center justify-center text-amber-400 shadow-xl cursor-pointer transition-transform active:scale-95">
         <svg class="w-11 h-11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
@@ -156,44 +155,32 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <!-- Parcours 1 -->
           <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:border-[#0f172a] hover:shadow-md transition-all">
-            <div class="w-10 h-10 rounded-xl bg-[#0f172a] text-amber-400 flex items-center justify-center font-bold text-lg mb-3">
-              01
-            </div>
+            <div class="w-10 h-10 rounded-xl bg-[#0f172a] text-amber-400 flex items-center justify-center font-bold text-lg mb-3">01</div>
             <h3 class="font-bold text-slate-900 text-base mb-1.5">Comptabilité Générale SYSCOHADA</h3>
             <p class="text-xs text-slate-600 leading-relaxed">
               Plan comptable révisé, écritures courantes (achats, ventes, trésorerie, TVA), rapprochements bancaires et travaux d'inventaire.
             </p>
           </div>
 
-          <!-- Parcours 2 -->
           <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:border-[#0f172a] hover:shadow-md transition-all">
-            <div class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center font-bold text-lg mb-3">
-              02
-            </div>
+            <div class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center font-bold text-lg mb-3">02</div>
             <h3 class="font-bold text-slate-900 text-base mb-1.5">États Financiers & Liasse Fiscale</h3>
             <p class="text-xs text-slate-600 leading-relaxed">
               Élaboration complète du Bilan, Compte de Résultat, TFT (Tableau des Flux de Trésorerie) et Notes Annexes conformes.
             </p>
           </div>
 
-          <!-- Parcours 3 -->
           <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:border-[#0f172a] hover:shadow-md transition-all">
-            <div class="w-10 h-10 rounded-xl bg-[#0f172a] text-amber-400 flex items-center justify-center font-bold text-lg mb-3">
-              03
-            </div>
+            <div class="w-10 h-10 rounded-xl bg-[#0f172a] text-amber-400 flex items-center justify-center font-bold text-lg mb-3">03</div>
             <h3 class="font-bold text-slate-900 text-base mb-1.5">Gestion de la Paie & Fiscalité</h3>
             <p class="text-xs text-slate-600 leading-relaxed">
               Calcul des bulletins de paie, cotisations sociales CNPS, retenues fiscales (ITS, FDFP), déclarations mensuelles et annuelles.
             </p>
           </div>
 
-          <!-- Parcours 4 -->
           <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:border-[#0f172a] hover:shadow-md transition-all">
-            <div class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center font-bold text-lg mb-3">
-              04
-            </div>
+            <div class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center font-bold text-lg mb-3">04</div>
             <h3 class="font-bold text-slate-900 text-base mb-1.5">Excel pour Comptables & Audit</h3>
             <p class="text-xs text-slate-600 leading-relaxed">
               Tableaux de bord financiers, grand-livre automatisé, contrôle des balances, tableaux croisés dynamiques et piste d'audit.
@@ -209,13 +196,10 @@
             <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Espace Démonstration</span>
             <h2 class="text-base sm:text-lg font-extrabold">Sélectionnez un Module & Consultez un Extrait</h2>
           </div>
-          <div id="module-selector-buttons" class="flex flex-wrap gap-2">
-            <!-- Généré dynamiquement en JS -->
-          </div>
+          <div id="module-selector-buttons" class="flex flex-wrap gap-2"></div>
         </div>
 
         <div class="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- Colonne gauche : Détails du module sélectionné -->
           <div class="lg:col-span-5 space-y-4">
             <div class="inline-flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold px-3 py-1 rounded-full">
               <span id="selected-module-badge">Module Certifiant</span>
@@ -239,16 +223,12 @@
 
             <div class="space-y-2 pt-1">
               <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Inclus dans votre espace membre :</p>
-              <ul id="selected-module-includes" class="space-y-2 text-xs sm:text-sm text-slate-700">
-                <!-- Généré dynamiquement -->
-              </ul>
+              <ul id="selected-module-includes" class="space-y-2 text-xs sm:text-sm text-slate-700"></ul>
             </div>
           </div>
 
-          <!-- Colonne droite : Aperçu interactif par onglets avec filigrane -->
           <div class="lg:col-span-7">
             <div class="rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden shadow-inner">
-              <!-- Barre d'onglets -->
               <div class="flex border-b border-slate-200 bg-white px-2 pt-2 gap-1 overflow-x-auto">
                 <button type="button" onclick="switchPreviewTab('cours')" id="tab-btn-cours" class="px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 border-amber-600 text-[#0f172a] bg-amber-50/60 cursor-pointer whitespace-nowrap">
                   📘 Support de Cours PDF
@@ -261,25 +241,20 @@
                 </button>
               </div>
 
-              <!-- Zone d'affichage protégée par filigrane -->
               <div class="relative p-5 sm:p-6 min-h-[260px] watermark-overlay select-none">
-                <!-- Filigrane diagonal central -->
                 <div class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden opacity-15">
                   <span class="text-xl sm:text-2xl font-black tracking-widest text-slate-900 -rotate-12 whitespace-nowrap border-2 border-slate-900 px-4 py-1 rounded-lg">
                     APERÇU - E-LEARNING COMPTABILITÉ
                   </span>
                 </div>
-
-                <div id="preview-tab-content" class="relative z-10 space-y-3">
-                  <!-- Contenu dynamique de l'extrait -->
-                </div>
+                <div id="preview-tab-content" class="relative z-10 space-y-3"></div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 3. ÉTAPE 1 : PAIEMENT MOBILE MONEY (Aucun numéro en clair sur la page) -->
+      <!-- 3. ÉTAPE 1 : PAIEMENT MOBILE MONEY -->
       <section class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 sm:p-7">
         <div class="flex items-center gap-3 mb-5">
           <span class="bg-[#0f172a] text-amber-400 w-8 h-8 rounded-full inline-flex items-center justify-center text-sm font-bold shrink-0">1</span>
@@ -292,12 +267,9 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-          <!-- Wave (Lien marchand officiel direct pour éviter tout blocage de pop-up) -->
           <div class="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-xs hover:border-sky-400 transition flex flex-col justify-between">
             <div>
-              <div class="w-11 h-11 mx-auto rounded-full bg-sky-100 text-sky-600 flex items-center justify-center font-extrabold text-base mb-2.5">
-                W
-              </div>
+              <div class="w-11 h-11 mx-auto rounded-full bg-sky-100 text-sky-600 flex items-center justify-center font-extrabold text-base mb-2.5">W</div>
               <h4 class="font-bold text-slate-900 text-sm mb-1">Wave</h4>
               <p class="text-[11px] text-slate-500 mb-3">Paiement marchand instantané</p>
             </div>
@@ -306,11 +278,8 @@
             </a>
           </div>
 
-          <!-- Orange Money (USSD encodé sans numéro affiché) -->
           <div class="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-xs hover:border-orange-400 transition">
-            <div class="w-11 h-11 mx-auto rounded-full bg-orange-100 text-orange-600 flex items-center justify-center font-extrabold text-base mb-2.5">
-              OM
-            </div>
+            <div class="w-11 h-11 mx-auto rounded-full bg-orange-100 text-orange-600 flex items-center justify-center font-extrabold text-base mb-2.5">OM</div>
             <h4 class="font-bold text-slate-900 text-sm mb-1">Orange Money</h4>
             <p class="text-[11px] text-slate-500 mb-3">Transfert direct sécurisé</p>
             <button type="button" onclick="payWith('orange')" class="w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm bg-[#ff7900] hover:bg-[#e56d00] text-white transition cursor-pointer shadow-xs">
@@ -318,11 +287,8 @@
             </button>
           </div>
 
-          <!-- Trésor Money (USSD encodé sans numéro affiché) -->
           <div class="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-xs hover:border-emerald-500 transition">
-            <div class="w-11 h-11 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-base mb-2.5">
-              TM
-            </div>
+            <div class="w-11 h-11 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold text-base mb-2.5">TM</div>
             <h4 class="font-bold text-slate-900 text-sm mb-1">Trésor Money</h4>
             <p class="text-[11px] text-slate-500 mb-3">Paiement mobile national</p>
             <button type="button" onclick="payWith('tresor')" class="w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm bg-[#008751] hover:bg-[#007344] text-white transition cursor-pointer shadow-xs">
@@ -336,7 +302,7 @@
         </div>
       </section>
 
-      <!-- 4. ÉTAPE 2 : CONFIRMATION WHATSAPP & LIVRAISON IMMÉDIATE -->
+      <!-- 4. ÉTAPE 2 : CONFIRMATION WHATSAPP -->
       <section class="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5 sm:p-7">
         <div class="flex items-center gap-3 mb-3">
           <span class="bg-[#0f172a] text-amber-400 w-8 h-8 rounded-full inline-flex items-center justify-center text-sm font-bold shrink-0">2</span>
@@ -355,14 +321,14 @@
 
     </div>
 
-    <!-- PIED DE PAGE SOBRE (Aucun bouton ni lien gestionnaire visible) -->
+    <!-- PIED DE PAGE SOBRE -->
     <footer class="w-full py-5 px-6 text-xs text-slate-400 border-t border-slate-100 bg-slate-50 text-center mt-auto">
       <span>&copy; 2026 <strong>E-learning Comptabilité</strong> — Académie & Ressources Pédagogiques SYSCOHADA. Tous droits réservés.</span>
     </footer>
 
   </main>
 
-  <!-- MODALE SECRÈTE 1 : AUTHENTIFICATION PAR CODE PIN -->
+  <!-- MODALE 1 : AUTHENTIFICATION PAR CODE PIN -->
   <div id="admin-pin-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-slate-200 p-6 space-y-4">
       <div class="flex items-center justify-between">
@@ -377,9 +343,7 @@
             <p class="text-[11px] text-slate-500">E-learning Comptabilité</p>
           </div>
         </div>
-        <button type="button" onclick="closePinModal()" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg cursor-pointer">
-          ✕
-        </button>
+        <button type="button" onclick="closePinModal()" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg cursor-pointer">✕</button>
       </div>
 
       <form onsubmit="verifyAdminPin(event)" class="space-y-3">
@@ -398,10 +362,9 @@
     </div>
   </div>
 
-  <!-- MODALE SECRÈTE 2 : TABLEAU DE BORD GESTIONNAIRE -->
+  <!-- MODALE 2 : TABLEAU DE BORD GESTIONNAIRE -->
   <div id="admin-dashboard-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
     <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
-      <!-- En-tête panneau -->
       <div class="bg-[#0f172a] text-white px-5 py-4 flex items-center justify-between">
         <div>
           <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Contrôle Administrateur</span>
@@ -413,7 +376,7 @@
       </div>
 
       <div class="p-5 sm:p-6 space-y-6 max-h-[82vh] overflow-y-auto">
-        <!-- Bloc 1 : Verrouillage / Déverrouillage du site -->
+        <!-- Bloc 1 : Verrouillage / Déverrouillage -->
         <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <div class="flex items-center gap-2">
@@ -429,9 +392,8 @@
           </button>
         </div>
 
-        <!-- Bloc 2 : Alerte SMS vers 079850696 & Modification PIN -->
+        <!-- Bloc 2 : Alerte SMS & Code PIN -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <!-- Alerte SMS -->
           <div class="rounded-2xl border border-amber-200 bg-amber-50/70 p-4 space-y-2.5">
             <h4 class="font-extrabold text-slate-900 text-sm flex items-center gap-1.5">
               <span>📲 Alerte Visiteur par SMS</span>
@@ -444,7 +406,6 @@
             </button>
           </div>
 
-          <!-- Modifier le code PIN -->
           <div class="rounded-2xl border border-slate-200 bg-white p-4 space-y-2.5">
             <h4 class="font-extrabold text-slate-900 text-sm">🔑 Modifier le Code PIN</h4>
             <div class="flex gap-2">
@@ -460,7 +421,7 @@
           </div>
         </div>
 
-        <!-- Bloc 3 : Journal d'activité des visiteurs en temps réel -->
+        <!-- Bloc 3 : Journal d'activité des visiteurs -->
         <div class="space-y-3">
           <div class="flex items-center justify-between">
             <h4 class="font-extrabold text-slate-900 text-sm">👁️ Activité des Visiteurs en Temps Réel</h4>
@@ -468,28 +429,23 @@
               Vider l'historique
             </button>
           </div>
-          <div id="activity-logs-container" class="rounded-xl border border-slate-200 divide-y divide-slate-100 max-h-48 overflow-y-auto bg-slate-50/50">
-            <!-- Journaux générés dynamiquement -->
-          </div>
+          <div id="activity-logs-container" class="rounded-xl border border-slate-200 divide-y divide-slate-100 max-h-48 overflow-y-auto bg-slate-50/50"></div>
         </div>
 
-        <!-- Bloc 4 : Coffre-Fort des Fichiers Physiques & Produits à Livrer -->
+        <!-- Bloc 4 : Coffre-Fort des Fichiers Physiques (PDF Multi-pages & Véritables Excel .xlsx) -->
         <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">
-                Inventaire & Livraison Client
-              </span>
-              <h4 class="font-extrabold text-slate-900 text-sm sm:text-base mt-1">
-                📦 Coffre-Fort des Fichiers Physiques (Tous les Produits)
-              </h4>
-              <p class="text-xs text-slate-500">
-                Téléchargez ou partagez directement les fichiers complets de vos formations après réception du paiement client.
-              </p>
-            </div>
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">
+              Inventaire & Livraison Client
+            </span>
+            <h4 class="font-extrabold text-slate-900 text-sm sm:text-base mt-1">
+              📦 Coffre-Fort des Fichiers Physiques (PDF Complets & Classeurs Excel .XLSX)
+            </h4>
+            <p class="text-xs text-slate-500">
+              Téléchargez ou partagez directement les fichiers complets de vos formations après réception du paiement client.
+            </p>
           </div>
 
-          <!-- Formulaire rapide d'ajout d'un fichier / lien physique -->
           <form onsubmit="addAdminProductFile(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-white p-3 rounded-xl border border-slate-200">
             <input type="text" id="admin-file-name" required placeholder="Nom du fichier (ex: Liasse_SYSCOHADA_2026.xlsx)"
               class="sm:col-span-5 px-3 py-2 text-xs rounded-lg border border-slate-300 focus:border-[#0f172a] focus:outline-none">
@@ -506,10 +462,7 @@
             </button>
           </form>
 
-          <!-- Liste complète des fichiers physiques par produit -->
-          <div id="admin-physical-files-list" class="space-y-2.5">
-            <!-- Généré dynamiquement en JS -->
-          </div>
+          <div id="admin-physical-files-list" class="space-y-2.5"></div>
           <p id="admin-file-feedback" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-lg text-center"></p>
         </div>
       </div>
@@ -518,14 +471,11 @@
 
   <script>
     // =========================================================================
-    // 1. CONFIGURATION ENCODÉE (Aucun numéro affiché en clair dans l'interface)
+    // 1. CONFIGURATION ENCODÉE
     // =========================================================================
     const CONFIG = {
-      // 0749850696 encodé en Base64 pour Orange Money & Trésor Money
       encodedPayPhone: "MDc0OTg1MDY5Ng==",
-      // 2250544327910 encodé en Base64 pour WhatsApp
       encodedWhatsApp: "MjI1MDU0NDMyNzkxMA==",
-      // 079850696 encodé en Base64 pour l'alerte SMS gestionnaire
       encodedAlertSms: "MDc5ODUwNjk2",
       waveMerchantUrl: "https://pay.wave.com/m/M_ci_oZNewQIzpnmb/c/ci/",
       defaultPin: "2026"
@@ -538,7 +488,7 @@
       CUSTOM_FILES: "elc_admin_custom_files_v1"
     };
 
-    // Inventaire officiel des fichiers physiques correspondants aux produits vendus
+    // Inventaire complet des fichiers physiques (PDF multi-pages & véritables classeurs Excel .xlsx)
     const DEFAULT_PHYSICAL_FILES = [
       {
         id: "file-sys-01",
@@ -596,71 +546,17 @@
           "2. Cession d'immobilisation amortissable (3 etapes obligatoires en SYSCOHADA) :",
           "   - Etape 1 (Constater la creance de cession) : Debit 485 Creances sur cessions d'immobilisations / Credit 822 Produits des cessions (et 4431 TVA si applicable).",
           "   - Etape 2 (Dotation complementaire du 01/01 au jour de cession) : Debit 6813 / Credit 284x.",
-          "   - Etape 3 (Sortie du bien du patrimoine pour sa VNC) : Debit 812 Valeurs comptables des cessions (pour la VNC) + Debit 284x (cumul amortissements) / Credit 24x (Valeur d'origine).",
-          "3. Regularisation des charges et produits :",
-          "   - Charges constatees d'avance (CCA) : Debit 476 / Credit 6xxx (montant HT).",
-          "   - Charges a payer (FNP) : Debit 6xxx + Debit 4455 (TVA) / Credit 4081 Fournisseurs, factures non parvenues.",
-          "   - Produits a recevoir (FAE) : Debit 4181 Clients, factures a etablir / Credit 7xxx + Credit 4435."
+          "   - Etape 3 (Sortie du bien du patrimoine pour sa VNC) : Debit 812 Valeurs comptables des cessions (pour la VNC) + Debit 284x (cumul amortissements) / Credit 24x (Valeur d'origine)."
         ].join("\n")
       },
       {
         id: "file-sys-02",
         module: "SYSCOHADA & Bilans",
         price: "15 000 FCFA",
-        fileName: "Recueil_Cas_Pratiques_Corriges_SYSCOHADA.pdf",
-        fileType: "PDF Multi-pages • Exercices & Corrigés",
+        fileName: "Recueil_35_Exercices_Corriges_SYSCOHADA.pdf",
+        fileType: "PDF Multi-pages • 35 Exercices & Corrigés",
         cloudUrl: "",
-        contentSummary: [
-          "CAS PRATIQUE N°1 : RAPPROCHEMENT BANCAIRE COMPLET AU 31/12/2025",
-          "ENONCE :",
-          "Au 31 decembre 2025, le compte 5211 Banque SGBCI dans la comptabilite de la societe IVOIRE NEGOCE SARL presente un solde debiteur de 6 420 000 FCFA. Le releve bancaire recu a la meme date affiche un solde crediteur de 7 185 500 FCFA.",
-          "Le pointage des deux documents revele les ecarts suivants :",
-          "1. Cheque n°814 remis a l'encaissement le 29/12 non encore credite par la banque : 1 250 000 FCFA.",
-          "2. Cheque n°402 emis a l'ordre du fournisseur KONE non encore presente au paiement : 1 840 000 FCFA.",
-          "3. Virement recu du client TRAORE directement sur le compte bancaire : 620 000 FCFA.",
-          "4. Prelevement automatique facture CIE (electricite) : 295 000 FCFA TTC (dont TVA 18% = 45 000 FCFA).",
-          "5. Frais de tenue de compte et commissions bancaires preleves : 29 500 FCFA TTC (dont TVA 18% = 4 500 FCFA).",
-          "6. Cheque n°405 en reglement du fournisseur CISSE comptabilise pour 140 000 FCFA alors que le montant exact debite par la banque est de 260 000 FCFA (erreur d'enregistrement comptable de 120 000 FCFA).",
-          "",
-          "CORRIGE DETAILLE DU CAS N°1 :",
-          "A. Etat de rapprochement bancaire :",
-          "   - Chez nous (Compte 5211) : Solde avant rapprochement = +6 420 000 | + Virement client TRAORE (+620 000) | - Facture CIE (-295 000) | - Frais bancaires (-29 500) | - Erreur cheque n°405 (-120 000) ==> Solde rapproche = +6 595 500 FCFA (Debiteur).",
-          "   - A la banque (Releve) : Solde avant rapprochement = +7 185 500 | + Cheque n°814 a l'encaissement (+1 250 000) | - Cheque n°402 en circulation (-1 840 000) ==> Solde rapproche = +6 595 500 FCFA (Crediteur). Accord parfait !",
-          "",
-          "B. Ecritures de regularisation au journal au 31/12/2025 :",
-          "   1) Virement client : Debit 5211 Banque = 620 000 / Credit 4111 Clients = 620 000.",
-          "   2) Facture CIE : Debit 6052 Electricite = 250 000 + Debit 4454 TVA recup. = 45 000 / Credit 5211 Banque = 295 000.",
-          "   3) Frais bancaires : Debit 6318 Frais bancaires = 25 000 + Debit 4454 TVA recup. = 4 500 / Credit 5211 Banque = 29 500.",
-          "   4) Rectification cheque fournisseur : Debit 4011 Fournisseurs = 120 000 / Credit 5211 Banque = 120 000.",
-          "",
-          "--------------------------------------------------------------------------",
-          "CAS PRATIQUE N°2 : CESSION D'UN VEHICULE UTILITAIRE & PLUS-VALUE",
-          "ENONCE :",
-          "Un vehicule de livraison acquis le 01/04/2022 pour 12 000 000 FCFA HT (amortissable en lineaire sur 5 ans, soit 20% l'an) est cede le 30/09/2025 au prix de 4 500 000 FCFA HT (TVA 18% en sus) regle par cheque bancaire.",
-          "",
-          "CORRIGE DETAILLE DU CAS N°2 :",
-          "- Duree totale d'utilisation : 2022 (9 mois) + 2023 (12 mois) + 2024 (12 mois) + 2025 (9 mois) = 42 mois.",
-          "- Cumul des amortissements au 31/12/2024 (33 mois) = 12 000 000 x 20% x (33/12) = 6 600 000 FCFA.",
-          "- Dotation complementaire 2025 (9 mois du 01/01 au 30/09) = 12 000 000 x 20% x (9/12) = 1 800 000 FCFA.",
-          "- Cumul total des amortissements a la date de cession = 6 600 000 + 1 800 000 = 8 400 000 FCFA.",
-          "- Valeur Nette Comptable (VNC) = 12 000 000 - 8 400 000 = 3 600 000 FCFA.",
-          "- Resultat de cession = Prix de cession HT (4 500 000) - VNC (3 600 000) = +900 000 FCFA (Plus-value).",
-          "Ecritures comptables au 30/09/2025 :",
-          "  1) Debit 6813 = 1 800 000 / Credit 2845 = 1 800 000 (Dotation complementaire).",
-          "  2) Debit 5211 = 5 310 000 / Credit 822 = 4 500 000 + Credit 4431 = 810 000 (Encaissement cession).",
-          "  3) Debit 812 = 3 600 000 + Debit 2845 = 8 400 000 / Credit 245 = 12 000 000 (Sortie du vehicule).",
-          "",
-          "--------------------------------------------------------------------------",
-          "CAS PRATIQUE N°3 : PROVISION POUR DEPRECIATION DES CREANCES DOUTEUSES",
-          "ENONCE :",
-          "Au 31/12/2025, le client DOUMBIA qui devait 1 770 000 FCFA TTC (TVA 18%) est en difficulte financiere. On estime la perte probable a 40% de sa creance.",
-          "CORRIGE DETAILLE DU CAS N°3 :",
-          "- Creance Hors Taxes = 1 770 000 / 1,18 = 1 500 000 FCFA (la depreciation se calcule toujours sur le montant HT).",
-          "- Provision necessaire = 1 500 000 x 40% = 600 000 FCFA.",
-          "Ecritures au 31/12/2025 :",
-          "  1) Reclassement en client douteux : Debit 4162 Creances douteuses = 1 770 000 / Credit 4111 Clients = 1 770 000.",
-          "  2) Dotation aux depreciations : Debit 6594 Charges pour depreciations sur creances = 600 000 / Credit 4912 Depreciations des creances douteuses = 600 000."
-        ].join("\n")
+        contentSummary: ""
       },
       {
         id: "file-sys-03",
@@ -700,18 +596,26 @@
           "6. Resultat Financier (RF) = Produits financiers (77/797) - Charges financieres (67/697).",
           "7. Resultat des Activites Ordinaires (RAO) = Resultat d'Exploitation (RE) + Resultat Financier (RF).",
           "8. Resultat Hors Activites Ordinaires (RHAO) = Produits HAO (82/84/86/88) - Charges HAO (81/83/85/87).",
-          "9. Resultat Net (RN) = RAO + RHAO - Participation des travailleurs (87) - Impots sur le resultat (89).",
-          "",
-          "TABLEAU DES FLUX DE TRESORERIE (TFT) - FORMULE DE CONTROLE :",
-          "Tresorerie Nette au 01/01 (ZA) + Flux de tresorerie provenant des activites operationnelles (ZB) + Flux provenant des activites d'investissement (ZC) + Flux provenant des activites de financement (ZD) = Tresorerie Nette au 31/12 (ZH)."
+          "9. Resultat Net (RN) = RAO + RHAO - Participation des travailleurs (87) - Impots sur le resultat (89)."
         ].join("\n")
+      },
+      {
+        id: "file-sys-04",
+        module: "SYSCOHADA & Bilans",
+        price: "15 000 FCFA",
+        fileName: "Liasse_Fiscale_Balance_Bilan_TFT_Auto.xlsx",
+        fileType: "Classeur Excel (.XLSX) • Comptabilité Automatisée",
+        isExcel: true,
+        excelKey: "liasse_auto",
+        cloudUrl: "",
+        contentSummary: ""
       },
       {
         id: "file-paie-01",
         module: "Paie & Fiscalité",
         price: "10 000 FCFA",
-        fileName: "Guide_Pratique_Paie_CNPS_ITS_FDFP.pdf",
-        fileType: "PDF Multi-pages • Paie & Fiscalité",
+        fileName: "Guide_Pratique_Paie_20_Etudes_Cas_CNPS_ITS.pdf",
+        fileType: "PDF Multi-pages • Cours + 20 Études de Cas",
         cloudUrl: "",
         contentSummary: [
           "GUIDE PRATIQUE COMPLET DE LA PAIE ET DE LA FISCALITE SALARIALE (COTE D'IVOIRE)",
@@ -727,31 +631,12 @@
           "5. Prime de transport : exoneree d'impots et de cotisations CNPS dans la limite du plafond reglementaire (30 000 FCFA/mois a Abidjan).",
           "",
           "CHAPITRE 2 : COTISATIONS SOCIALES CNPS (PARTS SALARIALE ET PATRONALE)",
-          "A. Part Salariale :",
-          "   - Regime de Retraite CNPS : 6,30% du Salaire Brut Soumis a Cotisation (plafonne a 45 fois le SMIG mensuel).",
-          "B. Part Patronale (a la charge de l'employeur) :",
-          "   - Regime de Retraite CNPS : 7,70% du salaire brut plafonne.",
-          "   - Prestations Familiales : 5,75% (dont 0,75% pour l'assurance maternite) sur plafond de 70 000 FCFA/mois.",
-          "   - Accidents du Travail et Maladies Professionnelles : de 2% a 5% selon le secteur d'activite (plafond 70 000 FCFA/mois).",
+          "A. Part Salariale : Regime de Retraite CNPS = 6,30% du Salaire Brut Soumis a Cotisation (plafonne a 45 fois le SMIG mensuel).",
+          "B. Part Patronale : Retraite CNPS 7,70% | Prestations Familiales 5,75% (plafond 70 000 FCFA) | Accidents du Travail 2% a 5% (plafond 70 000 FCFA).",
           "",
-          "CHAPITRE 3 : RETENUES FISCALES SUR SALAIRES (REFORME ITS) & IMPOTS PATRONAUX",
-          "1. Impots a la charge du salarie : Impot sur Traitements et Salaires (ITS) calcule selon le bareme progressif par tranches apres abattement forfaitaire et prise en compte du quotient familial (nombre de parts RICF : 1 part celibataire, 2 parts marie sans enfant, +0,5 part par enfant a charge jusqu'a 5 parts max).",
-          "2. Impots a la charge de l'employeur :",
-          "   - Contribution Employeur (CE) : 1,2% pour le personnel local (et 10,4% pour le personnel expatrie).",
-          "   - Taxe d'Apprentissage (FDFP) : 0,40% de la masse salariale brute.",
-          "   - Taxe Additionnelle a la Formation Professionnelle Continue (FDFP) : 1,20% de la masse salariale brute (0,60% verse mensuellement + 0,60% sur justificatifs de formation).",
-          "",
-          "CHAPITRE 4 : EXEMPLE CHIFFRE D'UN BULLETIN DE PAIE & COMPTABILISATION",
-          "Donnees : Cadre marie avec 2 enfants (3 parts). Salaire de base = 400 000 | Sursalaire = 150 000 | Prime anciennete = 20 000 | Prime transport exoneree = 30 000.",
-          "- Salaire Brut Total = 600 000 FCFA | Salaire Brut Imposable / Cotisable = 570 000 FCFA.",
-          "- Retenue Retraite CNPS (6,3% x 570 000) = 35 910 FCFA.",
-          "- Net a payer = Salaire Brut Total (600 000) - Retenues CNPS (35 910) - Retenue ITS mensuelle.",
-          "Schema de comptabilisation du livre de paie :",
-          "  - Debit 6611 Appointements, salaires et commissions (Brut total)",
-          "  - Credit 422 Personnel, remunerations dues (Net a payer)",
-          "  - Credit 4313 Caisse de retraite obligatoire CNPS (Part salariale)",
-          "  - Credit 4472 Impots sur salaires (ITS retenu a la source)",
-          "  Puis constatation des charges patronales : Debit 6641 Charges sociales / Credit 4311/4312/4313 CNPS & Debit 6413 Taxes sur appointements / Credit 4478 FDFP & CE."
+          "CHAPITRE 3 : RETENUES FISCALES SUR SALAIRES (ITS) & IMPOTS PATRONAUX (CE / FDFP)",
+          "1. Impots a la charge du salarie : Impot sur Traitements et Salaires (ITS) calcule selon le bareme progressif par tranches apres abattement et quotient familial (RICF).",
+          "2. Impots a la charge de l'employeur : Contribution Employeur (1,2% personnel local / 10,4% expatrie), Taxe d'Apprentissage FDFP (0,40%), Formation Professionnelle Continue FDFP (1,20%)."
         ].join("\n")
       },
       {
@@ -764,9 +649,9 @@
         contentSummary: [
           "TABLEAU DE BORD DES OBLIGATIONS FISCALES ET SOCIALES MENSUELLES DE L'ENTREPRISE",
           "1. CALENDRIER DES ECHEANCES LEGALES (PORTAIL E-IMPOTS & E-CNPS) :",
-          "   - Avant le 10 du mois suivant (ou selon le regime d'imposition : Reel Normal / Reel Simplifie / Microentreprise) : Declaration et paiement de l'ITS, Contribution Employeur (CE) et Taxes FDFP.",
-          "   - Avant le 15 du mois suivant : Declaration et paiement de la TVA (formulaire mensuel) et des cotisations sociales CNPS (Appel de cotisations mensuel ou trimestriel selon l'effectif).",
-          "   - Avant le 30 avril (entreprises soumises a l'IS) ou 30 mai : Depot de la Liasse Fiscale annuelle (Etats financiers SYSCOHADA) et de l'Etat 301 (Etat recapitulatifs des salaires verses).",
+          "   - Avant le 10 du mois suivant : Declaration et paiement de l'ITS, Contribution Employeur (CE) et Taxes FDFP.",
+          "   - Avant le 15 du mois suivant : Declaration et paiement de la TVA et des cotisations sociales CNPS.",
+          "   - Avant le 30 avril / 30 mai : Depot de la Liasse Fiscale annuelle et de l'Etat 301.",
           "",
           "2. BAREME PROGRESSIF DE L'IMPOT SUR TRAITEMENTS ET SALAIRES (ITS) :",
           "   - Tranche de 0 a 75 000 FCFA : 0%",
@@ -774,39 +659,8 @@
           "   - Tranche de 240 001 a 800 000 FCFA : 21%",
           "   - Tranche de 800 001 a 2 400 000 FCFA : 24%",
           "   - Tranche de 2 400 001 a 8 000 000 FCFA : 28%",
-          "   - Au-dela de 8 000 000 FCFA : 32%",
-          "   (Reduction d'impot pour charges de famille appliquee directement sur l'impot brut selon le nombre de parts fiscales du salarie).",
-          "",
-          "3. STRUCTURE TYPE D'UN LIVRE DE PAIE MENSUEL A ARCHIVER :",
-          "   Colonnes obligatoires : Matricule | Nom & Prenoms | Categorie | Situation matrimoniale & Nombre de parts | Salaire de base | Sursalaire | Heures Sup. | Primes imposables | Indemnites non imposables (Transport) | Salaire Brut | Retenue CNPS 6,3% | Retenue ITS | Avances/Acomptes | Net a Payer | Charges patronales CNPS | Impots patronaux FDFP/CE.",
-          "",
-          "4. POINTS DE CONTROLE AVANT VALIDATION DE LA PAIE :",
-          "   - Verifier la concordance entre le total des salaires bruts du Livre de Paie et le solde debiteur du compte 661 dans la balance generale.",
-          "   - Verifier que le compte 422 (Remunerations dues) est solde apres virement bancaire ou paiement espece (Debit 422 / Credit 521 ou 571).",
-          "   - S'assurer que le total des cotisations declarees sur e-CNPS correspond exactement a la somme des comptes 4311, 4312 et 4313."
+          "   - Au-dela de 8 000 000 FCFA : 32%"
         ].join("\n")
-      },
-      {
-        id: "file-excel-01",
-        module: "Excel Comptable",
-        price: "10 000 FCFA",
-        fileName: "Pack_Modeles_Excel_Comptables_SYSCOHADA.xlsx",
-        fileType: "Classeur Excel (.XLSX) • 5 Onglets Automatisés",
-        isExcel: true,
-        excelKey: "pack_audit",
-        cloudUrl: "",
-        contentSummary: ""
-      },
-      {
-        id: "file-sys-04",
-        module: "SYSCOHADA & Bilans",
-        price: "15 000 FCFA",
-        fileName: "Liasse_Fiscale_Balance_Bilan_TFT_Auto.xlsx",
-        fileType: "Classeur Excel (.XLSX) • Comptabilité Automatisée",
-        isExcel: true,
-        excelKey: "liasse_auto",
-        cloudUrl: "",
-        contentSummary: ""
       },
       {
         id: "file-paie-03",
@@ -818,10 +672,20 @@
         excelKey: "paie_auto",
         cloudUrl: "",
         contentSummary: ""
+      },
+      {
+        id: "file-excel-01",
+        module: "Excel Comptable",
+        price: "10 000 FCFA",
+        fileName: "Pack_5_Modeles_Excel_Comptables_Audit.xlsx",
+        fileType: "Classeur Excel (.XLSX) • 5 Onglets Automatisés",
+        isExcel: true,
+        excelKey: "pack_audit",
+        cloudUrl: "",
+        contentSummary: ""
       }
     ];
 
-    // Catalogue des 3 packs de formation interactifs
     const MODULES = [
       {
         id: "syscohada",
@@ -890,7 +754,7 @@
         desc: "Apprenez à établir des bulletins de paie sans erreur, calculer les cotisations CNPS, l'ITS, le FDFP et préparer vos déclarations fiscales.",
         includes: [
           "Guide complet de la paie et fiscalité salariale (PDF)",
-          "Simulateur Excel de bulletin de paie automatique",
+          "Simulateur Excel de bulletin de paie automatique (.XLSX)",
           "Modèles de déclarations ITS, CNPS et TVA",
           "20 études de cas sur les primes, heures supplémentaires et soldes de tout compte"
         ],
@@ -919,7 +783,7 @@
             <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
               <span class="text-[11px] font-bold text-emerald-700">OUTIL EXCEL — GÉNÉRATEUR DE BULLETINS & LIVRE DE PAIE</span>
               <p class="text-xs text-slate-600">
-                Inclut la fiche salarié, l'édition PDF en 1 clic du bulletin individuel et le récapitulatif mensuel pour l'écriture comptable (Comptes 661, 422, 431, 447).
+                Inclut la fiche salarié, l'édition du bulletin individuel et le récapitulatif mensuel pour l'écriture comptable (Comptes 661, 422, 431, 447).
               </p>
             </div>
           `
@@ -934,10 +798,10 @@
         amountRaw: "10000",
         desc: "Automatisez vos analyses de balances, vos tableaux de bord de trésorerie et vos contrôles comptables grâce aux fonctions avancées d'Excel.",
         includes: [
-          "Manuel pas-à-pas des formules comptables (SOMME.SI.ENS, RECHERCHEX, INDEX/EQUIV)",
-          "5 tableaux de bord financiers prêts à l'emploi",
+          "Classeur Excel automatisé complet (.XLSX) avec formules SOMME.SI, VPM, EQUIV",
+          "5 onglets financiers prêts à l'emploi (Journal, Balance, Bilan, Emprunt, Lettrage)",
           "Outil Excel de lettrage automatique des comptes tiers (401 / 411)",
-          "Exercices pratiques avec fichiers sources et corrigés"
+          "Exercices pratiques avec données et formules dynamiques"
         ],
         previews: {
           cours: `
@@ -959,9 +823,9 @@
           `,
           fichiers: `
             <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
-              <span class="text-[11px] font-bold text-emerald-700">PACK DE 5 MODÈLES EXCEL PROFESSIONNELS</span>
+              <span class="text-[11px] font-bold text-emerald-700">PACK DE 5 MODÈLES EXCEL PROFESSIONNELS (.XLSX)</span>
               <p class="text-xs text-slate-600">
-                Tableaux d'amortissement d'emprunts, fiche de stock CUMP/PEPS, suivi des créances clients âgées et tableau de bord de rentabilité.
+                Tableaux d'amortissement d'emprunts, journal général automatisé, balance à 6 colonnes, bilan synthétique et lettrage des tiers.
               </p>
             </div>
           `
@@ -973,7 +837,7 @@
     let activePreviewTab = "cours";
 
     // =========================================================================
-    // 2. GESTION DU VERROUILLAGE ET DES DÉCLENCHEURS SECRETS (MOBILE & PC)
+    // 2. GESTION DU VERROUILLAGE ET DES DÉCLENCHEURS SECRETS
     // =========================================================================
     function getStoredPin() {
       return localStorage.getItem(STORAGE_KEYS.PIN) || CONFIG.defaultPin;
@@ -990,7 +854,6 @@
       const statusDot = document.getElementById("header-status-dot");
       const statusText = document.getElementById("header-status-text");
 
-      // Mettre à jour l'interface publique
       if (locked) {
         lockedScreen.classList.remove("hidden");
         storeContent.classList.add("hidden");
@@ -1003,7 +866,6 @@
         statusText.textContent = "Session Ouverte • Supports SYSCOHADA Révisé & Cas Pratiques";
       }
 
-      // Mettre à jour les contrôles dans le tableau de bord gestionnaire
       const adminBadge = document.getElementById("admin-lock-badge");
       const adminTitle = document.getElementById("admin-lock-title");
       const toggleBtn = document.getElementById("toggle-lock-btn");
@@ -1207,15 +1069,12 @@
       return output.join("\n");
     }
 
-    // Injection automatique des recueils complets (35 exercices et 20 études de cas) dans les fichiers correspondants
     const targetEx35 = DEFAULT_PHYSICAL_FILES.find((f) => f.id === "file-sys-02");
     if (targetEx35) {
-      targetEx35.fileType = "PDF Multi-pages • 35 Exercices & Corrigés";
       targetEx35.contentSummary = buildFull35SyscohadaExercises();
     }
     const targetPaie20 = DEFAULT_PHYSICAL_FILES.find((f) => f.id === "file-paie-01");
     if (targetPaie20) {
-      targetPaie20.fileType = "PDF Multi-pages • Cours + 20 Études de Cas";
       targetPaie20.contentSummary = targetPaie20.contentSummary + "\n\n" + buildFull20PaieCases();
     }
 
@@ -1235,12 +1094,15 @@
         custom = [];
       }
 
+      const isXlsx = /\.xlsx$/i.test(fileName);
       custom.push({
         id: "custom-" + Date.now(),
         module: moduleSelect.value,
         price: "Inclus",
         fileName: fileName,
-        fileType: urlInput.value.trim() ? "Lien Cloud / Drive" : "PDF Personnalisé",
+        fileType: urlInput.value.trim() ? "Lien Cloud / Drive" : (isXlsx ? "Classeur Excel (.XLSX)" : "PDF Personnalisé"),
+        isExcel: isXlsx,
+        excelKey: "pack_audit",
         cloudUrl: urlInput.value.trim(),
         contentSummary: `DOCUMENT OFFICIEL E-LEARNING COMPTABILITE\n\nSupport : ${fileName}\nModule : ${moduleSelect.value}\n\nDocument pedagogique delivre par l'administration E-learning Comptabilite.`
       });
@@ -1270,7 +1132,7 @@
             result.push({ text: "", isHeading: false });
             return;
           }
-          const isHeading = /^(CHAPITRE|CAS PRATIQUE|MODULE|GUIDE|TABLEAU|CORRIGE|ENONCE|STRUCTURE|SOLDES|BAREME|CALENDRIER|POINTS)/.test(paragraph.trim());
+          const isHeading = /^(CHAPITRE|CAS PRATIQUE|EXERCICE|ETUDE DE CAS|MODULE|GUIDE|TABLEAU|CORRIGE|ENONCE|STRUCTURE|SOLDES|BAREME|CALENDRIER|POINTS)/.test(paragraph.trim());
           const words = paragraph.split(" ");
           let current = "";
           words.forEach((word) => {
@@ -1299,22 +1161,16 @@
       const totalPages = pagesLines.length;
       const objects = [];
 
-      // Objet 1 : Catalog
       objects.push("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
 
-      // Les pages occuperont les objets 5, 6, ... (5 + totalPages - 1)
-      // Les flux de contenu occuperont les objets (5 + totalPages) ... (5 + 2*totalPages - 1)
       const firstPageObjNum = 5;
       const pageKids = [];
       for (let p = 0; p < totalPages; p++) {
         pageKids.push(`${firstPageObjNum + p} 0 R`);
       }
 
-      // Objet 2 : Pages
       objects.push(`2 0 obj\n<< /Type /Pages /Kids [${pageKids.join(" ")}] /Count ${totalPages} >>\nendobj\n`);
-      // Objet 3 : Font Regular
       objects.push("3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n");
-      // Objet 4 : Font Bold
       objects.push("4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n");
 
       const pageStreams = pagesLines.map((pageLines, pageIdx) => {
@@ -1322,7 +1178,6 @@
         let stream = "";
 
         if (pageNum === 1) {
-          // En-tête complet sur la page 1
           stream += "0.06 0.09 0.16 rg\n0 758 595 84 re f\n";
           stream += "0.85 0.47 0.02 rg\n0 753 595 5 re f\n";
           stream += "BT\n/F2 15 Tf\n0.98 0.75 0.14 rg\n42 806 Td\n(E-LEARNING COMPTABILITE - SUPPORT OFFICIEL) Tj\n";
@@ -1332,7 +1187,6 @@
           stream += "0.80 0.84 0.88 RG\n1 w\n42 714 m 553 714 l S\n";
           stream += "BT\n42 694 Td\n14.5 TL\n";
         } else {
-          // En-tête léger sur les pages suivantes
           stream += "0.06 0.09 0.16 rg\n0 804 595 38 re f\n";
           stream += "0.85 0.47 0.02 rg\n0 801 595 3 re f\n";
           stream += "BT\n/F2 9.5 Tf\n0.98 0.75 0.14 rg\n42 818 Td\n(" + sanitizePdfText(`E-LEARNING COMPTABILITE  |  ${title}`) + ") Tj\nET\n";
@@ -1349,14 +1203,12 @@
         });
         stream += "ET\n";
 
-        // Pied de page avec pagination exacte
         stream += "0.85 0.88 0.91 RG\n0.8 w\n42 48 m 553 48 l S\n";
         stream += "BT\n/F1 8.5 Tf\n0.40 0.45 0.52 rg\n42 34 Td\n(" + sanitizePdfText(`Document pedagogique officiel E-learning Comptabilite - Tous droits reserves.   |   Page ${pageNum} / ${totalPages}`) + ") Tj\nET\n";
 
         return stream;
       });
 
-      // Ajouter tous les objets Page
       for (let p = 0; p < totalPages; p++) {
         const pageObjNum = firstPageObjNum + p;
         const contentObjNum = firstPageObjNum + totalPages + p;
@@ -1365,7 +1217,6 @@
         );
       }
 
-      // Ajouter tous les objets Stream
       for (let p = 0; p < totalPages; p++) {
         const contentObjNum = firstPageObjNum + totalPages + p;
         const st = pageStreams[p];
@@ -1400,7 +1251,6 @@
       const wb = XLSX.utils.book_new();
 
       if (excelKey === "pack_audit" || excelKey === "liasse_auto") {
-        // ONGLET 1 : JOURNAL GÉNÉRAL SYSCOHADA
         const wsJournalData = [
           ["E-LEARNING COMPTABILITE — JOURNAL GENERAL SYSCOHADA REVISE"],
           ["Saisissez vos ecritures ci-dessous : la Balance et le Bilan se mettent a jour automatiquement."],
@@ -1431,7 +1281,6 @@
         wsJournal["!cols"] = [{ wch: 13 }, { wch: 12 }, { wch: 12 }, { wch: 42 }, { wch: 18 }, { wch: 18 }];
         XLSX.utils.book_append_sheet(wb, wsJournal, "1_JOURNAL_SYSCOHADA");
 
-        // ONGLET 2 : BALANCE GÉNÉRALE AUTOMATISÉE (Formules SUMIF & IF)
         const comptes = [
           ["1011", "Capital social"],
           ["2451", "Materiel de transport"],
@@ -1477,7 +1326,6 @@
         wsBalance["!cols"] = [{ wch: 14 }, { wch: 38 }, { wch: 18 }, { wch: 18 }, { wch: 18 }, { wch: 18 }];
         XLSX.utils.book_append_sheet(wb, wsBalance, "2_BALANCE_AUTO");
 
-        // ONGLET 3 : BILAN & COMPTE DE RÉSULTAT SYNTHÉTIQUE
         const wsBilanData = [
           ["SYNTHESE BILAN & COMPTE DE RESULTAT (LIEN AUTOMATIQUE BALANCE)"],
           [],
@@ -1498,7 +1346,6 @@
         wsBilan["!cols"] = [{ wch: 36 }, { wch: 20 }, { wch: 4 }, { wch: 36 }, { wch: 20 }];
         XLSX.utils.book_append_sheet(wb, wsBilan, "3_BILAN_RESULTAT");
 
-        // ONGLET 4 : TABLEAU D'AMORTISSEMENT D'EMPRUNT
         const wsEmpruntData = [
           ["SIMULATEUR D'AMORTISSEMENT D'EMPRUNT BANCAIRE (ANNUITES CONSTANTES)"],
           ["Capital emprunte (FCFA)", 15000000],
@@ -1518,7 +1365,6 @@
         wsEmprunt["!cols"] = [{ wch: 26 }, { wch: 18 }, { wch: 16 }, { wch: 22 }, { wch: 18 }, { wch: 20 }];
         XLSX.utils.book_append_sheet(wb, wsEmprunt, "4_EMPRUNT_FINANCIER");
 
-        // ONGLET 5 : LETTRAGE AUTOMATIQUE DES COMPTES TIERS
         const wsLettrageData = [
           ["OUTIL DE LETTRAGE AUTOMATIQUE DES COMPTES CLIENTS / FOURNISSEURS"],
           [],
@@ -1532,7 +1378,6 @@
         wsLettrage["!cols"] = [{ wch: 16 }, { wch: 13 }, { wch: 12 }, { wch: 15 }, { wch: 15 }, { wch: 24 }, { wch: 14 }, { wch: 18 }];
         XLSX.utils.book_append_sheet(wb, wsLettrage, "5_LETTRAGE_TIERS");
       } else {
-        // CLASSEUR EXCEL PAIE & LIVRE DE PAIE AUTOMATISÉ
         const wsPaieData = [
           ["SIMULATEUR DE LIVRE DE PAIE & BULLETIN AUTOMATISE (CNPS / ITS / FDFP)"],
           ["Modifiez les salaires de base ou primes : toutes les cotisations et le Net a payer se recalculent."],
@@ -1616,7 +1461,6 @@
       }
     }
 
-    // Attache les déclencheurs secrets (Appui long 2s + 5 clics rapides en 3s) sur un élément
     function attachSecretTriggers(elementId) {
       const el = document.getElementById(elementId);
       if (!el) return;
@@ -1625,7 +1469,6 @@
       let clickCount = 0;
       let clickResetTimer = null;
 
-      // a) Appui long de 2 secondes (Mobile & PC)
       const startHold = () => {
         clearTimeout(holdTimer);
         holdTimer = setTimeout(() => {
@@ -1643,7 +1486,6 @@
       el.addEventListener("mouseup", cancelHold);
       el.addEventListener("mouseleave", cancelHold);
 
-      // b) 5 clics rapides dans un intervalle de 3 secondes
       el.addEventListener("click", () => {
         clickCount++;
         clearTimeout(clickResetTimer);
@@ -1658,7 +1500,6 @@
       });
     }
 
-    // c) Raccourci clavier Ctrl + Shift + L
     document.addEventListener("keydown", (e) => {
       if (e.ctrlKey && e.shiftKey && (e.key === "L" || e.key === "l")) {
         e.preventDefault();
@@ -1666,7 +1507,6 @@
       }
     });
 
-    // d) Détection de ?admin ou #admin dans l'URL
     function checkUrlAdminTrigger() {
       const search = window.location.search.toLowerCase();
       const hash = window.location.hash.toLowerCase();
@@ -1676,7 +1516,7 @@
     }
 
     // =========================================================================
-    // 3. JOURNAL D'ACTIVITÉ DES VISITEURS & ALERTE SMS (079850696)
+    // 3. JOURNAL D'ACTIVITÉ DES VISITEURS & ALERTE SMS
     // =========================================================================
     function getDeviceLabel() {
       const ua = navigator.userAgent;
@@ -1698,12 +1538,9 @@
           action: actionLabel
         });
 
-        // Conserver les 30 dernières actions
         localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(logs.slice(0, 30)));
         renderActivityLogs();
-      } catch (e) {
-        // Ignorer si le stockage est restreint
-      }
+      } catch (e) {}
     }
 
     function renderActivityLogs() {
@@ -1733,7 +1570,7 @@
     }
 
     function triggerSmsAlert() {
-      const alertPhone = atob(CONFIG.encodedAlertSms); // 079850696
+      const alertPhone = atob(CONFIG.encodedAlertSms);
       const logs = JSON.parse(localStorage.getItem(STORAGE_KEYS.LOGS) || "[]");
       const lastAction = logs[0] ? `${logs[0].action} (${logs[0].device} - ${logs[0].timestamp})` : "Visiteur actif sur E-learning Comptabilité";
       const smsBody = encodeURIComponent(`Alerte E-learning Comptabilité : ${lastAction}`);
