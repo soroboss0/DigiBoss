@@ -781,7 +781,10 @@
 
                 <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
                   <button type="submit" class="flex-1 py-3 px-4 rounded-xl font-extrabold text-xs bg-[#0f172a] hover:bg-slate-800 text-amber-400 transition cursor-pointer shadow-sm">
-                    📄 Éditer & Télécharger les Statuts (PDF)
+                    📄 Télécharger Statuts (PDF)
+                  </button>
+                  <button type="button" onclick="downloadCustomStatutsWord()" class="flex-1 py-3 px-4 rounded-xl font-extrabold text-xs bg-blue-700 hover:bg-blue-800 text-white transition cursor-pointer shadow-sm">
+                    📝 Télécharger Statuts (Word)
                   </button>
                   <button type="button" onclick="sendStatutsRequestWhatsApp()" class="py-3 px-4 rounded-xl font-bold text-xs bg-[#25d366] hover:bg-[#20bd5a] text-white transition cursor-pointer shadow-sm">
                     📲 Formalités CEPICI
@@ -986,20 +989,20 @@
       LOCKED: "elc_site_locked_v2",
       PIN: "elc_admin_pin_v2",
       LOGS: "elc_visitor_logs_v2",
-      CUSTOM_FILES: "elc_admin_custom_files_v1",
+      CUSTOM_FILES: "elc_admin_custom_files_v2",
       SAGE_ORDERS: "elc_sage_orders_v1"
     };
 
     const ACADEMIC_LEVELS = [
-      { id: "bep", label: "BEP Finance Compta", desc: "Bases fondamentales de la comptabilité, opérations courantes, documents commerciaux et initiation à la gestion." },
-      { id: "bt", label: "BT Finance Compta", desc: "Maîtrise des travaux comptables courants, TVA, paie de base, comptabilité analytique et gestion commerciale." },
-      { id: "bts", label: "BTS Finance Compta", desc: "Programme complet du BTS : SYSCOHADA révisé, comptabilité de gestion, gestion financière, sociétés et annales corrigées." },
-      { id: "licence", label: "Licence 1 & 2", desc: "Approfondissement universitaire : normes OHADA, analyse financière, contrôle de gestion, fiscalité et droit des sociétés." },
-      { id: "master", label: "Master 1 & 2", desc: "Expertise comptable et financière : consolidation, ingénierie financière, audit légal, contrôle stratégique et GRH." },
-      { id: "doctorat", label: "Doctorat Sciences Éco.", desc: "Séminaires doctoraux : épistémologie comptable, gouvernance financière, modélisation économétrique et recherche en gestion." }
+      { id: "bep", label: "BEP Finance Compta", desc: "Bases de la comptabilité générale, documents commerciaux, facturation, TVA et opérations de trésorerie." },
+      { id: "bt", label: "BT Finance Compta", desc: "Comptabilité courante, travaux d'inventaire, initiation à la paie et gestion commerciale." },
+      { id: "bts", label: "BTS Finance Compta", desc: "Programme officiel complet : SYSCOHADA révisé, comptabilité analytique, gestion financière, fiscalité et annales corrigées." },
+      { id: "licence", label: "Licence 1 & 2", desc: "Approfondissement comptable, comptabilité des sociétés, diagnostic financier, contrôle budgétaire et droit des affaires OHADA." },
+      { id: "master", label: "Master 1 & 2", desc: "Ingénierie financière, audit légal et contractuel, consolidation des comptes, fiscalité approfondie et contrôle de gestion stratégique." },
+      { id: "doctorat", label: "Doctorat Sciences Éco.", desc: "Séminaires de recherche en finance d'entreprise, gouvernance, normes comptables internationales et modélisation économique." }
     ];
 
-    let selectedAcademicLevelIndex = 2; // BTS par défaut
+    let selectedAcademicLevelIndex = 2;
     let selectedSagePack = {
       name: "Sage 100 Paie & RH + Vidéos de Formation",
       priceLabel: "25 000 FCFA",
@@ -1007,8 +1010,69 @@
     };
     let uploadedProofName = "";
 
-    // Inventaire complet des fichiers physiques (PDF multi-pages & véritables classeurs Excel .xlsx)
+    // Inventaire complet des fichiers physiques (Word .doc, véritables classeurs Excel .xlsx & PDF multi-pages)
     const DEFAULT_PHYSICAL_FILES = [
+      {
+        id: "file-statut-sarlu-word",
+        module: "Cabinet Comptable & Juridique",
+        price: "Modèle Standard OHADA",
+        fileName: "Statuts_Standard_SARLU_OHADA_25_Articles.doc",
+        fileType: "Document Word (.DOC) • Modèle Complet SARLU (25 Articles)",
+        isWord: true,
+        wordKey: "sarlu_standard",
+        cloudUrl: "",
+        contentSummary: ""
+      },
+      {
+        id: "file-statut-sarl-word",
+        module: "Cabinet Comptable & Juridique",
+        price: "Modèle Standard OHADA",
+        fileName: "Statuts_Standard_SARL_Pluripersonnelle_OHADA_31_Articles.doc",
+        fileType: "Document Word (.DOC) • Modèle Complet SARL (31 Articles)",
+        isWord: true,
+        wordKey: "sarl_standard",
+        cloudUrl: "",
+        contentSummary: ""
+      },
+      {
+        id: "file-sys-01",
+        module: "SYSCOHADA & Bilans",
+        price: "15 000 FCFA",
+        fileName: "Cours_Complet_SYSCOHADA_Revise_240p.pdf",
+        fileType: "PDF Multi-pages • Cours Complet",
+        cloudUrl: "",
+        contentSummary: [
+          "SUPPORT DE COURS OFFICIEL - COMPTABILITE GENERALE SYSCOHADA REVISE (AUDCIF)",
+          "CHAPITRE 1 : CADRE CONCEPTUEL ET LES 8 PRINCIPES COMPTABLES FONDAMENTAUX",
+          "1. Prudence : appreciation raisonnable des faits afin d'eviter le risque de transfert sur l'avenir d'incertitudes presentes susceptibles de grever le patrimoine et le resultat.",
+          "2. Permanence des methodes : coherence et comparabilite des informations comptables au cours des periodes successives.",
+          "3. Correspondance bilan de cloture - bilan d'ouverture : intangibilite du bilan d'ouverture qui doit correspondre au bilan de cloture de l'exercice precedent.",
+          "4. Specialisation des exercices : rattachement a chaque exercice des produits et des charges qui le concernent et ceux-la seulement.",
+          "5. Cout historique : enregistrement des biens a leur cout d'acquisition ou de production en unites monetaires courantes.",
+          "6. Continuite de l'exploitation : l'entreprise est presumee poursuivre ses activites dans un avenir previsible.",
+          "7. Transparence (Clarte et Regularite) : conformite aux regles et procedures du SYSCOHADA revise.",
+          "8. Importance significative : toute information susceptible d'influencer le jugement des destinataires des etats financiers doit etre publiee.",
+          "",
+          "CHAPITRE 2 : ARCHITECTURE DU PLAN COMPTABLE GENERAL SYSCOHADA (CLASSES 1 A 8)",
+          "- Classe 1 : Comptes de ressources durables (Capital 10, Reserves 11, Report a nouveau 12, Resultat net 13, Emprunts 16).",
+          "- Classe 2 : Comptes d'actif immobilise (Immobilisations incorporelles 21, Terrains 22, Batiments 23, Materiel 24, Titres 26, Amortissements 28, Depreciations 29).",
+          "- Classe 3 : Comptes de stocks (Marchandises 31, Matieres premieres 32, Produits finis 36, Depreciations des stocks 39).",
+          "- Classe 4 : Comptes de tiers (Fournisseurs 401, Clients 411, Personnel 42, Organismes sociaux CNPS 43, Etat et TVA 44).",
+          "- Classe 5 : Comptes de tresorerie (Titres de placement 50, Banques 521, Caisse 571).",
+          "- Classe 6 : Comptes de charges des activites ordinaires (Achats 60, Transports 61, Services exterieurs 62/63, Impots 64, Autres charges 65, Charges de personnel 66, Frais financiers 67, Dotations 68).",
+          "- Classe 7 : Comptes de produits des activites ordinaires (Ventes 70, Production stockee 73, Subventions 71, Produits financiers 77, Reprises 79).",
+          "- Classe 8 : Comptes des autres charges et des autres produits (Valeurs comptables des cessions 81, Produits des cessions 82, Charges HAO 83, Produits HAO 84, Participation 87, Impots sur le resultat 89)."
+        ].join("\n")
+      },
+      {
+        id: "file-sys-02",
+        module: "SYSCOHADA & Bilans",
+        price: "15 000 FCFA",
+        fileName: "Recueil_35_Exercices_Corriges_SYSCOHADA.pdf",
+        fileType: "PDF Multi-pages • 35 Exercices Corrigés",
+        cloudUrl: "",
+        contentSummary: ""
+      },
       {
         id: "file-smt-01",
         module: "SYSCOHADA & Bilans",
@@ -1030,6 +1094,25 @@
         excelKey: "liasse_smt_dgi_vierge",
         cloudUrl: "",
         contentSummary: ""
+      },
+      {
+        id: "file-paie-01",
+        module: "Paie & Fiscalité",
+        price: "10 000 FCFA",
+        fileName: "Guide_Pratique_Paie_CNPS_ITS_FDFP_20Cas.pdf",
+        fileType: "PDF Multi-pages • Cours + 20 Études de Cas",
+        cloudUrl: "",
+        contentSummary: [
+          "GUIDE COMPLET DE LA PAIE & FISCALITE SALARIALE (COTE D'IVOIRE - CNPS / ITS / FDFP)",
+          "CHAPITRE 1 : DETERMINATION DU SALAIRE BRUT IMPOSABLE ET HEURES SUPPLEMENTAIRES",
+          "1. Composantes du salaire : Salaire categoriel de base + Sursalaire + Prime d'anciennete (2% apres 2 ans d'anciennete, puis +1% par annee jusqu'a 25%) + Primes et indemnites imposables + Avantages en nature.",
+          "2. Taux de majoration des heures supplementaires (au-dela de 40h/semaine) : 41e a 46e heure (+15%) ; Au-dela de la 46e heure (+50%) ; Heures de nuit jours ouvrables (+75%) ; Dimanches et jours feries de jour (+75%) et de nuit (+100%).",
+          "",
+          "CHAPITRE 2 : COTISATIONS SOCIALES CNPS ET IMPOTS SUR SALAIRES (ITS)",
+          "- Retraite CNPS : 14% du salaire brut cotisable (plafonne a 45 fois le SMIG mensuel), reparti en 6,3% part salariale et 7,7% part patronale.",
+          "- Prestations familiales (5,75%) et Accidents du travail (2% a 5%) : a la charge exclusive de l'employeur.",
+          "- Impots sur Traitements et Salaires (ITS) : retenu a la source selon le bareme progressif par tranches et le quotient familial (RICF). Taxes patronales FDFP : 0,4% Taxe d'Apprentissage + 1,2% Formation Professionnelle Continue."
+        ].join("\n")
       },
       {
         id: "file-excel-01",
@@ -1061,12 +1144,7 @@
           "2. Taux de Marge sur Cout Variable (TMCV) = MCV / CA.",
           "3. Seuil de Rentabilite (SR) en valeur = Charges Fixes (CF) / TMCV.",
           "4. Point Mort (en jours) = (SR / CA annuel) x 360 jours.",
-          "5. Marge de Securite = CA - SR | Indice de Securite = (CA - SR) / CA.",
-          "",
-          "CHAPITRE 3 : IMPUTATION RATIONNELLE DES CHARGES FIXES (IRCF)",
-          "Coefficient d'imputation rationnelle (CIR) = Activite Reelle / Activite Normale.",
-          "Charges Fixes Imputees = Charges Fixes Reelles x CIR.",
-          "Difference d'imputation rationnelle = CF Reelles - CF Imputees (Mali de sous-activite si CIR < 1 ; Boni de suractivite si CIR > 1)."
+          "5. Marge de Securite = CA - SR | Indice de Securite = (CA - SR) / CA."
         ].join("\n")
       },
       {
@@ -1082,13 +1160,12 @@
           "1. Fonds de Roulement Net Global (FRNG) = Ressources Stables - Emplois Stables.",
           "2. Besoin en Fonds de Roulement (BFR) = Actif Circulant (Stocks + Creances) - Passif Circulant (Dettes fournisseurs, fiscales et sociales).",
           "3. Tresorerie Nette (TN) = Tresorerie-Actif - Tresorerie-Passif = FRNG - BFR.",
-          "4. Capacite d'Autofinancement (CAF) = EBE + Produits encaissables restants - Charges decaissables restantes (ou Resultat Net + Dotations - Reprises - Produits de cession + VNC).",
+          "4. Capacite d'Autofinancement (CAF) = EBE + Produits encaissables restants - Charges decaissables restantes.",
           "",
           "CHAPITRE 2 : CRITERES DE RENTABILITE DES INVESTISSEMENTS (VAN, TRI, IP, DRCI)",
           "1. Cash-Flows Nets (FNT) = Excedent Brut d'Exploitation apres IS + Economies d'impot sur amortissements - Variation du BFR.",
           "2. Valeur Actuelle Nette (VAN) = Somme des FNT actualises au taux i - Capital Investi (I0). Projet rentable si VAN > 0.",
-          "3. Taux Interne de Rentabilite (TRI) : taux t pour lequel VAN(t) = 0.",
-          "4. Indice de Profitabilite (IP) = 1 + (VAN / I0)."
+          "3. Taux Interne de Rentabilite (TRI) : taux t pour lequel VAN(t) = 0."
         ].join("\n")
       },
       {
@@ -1107,13 +1184,7 @@
           "",
           "CHAPITRE 2 : AFFECTATION DU RESULTAT NET DE L'EXERCICE",
           "Benefice a repartir = Resultat Net (131) + Report a nouveau crediteur (121) - Report a nouveau debiteur anterieur (129).",
-          "Dotation a la Reserve Legale = 10% du benefice diminue des pertes anterieures (dans la limite du plafond de 20% du capital social).",
-          "Solde distribuable = Benefice distribuable - Reserves statutaires - Premier dividende (interet statutaire) - Superdividende - Report a nouveau (121).",
-          "",
-          "CHAPITRE 3 : MODIFICATION DU CAPITAL ET OPERATIONS DE FUSION",
-          "1. Augmentation de capital par apports nouveaux : calcul du Droit Preferentiel de Souscription (DPS) = Valeur mathematique avant - Valeur mathematique apres.",
-          "2. Augmentation par incorporation de reserves : calcul du Droit d'Attribution (DA).",
-          "3. Fusion-absorption : determination de la parite d'echange, calcul de la prime de fusion et comptabilisation chez la societe absorbee et la societe absorbante."
+          "Dotation a la Reserve Legale = 10% du benefice diminue des pertes anterieures (dans la limite du plafond de 20% du capital social)."
         ].join("\n")
       },
       {
@@ -1128,12 +1199,10 @@
           "PARTIE 1 : GESTION DES RESSOURCES HUMAINES (GRH)",
           "1. Recrutement et integration : definition du profil de poste, fiche de poste, processus de selection, contrat de travail (CDD, CDI, stage) et periode d'essai.",
           "2. Gestion Previsionnelle des Emplois et des Competences (GPEC) : pyramide des ages, plan de formation, evaluation annuelle et gestion des carrieres.",
-          "3. Administration du personnel et relations sociales : registre employeur, reglement interieur, delegues du personnel, gestion des conges payes (2,2 jours ouvrables par mois) et rupture du contrat.",
           "",
           "PARTIE 2 : COMMUNICATION PROFESSIONNELLE ET MANAGERIALE",
-          "1. Les fondamentaux de la communication organisationnelle : emetteur, recepteur, canal, message, feed-back et reduction des bruits communicationnels.",
-          "2. Redaction administrative et professionnelle : note de service, compte rendu de reunion, proces-verbal, rapport d'activite et courrier d'affaires.",
-          "3. Communication interpersonnelle et management : conduite d'entretien, gestion des conflits, prise de parole en public et negociation sociale."
+          "1. Redaction administrative et professionnelle : note de service, compte rendu de reunion, proces-verbal, rapport d'activite et courrier d'affaires.",
+          "2. Communication interpersonnelle et management : conduite d'entretien, gestion des conflits, prise de parole en public et negociation sociale."
         ].join("\n")
       }
     ];
@@ -1593,7 +1662,19 @@
       if (!container) return;
 
       const files = getAllPhysicalFiles();
-      container.innerHTML = files.map((f) => `
+      container.innerHTML = files.map((f) => {
+        const isWordFile = f.isWord || /\.(doc|docx)$/i.test(f.fileName);
+        const btnClass = f.isExcel
+          ? "bg-emerald-700 hover:bg-emerald-800"
+          : isWordFile
+            ? "bg-blue-700 hover:bg-blue-800"
+            : "bg-sky-600 hover:bg-sky-700";
+        const btnLabel = f.isExcel
+          ? "📊 Télécharger Excel"
+          : isWordFile
+            ? "📝 Télécharger Word"
+            : "⬇️ Télécharger PDF";
+        return `
         <div class="bg-white rounded-xl border border-slate-200 p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div class="space-y-0.5 min-w-0">
             <div class="flex flex-wrap items-center gap-1.5">
@@ -1605,15 +1686,16 @@
             <p class="font-extrabold text-slate-900 text-xs sm:text-sm truncate">${f.fileName}</p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <button type="button" onclick="downloadPhysicalFile('${f.id}')" class="px-3 py-2 rounded-lg font-bold text-xs ${f.isExcel ? "bg-emerald-700 hover:bg-emerald-800" : "bg-sky-600 hover:bg-sky-700"} text-white transition cursor-pointer">
-              ${f.isExcel ? "📊 Télécharger Excel" : "⬇️ Télécharger PDF"}
+            <button type="button" onclick="downloadPhysicalFile('${f.id}')" class="px-3 py-2 rounded-lg font-bold text-xs ${btnClass} text-white transition cursor-pointer">
+              ${btnLabel}
             </button>
             <button type="button" onclick="sendFileToClientWhatsApp('${f.id}')" class="px-3 py-2 rounded-lg font-bold text-xs bg-[#25d366] hover:bg-[#20bd5a] text-white transition cursor-pointer">
               📲 Envoyer WhatsApp
             </button>
           </div>
         </div>
-      `).join("");
+      `;
+      }).join("");
     }
 
     // Génère dynamiquement l'intégralité des 35 exercices SYSCOHADA avec énoncés chiffrés et corrigés complets
@@ -2225,18 +2307,21 @@
         e.preventDefault();
         openPinModal();
       }
+      if (e.key === "Escape") {
+        closePinModal();
+        closeAdminDashboard();
+      }
     });
 
     function checkUrlAdminTrigger() {
-      const search = window.location.search.toLowerCase();
-      const hash = window.location.hash.toLowerCase();
-      if (search.includes("admin") || hash.includes("admin")) {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has("admin") || window.location.hash.toLowerCase() === "#admin") {
         openPinModal();
       }
     }
 
     // =========================================================================
-    // 4. INTERACTIONS PÉDAGOGIQUES, NIVEAUX, SAGE, PAIEMENTS & WHATSAPP
+    // 3. RENDU DU SÉLECTEUR DE NIVEAUX, MODULES, LOGICIELS SAGE & PAIEMENT
     // =========================================================================
     function renderAcademicLevels() {
       const container = document.getElementById("academic-level-buttons");
@@ -2306,12 +2391,404 @@
           card.className = "rounded-2xl border border-white/20 bg-white/5 p-5 cursor-pointer transition hover:bg-white/15 flex flex-col justify-between";
           if (indicator) {
             indicator.className = "mt-4 pt-3 border-t border-white/10 text-xs font-bold text-slate-300";
-            indicator.textContent = idx >= 3 ? "○ Sélectionner ce logiciel" : "○ Sélectionner ce pack";
+            indicator.textContent = "○ Sélectionner ce pack";
           }
         }
       });
 
       logVisitorActivity(`Sélection Logiciel Sage : ${name}`);
+    }
+
+    // Construit le contenu HTML structuré au format Microsoft Word (.doc) pour les Statuts Standard OHADA
+    function buildStandardWordHtml(wordKey, customData = null) {
+      const styleBlock = `
+        <style>
+          body { font-family: 'Times New Roman', Georgia, serif; font-size: 12pt; line-height: 1.5; color: #111827; margin: 2cm; }
+          .header-box { border: 2px solid #000000; padding: 14px; text-align: center; font-weight: bold; font-size: 14pt; text-transform: uppercase; margin-bottom: 18px; }
+          .titre-section { text-align: center; font-weight: bold; font-size: 13pt; text-decoration: underline; margin: 22px 0 14px 0; text-transform: uppercase; }
+          h3 { font-size: 12pt; font-weight: bold; text-decoration: underline; margin-top: 14px; margin-bottom: 6px; text-transform: uppercase; }
+          p { text-align: justify; margin: 6px 0; }
+          table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+          th, td { border: 1px solid #000000; padding: 8px 10px; text-align: left; vertical-align: top; }
+          th { background-color: #f3f4f6; font-weight: bold; text-align: center; }
+          .signature-table td { border: none; padding-top: 30px; font-weight: bold; }
+        </style>
+      `;
+
+      if (wordKey === "sarlu_standard") {
+        return `
+          <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+          <head><meta charset="utf-8"><title>Statuts Standard SARLU OHADA</title>${styleBlock}</head>
+          <body>
+            <div class="header-box">
+              STATUTS STANDARD DE LA SOCIETE A RESPONSABILITE LIMITEE UNIPERSONNELLE (SARLU)<br>
+              DENOMMEE « [DENOMINATION SOCIALE] »
+            </div>
+            <p><strong>L’An Deux Mille [ANNEE], Le [JOUR MOIS]</strong></p>
+            <p><strong>Le soussigné :</strong></p>
+            <table>
+              <tr>
+                <td>
+                  <strong>Monsieur / Madame [NOM ET PRENOMS DE L'ASSOCIE UNIQUE]</strong><br>
+                  Né(e) le [DATE DE NAISSANCE] à [LIEU DE NAISSANCE]<br>
+                  Nationalité : [NATIONALITE] — Profession : [PROFESSION]<br>
+                  CNI / Passeport N° [NUMERO PIECE] du [DATE DELIVRANCE] à [LIEU DELIVRANCE]<br>
+                  Domicilié(e) à [VILLE – QUARTIER / ADRESSE] — Tél : [NUMERO TELEPHONE]
+                </td>
+              </tr>
+            </table>
+            <p>A établi par les présentes, les statuts de la Société à Responsabilité Limitée Unipersonnelle dont la teneur suit :</p>
+
+            <div class="titre-section">TITRE I : DISPOSITIONS GENERALES</div>
+
+            <h3>ARTICLE 1 – FORME</h3>
+            <p>Il est constitué par le soussigné, une Société à Responsabilité Limitée Unipersonnelle (SARLU), qui sera régie par l’Acte Uniforme révisé de l’OHADA du 30 janvier 2014 relatif au droit des Sociétés commerciales et du Groupement d’intérêt économique (AUSCGIE), ainsi que par toutes autres dispositions légales ou réglementaires applicables et les présents statuts.</p>
+
+            <h3>ARTICLE 2 – DENOMINATION</h3>
+            <p>La société a pour dénomination : <strong>[DENOMINATION SOCIALE]</strong>, en abrégé <strong>[SIGLE]</strong>.</p>
+            <p>La dénomination sociale doit figurer sur tous les actes et documents émanant de la société et destinés aux tiers, notamment les lettres, les factures, les annonces et publications diverses. Elle doit être précédée ou suivie immédiatement en caractères lisibles de l’indication « Société à Responsabilité Limitée » ou « SARL / SARLU », du montant de son capital social, de l’adresse de son siège social et de la mention de son immatriculation au Registre du Commerce et du Crédit Mobilier (RCCM).</p>
+
+            <h3>ARTICLE 3 – OBJET</h3>
+            <p>La société a pour objet en CÔTE D’IVOIRE et dans tout l'espace OHADA :</p>
+            <table>
+              <tr>
+                <td>
+                  - [Activité principale 1 : ex. Construction et réhabilitation de bâtiments, voirie] ;<br>
+                  - [Activité secondaire 2 : ex. Commerce général, achat et vente de marchandises et vivriers] ;<br>
+                  - [Activité secondaire 3 : ex. Fournitures de bureau, matériels informatiques et équipements] ;<br>
+                  - Prestations de services diverses ;<br>
+                  - Et généralement, toutes opérations financières, commerciales, industrielles, mobilières et immobilières se rattachant directement ou indirectement à l’objet social ci-dessus ou susceptibles d'en faciliter l'extension ou le développement.
+                </td>
+              </tr>
+            </table>
+
+            <h3>ARTICLE 4 – SIEGE SOCIAL</h3>
+            <p>Le siège social est fixé à <strong>[VILLE, QUARTIER, RUE / REPERE, BP]</strong>.</p>
+            <p>Il peut être transféré dans les limites du territoire de la République de CÔTE D’IVOIRE par décision de la gérance qui modifie en conséquence les statuts, sous réserve de la ratification de cette décision par la plus prochaine décision de l'associé unique.</p>
+
+            <h3>ARTICLE 5 – DUREE</h3>
+            <p>La durée de la société est de quatre-vingt-dix-neuf (99) années à compter de son immatriculation au Registre du Commerce et du Crédit Mobilier, sauf dissolution anticipée ou prorogation.</p>
+
+            <h3>ARTICLE 6 – EXERCICE SOCIAL</h3>
+            <p>L’exercice social commence le premier janvier et se termine le trente et un décembre de chaque année. Par exception, le premier exercice sera clos le trente et un décembre de l’année suivante si la société commence ses activités au-delà des six premiers mois de l’année en cours.</p>
+
+            <h3>ARTICLE 7 – APPORTS</h3>
+            <p>Lors de la constitution, le soussigné a fait un apport en numéraire à la société, comme suit :</p>
+            <table>
+              <tr>
+                <th>IDENTITE DE L’APPORTEUR</th>
+                <th>MONTANT APPORT EN NUMERAIRE</th>
+              </tr>
+              <tr>
+                <td>Monsieur / Madame [NOM ET PRENOMS DE L'ASSOCIE UNIQUE]<br><strong>Total des apports en numéraire : [MONTANT EN LETTRES] francs CFA</strong></td>
+                <td style="text-align:center; font-weight:bold;">[MONTANT EN CHIFFRES] F CFA</td>
+              </tr>
+            </table>
+            <p>L’apport en numéraire de <strong>[MONTANT] F CFA</strong> correspond à <strong>[NOMBRE DE PARTS]</strong> parts sociales de <strong>10 000 FCFA</strong> chacune, souscrites et libérées intégralement (ou partiellement de la moitié au moins) par l’associé unique. La libération du surplus devra intervenir, à la demande du Gérant, en une ou plusieurs fois dans un délai de deux (2) années à compter de l’immatriculation de la société au Registre du Commerce et du Crédit Mobilier.</p>
+            <p>La somme correspondante a été déposée pour le compte de la société en formation, conformément à la loi, dans un compte ouvert dans les livres de la Banque <strong>[NOM DE LA BANQUE / NOTAIRE]</strong>.</p>
+
+            <h3>ARTICLE 8 – CAPITAL SOCIAL</h3>
+            <p>Le capital social est fixé à la somme de <strong>[MONTANT] F CFA</strong> divisé en <strong>[NOMBRE DE PARTS]</strong> parts sociales de <strong>10 000 F CFA</strong> chacune, entièrement souscrites et libérées, numérotées de 1 à [NOMBRE DE PARTS], attribuées en totalité à l'associé unique.</p>
+
+            <h3>ARTICLE 9 – MODIFICATION DU CAPITAL</h3>
+            <p>Le capital social peut être augmenté, par décision extraordinaire de l'associé unique, soit par émission de parts nouvelles, soit par majoration du nominal des parts existantes. Les parts nouvelles sont libérées soit en espèces, soit par compensation avec des créances certaines, liquides et exigibles sur la société, soit par incorporation de réserves ou bénéfices, soit par apport en nature.</p>
+            <p>Le capital social peut être réduit, soit par la diminution de la valeur nominale des parts, soit par diminution du nombre de parts. La réduction du capital est autorisée ou décidée par l’associé unique qui peut déléguer à la gérance les pouvoirs nécessaires pour la réaliser.</p>
+
+            <h3>ARTICLE 10 – DROITS DES PARTS</h3>
+            <p>Chaque part sociale confère à son propriétaire un droit égal dans les bénéfices de la société et dans tout l'actif social.</p>
+
+            <h3>ARTICLE 11 – NANTISSEMENT DES PARTS SOCIALES</h3>
+            <p>Le nantissement des parts est constaté par acte notarié ou sous seing privé enregistré et signifié à la société ou accepté par elle dans un acte authentique.</p>
+
+            <div class="titre-section">TITRE II : FONCTIONNEMENT – DISSOLUTION</div>
+
+            <h3>ARTICLE 12 – COMPTES COURANTS</h3>
+            <p>L’associé unique peut laisser ou mettre à la disposition de la société toutes sommes dont celle-ci peut avoir besoin. Les conditions de retrait ou de remboursement de ces sommes, ainsi que leur rémunération, sont déterminées soit par décision de l’associé unique, soit par accord entre la gérance et l'intéressé.</p>
+
+            <h3>ARTICLE 13 – GERANCE</h3>
+            <p>1. La société est gérée par une ou plusieurs personnes physiques. Est nommé premier Gérant de la société : <strong>Monsieur / Madame [NOM ET PRENOMS DU GERANT]</strong>, domicilié(e) à [ADRESSE DU GERANT], qui accepte ces fonctions.</p>
+            <p>Le gérant est nommé pour une durée de [02 / 04] années (ou pour une durée indéterminée). Il est toujours rééligible. Au cours de la vie sociale, le gérant est nommé par décision de l’associé unique. Le gérant peut démissionner de son mandat en prévenant l’associé unique au moins trois (3) mois à l'avance par lettre recommandée avec demande d'avis de réception ou lettre au porteur contre récépissé. Il est révocable par décision de l’associé unique.</p>
+            <p>2. La rémunération du gérant est fixée par la décision qui le nomme.</p>
+
+            <h3>ARTICLE 14 – POUVOIRS DU GERANT</h3>
+            <p>Le gérant peut faire tous les actes de gestion dans l'intérêt de la société. Dans les rapports avec les tiers, le gérant est investi des pouvoirs les plus étendus pour agir en toute circonstance au nom de la société, sous réserve des pouvoirs expressément attribués à l'associé unique par la loi.</p>
+            <p>La société est engagée, même par les actes du gérant qui ne relèvent pas de l'objet social, à moins qu'elle ne prouve que le tiers savait que l'acte dépassait cet objet ou qu'il ne pouvait l'ignorer compte tenu des circonstances, étant exclu que la seule publication des statuts suffise à constituer cette preuve.</p>
+
+            <h3>ARTICLE 15 – RESPONSABILITE DU GERANT</h3>
+            <p>Le gérant est responsable, envers la société ou envers les tiers, soit des infractions aux dispositions législatives ou réglementaires applicables aux sociétés à responsabilité limitée, soit des violations des statuts, soit des fautes commises dans sa gestion.</p>
+
+            <h3>ARTICLE 16 – DECISIONS DE L'ASSOCIE UNIQUE</h3>
+            <p>L’associé unique exerce les pouvoirs dévolus par l'Acte Uniforme OHADA relatif au droit des sociétés commerciales et du GIE à l'assemblée des associés. Ses décisions sont consignées dans un registre spécial coté et paraphé.</p>
+
+            <h3>ARTICLE 17 – COMPTES SOCIAUX (SYSCOHADA)</h3>
+            <p>A la clôture de chaque exercice, le gérant établit et arrête les états financiers de synthèse conformément aux dispositions de l'Acte Uniforme portant organisation et harmonisation des comptabilités des entreprises (SYSCOHADA révisé) ainsi qu'un rapport de gestion. L’associé unique statue sur les comptes de l'exercice écoulé dans les six (6) mois de la clôture de l'exercice.</p>
+
+            <h3>ARTICLE 18 – AFFECTATION DES RESULTATS</h3>
+            <p>Il est pratiqué sur le bénéfice de l'exercice diminué, le cas échéant, des pertes antérieures, une dotation égale à un dixième (10%) au moins affectée à la formation d'un fonds de réserve dit « réserve légale ». Cette dotation cesse d'être obligatoire lorsque la réserve atteint le cinquième (20%) du montant du capital social. L’associé unique détermine ensuite la part attribuée sous forme de dividende et les sommes affectées aux réserves facultatives ou au report à nouveau.</p>
+            <p>La société est tenue de déposer au Registre du Commerce et du Crédit Mobilier du lieu du siège social, dans le mois qui suit leur approbation, les états financiers de synthèse de l’exercice écoulé.</p>
+
+            <h3>ARTICLE 19 – VARIATION DES CAPITAUX PROPRES</h3>
+            <p>Si du fait des pertes constatées dans les états financiers de synthèse, les capitaux propres de la société deviennent inférieurs à la moitié du capital social, le gérant doit dans les quatre (4) mois qui suivent l'approbation des comptes consulter l'associé unique sur l'opportunité de prononcer la dissolution anticipée de la société. Si la dissolution est écartée, la société est tenue, dans les deux (2) ans qui suivent, de reconstituer ses capitaux propres à concurrence de la moitié au moins du capital social.</p>
+
+            <h3>ARTICLE 20 – CONTROLE DES COMPTES</h3>
+            <p>Un ou plusieurs commissaires aux comptes titulaires et suppléants seront désignés lorsque, à la clôture d’un exercice social, la société remplit deux des conditions suivantes : total du bilan supérieur à cent vingt-cinq millions (125 000 000) de francs CFA ; chiffre d’affaires annuel supérieur à deux cent cinquante millions (250 000 000) de francs CFA ; effectif permanent supérieur à cinquante (50) personnes.</p>
+
+            <h3>ARTICLE 21 – DISSOLUTION</h3>
+            <p>La société à responsabilité limitée unipersonnelle est dissoute pour les causes communes à toutes les sociétés prévues par l'Acte Uniforme OHADA.</p>
+
+            <h3>ARTICLE 22 – ENGAGEMENTS POUR LE COMPTE DE LA SOCIETE</h3>
+            <p>Un état des actes accomplis pour le compte de la société en formation, avec l'indication de l'engagement qui en résulterait pour la société, est annexé aux présents statuts.</p>
+
+            <h3>ARTICLE 23 – FRAIS</h3>
+            <p>Les frais, droits et honoraires des présents statuts sont à la charge de la société.</p>
+
+            <h3>ARTICLE 24 – ELECTION DE DOMICILE</h3>
+            <p>Pour l’exécution des présentes et de leurs suites, le soussigné déclare faire élection de domicile au siège social.</p>
+
+            <h3>ARTICLE 25 – POUVOIRS</h3>
+            <p>L’associé unique donne tous pouvoirs à <strong>[NOM ET PRENOMS DU MANDATAIRE / GERANT]</strong>, titulaire de la CNI N° [NUMERO CNI], à l’effet de procéder à l’enregistrement des présents statuts, accomplir les formalités d’immatriculation au Registre du Commerce et du Crédit Mobilier (CEPICI / Greffe), et signer tout acte y afférent.</p>
+
+            <p style="text-align:right; margin-top:24px;"><strong>Fait à [VILLE], le [DATE]</strong><br>En quatre (04) exemplaires originaux</p>
+            <table class="signature-table">
+              <tr>
+                <td style="width:50%;">L’Associé Unique<br><br><br>[NOM ET PRENOMS]</td>
+                <td style="width:50%; text-align:right;">Le Gérant (Mention « Bon pour acceptation des fonctions de Gérant »)<br><br><br>[NOM ET PRENOMS]</td>
+              </tr>
+            </table>
+          </body></html>
+        `;
+      }
+
+      if (wordKey === "sarl_standard") {
+        return `
+          <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+          <head><meta charset="utf-8"><title>Statuts Standard SARL Pluripersonnelle OHADA</title>${styleBlock}</head>
+          <body>
+            <div class="header-box">
+              STATUTS STANDARD DE LA SOCIETE A RESPONSABILITE LIMITEE (SARL)<br>
+              DENOMMEE « [DENOMINATION SOCIALE] SARL »
+            </div>
+            <p><strong>L’An Deux Mille [ANNEE], Le [JOUR MOIS]</strong></p>
+            <p><strong>Entre les soussignés :</strong></p>
+            <p>1. <strong>Monsieur / Madame [ASSOCIE 1 - NOM ET PRENOMS]</strong>, né(e) le [DATE] à [LIEU], CNI N° [NUMERO CNI] délivrée le [DATE] à [LIEU], domicilié(e) à [ADRESSE] — Tél : [TELEPHONE] ;</p>
+            <p>2. <strong>Monsieur / Madame [ASSOCIE 2 - NOM ET PRENOMS]</strong>, né(e) le [DATE] à [LIEU], CNI N° [NUMERO CNI] délivrée le [DATE] à [LIEU], domicilié(e) à [ADRESSE] — Tél : [TELEPHONE] ;</p>
+            <p>Il a été établi par les présentes, les statuts de la Société à Responsabilité Limitée devant exister entre eux dont la teneur suit :</p>
+
+            <div class="titre-section">TITRE I : DISPOSITIONS GENERALES</div>
+
+            <h3>ARTICLE 1 – FORME</h3>
+            <p>Il est constitué par les soussignés, une Société à Responsabilité Limitée devant exister entre eux et tous propriétaires de parts sociales ultérieures, qui sera régie par l’Acte Uniforme révisé de l’OHADA du 30 janvier 2014 relatif au droit des Sociétés commerciales et du Groupement d’intérêt économique (AUSCGIE), ainsi que par toutes autres dispositions légales ou réglementaires applicables et les présents statuts.</p>
+
+            <h3>ARTICLE 2 – DENOMINATION</h3>
+            <p>La société a pour dénomination : <strong>[DENOMINATION SOCIALE] SARL</strong>, en abrégé <strong>[SIGLE]</strong>. La dénomination sociale doit figurer sur tous les actes et documents émanant de la société et destinés aux tiers, précédée ou suivie immédiatement de l’indication « Société à Responsabilité Limitée » ou « SARL », du montant de son capital social, de l’adresse de son siège social et de son numéro RCCM.</p>
+
+            <h3>ARTICLE 3 – OBJET</h3>
+            <p>La société a pour objet en CÔTE D’IVOIRE et à l'étranger :</p>
+            <p>- [Activité 1 : ex. Construction et réhabilitation de bâtiments] ;<br>
+               - [Activité 2 : ex. Fournitures de bureau et matériels informatiques] ;<br>
+               - [Activité 3 : ex. Travaux de plomberie, électricité, menuiserie et prestations diverses] ;<br>
+               - Et pour la réalisation de l’objet social : l’acquisition, la location et la vente de tous biens meubles et immeubles ; l’emprunt de toutes sommes auprès de tous établissements financiers ; la prise de participation dans toute société existante ou devant être créée ; et généralement, toutes opérations financières, commerciales, industrielles, mobilières et immobilières se rapportant directement ou indirectement à l’objet social.</p>
+
+            <h3>ARTICLE 4 – SIEGE SOCIAL</h3>
+            <p>Le siège social est fixé à <strong>[VILLE, QUARTIER, ADRESSE COMPLETE]</strong>. Il peut être transféré dans les limites du territoire de la République de CÔTE D’IVOIRE par décision de la gérance qui modifie en conséquence les statuts, sous réserve de la ratification de cette décision par la plus prochaine Assemblée Générale Ordinaire.</p>
+
+            <h3>ARTICLE 5 – DUREE</h3>
+            <p>La durée de la société est de quatre-vingt-dix-neuf (99) années, sauf dissolution anticipée ou prorogation.</p>
+
+            <h3>ARTICLE 6 – EXERCICE SOCIAL</h3>
+            <p>L’exercice social commence le premier janvier et se termine le trente et un décembre de chaque année. Par exception, le premier exercice sera clos le trente et un décembre de l’année suivante si la société commence ses activités au-delà des six premiers mois de l’année en cours.</p>
+
+            <h3>ARTICLE 7 – APPORTS</h3>
+            <p><strong>I – Apports en numéraires :</strong> Lors de la constitution, les soussignés ont fait apport à la société, à savoir :</p>
+            <table>
+              <tr>
+                <th>IDENTITE DES APPORTEURS</th>
+                <th>MONTANT APPORT EN NUMERAIRE</th>
+              </tr>
+              <tr>
+                <td>- [ASSOCIE 1 : NOM ET PRENOMS]<br>- [ASSOCIE 2 : NOM ET PRENOMS]<br><br><strong>Total des apports en numéraire : [MONTANT EN LETTRES] francs CFA</strong></td>
+                <td style="text-align:right; font-weight:bold;">[MONTANT 1] F CFA<br>[MONTANT 2] F CFA<br><br>Total : [MONTANT TOTAL] F CFA</td>
+              </tr>
+            </table>
+            <p>Les apports en numéraire de <strong>[MONTANT TOTAL] F CFA</strong> correspondent à <strong>[NOMBRE TOTAL DE PARTS]</strong> parts sociales de <strong>10 000 FCFA</strong> chacune, souscrites et libérées intégralement ou partiellement de la moitié au moins par les associés. La libération de la seconde moitié devra intervenir dans un délai de deux (2) années à compter de l’immatriculation au RCCM. La somme correspondante a été déposée dans un compte ouvert auprès de <strong>[BANQUE / NOTAIRE]</strong>.</p>
+            <p><strong>II – Récapitulation des apports :</strong> Apports en numéraire : [MONTANT TOTAL] FCFA | Apports en nature : 0 FCFA | Total des apports : [MONTANT TOTAL] FCFA.</p>
+
+            <h3>ARTICLE 8 – CAPITAL SOCIAL</h3>
+            <p>Le capital social est fixé à la somme de <strong>[MONTANT TOTAL] F CFA</strong> divisé en <strong>[NOMBRE TOTAL]</strong> parts sociales de <strong>10 000 FCFA</strong> chacune, entièrement souscrites et libérées, numérotées de 1 à [NOMBRE TOTAL], attribuées aux associés en proportion de leurs apports :</p>
+            <table>
+              <tr>
+                <th>IDENTITE DES ASSOCIES</th>
+                <th>CONCURRENCE DES PARTS</th>
+              </tr>
+              <tr>
+                <td>- <strong>[ASSOCIE 1]</strong> : [NB PARTS 1] parts sociales numérotées de 1 à [NB PARTS 1] inclus<br>- <strong>[ASSOCIE 2]</strong> : [NB PARTS 2] parts sociales numérotées de [NB PARTS 1 + 1] à [NOMBRE TOTAL] inclus</td>
+                <td style="text-align:center; font-weight:bold;">[NB PARTS 1] PARTS<br>[NB PARTS 2] PARTS<br><br>TOTAL : [NOMBRE TOTAL] PARTS</td>
+              </tr>
+            </table>
+
+            <h3>ARTICLE 9 – MODIFICATION DU CAPITAL SOCIAL</h3>
+            <p><strong>9-1 :</strong> Le capital social peut être augmenté, par décision extraordinaire des associés, soit par émission de parts nouvelles, soit par majoration du nominal des parts existantes.<br>
+               <strong>9-2 :</strong> En cas d’augmentation de capital, les attributaires de parts nouvelles, s’ils n’ont déjà la qualité d’associés, devront être agréés dans les conditions fixées à l’article 11 ci-après.<br>
+               <strong>9-3 :</strong> En cas d’augmentation de capital par voie d’apports en numéraire, chacun des associés a, proportionnellement au nombre de parts qu’il possède, un droit préférentiel de souscription.<br>
+               <strong>9-4 :</strong> Dans tous les cas, si l’opération fait apparaître des rompus, les associés feront leur affaire personnelle de toute acquisition ou cession de droits nécessaires.<br>
+               <strong>9-5 :</strong> Le capital social peut être réduit par décision de l’Assemblée Générale Extraordinaire qui peut déléguer à la gérance les pouvoirs nécessaires pour la réaliser.</p>
+
+            <h3>ARTICLE 10 – DROIT DES PARTS</h3>
+            <p>Chaque part sociale confère à son propriétaire un droit égal dans les bénéfices de la société et dans tout l'actif social.</p>
+
+            <h3>ARTICLE 11 – CESSION DE PARTS ENTRE VIFS</h3>
+            <p><strong>11-1 Forme :</strong> Toute cession de parts sociales doit être constatée par écrit et n’est opposable à la société qu’après signification par acte extrajudiciaire, acceptation dans un acte authentique ou dépôt d’un original de l’acte de cession au siège social contre remise d’une attestation de dépôt.<br>
+               <strong>11-2 Cessions entre associés :</strong> Les parts sociales sont librement cessibles entre associés.<br>
+               <strong>11-3 Cessions aux conjoints, ascendants ou descendants :</strong> Les parts sociales sont librement cessibles entre conjoint, ascendants ou descendants.<br>
+               <strong>11-4 Cessions à des tiers :</strong> Les parts ne peuvent être cédées à des tiers qu’avec le consentement de la majorité des associés représentant au moins les trois quarts (3/4) des parts sociales. Le projet de cession est notifié à la société et à chacun des associés ; si la société n'a pas fait connaître sa décision dans un délai de trois (3) mois, le consentement est réputé acquis.</p>
+
+            <h3>ARTICLE 12 – TRANSMISSION DE PARTS PAR DECES OU LIQUIDATION DE COMMUNAUTE</h3>
+            <p>En cas de décès ou d'incapacité d'un associé, la société continue de plein droit entre les associés survivants et les héritiers et ayants droit de l'associé décédé, lesquels devront justifier de leur identité et de leur qualité héréditaire.</p>
+
+            <h3>ARTICLE 13 – NANTISSEMENT DES PARTS SOCIALES</h3>
+            <p>Le nantissement des parts est constaté par acte notarié ou sous seing privé, enregistré, signifié à la société et publié au Registre du Commerce et du Crédit Mobilier.</p>
+
+            <div class="titre-section">TITRE II : FONCTIONNEMENT – DISSOLUTION</div>
+
+            <h3>ARTICLE 14 – COMPTES COURANTS</h3>
+            <p>Les associés peuvent laisser ou mettre à disposition de la société toutes sommes dont celle-ci peut avoir besoin selon les conditions fixées par décisions collectives des associés ou accord avec la gérance.</p>
+
+            <h3>ARTICLE 15 – GERANCE</h3>
+            <p>La société est gérée par une ou plusieurs personnes physiques, choisies parmi les associés ou en dehors d'eux. Elles sont nommées pour une durée de quatre (4) ans et sont toujours rééligibles. La nomination des gérants au cours de la vie sociale est décidée à la majorité de plus de la moitié des parts sociales. Est nommé premier Gérant : <strong>[NOM ET PRENOMS DU GERANT]</strong>. Les gérants sont révocables par décision des associés représentant plus de la moitié des parts sociales.</p>
+
+            <h3>ARTICLE 16 – POUVOIRS DU GERANT</h3>
+            <p>Dans les rapports entre associés, le gérant peut faire tous les actes de gestion dans l'intérêt de la société. Dans les rapports avec les tiers, le gérant est investi des pouvoirs les plus étendus pour agir en toute circonstance au nom de la société, sous réserve des pouvoirs expressément attribués aux associés par la loi.</p>
+
+            <h3>ARTICLE 17 – RESPONSABILITE DES GERANTS (ASSIDUITE – NON-CONCURRENCE – PUBLICITE)</h3>
+            <p>Les gérants sont responsables, individuellement ou solidairement, envers la société ou envers les tiers des infractions légales, violations des statuts ou fautes de gestion. Ils sont tenus à une obligation d'assiduité et de non-concurrence pendant toute la durée de leur mandat.</p>
+
+            <h3>ARTICLE 18 – DECISIONS COLLECTIVES</h3>
+            <p>La volonté des associés s'exprime par des décisions collectives prises en Assemblée ou par consultation écrite. L'Assemblée est convoquée quinze (15) jours au moins avant la date de la réunion par lettre recommandée avec demande d'avis de réception ou lettre au porteur contre récépissé. Chaque associé dispose d'un nombre de voix égal à celui des parts sociales qu'il possède.</p>
+
+            <h3>ARTICLE 19 – DECISIONS COLLECTIVES ORDINAIRES</h3>
+            <p>Les décisions ordinaires (approbation des comptes, nomination/remplacement du gérant, conventions réglementées) sont valablement adoptées par un ou plusieurs associés représentant plus de la moitié des parts sociales.</p>
+
+            <h3>ARTICLE 20 – DECISIONS COLLECTIVES EXTRAORDINAIRES</h3>
+            <p>Les modifications des statuts sont adoptées par les associés représentant au moins les trois quarts (3/4) des parts sociales. Toutefois, l'unanimité est requise pour l'augmentation des engagements des associés, la transformation en société en nom collectif ou le transfert du siège social hors de l'espace OHADA.</p>
+
+            <h3>ARTICLE 21 – DROIT DE COMMUNICATION DES ASSOCIES</h3>
+            <p>Lors de toute consultation des associés, chacun d'eux a le droit d'obtenir communication des documents et informations nécessaires pour lui permettre de se prononcer en connaissance de cause.</p>
+
+            <h3>ARTICLE 22 – COMPTES SOCIAUX</h3>
+            <p>A la clôture de chaque exercice, le gérant établit et arrête les états financiers de synthèse conformément au SYSCOHADA révisé ainsi que le rapport de gestion. L'Assemblée Générale Ordinaire annuelle est réunie dans les six (6) mois de la clôture de l'exercice.</p>
+
+            <h3>ARTICLE 23 – AFFECTATION DES RESULTATS</h3>
+            <p>Il est pratiqué sur le bénéfice de l'exercice diminué des pertes antérieures une dotation de 10% au moins affectée à la réserve légale jusqu'à ce qu'elle atteigne 20% du capital social. Les dividendes décidés par l'Assemblée sont répartis proportionnellement au nombre de parts détenues.</p>
+
+            <h3>ARTICLE 24 – VARIATION DES CAPITAUX PROPRES</h3>
+            <p>Si les capitaux propres deviennent inférieurs à la moitié du capital social, le gérant consulte les associés dans les quatre (4) mois sur la dissolution anticipée ou la reconstitution des capitaux propres dans un délai de deux (2) ans.</p>
+
+            <h3>ARTICLE 25 – CONTROLE DES COMPTES</h3>
+            <p>Un ou plusieurs commissaires aux comptes sont désignés lorsque la société dépasse deux des trois seuils légaux OHADA (total bilan > 125 000 000 FCFA, chiffre d'affaires > 250 000 000 FCFA, effectif permanent > 50 personnes).</p>
+
+            <h3>ARTICLE 26 – DISSOLUTION – LIQUIDATION</h3>
+            <p>La dissolution de la société entraîne sa mise en liquidation. Le boni de liquidation est réparti entre les associés au prorata du nombre de parts qu'ils détiennent.</p>
+
+            <h3>ARTICLE 27 – CONTESTATIONS</h3>
+            <p>Toutes contestations relatives aux affaires de la société survenant pendant la vie de la société ou au cours de sa liquidation sont soumises au tribunal chargé des affaires commerciales du ressort du siège social.</p>
+
+            <h3>ARTICLE 28 – ENGAGEMENTS POUR LE COMPTE DE LA SOCIETE</h3>
+            <p>Un état des actes accomplis par les fondateurs pour le compte de la société en formation est annexé aux présents statuts.</p>
+
+            <h3>ARTICLE 29 – FRAIS</h3>
+            <p>Les frais, droits et honoraires des présents statuts sont à la charge de la société.</p>
+
+            <h3>ARTICLE 30 – ELECTION DE DOMICILE</h3>
+            <p>Pour l’exécution des présentes et de leurs suites, les parties déclarent faire élection de domicile au siège social.</p>
+
+            <h3>ARTICLE 31 – LES POUVOIRS</h3>
+            <p>Les associés donnent tous pouvoirs à <strong>[NOM ET PRENOMS DU GERANT / MANDATAIRE]</strong>, CNI N° [NUMERO CNI], à l’effet de procéder à l’enregistrement des présents statuts et d'accomplir toutes les formalités d’immatriculation au Registre du Commerce et du Crédit Mobilier.</p>
+
+            <p style="text-align:right; margin-top:24px;"><strong>Fait à [VILLE], le [DATE]</strong><br>En quatre (04) exemplaires originaux</p>
+            <table class="signature-table">
+              <tr>
+                <td style="width:50%;">Associé 1<br><br><br>[NOM ET PRENOMS ASSOCIE 1]</td>
+                <td style="width:50%; text-align:right;">Associé 2<br><br><br>[NOM ET PRENOMS ASSOCIE 2]</td>
+              </tr>
+            </table>
+          </body></html>
+        `;
+      }
+
+      // Génération Word personnalisée depuis le formulaire du Cabinet Comptable
+      const safeTitle = (customData && customData.title) || "STATUTS CONSTITUTIFS OHADA";
+      const safeBody = ((customData && customData.bodyText) || "")
+        .split("\n")
+        .map((line) => {
+          const trimmed = line.trim();
+          if (!trimmed) return "<br>";
+          if (/^ARTICLE\s+\d+/i.test(trimmed)) return `<h3>${trimmed}</h3>`;
+          if (/^STATUTS CONSTITUTIFS/i.test(trimmed)) return `<div class="header-box">${trimmed}</div>`;
+          return `<p>${trimmed}</p>`;
+        })
+        .join("\n");
+
+      return `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset="utf-8"><title>${safeTitle}</title>${styleBlock}</head>
+        <body>${safeBody}</body></html>
+      `;
+    }
+
+    function downloadGenuineWordDocument(wordKey, fileName, customData = null) {
+      const htmlContent = buildStandardWordHtml(wordKey, customData);
+      const blob = new Blob(["\ufeff", htmlContent], { type: "application/msword;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showAdminFileFeedback(`Document Word "${fileName}" généré et téléchargé !`);
+    }
+
+    function downloadPhysicalFile(fileId) {
+      const file = getAllPhysicalFiles().find((item) => item.id === fileId);
+      if (!file) return;
+
+      if (file.cloudUrl) {
+        window.open(file.cloudUrl, "_blank", "noopener,noreferrer");
+        showAdminFileFeedback(`Ouverture du lien de téléchargement pour ${file.fileName}`);
+        return;
+      }
+
+      if (file.isExcel || /\.xlsx$/i.test(file.fileName)) {
+        const xlsxOutputName = file.fileName.replace(/\.(pdf|xlsx|txt)$/i, "") + ".xlsx";
+        downloadGenuineExcelWorkbook(file.excelKey || "pack_audit", xlsxOutputName);
+        return;
+      }
+
+      if (file.isWord || /\.(doc|docx)$/i.test(file.fileName)) {
+        const docOutputName = file.fileName.replace(/\.(pdf|docx|doc|txt)$/i, "") + ".doc";
+        const cleanTitle = file.fileName.replace(/\.[^/.]+$/, "").replace(/_/g, " ");
+        downloadGenuineWordDocument(file.wordKey || "custom_word", docOutputName, {
+          title: cleanTitle,
+          bodyText: file.contentSummary
+        });
+        return;
+      }
+
+      const cleanTitle = file.fileName.replace(/\.[^/.]+$/, "").replace(/_/g, " ");
+      const pdfBlob = createStandalonePdfBlob(cleanTitle, file.module, file.price, file.contentSummary);
+      const pdfOutputName = file.fileName.replace(/\.(pdf|xlsx|txt)$/i, "") + ".pdf";
+
+      const url = URL.createObjectURL(pdfBlob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = pdfOutputName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showAdminFileFeedback(`Véritable fichier PDF "${pdfOutputName}" téléchargé avec succès !`);
     }
 
     function paySageMobileMoney(provider) {
@@ -2620,7 +3097,37 @@
         localStorage.setItem(STORAGE_KEYS.CUSTOM_FILES, JSON.stringify(custom.slice(0, 40)));
       } catch (e) {}
 
-      logVisitorActivity(`Édition automatique de Statuts OHADA : ${denom}`);
+      logVisitorActivity(`Édition automatique de Statuts OHADA (PDF) : ${denom}`);
+    }
+
+    function downloadCustomStatutsWord() {
+      const denom = (document.getElementById("statut-denomination")?.value || "Societe").trim();
+      const safeName = denom.replace(/[^a-zA-Z0-9_-]/g, "_");
+      const fullText = buildStatutsFullText();
+      const docFileName = `Statuts_Creation_${safeName}.doc`;
+
+      downloadGenuineWordDocument("custom_word", docFileName, {
+        title: `STATUTS CONSTITUTIFS - ${denom.toUpperCase()}`,
+        bodyText: fullText
+      });
+
+      try {
+        const custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_FILES) || "[]");
+        custom.unshift({
+          id: "statut-word-" + Date.now(),
+          module: "Cabinet Comptable & Juridique",
+          price: "Acte OHADA",
+          fileName: docFileName,
+          fileType: "Statuts OHADA Générés (Word .DOC)",
+          isWord: true,
+          wordKey: "custom_word",
+          cloudUrl: "",
+          contentSummary: fullText
+        });
+        localStorage.setItem(STORAGE_KEYS.CUSTOM_FILES, JSON.stringify(custom.slice(0, 40)));
+      } catch (e) {}
+
+      logVisitorActivity(`Édition automatique de Statuts OHADA (Word) : ${denom}`);
     }
 
     function requestCabinetQuote(serviceName) {
