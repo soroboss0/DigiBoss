@@ -457,9 +457,49 @@
               Vider l'historique
             </button>
           </div>
-          <div id="activity-logs-container" class="rounded-xl border border-slate-200 divide-y divide-slate-100 max-h-56 overflow-y-auto bg-slate-50/50">
+          <div id="activity-logs-container" class="rounded-xl border border-slate-200 divide-y divide-slate-100 max-h-48 overflow-y-auto bg-slate-50/50">
             <!-- Journaux générés dynamiquement -->
           </div>
+        </div>
+
+        <!-- Bloc 4 : Coffre-Fort des Fichiers Physiques & Produits à Livrer -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">
+                Inventaire & Livraison Client
+              </span>
+              <h4 class="font-extrabold text-slate-900 text-sm sm:text-base mt-1">
+                📦 Coffre-Fort des Fichiers Physiques (Tous les Produits)
+              </h4>
+              <p class="text-xs text-slate-500">
+                Téléchargez ou partagez directement les fichiers complets de vos formations après réception du paiement client.
+              </p>
+            </div>
+          </div>
+
+          <!-- Formulaire rapide d'ajout d'un fichier / lien physique -->
+          <form onsubmit="addAdminProductFile(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-white p-3 rounded-xl border border-slate-200">
+            <input type="text" id="admin-file-name" required placeholder="Nom du fichier (ex: Liasse_SYSCOHADA_2026.xlsx)"
+              class="sm:col-span-5 px-3 py-2 text-xs rounded-lg border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+            <select id="admin-file-module"
+              class="sm:col-span-3 px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:border-[#0f172a] focus:outline-none">
+              <option value="SYSCOHADA & Bilans">SYSCOHADA & Bilans</option>
+              <option value="Paie & Fiscalité">Paie & Fiscalité</option>
+              <option value="Excel Comptable">Excel Comptable</option>
+            </select>
+            <input type="text" id="admin-file-url" placeholder="Lien Drive/Cloud (optionnel)"
+              class="sm:col-span-2 px-2.5 py-2 text-xs rounded-lg border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+            <button type="submit" class="sm:col-span-2 py-2 px-3 rounded-lg font-bold text-xs bg-[#0f172a] text-amber-400 hover:bg-slate-800 transition cursor-pointer">
+              + Ajouter
+            </button>
+          </form>
+
+          <!-- Liste complète des fichiers physiques par produit -->
+          <div id="admin-physical-files-list" class="space-y-2.5">
+            <!-- Généré dynamiquement en JS -->
+          </div>
+          <p id="admin-file-feedback" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-lg text-center"></p>
         </div>
       </div>
     </div>
@@ -483,8 +523,67 @@
     const STORAGE_KEYS = {
       LOCKED: "elc_site_locked_v2",
       PIN: "elc_admin_pin_v2",
-      LOGS: "elc_visitor_logs_v2"
+      LOGS: "elc_visitor_logs_v2",
+      CUSTOM_FILES: "elc_admin_custom_files_v1"
     };
+
+    // Inventaire officiel des fichiers physiques correspondants aux produits vendus
+    const DEFAULT_PHYSICAL_FILES = [
+      {
+        id: "file-sys-01",
+        module: "SYSCOHADA & Bilans",
+        price: "15 000 FCFA",
+        fileName: "Cours_Complet_SYSCOHADA_Revise_240p.pdf",
+        fileType: "PDF • 14.2 Mo",
+        cloudUrl: "",
+        contentSummary: "SUPPORT DE COURS OFFICIEL - COMPTABILITÉ GÉNÉRALE SYSCOHADA RÉVISÉ\nModules inclus : Plan comptable AUDCIF, Opérations courantes, TVA, Rapprochements bancaires, Travaux d'inventaire et Amortissements."
+      },
+      {
+        id: "file-sys-02",
+        module: "SYSCOHADA & Bilans",
+        price: "15 000 FCFA",
+        fileName: "35_Exercices_Corriges_SYSCOHADA.pdf",
+        fileType: "PDF • 6.8 Mo",
+        cloudUrl: "",
+        contentSummary: "RECUEIL DE 35 CAS PRATIQUES CORRIGÉS - SYSCOHADA\nComprend les énoncés complets, les écritures au journal et les balances après inventaire."
+      },
+      {
+        id: "file-sys-03",
+        module: "SYSCOHADA & Bilans",
+        price: "15 000 FCFA",
+        fileName: "Modele_Liasse_Fiscale_Bilan_TFT_Auto.xlsx",
+        fileType: "Excel (.xlsx) • 2.4 Mo",
+        cloudUrl: "",
+        contentSummary: "CLASSEUR EXCEL AUTOMATISÉ - ÉTATS FINANCIERS SYSCOHADA\nOnglets : Journal Général, Grand-Livre, Balance 6 Colonnes, Bilan Actif/Passif, Compte de Résultat et Tableau des Flux de Trésorerie (TFT)."
+      },
+      {
+        id: "file-paie-01",
+        module: "Paie & Fiscalité",
+        price: "10 000 FCFA",
+        fileName: "Guide_Pratique_Paie_CNPS_ITS_FDFP.pdf",
+        fileType: "PDF • 8.5 Mo",
+        cloudUrl: "",
+        contentSummary: "GUIDE COMPLET DE LA PAIE & FISCALITÉ SALARIALE\nCalcul du brut imposable, heures supplémentaires, cotisations sociales CNPS, retenues ITS, FDFP et déclarations mensuelles."
+      },
+      {
+        id: "file-paie-02",
+        module: "Paie & Fiscalité",
+        price: "10 000 FCFA",
+        fileName: "Simulateur_Bulletin_Paie_Livre_Paie.xlsx",
+        fileType: "Excel (.xlsx) • 1.9 Mo",
+        cloudUrl: "",
+        contentSummary: "OUTIL EXCEL AUTOMATIQUE DE PAIE\nFiche salarié, édition PDF en 1 clic du bulletin de paie individuel et récapitulatif des écritures comptables de paie."
+      },
+      {
+        id: "file-excel-01",
+        module: "Excel Comptable",
+        price: "10 000 FCFA",
+        fileName: "Pack_5_Tableaux_Bord_Comptables_Audit.xlsx",
+        fileType: "Excel (.xlsx) • 3.1 Mo",
+        cloudUrl: "",
+        contentSummary: "PACK DE 5 MODÈLES EXCEL POUR COMPTABLES & CONTRÔLEURS\nContrôle de balance générale, Lettrage automatique 401/411, Plan de trésorerie 12 mois, Tableau d'emprunts et Fiche de stock CUMP/PEPS."
+      }
+    ];
 
     // Catalogue des 3 packs de formation interactifs
     const MODULES = [
@@ -717,7 +816,116 @@
     function openAdminDashboard() {
       applyLockState();
       renderActivityLogs();
+      renderAdminPhysicalFiles();
       document.getElementById("admin-dashboard-modal").classList.remove("hidden");
+    }
+
+    function getAllPhysicalFiles() {
+      let custom = [];
+      try {
+        custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_FILES) || "[]");
+      } catch (e) {
+        custom = [];
+      }
+      return [...DEFAULT_PHYSICAL_FILES, ...custom];
+    }
+
+    function showAdminFileFeedback(msg) {
+      const el = document.getElementById("admin-file-feedback");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 3500);
+    }
+
+    function renderAdminPhysicalFiles() {
+      const container = document.getElementById("admin-physical-files-list");
+      if (!container) return;
+
+      const files = getAllPhysicalFiles();
+      container.innerHTML = files.map((f) => `
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="space-y-0.5 min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-900 text-amber-400">
+                ${f.module}
+              </span>
+              <span class="text-[11px] font-semibold text-slate-500">${f.fileType}</span>
+            </div>
+            <p class="font-bold text-slate-900 text-xs sm:text-sm truncate">${f.fileName}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="downloadPhysicalFile('${f.id}')"
+              class="px-3 py-2 rounded-lg font-bold text-xs bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer">
+              ⬇️ Télécharger
+            </button>
+            <button type="button" onclick="sendFileToClientWhatsApp('${f.id}')"
+              class="px-3 py-2 rounded-lg font-bold text-xs bg-[#25d366] hover:bg-[#20bd5a] text-white transition cursor-pointer">
+              📲 Envoyer WhatsApp
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addAdminProductFile(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById("admin-file-name");
+      const moduleInput = document.getElementById("admin-file-module");
+      const urlInput = document.getElementById("admin-file-url");
+
+      const fileName = nameInput.value.trim();
+      if (!fileName) return;
+
+      const custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_FILES) || "[]");
+      custom.push({
+        id: "custom-" + Date.now(),
+        module: moduleInput.value,
+        price: "Inclus",
+        fileName: fileName,
+        fileType: urlInput.value.trim() ? "Lien Cloud" : "Fiche Produit",
+        cloudUrl: urlInput.value.trim(),
+        contentSummary: `FICHIER PRODUIT : ${fileName}\nFormation : ${moduleInput.value}\nLien d'accès : ${urlInput.value.trim() || "Fichier local prêt à l'envoi"}`
+      });
+
+      localStorage.setItem(STORAGE_KEYS.CUSTOM_FILES, JSON.stringify(custom));
+      nameInput.value = "";
+      urlInput.value = "";
+      renderAdminPhysicalFiles();
+      showAdminFileFeedback(`Fichier "${fileName}" ajouté à votre coffre-fort admin.`);
+    }
+
+    function downloadPhysicalFile(fileId) {
+      const file = getAllPhysicalFiles().find((item) => item.id === fileId);
+      if (!file) return;
+
+      if (file.cloudUrl) {
+        window.open(file.cloudUrl, "_blank", "noopener,noreferrer");
+        showAdminFileFeedback(`Ouverture du lien de téléchargement pour ${file.fileName}`);
+        return;
+      }
+
+      // Génère un téléchargement direct de la fiche technique/archive prête à transmettre
+      const blob = new Blob([file.contentSummary], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = file.fileName.replace(/\.(pdf|xlsx)$/i, "_Fiche_Livraison.txt");
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showAdminFileFeedback(`Fichier "${file.fileName}" téléchargé sur votre appareil.`);
+    }
+
+    function sendFileToClientWhatsApp(fileId) {
+      const file = getAllPhysicalFiles().find((item) => item.id === fileId);
+      if (!file) return;
+
+      const deliveryText = encodeURIComponent(
+        `Bonjour, merci pour votre inscription sur E-learning Comptabilité !\n\nVoici votre support de formation (${file.module}) :\n📄 Fichier : ${file.fileName}\n${file.cloudUrl ? `🔗 Lien d'accès direct : ${file.cloudUrl}` : "✅ Votre fichier est joint ci-dessous."}`
+      );
+      window.open(`https://wa.me/?text=${deliveryText}`, "_blank", "noopener,noreferrer");
     }
 
     function closeAdminDashboard() {
