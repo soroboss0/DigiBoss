@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>E-learning Comptabilité — Académie SYSCOHADA & Ressources Pratiques</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * {
@@ -789,45 +790,34 @@
         id: "file-excel-01",
         module: "Excel Comptable",
         price: "10 000 FCFA",
-        fileName: "Manuel_Excel_Avance_Comptables_Audit.pdf",
-        fileType: "PDF Multi-pages • Formules & Modèles",
+        fileName: "Pack_Modeles_Excel_Comptables_SYSCOHADA.xlsx",
+        fileType: "Classeur Excel (.XLSX) • 5 Onglets Automatisés",
+        isExcel: true,
+        excelKey: "pack_audit",
         cloudUrl: "",
-        contentSummary: [
-          "MANUEL PRATIQUE D'EXCEL AVANCE POUR COMPTABLES, AUDITEURS ET CONTROLEURS DE GESTION",
-          "MODULE 1 : AUTOMATISER UNE BALANCE GENERALE A 6 COLONNES DEPUIS LE JOURNAL",
-          "Supposons un onglet 'JOURNAL' avec : Colonne A (Date), Colonne B (N° Piece), Colonne C (Compte), Colonne D (Libelle), Colonne E (Debit), Colonne F (Credit).",
-          "Dans l'onglet 'BALANCE', pour chaque numero de compte situe en cellule A5 :",
-          "- Total Mouvements Debit : =SOMME.SI(JOURNAL!$C$2:$C$5000; A5; JOURNAL!$E$2:$E$5000)",
-          "- Total Mouvements Credit : =SOMME.SI(JOURNAL!$C$2:$C$5000; A5; JOURNAL!$F$2:$F$5000)",
-          "- Solde Debiteur de cloture : =SI(D5>E5; D5-E5; 0)",
-          "- Solde Crediteur de cloture : =SI(E5>D5; E5-D5; 0)",
-          "- Formule de controle d'equilibre global (en haut de feuille) : =SI(ARRONDI(SOMME(F5:F500)-SOMME(G5:G500);0)=0; \"BALANCE EQUILIBREE\"; \"ECART DETECTE\")",
-          "",
-          "MODULE 2 : REGROUPEMENT AUTOMATIQUE PAR CLASSE OU RUBRIQUE DU BILAN",
-          "Pour additionner tous les comptes commencant par '41' (Clients) ou '601' (Achats de marchandises) :",
-          "- Formule universelle : =SOMME.SI.ENS(BALANCE!$F$5:$F$500; BALANCE!$A$5:$A$500; \"41*\")",
-          "- Pour calculer le total des charges de la Classe 6 : =SOMME.SI(BALANCE!$A$5:$A$500; \"6*\"; BALANCE!$F$5:$F$500)",
-          "- Pour calculer le total des produits de la Classe 7 : =SOMME.SI(BALANCE!$A$5:$A$500; \"7*\"; BALANCE!$G$5:$G$500)",
-          "- Resultat Net Provisoire en temps reel : =Total_Classe_7 - Total_Classe_6 + Total_Produits_HAO_8_Pairs - Total_Charges_HAO_8_Impairs",
-          "",
-          "MODULE 3 : LETTRAGE AUTOMATIQUE DES COMPTES TIERS (401 FOURNISSEURS / 411 CLIENTS)",
-          "Objectif : Identifier instantanement les factures non reglees dans un grand-livre auxiliaire.",
-          "1. Creer une colonne 'Cle de rapprochement' combinant le code tiers et le montant absolu : =C5 & \"-\" & ABS(E5-F5)",
-          "2. Compter les occurrences : =NB.SI($H$5:$H$2000; H5)",
-          "3. Statut automatique : =SI(I5=2; \"LETTRE (SOLDE)\"; \"A VERIFIER / EN COURS\")",
-          "",
-          "MODULE 4 : ANALYSE DE L'ANCIENNETE DES CREANCES CLIENTS (BALANCE AGEE)",
-          "Calcul du retard de paiement en jours (Date de cloture en cellule B1, Date d'echeance en D5) :",
-          "- Retard = MAX(0; $B$1 - D5)",
-          "- Classification automatique par tranche de risque :",
-          "  =SI(Retard=0; \"Non echu\"; SI(Retard<=30; \"0 a 30 jours\"; SI(Retard<=60; \"31 a 60 jours\"; SI(Retard<=90; \"61 a 90 jours\"; \"Plus de 90 jours - Creance douteuse\"))))",
-          "",
-          "MODULE 5 : TABLEAU D'AMORTISSEMENT D'EMPRUNT BANCAIRE (ANNUITES CONSTANTES)",
-          "Capital emprunte en B2, Taux annuel en B3, Duree en annees en B4 :",
-          "- Annuite constante totale : =-VPM($B$3; $B$4; $B$2)",
-          "- Part des interets de la periode k (en A8) : =-INTPER($B$3; A8; $B$4; $B$2)",
-          "- Part du remboursement du capital : =-PRINCPER($B$3; A8; $B$4; $B$2)"
-        ].join("\n")
+        contentSummary: ""
+      },
+      {
+        id: "file-sys-04",
+        module: "SYSCOHADA & Bilans",
+        price: "15 000 FCFA",
+        fileName: "Liasse_Fiscale_Balance_Bilan_TFT_Auto.xlsx",
+        fileType: "Classeur Excel (.XLSX) • Comptabilité Automatisée",
+        isExcel: true,
+        excelKey: "liasse_auto",
+        cloudUrl: "",
+        contentSummary: ""
+      },
+      {
+        id: "file-paie-03",
+        module: "Paie & Fiscalité",
+        price: "10 000 FCFA",
+        fileName: "Simulateur_Bulletin_Paie_CNPS_ITS.xlsx",
+        fileType: "Classeur Excel (.XLSX) • Paie & Livre de Paie",
+        isExcel: true,
+        excelKey: "paie_auto",
+        cloudUrl: "",
+        contentSummary: ""
       }
     ];
 
@@ -1101,8 +1091,8 @@
             <p class="font-extrabold text-slate-900 text-xs sm:text-sm truncate">${f.fileName}</p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <button type="button" onclick="downloadPhysicalFile('${f.id}')" class="px-3 py-2 rounded-lg font-bold text-xs bg-sky-600 hover:bg-sky-700 text-white transition cursor-pointer">
-              ⬇️ Télécharger PDF
+            <button type="button" onclick="downloadPhysicalFile('${f.id}')" class="px-3 py-2 rounded-lg font-bold text-xs ${f.isExcel ? "bg-emerald-700 hover:bg-emerald-800" : "bg-sky-600 hover:bg-sky-700"} text-white transition cursor-pointer">
+              ${f.isExcel ? "📊 Télécharger Excel" : "⬇️ Télécharger PDF"}
             </button>
             <button type="button" onclick="sendFileToClientWhatsApp('${f.id}')" class="px-3 py-2 rounded-lg font-bold text-xs bg-[#25d366] hover:bg-[#20bd5a] text-white transition cursor-pointer">
               📲 Envoyer WhatsApp
@@ -1400,6 +1390,168 @@
       return new Blob([pdf], { type: "application/pdf" });
     }
 
+    // Générateur de véritables classeurs Microsoft Excel (.xlsx) avec onglets multiples et formules actives
+    function downloadGenuineExcelWorkbook(excelKey, fileName) {
+      if (typeof XLSX === "undefined") {
+        showAdminFileFeedback("Bibliothèque Excel en cours de chargement, réessayez dans 2 secondes.");
+        return;
+      }
+
+      const wb = XLSX.utils.book_new();
+
+      if (excelKey === "pack_audit" || excelKey === "liasse_auto") {
+        // ONGLET 1 : JOURNAL GÉNÉRAL SYSCOHADA
+        const wsJournalData = [
+          ["E-LEARNING COMPTABILITE — JOURNAL GENERAL SYSCOHADA REVISE"],
+          ["Saisissez vos ecritures ci-dessous : la Balance et le Bilan se mettent a jour automatiquement."],
+          [],
+          ["Date", "N° Piece", "Compte", "Libelle de l'operation", "Debit (FCFA)", "Credit (FCFA)"],
+          ["02/01/2026", "OD-001", "1011", "Capital social appele verse", 0, 10000000],
+          ["02/01/2026", "OD-001", "5211", "Apport en banque SGBCI", 10000000, 0],
+          ["05/01/2026", "AC-001", "2451", "Acquisition vehicule utilitaire", 4500000, 0],
+          ["05/01/2026", "AC-001", "4451", "TVA recuperable sur immobilisations 18%", 810000, 0],
+          ["05/01/2026", "AC-001", "5211", "Reglement vehicule par cheque", 0, 5310000],
+          ["10/01/2026", "AC-002", "6011", "Achat de marchandises a credit", 2500000, 0],
+          ["10/01/2026", "AC-002", "4452", "TVA recuperable sur achats 18%", 450000, 0],
+          ["10/01/2026", "AC-002", "4011", "Fournisseur IVOIRE NEGOCE", 0, 2950000],
+          ["18/01/2026", "VT-001", "4111", "Client KOUASSI & FILS", 4720000, 0],
+          ["18/01/2026", "VT-001", "7011", "Ventes de marchandises", 0, 4000000],
+          ["18/01/2026", "VT-001", "4431", "TVA facturee sur ventes 18%", 0, 720000],
+          ["25/01/2026", "BQ-001", "5211", "Encaissement virement client KOUASSI", 4720000, 0],
+          ["25/01/2026", "BQ-001", "4111", "Reglement client KOUASSI", 0, 4720000],
+          ["28/01/2026", "PA-001", "6611", "Salaires bruts du mois de janvier", 850000, 0],
+          ["28/01/2026", "PA-001", "4313", "Retenue retraite CNPS 6.3%", 0, 53550],
+          ["28/01/2026", "PA-001", "4472", "Retenue ITS salaires", 0, 46450],
+          ["28/01/2026", "PA-001", "4221", "Net a payer au personnel", 0, 750000],
+          [],
+          ["", "", "", "TOTAUX GENERAUX JOURNAL", { f: "SUM(E5:E21)" }, { f: "SUM(F5:F21)" }],
+          ["", "", "", "CONTROLE EQUILIBRE (DOIT ETRE 0)", { f: "E23-F23" }, ""]
+        ];
+        const wsJournal = XLSX.utils.aoa_to_sheet(wsJournalData);
+        wsJournal["!cols"] = [{ wch: 13 }, { wch: 12 }, { wch: 12 }, { wch: 42 }, { wch: 18 }, { wch: 18 }];
+        XLSX.utils.book_append_sheet(wb, wsJournal, "1_JOURNAL_SYSCOHADA");
+
+        // ONGLET 2 : BALANCE GÉNÉRALE AUTOMATISÉE (Formules SUMIF & IF)
+        const comptes = [
+          ["1011", "Capital social"],
+          ["2451", "Materiel de transport"],
+          ["4011", "Fournisseurs"],
+          ["4111", "Clients"],
+          ["4221", "Personnel, remunerations dues"],
+          ["4313", "CNPS Retraite"],
+          ["4431", "TVA facturee sur ventes"],
+          ["4451", "TVA recuperable sur immobilisations"],
+          ["4452", "TVA recuperable sur achats"],
+          ["4472", "Impots sur salaires (ITS)"],
+          ["5211", "Banques locales (SGBCI)"],
+          ["6011", "Achats de marchandises"],
+          ["6611", "Appointements et salaires"],
+          ["7011", "Ventes de marchandises"]
+        ];
+        const wsBalanceData = [
+          ["BALANCE GENERALE AUTOMATISEE A 6 COLONNES (FORMULES DYNAMIQUES)"],
+          [],
+          ["N° Compte", "Intitule du compte", "Mouvements Debit", "Mouvements Credit", "Solde Debiteur", "Solde Crediteur"]
+        ];
+        comptes.forEach((c, idx) => {
+          const r = idx + 4;
+          wsBalanceData.push([
+            c[0],
+            c[1],
+            { f: `SUMIF('1_JOURNAL_SYSCOHADA'!$C$5:$C$50, A${r}, '1_JOURNAL_SYSCOHADA'!$E$5:$E$50)` },
+            { f: `SUMIF('1_JOURNAL_SYSCOHADA'!$C$5:$C$50, A${r}, '1_JOURNAL_SYSCOHADA'!$F$5:$F$50)` },
+            { f: `IF(C${r}>D${r}, C${r}-D${r}, 0)` },
+            { f: `IF(D${r}>C${r}, D${r}-C${r}, 0)` }
+          ]);
+        });
+        const endRow = comptes.length + 3;
+        wsBalanceData.push([
+          "TOTAL",
+          "TOTAUX BALANCE GENERALE",
+          { f: `SUM(C4:C${endRow})` },
+          { f: `SUM(D4:D${endRow})` },
+          { f: `SUM(E4:E${endRow})` },
+          { f: `SUM(F4:F${endRow})` }
+        ]);
+        const wsBalance = XLSX.utils.aoa_to_sheet(wsBalanceData);
+        wsBalance["!cols"] = [{ wch: 14 }, { wch: 38 }, { wch: 18 }, { wch: 18 }, { wch: 18 }, { wch: 18 }];
+        XLSX.utils.book_append_sheet(wb, wsBalance, "2_BALANCE_AUTO");
+
+        // ONGLET 3 : BILAN & COMPTE DE RÉSULTAT SYNTHÉTIQUE
+        const wsBilanData = [
+          ["SYNTHESE BILAN & COMPTE DE RESULTAT (LIEN AUTOMATIQUE BALANCE)"],
+          [],
+          ["ACTIF DU BILAN", "Montant Net (FCFA)", "", "PASSIF DU BILAN", "Montant Net (FCFA)"],
+          ["Actif Immobilise (Classe 2)", { f: "'2_BALANCE_AUTO'!E5" }, "", "Capitaux Propres (Compte 1011)", { f: "'2_BALANCE_AUTO'!F4" }],
+          ["Creances Clients (4111)", { f: "'2_BALANCE_AUTO'!E7" }, "", "Resultat Net de l'exercice", { f: "B12" }],
+          ["Etat, TVA recuperable (4451+4452)", { f: "'2_BALANCE_AUTO'!E11+'2_BALANCE_AUTO'!E12" }, "", "Dettes Fournisseurs (4011)", { f: "'2_BALANCE_AUTO'!F6" }],
+          ["Tresorerie-Actif Banques (5211)", { f: "'2_BALANCE_AUTO'!E14" }, "", "Dettes Fiscales & Sociales (42/43/44)", { f: "'2_BALANCE_AUTO'!F8+'2_BALANCE_AUTO'!F9+'2_BALANCE_AUTO'!F10+'2_BALANCE_AUTO'!F13" }],
+          ["TOTAL ACTIF", { f: "SUM(B4:B7)" }, "", "TOTAL PASSIF", { f: "SUM(E4:E7)" }],
+          [],
+          ["COMPTE DE RESULTAT SYNTHETIQUE", "Montant (FCFA)"],
+          ["Produits d'exploitation (Ventes 7011)", { f: "'2_BALANCE_AUTO'!F17" }],
+          ["Resultat Net (Produits - Charges)", { f: "B11-B13-B14" }],
+          ["Achats de marchandises (6011)", { f: "'2_BALANCE_AUTO'!E15" }],
+          ["Charges de personnel (6611)", { f: "'2_BALANCE_AUTO'!E16" }]
+        ];
+        const wsBilan = XLSX.utils.aoa_to_sheet(wsBilanData);
+        wsBilan["!cols"] = [{ wch: 36 }, { wch: 20 }, { wch: 4 }, { wch: 36 }, { wch: 20 }];
+        XLSX.utils.book_append_sheet(wb, wsBilan, "3_BILAN_RESULTAT");
+
+        // ONGLET 4 : TABLEAU D'AMORTISSEMENT D'EMPRUNT
+        const wsEmpruntData = [
+          ["SIMULATEUR D'AMORTISSEMENT D'EMPRUNT BANCAIRE (ANNUITES CONSTANTES)"],
+          ["Capital emprunte (FCFA)", 15000000],
+          ["Taux d'interet annuel", 0.08],
+          ["Duree (en annees)", 5],
+          ["Annuite constante calculee", { f: "-PMT(B3, B4, B2)" }],
+          [],
+          ["Annee", "Capital Debut", "Interets", "Amortissement Capital", "Annuite Totale", "Capital Restant Du"],
+          [1, { f: "B2" }, { f: "B8*$B$3" }, { f: "E8-C8" }, { f: "$B$5" }, { f: "B8-D8" }],
+          [2, { f: "F8" }, { f: "B9*$B$3" }, { f: "E9-C9" }, { f: "$B$5" }, { f: "B9-D9" }],
+          [3, { f: "F9" }, { f: "B10*$B$3" }, { f: "E10-C10" }, { f: "$B$5" }, { f: "B10-D10" }],
+          [4, { f: "F10" }, { f: "B11*$B$3" }, { f: "E11-C11" }, { f: "$B$5" }, { f: "B11-D11" }],
+          [5, { f: "F11" }, { f: "B12*$B$3" }, { f: "E12-C12" }, { f: "$B$5" }, { f: "B12-D12" }],
+          ["TOTAL", "", { f: "SUM(C8:C12)" }, { f: "SUM(D8:D12)" }, { f: "SUM(E8:E12)" }, ""]
+        ];
+        const wsEmprunt = XLSX.utils.aoa_to_sheet(wsEmpruntData);
+        wsEmprunt["!cols"] = [{ wch: 26 }, { wch: 18 }, { wch: 16 }, { wch: 22 }, { wch: 18 }, { wch: 20 }];
+        XLSX.utils.book_append_sheet(wb, wsEmprunt, "4_EMPRUNT_FINANCIER");
+
+        // ONGLET 5 : LETTRAGE AUTOMATIQUE DES COMPTES TIERS
+        const wsLettrageData = [
+          ["OUTIL DE LETTRAGE AUTOMATIQUE DES COMPTES CLIENTS / FOURNISSEURS"],
+          [],
+          ["Code Tiers", "Date", "Piece", "Debit", "Credit", "Cle Rapprochement", "Occurrences", "Statut Lettrage"],
+          ["411-KOUASSI", "18/01/2026", "VT-001", 4720000, 0, { f: "A4&\"-\"&ABS(D4-E4)" }, { f: "COUNTIF($F$4:$F$9, F4)" }, { f: "IF(G4>=2, \"LETTRE (SOLDE)\", \"NON LETTRE\")" }],
+          ["411-KOUASSI", "25/01/2026", "BQ-001", 0, 4720000, { f: "A5&\"-\"&ABS(D5-E5)" }, { f: "COUNTIF($F$4:$F$9, F5)" }, { f: "IF(G5>=2, \"LETTRE (SOLDE)\", \"NON LETTRE\")" }],
+          ["411-TRAORE", "27/01/2026", "VT-002", 1850000, 0, { f: "A6&\"-\"&ABS(D6-E6)" }, { f: "COUNTIF($F$4:$F$9, F6)" }, { f: "IF(G6>=2, \"LETTRE (SOLDE)\", \"NON LETTRE\")" }],
+          ["401-IVOIRE", "10/01/2026", "AC-002", 0, 2950000, { f: "A7&\"-\"&ABS(D7-E7)" }, { f: "COUNTIF($F$4:$F$9, F7)" }, { f: "IF(G7>=2, \"LETTRE (SOLDE)\", \"NON LETTRE\")" }]
+        ];
+        const wsLettrage = XLSX.utils.aoa_to_sheet(wsLettrageData);
+        wsLettrage["!cols"] = [{ wch: 16 }, { wch: 13 }, { wch: 12 }, { wch: 15 }, { wch: 15 }, { wch: 24 }, { wch: 14 }, { wch: 18 }];
+        XLSX.utils.book_append_sheet(wb, wsLettrage, "5_LETTRAGE_TIERS");
+      } else {
+        // CLASSEUR EXCEL PAIE & LIVRE DE PAIE AUTOMATISÉ
+        const wsPaieData = [
+          ["SIMULATEUR DE LIVRE DE PAIE & BULLETIN AUTOMATISE (CNPS / ITS / FDFP)"],
+          ["Modifiez les salaires de base ou primes : toutes les cotisations et le Net a payer se recalculent."],
+          [],
+          ["Matricule", "Nom & Prenoms", "Parts RICF", "Salaire Base", "Sursalaire", "Prime Anc.", "Transport Exonere", "Brut Imposable", "Brut Total", "CNPS Salarie (6.3%)", "ITS Estime", "Net a Payer", "CNPS Patronale (15.45%)", "Taxes FDFP/CE (2.8%)"],
+          ["EMP-01", "KONE Ibrahim", 3, 400000, 150000, 20000, 30000, { f: "D5+E5+F5" }, { f: "H5+G5" }, { f: "ROUND(H5*0.063,0)" }, { f: "MAX(0,ROUND((H5-75000)*0.14,0))" }, { f: "I5-J5-K5" }, { f: "ROUND(H5*0.1545,0)" }, { f: "ROUND(H5*0.028,0)" }],
+          ["EMP-02", "YAO Affoue Marie", 2, 280000, 70000, 14000, 30000, { f: "D6+E6+F6" }, { f: "H6+G6" }, { f: "ROUND(H6*0.063,0)" }, { f: "MAX(0,ROUND((H6-75000)*0.13,0))" }, { f: "I6-J6-K6" }, { f: "ROUND(H6*0.1545,0)" }, { f: "ROUND(H6*0.028,0)" }],
+          ["EMP-03", "DIALLO Mamadou", 1, 180000, 20000, 5400, 30000, { f: "D7+E7+F7" }, { f: "H7+G7" }, { f: "ROUND(H7*0.063,0)" }, { f: "MAX(0,ROUND((H7-75000)*0.12,0))" }, { f: "I7-J7-K7" }, { f: "ROUND(H7*0.1545,0)" }, { f: "ROUND(H7*0.028,0)" }],
+          ["TOTAUX", "TOTAL LIVRE DE PAIE", "", { f: "SUM(D5:D7)" }, { f: "SUM(E5:E7)" }, { f: "SUM(F5:F7)" }, { f: "SUM(G5:G7)" }, { f: "SUM(H5:H7)" }, { f: "SUM(I5:I7)" }, { f: "SUM(J5:J7)" }, { f: "SUM(K5:K7)" }, { f: "SUM(L5:L7)" }, { f: "SUM(M5:M7)" }, { f: "SUM(N5:N7)" }]
+        ];
+        const wsPaie = XLSX.utils.aoa_to_sheet(wsPaieData);
+        wsPaie["!cols"] = [{ wch: 11 }, { wch: 22 }, { wch: 11 }, { wch: 14 }, { wch: 13 }, { wch: 12 }, { wch: 17 }, { wch: 15 }, { wch: 14 }, { wch: 18 }, { wch: 13 }, { wch: 15 }, { wch: 20 }, { wch: 18 }];
+        XLSX.utils.book_append_sheet(wb, wsPaie, "LIVRE_DE_PAIE_AUTO");
+      }
+
+      XLSX.writeFile(wb, fileName);
+      showAdminFileFeedback(`Véritable classeur Excel "${fileName}" généré et téléchargé !`);
+    }
+
     function downloadPhysicalFile(fileId) {
       const file = getAllPhysicalFiles().find((item) => item.id === fileId);
       if (!file) return;
@@ -1407,6 +1559,12 @@
       if (file.cloudUrl) {
         window.open(file.cloudUrl, "_blank", "noopener,noreferrer");
         showAdminFileFeedback(`Ouverture du lien de téléchargement pour ${file.fileName}`);
+        return;
+      }
+
+      if (file.isExcel || /\.xlsx$/i.test(file.fileName)) {
+        const xlsxOutputName = file.fileName.replace(/\.(pdf|xlsx|txt)$/i, "") + ".xlsx";
+        downloadGenuineExcelWorkbook(file.excelKey || "pack_audit", xlsxOutputName);
         return;
       }
 
