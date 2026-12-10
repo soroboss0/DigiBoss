@@ -543,55 +543,291 @@
         id: "file-sys-01",
         module: "SYSCOHADA & Bilans",
         price: "15 000 FCFA",
-        fileName: "Cours_Complet_SYSCOHADA_Revise_240p.pdf",
-        fileType: "PDF • 14.2 Mo",
+        fileName: "Cours_Complet_SYSCOHADA_Revise.pdf",
+        fileType: "PDF Multi-pages • Cours Complet",
         cloudUrl: "",
-        contentSummary: "SUPPORT DE COURS OFFICIEL - COMPTABILITÉ GÉNÉRALE SYSCOHADA RÉVISÉ\nModules inclus : Plan comptable AUDCIF, Opérations courantes, TVA, Rapprochements bancaires, Travaux d'inventaire et Amortissements."
+        contentSummary: [
+          "CHAPITRE 1 : CADRE REGLEMENTAIRE DU SYSTEME COMPTABLE OHADA REVISE (AUDCIF)",
+          "L'Acte Uniforme relatif au Droit Comptable et a l'Information Financiere (AUDCIF) s'applique a toutes les entites de l'espace OHADA. Il repose sur 8 principes comptables fondamentaux :",
+          "1. La prudence (appreciation raisonnable des evenements pour eviter de transferer sur l'avenir des incertitudes presentes).",
+          "2. La permanence des methodes (comparabilite des etats financiers d'un exercice a l'autre).",
+          "3. La correspondance bilan de cloture - bilan d'ouverture (intangibilite du bilan).",
+          "4. La specialisation des exercices (rattachement des charges et produits a l'exercice concerne).",
+          "5. Le cout historique (enregistrement des biens a leur valeur d'entree).",
+          "6. La continuite de l'exploitation (l'entreprise est presumee poursuivre ses activites).",
+          "7. La transparence et la regularite (conformite aux regles et procedures du SYSCOHADA).",
+          "8. L'importance significative (tout element susceptible d'influencer le jugement des destinataires doit etre mentionne).",
+          "",
+          "CHAPITRE 2 : ORGANISATION DU PLAN COMPTABLE GENERAL OHADA (CLASSES 1 A 8)",
+          "- Classe 1 : Comptes de ressources durables (10 Capital, 11 Reserves, 12 Report a nouveau, 13 Resultat net, 16 Emprunts).",
+          "- Classe 2 : Comptes d'actif immobilise (21 Immobilisations incorporelles, 22 Terrains, 23 Batiments, 24 Materiel, 28 Amortissements).",
+          "- Classe 3 : Comptes de stocks (31 Marchandises, 32 Matieres premieres, 36 Produits finis, 39 Depreciations des stocks).",
+          "- Classe 4 : Comptes de tiers (40 Fournisseurs, 41 Clients, 42 Personnel, 43 Organismes sociaux, 44 Etat et collectivites).",
+          "- Classe 5 : Comptes de tresorerie (52 Banques, 53 Etablissements financiers, 57 Caisse, 58 Regies d'avances et virements internes).",
+          "- Classe 6 : Comptes de charges des activites ordinaires (60 Achats, 61 Transports, 62/63 Services exterieurs, 64 Impots, 66 Charges de personnel, 68 Dotations).",
+          "- Classe 7 : Comptes de produits des activites ordinaires (70 Ventes, 71 Subventions d'exploitation, 77 Revenus financiers).",
+          "- Classe 8 : Comptes des autres charges et autres produits HAO (81 Valeurs comptables des cessions, 82 Produits des cessions).",
+          "",
+          "CHAPITRE 3 : SCHEMAS D'ECRITURES DES OPERATIONS COURANTES & TVA (TAUX NORMAL 18%)",
+          "A. Achat de marchandises a credit : Montant HT = 1 000 000 FCFA | TVA 18% = 180 000 FCFA | Net TTC = 1 180 000 FCFA",
+          "   - Debit 6011 Achats de marchandises dans la Region : 1 000 000",
+          "   - Debit 4452 Etat, TVA recuperable sur achats : 180 000",
+          "   - Credit 4011 Fournisseurs : 1 180 000",
+          "",
+          "B. Vente de marchandises avec escompte de reglement de 2% et port facture :",
+          "   Exemple : Brut HT = 2 000 000 FCFA | Escompte 2% = 40 000 FCFA | Net financier = 1 960 000 FCFA | Port facture = 50 000 FCFA | Base TVA = 2 010 000 FCFA | TVA 18% = 361 800 FCFA | Net a payer = 2 371 800 FCFA.",
+          "   - Debit 4111 Clients : 2 371 800",
+          "   - Debit 673 Escomptes accordes : 40 000",
+          "   - Credit 7011 Ventes de marchandises : 2 000 000",
+          "   - Credit 7071 Ports, emballages perdus et autres frais factures : 50 000",
+          "   - Credit 4431 Etat, TVA facturee sur ventes : 361 800",
+          "",
+          "C. Centralisation mensuelle de la TVA (Declaration avant le 15 du mois suivant) :",
+          "   - Debit 4431/4432/4433 TVA facturee (total du mois)",
+          "   - Credit 4451/4452/4453/4454 TVA recuperable (total du mois)",
+          "   - Credit 4441 Etat, TVA due (si TVA facturee > TVA recuperable) OU Debit 4449 Etat, credit de TVA a reporter.",
+          "",
+          "CHAPITRE 4 : TRAVAUX DE FIN D'EXERCICE, AMORTISSEMENTS ET PROVISIONS",
+          "1. Amortissement lineaire : Annuite = Valeur d'origine (VO) x Taux lineaire x (n / 360) avec n en jours commerciaux.",
+          "   Ecriture d'inventaire au 31/12 :",
+          "   - Debit 6813 Dotations aux amortissements des immobilisations corporelles",
+          "   - Credit 284x Amortissements du materiel concerne",
+          "2. Cession d'immobilisation amortissable (3 etapes obligatoires en SYSCOHADA) :",
+          "   - Etape 1 (Constater la creance de cession) : Debit 485 Creances sur cessions d'immobilisations / Credit 822 Produits des cessions (et 4431 TVA si applicable).",
+          "   - Etape 2 (Dotation complementaire du 01/01 au jour de cession) : Debit 6813 / Credit 284x.",
+          "   - Etape 3 (Sortie du bien du patrimoine pour sa VNC) : Debit 812 Valeurs comptables des cessions (pour la VNC) + Debit 284x (cumul amortissements) / Credit 24x (Valeur d'origine).",
+          "3. Regularisation des charges et produits :",
+          "   - Charges constatees d'avance (CCA) : Debit 476 / Credit 6xxx (montant HT).",
+          "   - Charges a payer (FNP) : Debit 6xxx + Debit 4455 (TVA) / Credit 4081 Fournisseurs, factures non parvenues.",
+          "   - Produits a recevoir (FAE) : Debit 4181 Clients, factures a etablir / Credit 7xxx + Credit 4435."
+        ].join("\n")
       },
       {
         id: "file-sys-02",
         module: "SYSCOHADA & Bilans",
         price: "15 000 FCFA",
-        fileName: "35_Exercices_Corriges_SYSCOHADA.pdf",
-        fileType: "PDF • 6.8 Mo",
+        fileName: "Recueil_Cas_Pratiques_Corriges_SYSCOHADA.pdf",
+        fileType: "PDF Multi-pages • Exercices & Corrigés",
         cloudUrl: "",
-        contentSummary: "RECUEIL DE 35 CAS PRATIQUES CORRIGÉS - SYSCOHADA\nComprend les énoncés complets, les écritures au journal et les balances après inventaire."
+        contentSummary: [
+          "CAS PRATIQUE N°1 : RAPPROCHEMENT BANCAIRE COMPLET AU 31/12/2025",
+          "ENONCE :",
+          "Au 31 decembre 2025, le compte 5211 Banque SGBCI dans la comptabilite de la societe IVOIRE NEGOCE SARL presente un solde debiteur de 6 420 000 FCFA. Le releve bancaire recu a la meme date affiche un solde crediteur de 7 185 500 FCFA.",
+          "Le pointage des deux documents revele les ecarts suivants :",
+          "1. Cheque n°814 remis a l'encaissement le 29/12 non encore credite par la banque : 1 250 000 FCFA.",
+          "2. Cheque n°402 emis a l'ordre du fournisseur KONE non encore presente au paiement : 1 840 000 FCFA.",
+          "3. Virement recu du client TRAORE directement sur le compte bancaire : 620 000 FCFA.",
+          "4. Prelevement automatique facture CIE (electricite) : 295 000 FCFA TTC (dont TVA 18% = 45 000 FCFA).",
+          "5. Frais de tenue de compte et commissions bancaires preleves : 29 500 FCFA TTC (dont TVA 18% = 4 500 FCFA).",
+          "6. Cheque n°405 en reglement du fournisseur CISSE comptabilise pour 140 000 FCFA alors que le montant exact debite par la banque est de 260 000 FCFA (erreur d'enregistrement comptable de 120 000 FCFA).",
+          "",
+          "CORRIGE DETAILLE DU CAS N°1 :",
+          "A. Etat de rapprochement bancaire :",
+          "   - Chez nous (Compte 5211) : Solde avant rapprochement = +6 420 000 | + Virement client TRAORE (+620 000) | - Facture CIE (-295 000) | - Frais bancaires (-29 500) | - Erreur cheque n°405 (-120 000) ==> Solde rapproche = +6 595 500 FCFA (Debiteur).",
+          "   - A la banque (Releve) : Solde avant rapprochement = +7 185 500 | + Cheque n°814 a l'encaissement (+1 250 000) | - Cheque n°402 en circulation (-1 840 000) ==> Solde rapproche = +6 595 500 FCFA (Crediteur). Accord parfait !",
+          "",
+          "B. Ecritures de regularisation au journal au 31/12/2025 :",
+          "   1) Virement client : Debit 5211 Banque = 620 000 / Credit 4111 Clients = 620 000.",
+          "   2) Facture CIE : Debit 6052 Electricite = 250 000 + Debit 4454 TVA recup. = 45 000 / Credit 5211 Banque = 295 000.",
+          "   3) Frais bancaires : Debit 6318 Frais bancaires = 25 000 + Debit 4454 TVA recup. = 4 500 / Credit 5211 Banque = 29 500.",
+          "   4) Rectification cheque fournisseur : Debit 4011 Fournisseurs = 120 000 / Credit 5211 Banque = 120 000.",
+          "",
+          "--------------------------------------------------------------------------",
+          "CAS PRATIQUE N°2 : CESSION D'UN VEHICULE UTILITAIRE & PLUS-VALUE",
+          "ENONCE :",
+          "Un vehicule de livraison acquis le 01/04/2022 pour 12 000 000 FCFA HT (amortissable en lineaire sur 5 ans, soit 20% l'an) est cede le 30/09/2025 au prix de 4 500 000 FCFA HT (TVA 18% en sus) regle par cheque bancaire.",
+          "",
+          "CORRIGE DETAILLE DU CAS N°2 :",
+          "- Duree totale d'utilisation : 2022 (9 mois) + 2023 (12 mois) + 2024 (12 mois) + 2025 (9 mois) = 42 mois.",
+          "- Cumul des amortissements au 31/12/2024 (33 mois) = 12 000 000 x 20% x (33/12) = 6 600 000 FCFA.",
+          "- Dotation complementaire 2025 (9 mois du 01/01 au 30/09) = 12 000 000 x 20% x (9/12) = 1 800 000 FCFA.",
+          "- Cumul total des amortissements a la date de cession = 6 600 000 + 1 800 000 = 8 400 000 FCFA.",
+          "- Valeur Nette Comptable (VNC) = 12 000 000 - 8 400 000 = 3 600 000 FCFA.",
+          "- Resultat de cession = Prix de cession HT (4 500 000) - VNC (3 600 000) = +900 000 FCFA (Plus-value).",
+          "Ecritures comptables au 30/09/2025 :",
+          "  1) Debit 6813 = 1 800 000 / Credit 2845 = 1 800 000 (Dotation complementaire).",
+          "  2) Debit 5211 = 5 310 000 / Credit 822 = 4 500 000 + Credit 4431 = 810 000 (Encaissement cession).",
+          "  3) Debit 812 = 3 600 000 + Debit 2845 = 8 400 000 / Credit 245 = 12 000 000 (Sortie du vehicule).",
+          "",
+          "--------------------------------------------------------------------------",
+          "CAS PRATIQUE N°3 : PROVISION POUR DEPRECIATION DES CREANCES DOUTEUSES",
+          "ENONCE :",
+          "Au 31/12/2025, le client DOUMBIA qui devait 1 770 000 FCFA TTC (TVA 18%) est en difficulte financiere. On estime la perte probable a 40% de sa creance.",
+          "CORRIGE DETAILLE DU CAS N°3 :",
+          "- Creance Hors Taxes = 1 770 000 / 1,18 = 1 500 000 FCFA (la depreciation se calcule toujours sur le montant HT).",
+          "- Provision necessaire = 1 500 000 x 40% = 600 000 FCFA.",
+          "Ecritures au 31/12/2025 :",
+          "  1) Reclassement en client douteux : Debit 4162 Creances douteuses = 1 770 000 / Credit 4111 Clients = 1 770 000.",
+          "  2) Dotation aux depreciations : Debit 6594 Charges pour depreciations sur creances = 600 000 / Credit 4912 Depreciations des creances douteuses = 600 000."
+        ].join("\n")
       },
       {
         id: "file-sys-03",
         module: "SYSCOHADA & Bilans",
         price: "15 000 FCFA",
-        fileName: "Modele_Liasse_Fiscale_Bilan_TFT_Auto.xlsx",
-        fileType: "Excel (.xlsx) • 2.4 Mo",
+        fileName: "Guide_Montage_Liasse_Fiscale_Bilan_TFT.pdf",
+        fileType: "PDF Multi-pages • États Financiers",
         cloudUrl: "",
-        contentSummary: "CLASSEUR EXCEL AUTOMATISÉ - ÉTATS FINANCIERS SYSCOHADA\nOnglets : Journal Général, Grand-Livre, Balance 6 Colonnes, Bilan Actif/Passif, Compte de Résultat et Tableau des Flux de Trésorerie (TFT)."
+        contentSummary: [
+          "GUIDE METHODOLOGIQUE DE MONTAGE DES ETATS FINANCIERS ANNUELS (SYSCOHADA REVISE)",
+          "Les etats financiers du Systeme Normal comprennent obligatoirement 4 documents indissociables :",
+          "1. Le Bilan (Actif et Passif) ;",
+          "2. Le Compte de Resultat (en liste avec calcul des soldes intermediaires de gestion) ;",
+          "3. Le Tableau des Flux de Tresorerie (TFT) ;",
+          "4. Les Notes Annexes (36 notes normalisees).",
+          "",
+          "STRUCTURE DETAILLEE DU BILAN SYSCOHADA REVISE :",
+          "A. ACTIF DU BILAN (Montants Brut, Amortissements/Depreciations, Net N et Net N-1) :",
+          "   - ACTIF IMMOBILISE : Immobilisations incorporelles (Brevets, logiciels 213), Immobilisations corporelles (Terrains 22, Batiments 23, Materiels 24), Avances et acomptes verses sur immobilisations (25), Immobilisations financieres (Titres 26, Depots et cautionnements 27).",
+          "   - ACTIF CIRCULANT : Actif circulant HAO (485), Stocks et encours (31 a 38), Creances et emplois assimiles (Fournisseurs avances 409, Clients 41, Autres creances 42 a 47).",
+          "   - TRESORERIE-ACTIF : Titres de placement (50), Valeurs a encaisser (51), Banques, cheques postaux, caisse (52, 53, 57).",
+          "   - ECART DE CONVERSION-ACTIF (478) : Perte probable de change.",
+          "",
+          "B. PASSIF DU BILAN :",
+          "   - CAPITAUX PROPRES ET RESSOURCES ASSIMILEES : Capital (101), Apporteurs capital non appele (-109), Primes liees au capital (105), Ecarts de reevaluation (106), Reserves indisponibles (111/112), Reserves libres (118), Report a nouveau (+121 ou -129), Resultat net de l'exercice (+131 ou -139), Subventions d'investissement (14), Provisions reglementees (15).",
+          "   - DETTES FINANCIERES ET RESSOURCES ASSIMILEES : Emprunts et dettes financieres diverses (16), Dettes de location-acquisition (17), Provisions pour risques et charges (19).",
+          "   - PASSIF CIRCULANT : Dettes circulantes HAO (481/484), Clients avances recues (419), Fournisseurs d'exploitation (401/408), Dettes fiscales et sociales (42, 43, 44), Autres dettes (47).",
+          "   - TRESORERIE-PASSIF : Banques, credits d'escompte et de tresorerie (56).",
+          "   - ECART DE CONVERSION-PASSIF (479) : Gain probable de change.",
+          "",
+          "SOLDES INTERMEDIAIRES DE GESTION DU COMPTE DE RESULTAT (SYSTEME NORMAL) :",
+          "1. Marge commerciale (MC) = Ventes de marchandises (701) - Achats de marchandises (601) +/- Variation de stocks (6031).",
+          "2. Chiffre d'affaires (CA) = Ventes de marchandises (701) + Ventes de produits fabriques (702/703/704) + Travaux et services vendus (705/706) + Produits accessoires (707).",
+          "3. Valeur Ajoutee (VA) = Marge commerciale + Production de l'exercice - Consommations intermediaires (602 a 65).",
+          "4. Excedent Brut d'Exploitation (EBE) = Valeur Ajoutee (VA) - Charges de personnel (66).",
+          "5. Resultat d'Exploitation (RE) = EBE + Reprises d'amortissements et provisions (791/798) - Dotations (681/691).",
+          "6. Resultat Financier (RF) = Produits financiers (77/797) - Charges financieres (67/697).",
+          "7. Resultat des Activites Ordinaires (RAO) = Resultat d'Exploitation (RE) + Resultat Financier (RF).",
+          "8. Resultat Hors Activites Ordinaires (RHAO) = Produits HAO (82/84/86/88) - Charges HAO (81/83/85/87).",
+          "9. Resultat Net (RN) = RAO + RHAO - Participation des travailleurs (87) - Impots sur le resultat (89).",
+          "",
+          "TABLEAU DES FLUX DE TRESORERIE (TFT) - FORMULE DE CONTROLE :",
+          "Tresorerie Nette au 01/01 (ZA) + Flux de tresorerie provenant des activites operationnelles (ZB) + Flux provenant des activites d'investissement (ZC) + Flux provenant des activites de financement (ZD) = Tresorerie Nette au 31/12 (ZH)."
+        ].join("\n")
       },
       {
         id: "file-paie-01",
         module: "Paie & Fiscalité",
         price: "10 000 FCFA",
         fileName: "Guide_Pratique_Paie_CNPS_ITS_FDFP.pdf",
-        fileType: "PDF • 8.5 Mo",
+        fileType: "PDF Multi-pages • Paie & Fiscalité",
         cloudUrl: "",
-        contentSummary: "GUIDE COMPLET DE LA PAIE & FISCALITÉ SALARIALE\nCalcul du brut imposable, heures supplémentaires, cotisations sociales CNPS, retenues ITS, FDFP et déclarations mensuelles."
+        contentSummary: [
+          "GUIDE PRATIQUE COMPLET DE LA PAIE ET DE LA FISCALITE SALARIALE (COTE D'IVOIRE)",
+          "CHAPITRE 1 : COMPOSANTES DU SALAIRE BRUT ET REGIME DES PRIMES",
+          "1. Salaire categoriel (salaire de base fixe par la Convention Collective Interprofessionnelle).",
+          "2. Sursalaire (complement negocie entre l'employeur et le salarie, entierement imposable et cotisable).",
+          "3. Heures supplementaires (taux horaire = Salaire mensuel / 173,33 heures) :",
+          "   - De la 41e a la 46e heure : majoration de +15%.",
+          "   - Au-dela de la 46e heure (heures de jour) : majoration de +50%.",
+          "   - Heures de nuit (21h a 5h) en semaine : majoration de +75%.",
+          "   - Dimanches et jours feries (de jour) : majoration de +75% ; (de nuit) : majoration de +100%.",
+          "4. Prime d'anciennete : 2% du salaire categoriel apres 2 ans d'anciennete, puis +1% par annee supplementaire jusqu'a 25% maximum.",
+          "5. Prime de transport : exoneree d'impots et de cotisations CNPS dans la limite du plafond reglementaire (30 000 FCFA/mois a Abidjan).",
+          "",
+          "CHAPITRE 2 : COTISATIONS SOCIALES CNPS (PARTS SALARIALE ET PATRONALE)",
+          "A. Part Salariale :",
+          "   - Regime de Retraite CNPS : 6,30% du Salaire Brut Soumis a Cotisation (plafonne a 45 fois le SMIG mensuel).",
+          "B. Part Patronale (a la charge de l'employeur) :",
+          "   - Regime de Retraite CNPS : 7,70% du salaire brut plafonne.",
+          "   - Prestations Familiales : 5,75% (dont 0,75% pour l'assurance maternite) sur plafond de 70 000 FCFA/mois.",
+          "   - Accidents du Travail et Maladies Professionnelles : de 2% a 5% selon le secteur d'activite (plafond 70 000 FCFA/mois).",
+          "",
+          "CHAPITRE 3 : RETENUES FISCALES SUR SALAIRES (REFORME ITS) & IMPOTS PATRONAUX",
+          "1. Impots a la charge du salarie : Impot sur Traitements et Salaires (ITS) calcule selon le bareme progressif par tranches apres abattement forfaitaire et prise en compte du quotient familial (nombre de parts RICF : 1 part celibataire, 2 parts marie sans enfant, +0,5 part par enfant a charge jusqu'a 5 parts max).",
+          "2. Impots a la charge de l'employeur :",
+          "   - Contribution Employeur (CE) : 1,2% pour le personnel local (et 10,4% pour le personnel expatrie).",
+          "   - Taxe d'Apprentissage (FDFP) : 0,40% de la masse salariale brute.",
+          "   - Taxe Additionnelle a la Formation Professionnelle Continue (FDFP) : 1,20% de la masse salariale brute (0,60% verse mensuellement + 0,60% sur justificatifs de formation).",
+          "",
+          "CHAPITRE 4 : EXEMPLE CHIFFRE D'UN BULLETIN DE PAIE & COMPTABILISATION",
+          "Donnees : Cadre marie avec 2 enfants (3 parts). Salaire de base = 400 000 | Sursalaire = 150 000 | Prime anciennete = 20 000 | Prime transport exoneree = 30 000.",
+          "- Salaire Brut Total = 600 000 FCFA | Salaire Brut Imposable / Cotisable = 570 000 FCFA.",
+          "- Retenue Retraite CNPS (6,3% x 570 000) = 35 910 FCFA.",
+          "- Net a payer = Salaire Brut Total (600 000) - Retenues CNPS (35 910) - Retenue ITS mensuelle.",
+          "Schema de comptabilisation du livre de paie :",
+          "  - Debit 6611 Appointements, salaires et commissions (Brut total)",
+          "  - Credit 422 Personnel, remunerations dues (Net a payer)",
+          "  - Credit 4313 Caisse de retraite obligatoire CNPS (Part salariale)",
+          "  - Credit 4472 Impots sur salaires (ITS retenu a la source)",
+          "  Puis constatation des charges patronales : Debit 6641 Charges sociales / Credit 4311/4312/4313 CNPS & Debit 6413 Taxes sur appointements / Credit 4478 FDFP & CE."
+        ].join("\n")
       },
       {
         id: "file-paie-02",
         module: "Paie & Fiscalité",
         price: "10 000 FCFA",
-        fileName: "Simulateur_Bulletin_Paie_Livre_Paie.xlsx",
-        fileType: "Excel (.xlsx) • 1.9 Mo",
+        fileName: "Modeles_Declarations_Fiscales_Sociales_Paie.pdf",
+        fileType: "PDF Multi-pages • Modèles & Barèmes",
         cloudUrl: "",
-        contentSummary: "OUTIL EXCEL AUTOMATIQUE DE PAIE\nFiche salarié, édition PDF en 1 clic du bulletin de paie individuel et récapitulatif des écritures comptables de paie."
+        contentSummary: [
+          "TABLEAU DE BORD DES OBLIGATIONS FISCALES ET SOCIALES MENSUELLES DE L'ENTREPRISE",
+          "1. CALENDRIER DES ECHEANCES LEGALES (PORTAIL E-IMPOTS & E-CNPS) :",
+          "   - Avant le 10 du mois suivant (ou selon le regime d'imposition : Reel Normal / Reel Simplifie / Microentreprise) : Declaration et paiement de l'ITS, Contribution Employeur (CE) et Taxes FDFP.",
+          "   - Avant le 15 du mois suivant : Declaration et paiement de la TVA (formulaire mensuel) et des cotisations sociales CNPS (Appel de cotisations mensuel ou trimestriel selon l'effectif).",
+          "   - Avant le 30 avril (entreprises soumises a l'IS) ou 30 mai : Depot de la Liasse Fiscale annuelle (Etats financiers SYSCOHADA) et de l'Etat 301 (Etat recapitulatifs des salaires verses).",
+          "",
+          "2. BAREME PROGRESSIF DE L'IMPOT SUR TRAITEMENTS ET SALAIRES (ITS) :",
+          "   - Tranche de 0 a 75 000 FCFA : 0%",
+          "   - Tranche de 75 001 a 240 000 FCFA : 16%",
+          "   - Tranche de 240 001 a 800 000 FCFA : 21%",
+          "   - Tranche de 800 001 a 2 400 000 FCFA : 24%",
+          "   - Tranche de 2 400 001 a 8 000 000 FCFA : 28%",
+          "   - Au-dela de 8 000 000 FCFA : 32%",
+          "   (Reduction d'impot pour charges de famille appliquee directement sur l'impot brut selon le nombre de parts fiscales du salarie).",
+          "",
+          "3. STRUCTURE TYPE D'UN LIVRE DE PAIE MENSUEL A ARCHIVER :",
+          "   Colonnes obligatoires : Matricule | Nom & Prenoms | Categorie | Situation matrimoniale & Nombre de parts | Salaire de base | Sursalaire | Heures Sup. | Primes imposables | Indemnites non imposables (Transport) | Salaire Brut | Retenue CNPS 6,3% | Retenue ITS | Avances/Acomptes | Net a Payer | Charges patronales CNPS | Impots patronaux FDFP/CE.",
+          "",
+          "4. POINTS DE CONTROLE AVANT VALIDATION DE LA PAIE :",
+          "   - Verifier la concordance entre le total des salaires bruts du Livre de Paie et le solde debiteur du compte 661 dans la balance generale.",
+          "   - Verifier que le compte 422 (Remunerations dues) est solde apres virement bancaire ou paiement espece (Debit 422 / Credit 521 ou 571).",
+          "   - S'assurer que le total des cotisations declarees sur e-CNPS correspond exactement a la somme des comptes 4311, 4312 et 4313."
+        ].join("\n")
       },
       {
         id: "file-excel-01",
         module: "Excel Comptable",
         price: "10 000 FCFA",
-        fileName: "Pack_5_Tableaux_Bord_Comptables_Audit.xlsx",
-        fileType: "Excel (.xlsx) • 3.1 Mo",
+        fileName: "Manuel_Excel_Avance_Comptables_Audit.pdf",
+        fileType: "PDF Multi-pages • Formules & Modèles",
         cloudUrl: "",
-        contentSummary: "PACK DE 5 MODÈLES EXCEL POUR COMPTABLES & CONTRÔLEURS\nContrôle de balance générale, Lettrage automatique 401/411, Plan de trésorerie 12 mois, Tableau d'emprunts et Fiche de stock CUMP/PEPS."
+        contentSummary: [
+          "MANUEL PRATIQUE D'EXCEL AVANCE POUR COMPTABLES, AUDITEURS ET CONTROLEURS DE GESTION",
+          "MODULE 1 : AUTOMATISER UNE BALANCE GENERALE A 6 COLONNES DEPUIS LE JOURNAL",
+          "Supposons un onglet 'JOURNAL' avec : Colonne A (Date), Colonne B (N° Piece), Colonne C (Compte), Colonne D (Libelle), Colonne E (Debit), Colonne F (Credit).",
+          "Dans l'onglet 'BALANCE', pour chaque numero de compte situe en cellule A5 :",
+          "- Total Mouvements Debit : =SOMME.SI(JOURNAL!$C$2:$C$5000; A5; JOURNAL!$E$2:$E$5000)",
+          "- Total Mouvements Credit : =SOMME.SI(JOURNAL!$C$2:$C$5000; A5; JOURNAL!$F$2:$F$5000)",
+          "- Solde Debiteur de cloture : =SI(D5>E5; D5-E5; 0)",
+          "- Solde Crediteur de cloture : =SI(E5>D5; E5-D5; 0)",
+          "- Formule de controle d'equilibre global (en haut de feuille) : =SI(ARRONDI(SOMME(F5:F500)-SOMME(G5:G500);0)=0; \"BALANCE EQUILIBREE\"; \"ECART DETECTE\")",
+          "",
+          "MODULE 2 : REGROUPEMENT AUTOMATIQUE PAR CLASSE OU RUBRIQUE DU BILAN",
+          "Pour additionner tous les comptes commencant par '41' (Clients) ou '601' (Achats de marchandises) :",
+          "- Formule universelle : =SOMME.SI.ENS(BALANCE!$F$5:$F$500; BALANCE!$A$5:$A$500; \"41*\")",
+          "- Pour calculer le total des charges de la Classe 6 : =SOMME.SI(BALANCE!$A$5:$A$500; \"6*\"; BALANCE!$F$5:$F$500)",
+          "- Pour calculer le total des produits de la Classe 7 : =SOMME.SI(BALANCE!$A$5:$A$500; \"7*\"; BALANCE!$G$5:$G$500)",
+          "- Resultat Net Provisoire en temps reel : =Total_Classe_7 - Total_Classe_6 + Total_Produits_HAO_8_Pairs - Total_Charges_HAO_8_Impairs",
+          "",
+          "MODULE 3 : LETTRAGE AUTOMATIQUE DES COMPTES TIERS (401 FOURNISSEURS / 411 CLIENTS)",
+          "Objectif : Identifier instantanement les factures non reglees dans un grand-livre auxiliaire.",
+          "1. Creer une colonne 'Cle de rapprochement' combinant le code tiers et le montant absolu : =C5 & \"-\" & ABS(E5-F5)",
+          "2. Compter les occurrences : =NB.SI($H$5:$H$2000; H5)",
+          "3. Statut automatique : =SI(I5=2; \"LETTRE (SOLDE)\"; \"A VERIFIER / EN COURS\")",
+          "",
+          "MODULE 4 : ANALYSE DE L'ANCIENNETE DES CREANCES CLIENTS (BALANCE AGEE)",
+          "Calcul du retard de paiement en jours (Date de cloture en cellule B1, Date d'echeance en D5) :",
+          "- Retard = MAX(0; $B$1 - D5)",
+          "- Classification automatique par tranche de risque :",
+          "  =SI(Retard=0; \"Non echu\"; SI(Retard<=30; \"0 a 30 jours\"; SI(Retard<=60; \"31 a 60 jours\"; SI(Retard<=90; \"61 a 90 jours\"; \"Plus de 90 jours - Creance douteuse\"))))",
+          "",
+          "MODULE 5 : TABLEAU D'AMORTISSEMENT D'EMPRUNT BANCAIRE (ANNUITES CONSTANTES)",
+          "Capital emprunte en B2, Taux annuel en B3, Duree en annees en B4 :",
+          "- Annuite constante totale : =-VPM($B$3; $B$4; $B$2)",
+          "- Part des interets de la periode k (en A8) : =-INTPER($B$3; A8; $B$4; $B$2)",
+          "- Part du remboursement du capital : =-PRINCPER($B$3; A8; $B$4; $B$2)"
+        ].join("\n")
       }
     ];
 
@@ -860,17 +1096,15 @@
               <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-900 text-amber-400">
                 ${f.module}
               </span>
-              <span class="text-[11px] font-semibold text-slate-500">${f.fileType}</span>
+              <span class="text-[11px] font-semibold text-slate-500">${f.fileType || "Support PDF"}</span>
             </div>
-            <p class="font-bold text-slate-900 text-xs sm:text-sm truncate">${f.fileName}</p>
+            <p class="font-extrabold text-slate-900 text-xs sm:text-sm truncate">${f.fileName}</p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <button type="button" onclick="downloadPhysicalFile('${f.id}')"
-              class="px-3 py-2 rounded-lg font-bold text-xs bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer">
-              ⬇️ Télécharger
+            <button type="button" onclick="downloadPhysicalFile('${f.id}')" class="px-3 py-2 rounded-lg font-bold text-xs bg-sky-600 hover:bg-sky-700 text-white transition cursor-pointer">
+              ⬇️ Télécharger PDF
             </button>
-            <button type="button" onclick="sendFileToClientWhatsApp('${f.id}')"
-              class="px-3 py-2 rounded-lg font-bold text-xs bg-[#25d366] hover:bg-[#20bd5a] text-white transition cursor-pointer">
+            <button type="button" onclick="sendFileToClientWhatsApp('${f.id}')" class="px-3 py-2 rounded-lg font-bold text-xs bg-[#25d366] hover:bg-[#20bd5a] text-white transition cursor-pointer">
               📲 Envoyer WhatsApp
             </button>
           </div>
@@ -881,31 +1115,37 @@
     function addAdminProductFile(event) {
       event.preventDefault();
       const nameInput = document.getElementById("admin-file-name");
-      const moduleInput = document.getElementById("admin-file-module");
+      const moduleSelect = document.getElementById("admin-file-module");
       const urlInput = document.getElementById("admin-file-url");
 
       const fileName = nameInput.value.trim();
       if (!fileName) return;
 
-      const custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_FILES) || "[]");
+      let custom = [];
+      try {
+        custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_FILES) || "[]");
+      } catch (e) {
+        custom = [];
+      }
+
       custom.push({
         id: "custom-" + Date.now(),
-        module: moduleInput.value,
+        module: moduleSelect.value,
         price: "Inclus",
         fileName: fileName,
-        fileType: urlInput.value.trim() ? "Lien Cloud" : "Fiche Produit",
+        fileType: urlInput.value.trim() ? "Lien Cloud / Drive" : "PDF Personnalisé",
         cloudUrl: urlInput.value.trim(),
-        contentSummary: `FICHIER PRODUIT : ${fileName}\nFormation : ${moduleInput.value}\nLien d'accès : ${urlInput.value.trim() || "Fichier local prêt à l'envoi"}`
+        contentSummary: `DOCUMENT OFFICIEL E-LEARNING COMPTABILITE\n\nSupport : ${fileName}\nModule : ${moduleSelect.value}\n\nDocument pedagogique delivre par l'administration E-learning Comptabilite.`
       });
 
       localStorage.setItem(STORAGE_KEYS.CUSTOM_FILES, JSON.stringify(custom));
       nameInput.value = "";
       urlInput.value = "";
       renderAdminPhysicalFiles();
-      showAdminFileFeedback(`Fichier "${fileName}" ajouté à votre coffre-fort admin.`);
+      showAdminFileFeedback(`Fichier "${fileName}" ajouté au Coffre-Fort !`);
     }
 
-    // Générateur binaire de véritable fichier PDF 1.4 100% autonome (sans dépendance externe)
+    // Générateur binaire de véritable fichier PDF 1.4 multi-pages 100% autonome
     function createStandalonePdfBlob(title, moduleName, price, bodyText) {
       const sanitizePdfText = (str) =>
         String(str)
@@ -916,69 +1156,114 @@
           .replace(/\(/g, "\\(")
           .replace(/\)/g, "\\)");
 
-      const wrapLines = (text, maxChars = 82) => {
+      const wrapLines = (text, maxChars = 84) => {
         const result = [];
         text.split("\n").forEach((paragraph) => {
+          if (!paragraph.trim()) {
+            result.push({ text: "", isHeading: false });
+            return;
+          }
+          const isHeading = /^(CHAPITRE|CAS PRATIQUE|MODULE|GUIDE|TABLEAU|CORRIGE|ENONCE|STRUCTURE|SOLDES|BAREME|CALENDRIER|POINTS)/.test(paragraph.trim());
           const words = paragraph.split(" ");
           let current = "";
           words.forEach((word) => {
             if ((current + " " + word).trim().length <= maxChars) {
               current = (current + " " + word).trim();
             } else {
-              if (current) result.push(current);
+              if (current) result.push({ text: current, isHeading });
               current = word;
             }
           });
-          if (current) result.push(current);
-          result.push("");
+          if (current) result.push({ text: current, isHeading });
         });
         return result;
       };
 
-      const fullText =
-        `${bodyText}\n\n` +
-        `--------------------------------------------------------------------------\n` +
-        `SOMMAIRE & POINTS CLES DU SUPPORT :\n\n` +
-        `1. Cadre reglementaire SYSCOHADA revise (AUDCIF) et principes fondamentaux.\n` +
-        `2. Schemas d'ecritures comptables detailles (Journal, Grand-Livre, Balance).\n` +
-        `3. Methodologie de controle, lettrage des comptes tiers et inventaire.\n` +
-        `4. Modeles pratiques directement exploitables en entreprise.\n\n` +
-        `Document officiel delivre par E-learning Comptabilite.`;
+      const allLines = wrapLines(bodyText, 84);
+      const linesPerPage = 42;
+      const pagesLines = [];
+      for (let i = 0; i < allLines.length; i += linesPerPage) {
+        pagesLines.push(allLines.slice(i, i + linesPerPage));
+      }
+      if (pagesLines.length === 0) {
+        pagesLines.push([{ text: title, isHeading: true }]);
+      }
 
-      const lines = wrapLines(fullText, 84);
+      const totalPages = pagesLines.length;
+      const objects = [];
 
-      let stream = "";
-      // Bandeau d'en-tête bleu marine
-      stream += "0.06 0.09 0.16 rg\n0 755 595 87 re f\n";
-      // Filet doré
-      stream += "0.85 0.47 0.02 rg\n0 750 595 5 re f\n";
-      // Titre dans l'en-tête
-      stream += "BT\n/F2 16 Tf\n0.98 0.75 0.14 rg\n45 805 Td\n(E-LEARNING COMPTABILITE) Tj\n";
-      stream += "/F1 9.5 Tf\n0.90 0.92 0.95 rg\n0 -18 Td\n(" + sanitizePdfText(`Academie Professionnelle | Module : ${moduleName} | Tarif : ${price}`) + ") Tj\nET\n";
+      // Objet 1 : Catalog
+      objects.push("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
 
-      // Titre du document
-      stream += "BT\n/F2 13 Tf\n0.06 0.09 0.16 rg\n45 715 Td\n(" + sanitizePdfText(title) + ") Tj\nET\n";
-      stream += "0.80 0.84 0.88 RG\n1 w\n45 704 m 550 704 l S\n";
+      // Les pages occuperont les objets 5, 6, ... (5 + totalPages - 1)
+      // Les flux de contenu occuperont les objets (5 + totalPages) ... (5 + 2*totalPages - 1)
+      const firstPageObjNum = 5;
+      const pageKids = [];
+      for (let p = 0; p < totalPages; p++) {
+        pageKids.push(`${firstPageObjNum + p} 0 R`);
+      }
 
-      // Corps du texte
-      stream += "BT\n/F1 10.5 Tf\n0.12 0.16 0.23 rg\n45 682 Td\n15 TL\n";
-      lines.forEach((line) => {
-        stream += "(" + sanitizePdfText(line) + ") Tj\nT*\n";
+      // Objet 2 : Pages
+      objects.push(`2 0 obj\n<< /Type /Pages /Kids [${pageKids.join(" ")}] /Count ${totalPages} >>\nendobj\n`);
+      // Objet 3 : Font Regular
+      objects.push("3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n");
+      // Objet 4 : Font Bold
+      objects.push("4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n");
+
+      const pageStreams = pagesLines.map((pageLines, pageIdx) => {
+        const pageNum = pageIdx + 1;
+        let stream = "";
+
+        if (pageNum === 1) {
+          // En-tête complet sur la page 1
+          stream += "0.06 0.09 0.16 rg\n0 758 595 84 re f\n";
+          stream += "0.85 0.47 0.02 rg\n0 753 595 5 re f\n";
+          stream += "BT\n/F2 15 Tf\n0.98 0.75 0.14 rg\n42 806 Td\n(E-LEARNING COMPTABILITE - SUPPORT OFFICIEL) Tj\n";
+          stream += "/F1 9 Tf\n0.90 0.92 0.95 rg\n0 -17 Td\n(" + sanitizePdfText(`Academie Professionnelle SYSCOHADA | Module : ${moduleName} | Tarif : ${price}`) + ") Tj\nET\n";
+
+          stream += "BT\n/F2 12.5 Tf\n0.06 0.09 0.16 rg\n42 724 Td\n(" + sanitizePdfText(title) + ") Tj\nET\n";
+          stream += "0.80 0.84 0.88 RG\n1 w\n42 714 m 553 714 l S\n";
+          stream += "BT\n42 694 Td\n14.5 TL\n";
+        } else {
+          // En-tête léger sur les pages suivantes
+          stream += "0.06 0.09 0.16 rg\n0 804 595 38 re f\n";
+          stream += "0.85 0.47 0.02 rg\n0 801 595 3 re f\n";
+          stream += "BT\n/F2 9.5 Tf\n0.98 0.75 0.14 rg\n42 818 Td\n(" + sanitizePdfText(`E-LEARNING COMPTABILITE  |  ${title}`) + ") Tj\nET\n";
+          stream += "BT\n42 776 Td\n15.5 TL\n";
+        }
+
+        pageLines.forEach((lineObj) => {
+          if (lineObj.isHeading) {
+            stream += "/F2 10.2 Tf\n0.06 0.09 0.16 rg\n";
+          } else {
+            stream += "/F1 9.8 Tf\n0.15 0.19 0.26 rg\n";
+          }
+          stream += "(" + sanitizePdfText(lineObj.text) + ") Tj\nT*\n";
+        });
+        stream += "ET\n";
+
+        // Pied de page avec pagination exacte
+        stream += "0.85 0.88 0.91 RG\n0.8 w\n42 48 m 553 48 l S\n";
+        stream += "BT\n/F1 8.5 Tf\n0.40 0.45 0.52 rg\n42 34 Td\n(" + sanitizePdfText(`Document pedagogique officiel E-learning Comptabilite - Tous droits reserves.   |   Page ${pageNum} / ${totalPages}`) + ") Tj\nET\n";
+
+        return stream;
       });
-      stream += "ET\n";
 
-      // Pied de page
-      stream += "0.85 0.88 0.91 RG\n0.8 w\n45 52 m 550 52 l S\n";
-      stream += "BT\n/F1 8.5 Tf\n0.40 0.45 0.52 rg\n45 38 Td\n(Document officiel E-learning Comptabilite - Tous droits reserves. Page 1/1) Tj\nET\n";
+      // Ajouter tous les objets Page
+      for (let p = 0; p < totalPages; p++) {
+        const pageObjNum = firstPageObjNum + p;
+        const contentObjNum = firstPageObjNum + totalPages + p;
+        objects.push(
+          `${pageObjNum} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${contentObjNum} 0 R >>\nendobj\n`
+        );
+      }
 
-      const objects = [
-        "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
-        "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
-        "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>\nendobj\n",
-        "4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n",
-        "5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n",
-        `6 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}endstream\nendobj\n`
-      ];
+      // Ajouter tous les objets Stream
+      for (let p = 0; p < totalPages; p++) {
+        const contentObjNum = firstPageObjNum + totalPages + p;
+        const st = pageStreams[p];
+        objects.push(`${contentObjNum} 0 obj\n<< /Length ${st.length} >>\nstream\n${st}endstream\nendobj\n`);
+      }
 
       let pdf = "%PDF-1.4\n";
       const offsets = [0];
