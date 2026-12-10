@@ -1200,6 +1200,9 @@
       selectModule(0);
       logVisitorActivity("Arrivée d'un visiteur sur E-learning Comptabilité");
       checkUrlAdminTrigger();
+
+      // Ouverture directe de l'Espace Admin pour visualisation immédiate
+      openAdminDashboard();
     });
 
     window.addEventListener("hashchange", checkUrlAdminTrigger);
