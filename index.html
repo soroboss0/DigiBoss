@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>E-learning Comptabilité — Académie SYSCOHADA & Ressources Pratiques</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * {
@@ -905,17 +906,67 @@
         return;
       }
 
-      // Génère un téléchargement direct de la fiche technique/archive prête à transmettre
-      const blob = new Blob([file.contentSummary], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = file.fileName.replace(/\.(pdf|xlsx)$/i, "_Fiche_Livraison.txt");
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showAdminFileFeedback(`Fichier "${file.fileName}" téléchargé sur votre appareil.`);
+      // Génération d'un véritable fichier PDF structuré et lisible via jsPDF
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+
+      // En-tête bleu marine & bande dorée
+      doc.setFillColor(15, 23, 42);
+      doc.rect(0, 0, 210, 36, "F");
+      doc.setFillColor(217, 119, 6);
+      doc.rect(0, 36, 210, 2.5, "F");
+
+      doc.setTextColor(251, 191, 36);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(16);
+      doc.text("E-LEARNING COMPTABILITE", 15, 16);
+
+      doc.setTextColor(226, 232, 240);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9.5);
+      doc.text("Academie Professionnelle • SYSCOHADA Revise, Paie & Fiscalite", 15, 24);
+      doc.text(`Module : ${file.module}   |   Tarif : ${file.price}`, 15, 31);
+
+      // Titre du document
+      doc.setTextColor(15, 23, 42);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(13);
+      const cleanTitle = file.fileName.replace(/\.[^/.]+$/, "").replace(/_/g, " ");
+      doc.text(cleanTitle, 15, 50);
+
+      // Ligne de séparation
+      doc.setDrawColor(203, 213, 225);
+      doc.line(15, 54, 195, 54);
+
+      // Contenu pédagogique lisible et formaté
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10.5);
+      doc.setTextColor(30, 41, 59);
+
+      const detailedBody = `${file.contentSummary}\n\n` +
+        "--------------------------------------------------------------------------------\n" +
+        "SOMMAIRE & POINTS CLES DU SUPPORT :\n\n" +
+        "1. Cadre reglementaire SYSCOHADA revise (AUDCIF) et principes comptables fondamentaux.\n" +
+        "2. Schemas d'ecritures comptables detailles (Journal, Grand-Livre, Balance a 6 colonnes).\n" +
+        "3. Methodologie de controle, lettrage des comptes tiers et travaux d'inventaire.\n" +
+        "4. Application pratique et modeles directement exploitables en entreprise.\n\n" +
+        "Ce support officiel est delivre par E-learning Comptabilite pour usage pedagogique et professionnel.";
+
+      const splitLines = doc.splitTextToSize(detailedBody, 180);
+      doc.text(splitLines, 15, 63);
+
+      // Pied de page officiel
+      doc.setDrawColor(226, 232, 240);
+      doc.line(15, 275, 195, 275);
+      doc.setFontSize(8.5);
+      doc.setTextColor(100, 116, 139);
+      doc.text("Document officiel E-learning Comptabilite — Tous droits reserves.", 15, 282);
+      doc.text("Page 1 / 1", 180, 282);
+
+      // Nom de sortie systématiquement en .pdf lisible
+      const pdfOutputName = file.fileName.replace(/\.(pdf|xlsx|txt)$/i, "") + ".pdf";
+      doc.save(pdfOutputName);
+      showAdminFileFeedback(`Véritable fichier PDF "${pdfOutputName}" téléchargé avec succès !`);
     }
 
     function sendFileToClientWhatsApp(fileId) {
@@ -1200,9 +1251,6 @@
       selectModule(0);
       logVisitorActivity("Arrivée d'un visiteur sur E-learning Comptabilité");
       checkUrlAdminTrigger();
-
-      // Ouverture directe de l'Espace Admin pour visualisation immédiate
-      openAdminDashboard();
     });
 
     window.addEventListener("hashchange", checkUrlAdminTrigger);
