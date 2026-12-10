@@ -47,16 +47,22 @@
   <main class="w-full min-h-screen flex-1 flex flex-col bg-white relative">
 
     <!-- EN-TÊTE ACADÉMIQUE PLEIN ÉCRAN -->
-    <header class="w-full bg-gradient-to-br from-[#09111e] via-[#0f172a] to-[#1e293b] text-white px-4 py-8 sm:px-10 lg:px-16 text-center relative overflow-hidden border-b border-amber-500/20">
+    <header class="w-full bg-gradient-to-br from-[#09111e] via-[#0f172a] to-[#1e293b] text-white px-4 py-8 sm:px-10 lg:px-16 text-center relative overflow-hidden border-b border-amber-500/25">
       <div class="max-w-7xl mx-auto relative">
-        <!-- Bouton Espace Admin visible en jaune dans le bandeau noir -->
-        <div class="flex justify-center sm:justify-end mb-4 sm:mb-0 sm:absolute sm:top-0 sm:right-0 z-20">
-          <button type="button" onclick="openPinModal()" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-4 py-2 rounded-xl shadow-lg border border-amber-200 transition-transform active:scale-95 cursor-pointer">
+        <!-- Boutons Espace Admin & Cabinet Comptable visibles en jaune dans le bandeau noir -->
+        <div class="flex flex-row sm:flex-col items-center sm:items-end justify-center gap-2 mb-5 sm:mb-0 sm:absolute sm:top-0 sm:right-0 z-20">
+          <button type="button" onclick="openPinModal()" class="w-44 inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-4 py-2 rounded-xl shadow-lg border border-amber-200 transition-transform active:scale-95 cursor-pointer">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
             </svg>
             <span>Espace Admin</span>
           </button>
+          <a href="#cabinet-comptable-section" onclick="logVisitorActivity('Navigation vers Volet Cabinet Comptable')" class="w-44 inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-4 py-2 rounded-xl shadow-lg border border-amber-200 transition-transform active:scale-95 cursor-pointer">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>
+            <span>Cabinet Comptable</span>
+          </a>
         </div>
 
         <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-amber-400/25 text-amber-300 text-xs font-medium px-3.5 py-1 rounded-full mb-5">
@@ -65,7 +71,7 @@
         </div>
 
         <!-- Logo SVG Académique & Comptable (Déclencheur secret appui long 2s ou 5 clics rapides) -->
-        <div class="flex flex-col items-center justify-center mb-3">
+        <div class="flex flex-col items-center justify-center mb-4">
           <div id="secret-logo-trigger" class="secret-trigger bg-white rounded-2xl p-3 shadow-xl border-2 border-amber-500/40 mb-3 inline-flex items-center justify-center cursor-pointer transition-transform active:scale-95">
             <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo E-learning Comptabilité">
               <defs>
@@ -99,9 +105,17 @@
             E-learning <span class="text-amber-400">Comptabilité</span>
           </h1>
           <p class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-2xl">
-            Académie Professionnelle & Universitaire • Cours Complets SYSCOHADA, Gestion, Finance, Sociétés, RH & Logiciels Sage
+            Académie Professionnelle, Logiciels Sage & Cabinet d'Expertise Comptable SYSCOHADA
           </p>
         </div>
+
+        <!-- Barre de navigation rapide harmonisée -->
+        <nav class="flex flex-wrap items-center justify-center gap-2 pt-3 border-t border-white/10 text-xs font-semibold">
+          <a href="#disciplines-section" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 transition">Cours & Niveaux</a>
+          <a href="#demo-section" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 transition">Extraits & Inscription</a>
+          <a href="#sage-software-section" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 transition">Logiciels & Vidéos Sage</a>
+          <a href="#cabinet-comptable-section" class="px-3.5 py-1.5 rounded-full bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 border border-amber-400/30 transition">Cabinet & Statuts OHADA</a>
+        </nav>
       </div>
     </header>
 
@@ -124,10 +138,10 @@
     </section>
 
     <!-- CONTENU PRINCIPAL DE LA BOUTIQUE / ACADÉMIE -->
-    <div id="store-content" class="flex-1 w-full max-w-7xl mx-auto px-4 py-8 sm:px-8 lg:px-12 space-y-10">
+    <div id="store-content" class="flex-1 w-full max-w-7xl mx-auto px-4 py-8 sm:px-8 lg:px-12 space-y-12">
 
       <!-- 1. LES 5 DISCIPLINES COMPLÈTES & TOUS LES NIVEAUX D'ÉTUDES -->
-      <section class="space-y-6">
+      <section id="disciplines-section" class="space-y-6 scroll-mt-6">
         <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
           <div>
             <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-200 px-2.5 py-0.5 rounded-full">
@@ -223,7 +237,7 @@
       </section>
 
       <!-- 2. SÉLECTEUR INTERACTIF DE MODULES & APERÇU PROTÉGÉ PAR FILIGRANE -->
-      <section class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <section id="demo-section" class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden scroll-mt-6">
         <div class="bg-[#0f172a] text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
             <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Espace Démonstration</span>
@@ -578,11 +592,221 @@
         </div>
       </section>
 
+      <!-- 6. VOLET CABINET COMPTABLE & ÉDITION AUTOMATIQUE DE STATUTS OHADA -->
+      <section id="cabinet-comptable-section" class="rounded-2xl border-2 border-slate-300 bg-white shadow-lg overflow-hidden scroll-mt-6">
+        <div class="bg-gradient-to-r from-[#09111e] via-[#0f172a] to-[#1e293b] text-white px-5 py-6 sm:px-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-amber-500/30">
+          <div>
+            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider bg-amber-400 text-slate-950 px-3 py-1 rounded-full">
+              Cabinet Comptable, Fiscal & Juridique
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-2">
+              Prestations Complètes de Cabinet & Édition Automatique de Statuts
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-3xl leading-relaxed">
+              Accompagnement intégral des entreprises, PME, ONG et créateurs d'entreprise dans l'espace OHADA : tenue comptable, déclarations fiscales DGI, paie CNPS, audit et rédaction automatisée de statuts.
+            </p>
+          </div>
+          <button type="button" onclick="requestCabinetQuote('Accompagnement Global Cabinet Comptable')" class="px-5 py-3 rounded-xl font-extrabold text-xs sm:text-sm bg-amber-400 hover:bg-amber-300 text-slate-950 transition cursor-pointer shadow-md shrink-0">
+            Demander un devis cabinet
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-8 space-y-8">
+          <!-- Grille des 6 Pôles de Prestations d'un Cabinet Comptable -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 flex flex-col justify-between hover:border-[#0f172a] transition">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-extrabold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-md">Pôle 01</span>
+                  <span class="text-[11px] font-bold text-slate-500">SYSCOHADA</span>
+                </div>
+                <h3 class="font-extrabold text-slate-900 text-sm sm:text-base mb-1.5">Tenue & Révision Comptable</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Saisie et imputation des pièces, lettrage des tiers, rapprochements bancaires, arrêté des comptes et montage complet des Liasses Fiscales (Système Normal & SMT).
+                </p>
+              </div>
+              <button type="button" onclick="requestCabinetQuote('Tenue de Comptabilité & Montage Liasse Fiscale')" class="mt-4 text-xs font-bold text-[#0f172a] hover:text-amber-700 text-left cursor-pointer">
+                Solliciter cette prestation →
+              </button>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 flex flex-col justify-between hover:border-[#0f172a] transition">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-extrabold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-md">Pôle 02</span>
+                  <span class="text-[11px] font-bold text-slate-500">DGI & e-Impôts</span>
+                </div>
+                <h3 class="font-extrabold text-slate-900 text-sm sm:text-base mb-1.5">Assistance Fiscale & Déclarations</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Télédéclarations mensuelles et annuelles (TVA, ITS, BIC/IS, IMF, Patente, AIRSI), optimisation fiscale légale et assistance lors des contrôles fiscaux DGI.
+                </p>
+              </div>
+              <button type="button" onclick="requestCabinetQuote('Assistance Fiscale & Déclarations DGI')" class="mt-4 text-xs font-bold text-[#0f172a] hover:text-amber-700 text-left cursor-pointer">
+                Solliciter cette prestation →
+              </button>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 flex flex-col justify-between hover:border-[#0f172a] transition">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-extrabold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-md">Pôle 03</span>
+                  <span class="text-[11px] font-bold text-slate-500">CNPS & FDFP</span>
+                </div>
+                <h3 class="font-extrabold text-slate-900 text-sm sm:text-base mb-1.5">Gestion Social, Paie & RH</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Établissement des bulletins de paie, déclarations CNPS, DISA annuelle, taxe FDFP, rédaction des contrats de travail et calcul des soldes de tout compte.
+                </p>
+              </div>
+              <button type="button" onclick="requestCabinetQuote('Gestion de la Paie & Déclarations CNPS/FDFP')" class="mt-4 text-xs font-bold text-[#0f172a] hover:text-amber-700 text-left cursor-pointer">
+                Solliciter cette prestation →
+              </button>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 flex flex-col justify-between hover:border-[#0f172a] transition">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-extrabold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-md">Pôle 04</span>
+                  <span class="text-[11px] font-bold text-slate-500">CEPICI & OHADA</span>
+                </div>
+                <h3 class="font-extrabold text-slate-900 text-sm sm:text-base mb-1.5">Création d'Entreprise & Juridique</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Rédaction des statuts (SARLU, SARL, SAS, SA), formalités RCCM, Déclaration Fiscale d'Existence (DFE), NCC et procès-verbaux d'Assemblées Générales.
+                </p>
+              </div>
+              <button type="button" onclick="requestCabinetQuote('Création d\'Entreprise & Secrétariat Juridique')" class="mt-4 text-xs font-bold text-[#0f172a] hover:text-amber-700 text-left cursor-pointer">
+                Solliciter cette prestation →
+              </button>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 flex flex-col justify-between hover:border-[#0f172a] transition">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-extrabold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-md">Pôle 05</span>
+                  <span class="text-[11px] font-bold text-slate-500">Contrôle & Risques</span>
+                </div>
+                <h3 class="font-extrabold text-slate-900 text-sm sm:text-base mb-1.5">Audit Financier & Contrôle Interne</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Audit contractuel, audit de projets ONG et bailleurs, diagnostic des procédures comptables, inventaire physique des immobilisations et des stocks.
+                </p>
+              </div>
+              <button type="button" onclick="requestCabinetQuote('Audit Financier & Diagnostic Contrôle Interne')" class="mt-4 text-xs font-bold text-[#0f172a] hover:text-amber-700 text-left cursor-pointer">
+                Solliciter cette prestation →
+              </button>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5 flex flex-col justify-between hover:border-[#0f172a] transition">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-extrabold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-md">Pôle 06</span>
+                  <span class="text-[11px] font-bold text-slate-500">Stratégie & Finance</span>
+                </div>
+                <h3 class="font-extrabold text-slate-900 text-sm sm:text-base mb-1.5">Business Plan & Conseil en Gestion</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Montage de dossiers bancaires, prévisions financières sur 3 à 5 ans, tableaux de bord de gestion, calcul des coûts de revient et évaluation d'entreprise.
+                </p>
+              </div>
+              <button type="button" onclick="requestCabinetQuote('Élaboration de Business Plan & Conseil Financier')" class="mt-4 text-xs font-bold text-[#0f172a] hover:text-amber-700 text-left cursor-pointer">
+                Solliciter cette prestation →
+              </button>
+            </div>
+          </div>
+
+          <!-- ÉDITION AUTOMATIQUE DE STATUTS DE CRÉATION D'ENTREPRISE (OHADA) -->
+          <div class="rounded-2xl border-2 border-amber-400/80 bg-slate-50 p-5 sm:p-7 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 pb-4">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">
+                  Système Automatisé du Cabinet • AUSCGIE OHADA
+                </span>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">
+                  Édition Automatique de Statuts de Création d'Entreprise
+                </h3>
+                <p class="text-xs text-slate-600">
+                  Renseignez les caractéristiques de la société : le système du cabinet rédige et édite instantanément les statuts complets prêts à signer au format PDF.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <!-- Formulaire de paramétrage des Statuts -->
+              <form onsubmit="generateCompanyStatutsPdf(event)" class="lg:col-span-6 space-y-3 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="statut-forme" class="block text-xs font-bold text-slate-700 mb-1">Forme Juridique *</label>
+                    <select id="statut-forme" onchange="updateStatutsPreview()" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:border-[#0f172a] focus:outline-none">
+                      <option value="SARLU (Société à Responsabilité Limitée Unipersonnelle)">SARLU (Associé Unique)</option>
+                      <option value="SARL (Société à Responsabilité Limitée Pluripersonnelle)">SARL (Plusieurs Associés)</option>
+                      <option value="SAS (Société par Actions Simplifiée)">SAS</option>
+                      <option value="SA (Société Anonyme)">SA</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="statut-denomination" class="block text-xs font-bold text-slate-700 mb-1">Dénomination Sociale *</label>
+                    <input type="text" id="statut-denomination" required value="IVOIRE PRESTATIONS SARL" oninput="updateStatutsPreview()"
+                      class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="statut-capital" class="block text-xs font-bold text-slate-700 mb-1">Capital Social (FCFA) *</label>
+                    <input type="text" id="statut-capital" required value="1 000 000" oninput="updateStatutsPreview()"
+                      class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+                  </div>
+                  <div>
+                    <label for="statut-siege" class="block text-xs font-bold text-slate-700 mb-1">Siège Social (Ville / Quartier) *</label>
+                    <input type="text" id="statut-siege" required value="Abidjan, Cocody Angré" oninput="updateStatutsPreview()"
+                      class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="statut-gerant" class="block text-xs font-bold text-slate-700 mb-1">Gérant / Dirigeant Statutaire *</label>
+                    <input type="text" id="statut-gerant" required value="M. KOUAME Jean-Baptiste" oninput="updateStatutsPreview()"
+                      class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+                  </div>
+                  <div>
+                    <label for="statut-duree" class="block text-xs font-bold text-slate-700 mb-1">Durée de la société *</label>
+                    <input type="text" id="statut-duree" required value="99 ans" oninput="updateStatutsPreview()"
+                      class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+                  </div>
+                </div>
+
+                <div>
+                  <label for="statut-objet" class="block text-xs font-bold text-slate-700 mb-1">Objet Social Principal *</label>
+                  <textarea id="statut-objet" rows="2" required oninput="updateStatutsPreview()"
+                    class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">Prestations de services, commerce général, import-export, conseil en gestion et toutes opérations commerciales ou financières se rattachant à l'objet social.</textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                  <button type="submit" class="flex-1 py-3 px-4 rounded-xl font-extrabold text-xs bg-[#0f172a] hover:bg-slate-800 text-amber-400 transition cursor-pointer shadow-sm">
+                    📄 Éditer & Télécharger les Statuts (PDF)
+                  </button>
+                  <button type="button" onclick="sendStatutsRequestWhatsApp()" class="py-3 px-4 rounded-xl font-bold text-xs bg-[#25d366] hover:bg-[#20bd5a] text-white transition cursor-pointer shadow-sm">
+                    📲 Formalités CEPICI
+                  </button>
+                </div>
+              </form>
+
+              <!-- Aperçu en temps réel des Statuts générés -->
+              <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-2.5 shadow-inner">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Aperçu de l'Acte Constitutif</span>
+                  <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Conforme OHADA</span>
+                </div>
+                <pre id="statuts-live-preview" class="text-[11px] text-slate-700 whitespace-pre-wrap font-sans leading-relaxed max-h-72 overflow-y-auto bg-slate-50 p-3.5 rounded-xl border border-slate-200"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </div>
 
     <!-- PIED DE PAGE SOBRE -->
     <footer class="w-full py-5 px-6 text-xs text-slate-400 border-t border-slate-100 bg-slate-50 text-center mt-auto">
-      <span>&copy; 2026 <strong>E-learning Comptabilité</strong> — Académie & Ressources Pédagogiques SYSCOHADA. Tous droits réservés.</span>
+      <span>&copy; 2026 <strong>E-learning Comptabilité & Cabinet</strong> — Académie SYSCOHADA & Prestations d'Expertise Comptable. Tous droits réservés.</span>
     </footer>
 
   </main>
@@ -2305,6 +2529,122 @@
     }
 
     // =========================================================================
+    // 4B. VOLET CABINET COMPTABLE & GÉNÉRATION AUTOMATIQUE DES STATUTS OHADA
+    // =========================================================================
+    function buildStatutsFullText() {
+      const forme = document.getElementById("statut-forme")?.value || "SARLU";
+      const denom = (document.getElementById("statut-denomination")?.value || "SOCIETE").trim().toUpperCase();
+      const capital = (document.getElementById("statut-capital")?.value || "1 000 000").trim();
+      const siege = (document.getElementById("statut-siege")?.value || "Abidjan").trim();
+      const gerant = (document.getElementById("statut-gerant")?.value || "Le Gérant").trim();
+      const duree = (document.getElementById("statut-duree")?.value || "99 ans").trim();
+      const objet = (document.getElementById("statut-objet")?.value || "").trim();
+
+      return [
+        `STATUTS CONSTITUTIFS DE LA SOCIETE "${denom}"`,
+        `Forme juridique : ${forme} — Regie par l'Acte Uniforme OHADA (AUSCGIE)`,
+        `Capital social : ${capital} FCFA | Siege social : ${siege}`,
+        "==========================================================================================",
+        "",
+        "ARTICLE 1 : FORME JURIDIQUE",
+        `Il est forme par le(s) soussigne(s), proprietaire(s) des parts sociales ci-apres creees, une ${forme} regie par l'Acte Uniforme de l'OHADA relatif au Droit des Societes Commerciales et du Groupement d'Interet Economique (AUSCGIE) et par les presents statuts.`,
+        "",
+        "ARTICLE 2 : DENOMINATION SOCIALE",
+        `La societe prend la denomination sociale de : "${denom}". Dans tous les actes et documents emanant de la societe, cette denomination sera precedee ou suivie de la mention "${forme}" et de l'enonciation du capital social.`,
+        "",
+        "ARTICLE 3 : OBJET SOCIAL",
+        `La societe a pour objet, directement ou indirectement en Cote d'Ivoire et dans tout l'espace OHADA : ${objet}`,
+        "",
+        "ARTICLE 4 : SIEGE SOCIAL",
+        `Le siege social est fixe a : ${siege}. Il pourra etre transfere en tout autre lieu de la meme ville par simple decision de la gerance et partout ailleurs par decision extraordinaire des associes.`,
+        "",
+        "ARTICLE 5 : DUREE",
+        `La duree de la societe est fixee a ${duree} a compter de son immatriculation au Registre du Commerce et du Credit Mobilier (RCCM), sauf dissolution anticipee ou prorogation.`,
+        "",
+        "ARTICLE 6 : APPORTS ET CAPITAL SOCIAL",
+        `Le capital social est fixe a la somme de ${capital} FCFA, entierement souscrit et libere en numeraire / nature conformement aux dispositions legales en vigueur, divise en parts sociales d'une valeur nominale de 10 000 FCFA chacune.`,
+        "",
+        "ARTICLE 7 : GERANCE ET ADMINISTRATION",
+        `Est nomme(e) en qualite de premier Gerant / Dirigeant statutaire pour une duree indeterminee : ${gerant}, qui declare accepter ces fonctions et n'etre frappe(e) d'aucune incompatibilite legale. La gerance dispose des pouvoirs les plus etendus pour agir au nom de la societe en toutes circonstances.`,
+        "",
+        "ARTICLE 8 : EXERCICE SOCIAL ET COMPTES ANNUELS (SYSCOHADA)",
+        "L'exercice social commence le 1er janvier et se termine le 31 decembre de chaque annee. A la cloture de chaque exercice, la gerance dresse l'inventaire et les etats financiers de synthese conformement au SYSCOHADA revise.",
+        "",
+        "ARTICLE 9 : AFFECTATION DES RESULTATS",
+        "Sur le benefice de l'exercice diminue le cas echeant des pertes anterieures, il est preleve 10% au moins pour constituer le fonds de reserve legale jusqu'a ce que celui-ci atteigne le cinquieme (20%) du capital social.",
+        "",
+        "ARTICLE 10 : DISSOLUTION - LIQUIDATION - CONTESTATIONS",
+        "A l'expiration de la societe ou en cas de dissolution anticipee, la liquidation est faite par le gerant ou un liquidateur designe. Toutes contestations seront soumises aux juridictions competentes du ressort du siege social.",
+        "",
+        `Fait a ${siege}, le ${new Date().toLocaleDateString("fr-FR")}.`,
+        `Signature du Fondateur / Gerant : ${gerant}`
+      ].join("\n");
+    }
+
+    function updateStatutsPreview() {
+      const previewEl = document.getElementById("statuts-live-preview");
+      if (previewEl) {
+        previewEl.textContent = buildStatutsFullText();
+      }
+    }
+
+    function generateCompanyStatutsPdf(event) {
+      event.preventDefault();
+      const denom = (document.getElementById("statut-denomination")?.value || "Societe").trim();
+      const safeName = denom.replace(/[^a-zA-Z0-9_-]/g, "_");
+      const fullText = buildStatutsFullText();
+      const pdfFileName = `Statuts_Creation_${safeName}.pdf`;
+
+      const pdfBlob = createStandalonePdfBlob(`STATUTS CONSTITUTIFS - ${denom.toUpperCase()}`, "Cabinet Comptable & Juridique OHADA", "Acte Constitutif", fullText);
+      const url = URL.createObjectURL(pdfBlob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = pdfFileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      // Archive également le statut généré dans le Coffre-Fort Admin
+      try {
+        const custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_FILES) || "[]");
+        custom.unshift({
+          id: "statut-" + Date.now(),
+          module: "Cabinet Comptable & Juridique",
+          price: "Acte OHADA",
+          fileName: pdfFileName,
+          fileType: "Statuts OHADA Générés (PDF)",
+          cloudUrl: "",
+          contentSummary: fullText
+        });
+        localStorage.setItem(STORAGE_KEYS.CUSTOM_FILES, JSON.stringify(custom.slice(0, 40)));
+      } catch (e) {}
+
+      logVisitorActivity(`Édition automatique de Statuts OHADA : ${denom}`);
+    }
+
+    function requestCabinetQuote(serviceName) {
+      const waNumber = atob(CONFIG.encodedWhatsApp);
+      logVisitorActivity(`Demande prestation Cabinet : ${serviceName}`);
+      const msg = encodeURIComponent(
+        `Bonjour Cabinet E-learning Comptabilité,\n\nJe souhaite solliciter votre cabinet pour la prestation suivante :\n📌 Mission : ${serviceName}\n\nMerci de me recontacter pour les modalités et le devis.`
+      );
+      window.open(`https://wa.me/${waNumber}?text=${msg}`, "_blank", "noopener,noreferrer");
+    }
+
+    function sendStatutsRequestWhatsApp() {
+      const denom = (document.getElementById("statut-denomination")?.value || "").trim();
+      const forme = document.getElementById("statut-forme")?.value || "";
+      const capital = (document.getElementById("statut-capital")?.value || "").trim();
+      const waNumber = atob(CONFIG.encodedWhatsApp);
+      logVisitorActivity(`Demande formalités CEPICI/RCCM : ${denom}`);
+      const msg = encodeURIComponent(
+        `Bonjour Cabinet E-learning Comptabilité,\n\nJe viens d'éditer les statuts de création de ma société sur votre plateforme :\n🏢 Dénomination : ${denom}\n⚖️ Forme : ${forme}\n💰 Capital : ${capital} FCFA\n\nJe souhaite finaliser l'immatriculation (RCCM / DFE / NCC) avec votre cabinet.`
+      );
+      window.open(`https://wa.me/${waNumber}?text=${msg}`, "_blank", "noopener,noreferrer");
+    }
+
+    // =========================================================================
     // 5. INITIALISATION AU CHARGEMENT
     // =========================================================================
     window.addEventListener("DOMContentLoaded", () => {
@@ -2314,6 +2654,7 @@
       applyLockState();
       renderAcademicLevels();
       selectModule(0);
+      updateStatutsPreview();
       logVisitorActivity("Arrivée d'un visiteur sur E-learning Comptabilité");
       checkUrlAdminTrigger();
     });
