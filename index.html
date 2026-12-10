@@ -93,98 +93,131 @@
               <rect x="48" y="68" width="10" height="23" rx="2.5" fill="url(#navyGrad)"/>
               <rect x="63" y="60" width="10" height="31" rx="2.5" fill="url(#goldGrad)"/>
               <rect x="78" y="52" width="10" height="39" rx="2.5" fill="url(#navyGrad)"/>
-              <!-- Livre ouvert comptable -->
-              <path d="M25 92C37 89 49 91 60 96.5C71 91 83 89 95 92V99C83 96 71 98 60 102.5C49 98 37 96 25 99V92Z" fill="url(#goldGrad)"/>
             </svg>
           </div>
-          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
-            <span class="text-amber-400">E-learning</span> <span class="text-white">Comptabilité</span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+            E-learning <span class="text-amber-400">Comptabilité</span>
           </h1>
-          <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-amber-200/80 font-bold mt-1">
-            Formation Professionnelle • SYSCOHADA Révisé & Fiscalité
+          <p class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-2xl">
+            Académie Professionnelle & Universitaire • Cours Complets SYSCOHADA, Gestion, Finance, Sociétés, RH & Logiciels Sage
           </p>
         </div>
-
-        <p class="text-slate-300 text-xs sm:text-sm max-w-2xl mx-auto mt-3 leading-relaxed">
-          Développez vos compétences opérationnelles en comptabilité générale, montage de la liasse fiscale, gestion de la paie et automatisation comptable sur Excel.
-        </p>
       </div>
     </header>
 
-    <!-- ÉCRAN DE VERROUILLAGE PLEIN ÉCRAN -->
-    <section id="locked-screen" class="hidden flex-1 w-full flex flex-col items-center justify-center p-6 sm:p-12 text-center bg-gradient-to-b from-slate-50 via-white to-slate-100 space-y-6">
-      <div id="secret-lock-trigger" class="secret-trigger w-24 h-24 mx-auto rounded-3xl bg-[#0f172a] border-2 border-amber-500/50 flex items-center justify-center text-amber-400 shadow-xl cursor-pointer transition-transform active:scale-95">
-        <svg class="w-11 h-11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-        </svg>
-      </div>
-
-      <div class="max-w-lg mx-auto space-y-3">
-        <span class="inline-block text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-200 px-3.5 py-1 rounded-full">
-          Maintenance & Actualisation Pédagogique
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
-          Portail Temporairement Verrouillé
-        </h2>
-        <p class="text-sm text-slate-600 leading-relaxed">
-          La plateforme <strong>E-learning Comptabilité</strong> est actuellement en cours de mise à jour (nouveaux cas pratiques SYSCOHADA & modèles fiscaux). Pour toute demande urgente ou inscription directe, contactez notre secrétariat sur WhatsApp.
-        </p>
-      </div>
-
-      <div class="w-full max-w-sm mx-auto pt-2">
-        <button type="button" onclick="openEmergencyWhatsApp()" class="w-full py-3.5 px-5 rounded-xl font-bold text-sm sm:text-base bg-[#25d366] hover:bg-[#20bd5a] text-white transition-all cursor-pointer shadow-lg flex items-center justify-center gap-2.5">
-          <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
-            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+    <!-- ÉCRAN DE VERROUILLAGE (MAINTENANCE) -->
+    <section id="locked-screen" class="hidden flex-1 flex items-center justify-center p-6 sm:p-12 bg-slate-900 text-white">
+      <div class="max-w-md w-full rounded-3xl bg-slate-800/90 border border-amber-500/30 p-8 text-center space-y-5 shadow-2xl">
+        <div id="secret-lock-trigger" class="secret-trigger w-16 h-16 mx-auto rounded-2xl bg-amber-400/15 border border-amber-400/40 text-amber-400 flex items-center justify-center cursor-pointer">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
           </svg>
-          <span>Contacter le Secrétariat WhatsApp</span>
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white">Portail en Maintenance Pédagogique</h2>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Nos équipes mettent à jour les supports de cours et les cas pratiques SYSCOHADA. Le portail sera de nouveau accessible très prochainement.
+        </p>
+        <button type="button" onclick="openEmergencyWhatsApp()" class="w-full py-3 px-5 rounded-xl font-bold text-xs sm:text-sm bg-[#25d366] hover:bg-[#20bd5a] text-white transition cursor-pointer shadow-md">
+          Contacter le secrétariat sur WhatsApp
         </button>
       </div>
     </section>
 
-    <!-- CONTENU PUBLIC PLEIN ÉCRAN DE LA PLATEFORME -->
+    <!-- CONTENU PRINCIPAL DE LA BOUTIQUE / ACADÉMIE -->
     <div id="store-content" class="flex-1 w-full max-w-7xl mx-auto px-4 py-8 sm:px-8 lg:px-12 space-y-10">
 
-      <!-- 1. LES 4 PARCOURS DE FORMATION -->
-      <section>
-        <div class="mb-5">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-200 px-2.5 py-0.5 rounded-full">
-            Catalogue Pédagogique
-          </span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5">Nos 4 Parcours de Formation en Comptabilité</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Des cursus orientés pratique avec corrigés détaillés et fichiers prêts à l'emploi en entreprise.</p>
+      <!-- 1. LES 5 DISCIPLINES COMPLÈTES & TOUS LES NIVEAUX D'ÉTUDES -->
+      <section class="space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800 bg-amber-100 border border-amber-200 px-2.5 py-0.5 rounded-full">
+              Cursus Académique & Universitaire Intégral
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5">Cours Complets par Discipline & Niveau d'Études</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Sélectionnez votre niveau d'études pour adapter le programme et les supports pédagogiques.</p>
+          </div>
+
+          <!-- Sélecteur de Niveau d'Études -->
+          <div class="flex flex-wrap gap-1.5" id="academic-level-buttons"></div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:border-[#0f172a] hover:shadow-md transition-all">
-            <div class="w-10 h-10 rounded-xl bg-[#0f172a] text-amber-400 flex items-center justify-center font-bold text-lg mb-3">01</div>
-            <h3 class="font-bold text-slate-900 text-base mb-1.5">Comptabilité Générale SYSCOHADA</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              Plan comptable révisé, écritures courantes (achats, ventes, trésorerie, TVA), rapprochements bancaires et travaux d'inventaire.
-            </p>
+        <!-- Bandeau Niveau Actif -->
+        <div id="academic-level-banner" class="rounded-2xl bg-[#0f172a] text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border border-amber-500/30">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400" id="active-level-tag">Niveau Sélectionné</span>
+            <h3 class="text-base sm:text-lg font-extrabold" id="active-level-title">BTS Finance Comptabilité</h3>
+            <p class="text-xs text-slate-300 mt-0.5" id="active-level-desc">Programme officiel complet : cours magistraux, travaux dirigés, annales corrigées d'examen et études de cas.</p>
+          </div>
+          <span class="text-xs font-bold bg-amber-400 text-slate-950 px-3.5 py-1.5 rounded-xl shrink-0 self-start sm:self-center">
+            5 Matières Disponibles
+          </span>
+        </div>
+
+        <!-- Grille des 5 Grandes Disciplines -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 hover:border-[#0f172a] hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-9 h-9 rounded-xl bg-[#0f172a] text-amber-400 flex items-center justify-center font-bold text-sm mb-3">01</div>
+              <h3 class="font-bold text-slate-900 text-sm mb-1.5">Comptabilité Générale</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Plan comptable SYSCOHADA révisé, opérations courantes, TVA, rapprochements bancaires, amortissements, provisions et états financiers.
+              </p>
+            </div>
+            <button type="button" onclick="selectModuleById('syscohada')" class="mt-3 text-[11px] font-bold text-amber-800 hover:underline text-left cursor-pointer">
+              Choisir ce programme →
+            </button>
           </div>
 
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:border-[#0f172a] hover:shadow-md transition-all">
-            <div class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center font-bold text-lg mb-3">02</div>
-            <h3 class="font-bold text-slate-900 text-base mb-1.5">États Financiers & Liasse Fiscale</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              Élaboration complète du Bilan, Compte de Résultat, TFT (Tableau des Flux de Trésorerie) et Notes Annexes conformes.
-            </p>
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 hover:border-[#0f172a] hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-9 h-9 rounded-xl bg-amber-600 text-white flex items-center justify-center font-bold text-sm mb-3">02</div>
+              <h3 class="font-bold text-slate-900 text-sm mb-1.5">Comptabilité de Gestion</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Calcul des coûts complets (centres d'analyse), coûts partiels, seuil de rentabilité, imputation rationnelle et gestion budgétaire.
+              </p>
+            </div>
+            <button type="button" onclick="selectModuleById('gestion_analytique')" class="mt-3 text-[11px] font-bold text-amber-800 hover:underline text-left cursor-pointer">
+              Choisir ce programme →
+            </button>
           </div>
 
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:border-[#0f172a] hover:shadow-md transition-all">
-            <div class="w-10 h-10 rounded-xl bg-[#0f172a] text-amber-400 flex items-center justify-center font-bold text-lg mb-3">03</div>
-            <h3 class="font-bold text-slate-900 text-base mb-1.5">Gestion de la Paie & Fiscalité</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              Calcul des bulletins de paie, cotisations sociales CNPS, retenues fiscales (ITS, FDFP), déclarations mensuelles et annuelles.
-            </p>
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 hover:border-[#0f172a] hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-9 h-9 rounded-xl bg-[#0f172a] text-amber-400 flex items-center justify-center font-bold text-sm mb-3">03</div>
+              <h3 class="font-bold text-slate-900 text-sm mb-1.5">Gestion Financière</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Bilan fonctionnel (FRNG, BFR, TN), Soldes Intermédiaires de Gestion, CAF, choix d'investissement (VAN, TRI, IP) et plan de financement.
+              </p>
+            </div>
+            <button type="button" onclick="selectModuleById('gestion_financiere')" class="mt-3 text-[11px] font-bold text-amber-800 hover:underline text-left cursor-pointer">
+              Choisir ce programme →
+            </button>
           </div>
 
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:border-[#0f172a] hover:shadow-md transition-all">
-            <div class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center font-bold text-lg mb-3">04</div>
-            <h3 class="font-bold text-slate-900 text-base mb-1.5">Excel pour Comptables & Audit</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              Tableaux de bord financiers, grand-livre automatisé, contrôle des balances, tableaux croisés dynamiques et piste d'audit.
-            </p>
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 hover:border-[#0f172a] hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-9 h-9 rounded-xl bg-amber-600 text-white flex items-center justify-center font-bold text-sm mb-3">04</div>
+              <h3 class="font-bold text-slate-900 text-sm mb-1.5">Comptabilité des Sociétés</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Constitution des SARL/SA, libération du capital, affectation des bénéfices, évaluation des titres, augmentation/réduction de capital et fusions.
+              </p>
+            </div>
+            <button type="button" onclick="selectModuleById('societes')" class="mt-3 text-[11px] font-bold text-amber-800 hover:underline text-left cursor-pointer">
+              Choisir ce programme →
+            </button>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 hover:border-[#0f172a] hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+              <div class="w-9 h-9 rounded-xl bg-[#0f172a] text-amber-400 flex items-center justify-center font-bold text-sm mb-3">05</div>
+              <h3 class="font-bold text-slate-900 text-sm mb-1.5">RH & Communication</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Gestion des ressources humaines, contrats, paie CNPS/ITS, communication professionnelle écrite, rapports managériaux et conduite de réunion.
+              </p>
+            </div>
+            <button type="button" onclick="selectModuleById('paie')" class="mt-3 text-[11px] font-bold text-amber-800 hover:underline text-left cursor-pointer">
+              Choisir ce programme →
+            </button>
           </div>
         </div>
       </section>
@@ -317,6 +350,173 @@
           </svg>
           <span>Confirmer le paiement et recevoir ma formation</span>
         </button>
+      </section>
+
+      <!-- 5. NOTE DE VENTE : LOGICIELS SAGE & VIDÉOS DE FORMATION + FORMULAIRE DE COMMANDE -->
+      <section id="sage-software-section" class="rounded-2xl border-2 border-amber-400/70 bg-gradient-to-br from-[#0f172a] via-[#131e36] to-[#0f172a] text-white p-5 sm:p-8 shadow-xl space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-white/10 pb-5">
+          <div>
+            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider bg-amber-400 text-slate-950 px-3 py-1 rounded-full">
+              Note de Vente Officielle • Logiciels & Vidéos HD
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-2">
+              Packs Logiciels Sage 100 + Vidéos Pratiques de Formation
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-3xl leading-relaxed">
+              Installez et maîtrisez les logiciels utilisés en cabinet et en entreprise. Chaque pack comprend le <strong>logiciel complet prêt à installer</strong> ainsi que la <strong>série de vidéos de formation pas-à-pas</strong> (paramétrage, cas réels et édition des états).
+            </p>
+          </div>
+          <div class="bg-white/10 border border-amber-400/30 rounded-xl px-4 py-3 text-xs text-amber-200 shrink-0">
+            <p class="font-bold text-amber-300">Livraison Rapide par E-mail</p>
+            <p class="mt-0.5">Envoi du lien d'installation + vidéos HD dès validation du paiement.</p>
+          </div>
+        </div>
+
+        <!-- Les 3 Offres Sage -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="sage-products-grid">
+          <div onclick="selectSageOffer('Sage 100 Paie & RH + Vidéos de Formation', '25 000 FCFA', '25000')" id="sage-card-0"
+            class="rounded-2xl border-2 border-amber-400 bg-white/10 p-5 cursor-pointer transition hover:bg-white/15 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full">Pack RH & Paie</span>
+                <span class="text-sm font-extrabold text-amber-300">25 000 FCFA</span>
+              </div>
+              <h3 class="text-base font-extrabold text-white mb-2">Sage 100 Paie & RH + Vidéos</h3>
+              <ul class="space-y-1.5 text-xs text-slate-200">
+                <li>✓ Logiciel Sage Paie & RH complet + guide d'installation</li>
+                <li>✓ Vidéos HD : création société, rubriques CNPS, ITS, FDFP</li>
+                <li>✓ Édition des bulletins de paie, livre de paie et virement</li>
+              </ul>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 text-xs font-bold text-amber-300">
+              ● Sélectionner ce pack
+            </div>
+          </div>
+
+          <div onclick="selectSageOffer('Sage 100 Gestion Commerciale (Gescom) + Vidéos', '25 000 FCFA', '25000')" id="sage-card-1"
+            class="rounded-2xl border border-white/20 bg-white/5 p-5 cursor-pointer transition hover:bg-white/15 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider bg-sky-400 text-slate-950 px-2.5 py-0.5 rounded-full">Pack Gescom</span>
+                <span class="text-sm font-extrabold text-amber-300">25 000 FCFA</span>
+              </div>
+              <h3 class="text-base font-extrabold text-white mb-2">Sage 100 Gescom + Vidéos</h3>
+              <ul class="space-y-1.5 text-xs text-slate-200">
+                <li>✓ Logiciel Sage Gestion Commerciale complet</li>
+                <li>✓ Vidéos HD : articles, dépôts, stocks, devis, bons & factures</li>
+                <li>✓ Gestion des clients, fournisseurs et liaison comptable</li>
+              </ul>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 text-xs font-bold text-slate-300">
+              ○ Sélectionner ce pack
+            </div>
+          </div>
+
+          <div onclick="selectSageOffer('Sage 100 Comptabilité + Vidéos de Formation', '25 000 FCFA', '25000')" id="sage-card-2"
+            class="rounded-2xl border border-white/20 bg-white/5 p-5 cursor-pointer transition hover:bg-white/15 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider bg-emerald-400 text-slate-950 px-2.5 py-0.5 rounded-full">Pack Comptabilité</span>
+                <span class="text-sm font-extrabold text-amber-300">25 000 FCFA</span>
+              </div>
+              <h3 class="text-base font-extrabold text-white mb-2">Sage 100 Comptabilité + Vidéos</h3>
+              <ul class="space-y-1.5 text-xs text-slate-200">
+                <li>✓ Logiciel Sage Comptabilité (Plan SYSCOHADA intégré)</li>
+                <li>✓ Vidéos HD : journaux, saisie, lettrage, rapprochement bancaire</li>
+                <li>✓ Édition Grand-Livre, Balance, Bilan et déclaration TVA</li>
+              </ul>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 text-xs font-bold text-slate-300">
+              ○ Sélectionner ce pack
+            </div>
+          </div>
+        </div>
+
+        <!-- Étapes de Paiement & Formulaire Client (E-mail + Capture de Paiement) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-white text-slate-900 rounded-2xl p-5 sm:p-6">
+          <!-- Colonne Gauche : Règlement du Logiciel -->
+          <div class="lg:col-span-5 space-y-4 border-b lg:border-b-0 lg:border-r border-slate-200 pb-5 lg:pb-0 lg:pr-5">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">Étape 1 • Règlement</span>
+              <h3 class="text-base font-extrabold text-slate-900 mt-0.5">Réglez votre Pack Logiciel Sage</h3>
+              <p class="text-xs text-slate-600 mt-1">
+                Commande sélectionnée : <strong id="sage-selected-label" class="text-slate-950">Sage 100 Paie & RH + Vidéos de Formation</strong> (<strong id="sage-selected-price" class="text-amber-700">25 000 FCFA</strong>)
+              </p>
+            </div>
+
+            <div class="space-y-2.5">
+              <a href="https://pay.wave.com/m/M_ci_oZNewQIzpnmb/c/ci/" target="_blank" rel="noopener noreferrer" onclick="logVisitorActivity('Clic paiement Wave Logiciel Sage')"
+                class="block w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm bg-[#1dc4ff] hover:bg-[#14b4ed] text-slate-950 text-center transition shadow-xs">
+                1. Payer via Wave (25 000 FCFA)
+              </a>
+              <button type="button" onclick="paySageMobileMoney('orange')"
+                class="w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm bg-[#ff7900] hover:bg-[#e56d00] text-white transition cursor-pointer shadow-xs">
+                2. Payer via Orange Money
+              </button>
+              <button type="button" onclick="paySageMobileMoney('tresor')"
+                class="w-full py-3 px-4 rounded-xl font-bold text-xs sm:text-sm bg-[#008751] hover:bg-[#007344] text-white transition cursor-pointer shadow-xs">
+                3. Payer via Trésor Money
+              </button>
+            </div>
+
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 leading-relaxed">
+              <strong>Important :</strong> Après avoir effectué le règlement, faites une capture d'écran du reçu de transaction puis remplissez le formulaire ci-contre avec votre adresse e-mail pour recevoir votre commande.
+            </div>
+          </div>
+
+          <!-- Colonne Droite : Formulaire E-mail + Capture de paiement -->
+          <form onsubmit="submitSageOrder(event)" class="lg:col-span-7 space-y-3.5">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Étape 2 • Informations de Livraison</span>
+              <h3 class="text-base font-extrabold text-slate-900 mt-0.5">Renseignez votre E-mail & Capture de Paiement</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="sage-client-name" class="block text-xs font-bold text-slate-700 mb-1">Nom & Prénoms *</label>
+                <input type="text" id="sage-client-name" required placeholder="Ex: Konan Marc"
+                  class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+              </div>
+              <div>
+                <label for="sage-client-email" class="block text-xs font-bold text-slate-700 mb-1">Adresse E-mail de réception *</label>
+                <input type="email" id="sage-client-email" required placeholder="exemple@gmail.com"
+                  class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="sage-client-phone" class="block text-xs font-bold text-slate-700 mb-1">Numéro WhatsApp / Téléphone *</label>
+                <input type="tel" id="sage-client-phone" required placeholder="Ex: 07 00 00 00 00"
+                  class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+              </div>
+              <div>
+                <label for="sage-payment-method" class="block text-xs font-bold text-slate-700 mb-1">Moyen de paiement utilisé *</label>
+                <select id="sage-payment-method" required
+                  class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-300 bg-white focus:border-[#0f172a] focus:outline-none">
+                  <option value="Wave">Wave</option>
+                  <option value="Orange Money">Orange Money</option>
+                  <option value="Trésor Money">Trésor Money</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="sage-payment-proof" class="block text-xs font-bold text-slate-700 mb-1">
+                Capture d'écran du paiement (Image JPG, PNG ou PDF) *
+              </label>
+              <input type="file" id="sage-payment-proof" accept="image/*,.pdf" required onchange="previewSageProof(event)"
+                class="w-full px-3 py-2 text-xs rounded-xl border border-dashed border-slate-400 bg-slate-50 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#0f172a] file:text-amber-400 cursor-pointer">
+              <p id="sage-proof-filename" class="text-[11px] text-emerald-700 font-semibold mt-1 hidden"></p>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 px-5 rounded-xl font-extrabold text-xs sm:text-sm bg-[#25d366] hover:bg-[#20bd5a] text-white transition cursor-pointer shadow-md flex items-center justify-center gap-2">
+              <span>Valider ma commande & Envoyer la capture pour réception</span>
+            </button>
+
+            <div id="sage-order-confirmation" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs text-emerald-900 font-medium"></div>
+          </form>
+        </div>
       </section>
 
     </div>
@@ -465,6 +665,24 @@
           <div id="admin-physical-files-list" class="space-y-2.5"></div>
           <p id="admin-file-feedback" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-lg text-center"></p>
         </div>
+
+        <!-- Bloc 5 : Commandes Clients Logiciels & Vidéos Sage -->
+        <div class="rounded-2xl border border-amber-200 bg-amber-50/50 p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-200/70 px-2.5 py-0.5 rounded-full">
+                Ventes Logiciels & Vidéos Sage
+              </span>
+              <h4 class="font-extrabold text-slate-900 text-sm sm:text-base mt-1">
+                🛒 Commandes Clients Reçues (E-mail & Preuve de Paiement)
+              </h4>
+            </div>
+            <button type="button" onclick="clearSageOrders()" class="text-xs font-semibold text-rose-600 hover:underline cursor-pointer">
+              Effacer
+            </button>
+          </div>
+          <div id="admin-sage-orders-list" class="space-y-2.5"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -485,194 +703,30 @@
       LOCKED: "elc_site_locked_v2",
       PIN: "elc_admin_pin_v2",
       LOGS: "elc_visitor_logs_v2",
-      CUSTOM_FILES: "elc_admin_custom_files_v1"
+      CUSTOM_FILES: "elc_admin_custom_files_v1",
+      SAGE_ORDERS: "elc_sage_orders_v1"
     };
+
+    const ACADEMIC_LEVELS = [
+      { id: "bep", label: "BEP Finance Compta", desc: "Bases fondamentales de la comptabilité, opérations courantes, documents commerciaux et initiation à la gestion." },
+      { id: "bt", label: "BT Finance Compta", desc: "Maîtrise des travaux comptables courants, TVA, paie de base, comptabilité analytique et gestion commerciale." },
+      { id: "bts", label: "BTS Finance Compta", desc: "Programme complet du BTS : SYSCOHADA révisé, comptabilité de gestion, gestion financière, sociétés et annales corrigées." },
+      { id: "licence", label: "Licence 1 & 2", desc: "Approfondissement universitaire : normes OHADA, analyse financière, contrôle de gestion, fiscalité et droit des sociétés." },
+      { id: "master", label: "Master 1 & 2", desc: "Expertise comptable et financière : consolidation, ingénierie financière, audit légal, contrôle stratégique et GRH." },
+      { id: "doctorat", label: "Doctorat Sciences Éco.", desc: "Séminaires doctoraux : épistémologie comptable, gouvernance financière, modélisation économétrique et recherche en gestion." }
+    ];
+
+    let selectedAcademicLevelIndex = 2; // BTS par défaut
+    let selectedSagePack = {
+      name: "Sage 100 Paie & RH + Vidéos de Formation",
+      priceLabel: "25 000 FCFA",
+      amountRaw: "25000"
+    };
+    let uploadedProofName = "";
 
     // Inventaire complet des fichiers physiques (PDF multi-pages & véritables classeurs Excel .xlsx)
     const DEFAULT_PHYSICAL_FILES = [
-      {
-        id: "file-sys-01",
-        module: "SYSCOHADA & Bilans",
-        price: "15 000 FCFA",
-        fileName: "Cours_Complet_SYSCOHADA_Revise.pdf",
-        fileType: "PDF Multi-pages • Cours Complet",
-        cloudUrl: "",
-        contentSummary: [
-          "CHAPITRE 1 : CADRE REGLEMENTAIRE DU SYSTEME COMPTABLE OHADA REVISE (AUDCIF)",
-          "L'Acte Uniforme relatif au Droit Comptable et a l'Information Financiere (AUDCIF) s'applique a toutes les entites de l'espace OHADA. Il repose sur 8 principes comptables fondamentaux :",
-          "1. La prudence (appreciation raisonnable des evenements pour eviter de transferer sur l'avenir des incertitudes presentes).",
-          "2. La permanence des methodes (comparabilite des etats financiers d'un exercice a l'autre).",
-          "3. La correspondance bilan de cloture - bilan d'ouverture (intangibilite du bilan).",
-          "4. La specialisation des exercices (rattachement des charges et produits a l'exercice concerne).",
-          "5. Le cout historique (enregistrement des biens a leur valeur d'entree).",
-          "6. La continuite de l'exploitation (l'entreprise est presumee poursuivre ses activites).",
-          "7. La transparence et la regularite (conformite aux regles et procedures du SYSCOHADA).",
-          "8. L'importance significative (tout element susceptible d'influencer le jugement des destinataires doit etre mentionne).",
-          "",
-          "CHAPITRE 2 : ORGANISATION DU PLAN COMPTABLE GENERAL OHADA (CLASSES 1 A 8)",
-          "- Classe 1 : Comptes de ressources durables (10 Capital, 11 Reserves, 12 Report a nouveau, 13 Resultat net, 16 Emprunts).",
-          "- Classe 2 : Comptes d'actif immobilise (21 Immobilisations incorporelles, 22 Terrains, 23 Batiments, 24 Materiel, 28 Amortissements).",
-          "- Classe 3 : Comptes de stocks (31 Marchandises, 32 Matieres premieres, 36 Produits finis, 39 Depreciations des stocks).",
-          "- Classe 4 : Comptes de tiers (40 Fournisseurs, 41 Clients, 42 Personnel, 43 Organismes sociaux, 44 Etat et collectivites).",
-          "- Classe 5 : Comptes de tresorerie (52 Banques, 53 Etablissements financiers, 57 Caisse, 58 Regies d'avances et virements internes).",
-          "- Classe 6 : Comptes de charges des activites ordinaires (60 Achats, 61 Transports, 62/63 Services exterieurs, 64 Impots, 66 Charges de personnel, 68 Dotations).",
-          "- Classe 7 : Comptes de produits des activites ordinaires (70 Ventes, 71 Subventions d'exploitation, 77 Revenus financiers).",
-          "- Classe 8 : Comptes des autres charges et autres produits HAO (81 Valeurs comptables des cessions, 82 Produits des cessions).",
-          "",
-          "CHAPITRE 3 : SCHEMAS D'ECRITURES DES OPERATIONS COURANTES & TVA (TAUX NORMAL 18%)",
-          "A. Achat de marchandises a credit : Montant HT = 1 000 000 FCFA | TVA 18% = 180 000 FCFA | Net TTC = 1 180 000 FCFA",
-          "   - Debit 6011 Achats de marchandises dans la Region : 1 000 000",
-          "   - Debit 4452 Etat, TVA recuperable sur achats : 180 000",
-          "   - Credit 4011 Fournisseurs : 1 180 000",
-          "",
-          "B. Vente de marchandises avec escompte de reglement de 2% et port facture :",
-          "   Exemple : Brut HT = 2 000 000 FCFA | Escompte 2% = 40 000 FCFA | Net financier = 1 960 000 FCFA | Port facture = 50 000 FCFA | Base TVA = 2 010 000 FCFA | TVA 18% = 361 800 FCFA | Net a payer = 2 371 800 FCFA.",
-          "   - Debit 4111 Clients : 2 371 800",
-          "   - Debit 673 Escomptes accordes : 40 000",
-          "   - Credit 7011 Ventes de marchandises : 2 000 000",
-          "   - Credit 7071 Ports, emballages perdus et autres frais factures : 50 000",
-          "   - Credit 4431 Etat, TVA facturee sur ventes : 361 800",
-          "",
-          "C. Centralisation mensuelle de la TVA (Declaration avant le 15 du mois suivant) :",
-          "   - Debit 4431/4432/4433 TVA facturee (total du mois)",
-          "   - Credit 4451/4452/4453/4454 TVA recuperable (total du mois)",
-          "   - Credit 4441 Etat, TVA due (si TVA facturee > TVA recuperable) OU Debit 4449 Etat, credit de TVA a reporter.",
-          "",
-          "CHAPITRE 4 : TRAVAUX DE FIN D'EXERCICE, AMORTISSEMENTS ET PROVISIONS",
-          "1. Amortissement lineaire : Annuite = Valeur d'origine (VO) x Taux lineaire x (n / 360) avec n en jours commerciaux.",
-          "   Ecriture d'inventaire au 31/12 :",
-          "   - Debit 6813 Dotations aux amortissements des immobilisations corporelles",
-          "   - Credit 284x Amortissements du materiel concerne",
-          "2. Cession d'immobilisation amortissable (3 etapes obligatoires en SYSCOHADA) :",
-          "   - Etape 1 (Constater la creance de cession) : Debit 485 Creances sur cessions d'immobilisations / Credit 822 Produits des cessions (et 4431 TVA si applicable).",
-          "   - Etape 2 (Dotation complementaire du 01/01 au jour de cession) : Debit 6813 / Credit 284x.",
-          "   - Etape 3 (Sortie du bien du patrimoine pour sa VNC) : Debit 812 Valeurs comptables des cessions (pour la VNC) + Debit 284x (cumul amortissements) / Credit 24x (Valeur d'origine)."
-        ].join("\n")
-      },
-      {
-        id: "file-sys-02",
-        module: "SYSCOHADA & Bilans",
-        price: "15 000 FCFA",
-        fileName: "Recueil_35_Exercices_Corriges_SYSCOHADA.pdf",
-        fileType: "PDF Multi-pages • 35 Exercices & Corrigés",
-        cloudUrl: "",
-        contentSummary: ""
-      },
-      {
-        id: "file-sys-03",
-        module: "SYSCOHADA & Bilans",
-        price: "15 000 FCFA",
-        fileName: "Guide_Montage_Liasse_Fiscale_Bilan_TFT.pdf",
-        fileType: "PDF Multi-pages • États Financiers",
-        cloudUrl: "",
-        contentSummary: [
-          "GUIDE METHODOLOGIQUE DE MONTAGE DES ETATS FINANCIERS ANNUELS (SYSCOHADA REVISE)",
-          "Les etats financiers du Systeme Normal comprennent obligatoirement 4 documents indissociables :",
-          "1. Le Bilan (Actif et Passif) ;",
-          "2. Le Compte de Resultat (en liste avec calcul des soldes intermediaires de gestion) ;",
-          "3. Le Tableau des Flux de Tresorerie (TFT) ;",
-          "4. Les Notes Annexes (36 notes normalisees).",
-          "",
-          "STRUCTURE DETAILLEE DU BILAN SYSCOHADA REVISE :",
-          "A. ACTIF DU BILAN (Montants Brut, Amortissements/Depreciations, Net N et Net N-1) :",
-          "   - ACTIF IMMOBILISE : Immobilisations incorporelles (Brevets, logiciels 213), Immobilisations corporelles (Terrains 22, Batiments 23, Materiels 24), Avances et acomptes verses sur immobilisations (25), Immobilisations financieres (Titres 26, Depots et cautionnements 27).",
-          "   - ACTIF CIRCULANT : Actif circulant HAO (485), Stocks et encours (31 a 38), Creances et emplois assimiles (Fournisseurs avances 409, Clients 41, Autres creances 42 a 47).",
-          "   - TRESORERIE-ACTIF : Titres de placement (50), Valeurs a encaisser (51), Banques, cheques postaux, caisse (52, 53, 57).",
-          "   - ECART DE CONVERSION-ACTIF (478) : Perte probable de change.",
-          "",
-          "B. PASSIF DU BILAN :",
-          "   - CAPITAUX PROPRES ET RESSOURCES ASSIMILEES : Capital (101), Apporteurs capital non appele (-109), Primes liees au capital (105), Ecarts de reevaluation (106), Reserves indisponibles (111/112), Reserves libres (118), Report a nouveau (+121 ou -129), Resultat net de l'exercice (+131 ou -139), Subventions d'investissement (14), Provisions reglementees (15).",
-          "   - DETTES FINANCIERES ET RESSOURCES ASSIMILEES : Emprunts et dettes financieres diverses (16), Dettes de location-acquisition (17), Provisions pour risques et charges (19).",
-          "   - PASSIF CIRCULANT : Dettes circulantes HAO (481/484), Clients avances recues (419), Fournisseurs d'exploitation (401/408), Dettes fiscales et sociales (42, 43, 44), Autres dettes (47).",
-          "   - TRESORERIE-PASSIF : Banques, credits d'escompte et de tresorerie (56).",
-          "   - ECART DE CONVERSION-PASSIF (479) : Gain probable de change.",
-          "",
-          "SOLDES INTERMEDIAIRES DE GESTION DU COMPTE DE RESULTAT (SYSTEME NORMAL) :",
-          "1. Marge commerciale (MC) = Ventes de marchandises (701) - Achats de marchandises (601) +/- Variation de stocks (6031).",
-          "2. Chiffre d'affaires (CA) = Ventes de marchandises (701) + Ventes de produits fabriques (702/703/704) + Travaux et services vendus (705/706) + Produits accessoires (707).",
-          "3. Valeur Ajoutee (VA) = Marge commerciale + Production de l'exercice - Consommations intermediaires (602 a 65).",
-          "4. Excedent Brut d'Exploitation (EBE) = Valeur Ajoutee (VA) - Charges de personnel (66).",
-          "5. Resultat d'Exploitation (RE) = EBE + Reprises d'amortissements et provisions (791/798) - Dotations (681/691).",
-          "6. Resultat Financier (RF) = Produits financiers (77/797) - Charges financieres (67/697).",
-          "7. Resultat des Activites Ordinaires (RAO) = Resultat d'Exploitation (RE) + Resultat Financier (RF).",
-          "8. Resultat Hors Activites Ordinaires (RHAO) = Produits HAO (82/84/86/88) - Charges HAO (81/83/85/87).",
-          "9. Resultat Net (RN) = RAO + RHAO - Participation des travailleurs (87) - Impots sur le resultat (89)."
-        ].join("\n")
-      },
-      {
-        id: "file-sys-04",
-        module: "SYSCOHADA & Bilans",
-        price: "15 000 FCFA",
-        fileName: "Liasse_Fiscale_Balance_Bilan_TFT_Auto.xlsx",
-        fileType: "Classeur Excel (.XLSX) • Comptabilité Automatisée",
-        isExcel: true,
-        excelKey: "liasse_auto",
-        cloudUrl: "",
-        contentSummary: ""
-      },
-      {
-        id: "file-paie-01",
-        module: "Paie & Fiscalité",
-        price: "10 000 FCFA",
-        fileName: "Guide_Pratique_Paie_20_Etudes_Cas_CNPS_ITS.pdf",
-        fileType: "PDF Multi-pages • Cours + 20 Études de Cas",
-        cloudUrl: "",
-        contentSummary: [
-          "GUIDE PRATIQUE COMPLET DE LA PAIE ET DE LA FISCALITE SALARIALE (COTE D'IVOIRE)",
-          "CHAPITRE 1 : COMPOSANTES DU SALAIRE BRUT ET REGIME DES PRIMES",
-          "1. Salaire categoriel (salaire de base fixe par la Convention Collective Interprofessionnelle).",
-          "2. Sursalaire (complement negocie entre l'employeur et le salarie, entierement imposable et cotisable).",
-          "3. Heures supplementaires (taux horaire = Salaire mensuel / 173,33 heures) :",
-          "   - De la 41e a la 46e heure : majoration de +15%.",
-          "   - Au-dela de la 46e heure (heures de jour) : majoration de +50%.",
-          "   - Heures de nuit (21h a 5h) en semaine : majoration de +75%.",
-          "   - Dimanches et jours feries (de jour) : majoration de +75% ; (de nuit) : majoration de +100%.",
-          "4. Prime d'anciennete : 2% du salaire categoriel apres 2 ans d'anciennete, puis +1% par annee supplementaire jusqu'a 25% maximum.",
-          "5. Prime de transport : exoneree d'impots et de cotisations CNPS dans la limite du plafond reglementaire (30 000 FCFA/mois a Abidjan).",
-          "",
-          "CHAPITRE 2 : COTISATIONS SOCIALES CNPS (PARTS SALARIALE ET PATRONALE)",
-          "A. Part Salariale : Regime de Retraite CNPS = 6,30% du Salaire Brut Soumis a Cotisation (plafonne a 45 fois le SMIG mensuel).",
-          "B. Part Patronale : Retraite CNPS 7,70% | Prestations Familiales 5,75% (plafond 70 000 FCFA) | Accidents du Travail 2% a 5% (plafond 70 000 FCFA).",
-          "",
-          "CHAPITRE 3 : RETENUES FISCALES SUR SALAIRES (ITS) & IMPOTS PATRONAUX (CE / FDFP)",
-          "1. Impots a la charge du salarie : Impot sur Traitements et Salaires (ITS) calcule selon le bareme progressif par tranches apres abattement et quotient familial (RICF).",
-          "2. Impots a la charge de l'employeur : Contribution Employeur (1,2% personnel local / 10,4% expatrie), Taxe d'Apprentissage FDFP (0,40%), Formation Professionnelle Continue FDFP (1,20%)."
-        ].join("\n")
-      },
-      {
-        id: "file-paie-02",
-        module: "Paie & Fiscalité",
-        price: "10 000 FCFA",
-        fileName: "Modeles_Declarations_Fiscales_Sociales_Paie.pdf",
-        fileType: "PDF Multi-pages • Modèles & Barèmes",
-        cloudUrl: "",
-        contentSummary: [
-          "TABLEAU DE BORD DES OBLIGATIONS FISCALES ET SOCIALES MENSUELLES DE L'ENTREPRISE",
-          "1. CALENDRIER DES ECHEANCES LEGALES (PORTAIL E-IMPOTS & E-CNPS) :",
-          "   - Avant le 10 du mois suivant : Declaration et paiement de l'ITS, Contribution Employeur (CE) et Taxes FDFP.",
-          "   - Avant le 15 du mois suivant : Declaration et paiement de la TVA et des cotisations sociales CNPS.",
-          "   - Avant le 30 avril / 30 mai : Depot de la Liasse Fiscale annuelle et de l'Etat 301.",
-          "",
-          "2. BAREME PROGRESSIF DE L'IMPOT SUR TRAITEMENTS ET SALAIRES (ITS) :",
-          "   - Tranche de 0 a 75 000 FCFA : 0%",
-          "   - Tranche de 75 001 a 240 000 FCFA : 16%",
-          "   - Tranche de 240 001 a 800 000 FCFA : 21%",
-          "   - Tranche de 800 001 a 2 400 000 FCFA : 24%",
-          "   - Tranche de 2 400 001 a 8 000 000 FCFA : 28%",
-          "   - Au-dela de 8 000 000 FCFA : 32%"
-        ].join("\n")
-      },
-      {
-        id: "file-paie-03",
-        module: "Paie & Fiscalité",
-        price: "10 000 FCFA",
-        fileName: "Simulateur_Bulletin_Paie_CNPS_ITS.xlsx",
-        fileType: "Classeur Excel (.XLSX) • Paie & Livre de Paie",
-        isExcel: true,
-        excelKey: "paie_auto",
-        cloudUrl: "",
-        contentSummary: ""
-      },
+// ... existing code ... -->
       {
         id: "file-excel-01",
         module: "Excel Comptable",
@@ -683,18 +737,112 @@
         excelKey: "pack_audit",
         cloudUrl: "",
         contentSummary: ""
+      },
+      {
+        id: "file-gest-01",
+        module: "Comptabilité de Gestion",
+        price: "12 000 FCFA",
+        fileName: "Cours_Complet_Comptabilite_Gestion_Analytique.pdf",
+        fileType: "PDF Multi-pages • BEP/BT/BTS à Doctorat",
+        cloudUrl: "",
+        contentSummary: [
+          "COURS COMPLET DE COMPTABILITE DE GESTION ET CONTROLE BUDGETAIRE",
+          "CHAPITRE 1 : INCORPORATION DES CHARGES ET HIERARCHIE DES COUTS COMPLETS",
+          "1. Charges incorporables = Charges de la comptabilite generale (Classe 6) - Charges non incorporables (dotations HAO, impots sur les benefices) + Charges suppletives (remuneration des capitaux propres et du travail de l'exploitant).",
+          "2. Distinction Charges Directes (affectees directement aux produits) et Charges Indirectes (reparties dans les centres d'analyse auxiliaires et principaux avec prestations reciproques).",
+          "3. Hierarchie des couts : Cout d'achat -> Inventaire permanent (CMUP / PEPS) -> Cout de production -> Cout hors production -> Cout de revient -> Resultat analytique = Prix de vente - Cout de revient.",
+          "",
+          "CHAPITRE 2 : COUTS PARTIELS, SEUIL DE RENTABILITE ET LEVIER OPERATIONNEL",
+          "1. Marge sur Cout Variable (MCV) = Chiffre d'Affaires (CA) - Charges Variables (CV).",
+          "2. Taux de Marge sur Cout Variable (TMCV) = MCV / CA.",
+          "3. Seuil de Rentabilite (SR) en valeur = Charges Fixes (CF) / TMCV.",
+          "4. Point Mort (en jours) = (SR / CA annuel) x 360 jours.",
+          "5. Marge de Securite = CA - SR | Indice de Securite = (CA - SR) / CA.",
+          "",
+          "CHAPITRE 3 : IMPUTATION RATIONNELLE DES CHARGES FIXES (IRCF)",
+          "Coefficient d'imputation rationnelle (CIR) = Activite Reelle / Activite Normale.",
+          "Charges Fixes Imputees = Charges Fixes Reelles x CIR.",
+          "Difference d'imputation rationnelle = CF Reelles - CF Imputees (Mali de sous-activite si CIR < 1 ; Boni de suractivite si CIR > 1)."
+        ].join("\n")
+      },
+      {
+        id: "file-fin-01",
+        module: "Gestion Financière",
+        price: "12 000 FCFA",
+        fileName: "Cours_Complet_Gestion_Financiere_Analyse_Investissement.pdf",
+        fileType: "PDF Multi-pages • Analyse & Choix d'Investissement",
+        cloudUrl: "",
+        contentSummary: [
+          "COURS COMPLET DE GESTION FINANCIERE ET ANALYSE DES INVESTISSEMENTS",
+          "CHAPITRE 1 : ANALYSE FONCTIONNELLE DU BILAN (FRNG, BFR, TRESORERIE NETTE)",
+          "1. Fonds de Roulement Net Global (FRNG) = Ressources Stables - Emplois Stables.",
+          "2. Besoin en Fonds de Roulement (BFR) = Actif Circulant (Stocks + Creances) - Passif Circulant (Dettes fournisseurs, fiscales et sociales).",
+          "3. Tresorerie Nette (TN) = Tresorerie-Actif - Tresorerie-Passif = FRNG - BFR.",
+          "4. Capacite d'Autofinancement (CAF) = EBE + Produits encaissables restants - Charges decaissables restantes (ou Resultat Net + Dotations - Reprises - Produits de cession + VNC).",
+          "",
+          "CHAPITRE 2 : CRITERES DE RENTABILITE DES INVESTISSEMENTS (VAN, TRI, IP, DRCI)",
+          "1. Cash-Flows Nets (FNT) = Excedent Brut d'Exploitation apres IS + Economies d'impot sur amortissements - Variation du BFR.",
+          "2. Valeur Actuelle Nette (VAN) = Somme des FNT actualises au taux i - Capital Investi (I0). Projet rentable si VAN > 0.",
+          "3. Taux Interne de Rentabilite (TRI) : taux t pour lequel VAN(t) = 0.",
+          "4. Indice de Profitabilite (IP) = 1 + (VAN / I0)."
+        ].join("\n")
+      },
+      {
+        id: "file-soc-01",
+        module: "Comptabilité des Sociétés",
+        price: "15 000 FCFA",
+        fileName: "Cours_Complet_Comptabilite_Societes_OHADA.pdf",
+        fileType: "PDF Multi-pages • Constitution, Résultat, Capital & Fusion",
+        cloudUrl: "",
+        contentSummary: [
+          "COURS COMPLET DE COMPTABILITE DES SOCIETES COMMERCIALES (AUSCGIE OHADA)",
+          "CHAPITRE 1 : CONSTITUTION DES SOCIETES (SARL ET SA)",
+          "1. Promesse d'apports : Debit 4611 Apporteurs apports en nature + Debit 4612 Apporteurs apports en numeraire / Credit 1011 Capital souscrit non appele.",
+          "2. Appel du capital : Debit 1011 / Credit 1012 Capital souscrit appele non verse + Debit 467 Actionnaires restant du sur capital appele / Credit 4612.",
+          "3. Liberation des apports : Debit comptes d'actif (22, 23, 24, 31, 521) / Credit 4611 et 467, puis virement du 1012 au 1013 Capital souscrit appele verse non amorti.",
+          "",
+          "CHAPITRE 2 : AFFECTATION DU RESULTAT NET DE L'EXERCICE",
+          "Benefice a repartir = Resultat Net (131) + Report a nouveau crediteur (121) - Report a nouveau debiteur anterieur (129).",
+          "Dotation a la Reserve Legale = 10% du benefice diminue des pertes anterieures (dans la limite du plafond de 20% du capital social).",
+          "Solde distribuable = Benefice distribuable - Reserves statutaires - Premier dividende (interet statutaire) - Superdividende - Report a nouveau (121).",
+          "",
+          "CHAPITRE 3 : MODIFICATION DU CAPITAL ET OPERATIONS DE FUSION",
+          "1. Augmentation de capital par apports nouveaux : calcul du Droit Preferentiel de Souscription (DPS) = Valeur mathematique avant - Valeur mathematique apres.",
+          "2. Augmentation par incorporation de reserves : calcul du Droit d'Attribution (DA).",
+          "3. Fusion-absorption : determination de la parite d'echange, calcul de la prime de fusion et comptabilisation chez la societe absorbee et la societe absorbante."
+        ].join("\n")
+      },
+      {
+        id: "file-rh-01",
+        module: "RH & Communication",
+        price: "10 000 FCFA",
+        fileName: "Cours_Complet_GRH_Communication_Professionnelle.pdf",
+        fileType: "PDF Multi-pages • GRH, Droit Social & Communication",
+        cloudUrl: "",
+        contentSummary: [
+          "COURS COMPLET DE RESSOURCES HUMAINES ET COMMUNICATION PROFESSIONNELLE",
+          "PARTIE 1 : GESTION DES RESSOURCES HUMAINES (GRH)",
+          "1. Recrutement et integration : definition du profil de poste, fiche de poste, processus de selection, contrat de travail (CDD, CDI, stage) et periode d'essai.",
+          "2. Gestion Previsionnelle des Emplois et des Competences (GPEC) : pyramide des ages, plan de formation, evaluation annuelle et gestion des carrieres.",
+          "3. Administration du personnel et relations sociales : registre employeur, reglement interieur, delegues du personnel, gestion des conges payes (2,2 jours ouvrables par mois) et rupture du contrat.",
+          "",
+          "PARTIE 2 : COMMUNICATION PROFESSIONNELLE ET MANAGERIALE",
+          "1. Les fondamentaux de la communication organisationnelle : emetteur, recepteur, canal, message, feed-back et reduction des bruits communicationnels.",
+          "2. Redaction administrative et professionnelle : note de service, compte rendu de reunion, proces-verbal, rapport d'activite et courrier d'affaires.",
+          "3. Communication interpersonnelle et management : conduite d'entretien, gestion des conflits, prise de parole en public et negociation sociale."
+        ].join("\n")
       }
     ];
 
     const MODULES = [
       {
         id: "syscohada",
-        shortTitle: "SYSCOHADA & Bilans",
-        title: "Pack Complet SYSCOHADA & États Financiers",
-        badge: "Formation N°1 • Best-Seller",
+        shortTitle: "Comptabilité Générale",
+        title: "Cours Complet Comptabilité Générale SYSCOHADA",
+        badge: "Tous Niveaux • BEP au Doctorat",
         priceLabel: "15 000 FCFA",
         amountRaw: "15000",
-        desc: "Maîtrisez la comptabilité de A à Z : de la saisie des pièces justificatives jusqu'à l'édition automatique de la liasse fiscale SYSCOHADA révisé.",
+        desc: "Maîtrisez la comptabilité générale de A à Z : opérations courantes, TVA, amortissements, provisions et montage complet de la liasse fiscale SYSCOHADA révisé.",
         includes: [
           "Support de cours complet PDF (240 pages illustrées)",
           "35 exercices d'application avec corrigés détaillés",
@@ -745,26 +893,164 @@
         }
       },
       {
-        id: "paie",
-        shortTitle: "Paie & Fiscalité",
-        title: "Gestion Pratique de la Paie & Déclarations Fiscales",
-        badge: "Spécial Ressources Humaines & Comptables",
-        priceLabel: "10 000 FCFA",
-        amountRaw: "10000",
-        desc: "Apprenez à établir des bulletins de paie sans erreur, calculer les cotisations CNPS, l'ITS, le FDFP et préparer vos déclarations fiscales.",
+        id: "gestion_analytique",
+        shortTitle: "Compta de Gestion",
+        title: "Cours Complet Comptabilité de Gestion & Contrôle Budgétaire",
+        badge: "BEP / BT / BTS / Licence / Master",
+        priceLabel: "12 000 FCFA",
+        amountRaw: "12000",
+        desc: "Maîtrisez le calcul des coûts complets, des coûts partiels, du seuil de rentabilité, de l'imputation rationnelle des charges fixes et des budgets.",
         includes: [
-          "Guide complet de la paie et fiscalité salariale (PDF)",
-          "Simulateur Excel de bulletin de paie automatique (.XLSX)",
-          "Modèles de déclarations ITS, CNPS et TVA",
-          "20 études de cas sur les primes, heures supplémentaires et soldes de tout compte"
+          "Cours magistral complet PDF (Coûts complets, directs, marginaux & ABC)",
+          "Tableaux de répartition secondaire avec prestations réciproques corrigés",
+          "Exercices corrigés sur le Seuil de Rentabilité et l'Imputation Rationnelle",
+          "Fiches méthodologiques d'examen pour BTS, Licence et Master"
         ],
         previews: {
           cours: `
             <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
-              <span class="text-[11px] font-bold text-amber-700">MODULE PAIE — DÉTERMINATION DU SALAIRE BRUT IMPOSABLE</span>
-              <h4 class="font-bold text-slate-900 text-sm">Calcul des heures supplémentaires et indemnités</h4>
+              <span class="text-[11px] font-bold text-amber-700">CHAPITRE 2 — SEUIL DE RENTABILITÉ & LEVIER OPÉRATIONNEL</span>
+              <h4 class="font-bold text-slate-900 text-sm">Détermination du chiffre d'affaires critique</h4>
               <p class="text-xs text-slate-600 leading-relaxed">
-                Les majorations pour heures supplémentaires s'appliquent sur le taux horaire de base (Salaire catégoriel / 173,33h) : +15% de la 41e à la 46e heure, +50% au-delà de la 46e heure...
+                Le seuil de rentabilité (SR) correspond au niveau de chiffre d'affaires pour lequel la marge sur coût variable couvre exactement les charges fixes (Résultat = 0).
+              </p>
+              <div class="bg-slate-900 text-amber-300 font-mono text-[11px] p-3 rounded-lg">
+                MCV = CA - Charges Variables | SR = Charges Fixes / Taux de MCV
+              </div>
+            </div>
+          `,
+          exercices: `
+            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
+              <span class="text-[11px] font-bold text-blue-900">EXERCICE CORRIGÉ — PRESTATIONS RÉCIPROQUES</span>
+              <p class="text-xs text-slate-700">
+                Centre Entretien (E) = 1 800 000 FCFA (fournit 10% à Énergie) ; Centre Énergie (N) = 2 400 000 FCFA (fournit 20% à Entretien).
+              </p>
+              <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                <strong>Système d'équations :</strong> E = 1 800 000 + 0,20 N et N = 2 400 000 + 0,10 E ⇒ E = 2 326 531 FCFA et N = 2 632 653 FCFA.
+              </div>
+            </div>
+          `,
+          fichiers: `
+            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
+              <span class="text-[11px] font-bold text-emerald-700">MODÈLE DE TABLEAU DES COÛTS & INVENTAIRE PERMANENT</span>
+              <p class="text-xs text-slate-600">
+                Fiches de stocks automatisées selon la méthode du Coût Moyen Unitaire Pondéré (CMUP) après chaque entrée et en fin de période.
+              </p>
+            </div>
+          `
+        }
+      },
+      {
+        id: "gestion_financiere",
+        shortTitle: "Gestion Financière",
+        title: "Cours Complet Gestion Financière & Analyse des Investissements",
+        badge: "BTS / Licence / Master / Doctorat",
+        priceLabel: "12 000 FCFA",
+        amountRaw: "12000",
+        desc: "Analysez la santé financière d'une entreprise (FRNG, BFR, CAF, ratios) et évaluez la rentabilité des projets d'investissement (VAN, TRI, IP).",
+        includes: [
+          "Support complet PDF : Diagnostic financier & Choix d'investissement",
+          "Méthodologie du Bilan Fonctionnel et calcul de la Capacité d'Autofinancement",
+          "Études de cas corrigées : VAN, TRI, Indice de Profitabilité et Plan de Financement",
+          "Modèle Excel de simulation d'emprunt et de rentabilité de projet"
+        ],
+        previews: {
+          cours: `
+            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
+              <span class="text-[11px] font-bold text-amber-700">MODULE 1 — ÉQUILIBRE FINANCIER DU BILAN FONCTIONNEL</span>
+              <h4 class="font-bold text-slate-900 text-sm">Relation fondamentale : Trésorerie Nette = FRNG - BFR</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Un équilibre financier sain exige que les emplois stables soient financés par des ressources stables (FRNG > 0) et couvrent le besoin cyclique d'exploitation (BFR).
+              </p>
+            </div>
+          `,
+          exercices: `
+            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
+              <span class="text-[11px] font-bold text-blue-900">CAS PRATIQUE — CHOIX D'INVESTISSEMENT (VAN & TRI)</span>
+              <p class="text-xs text-slate-700">
+                Investissement initial I0 = 50 000 000 FCFA sur 5 ans au taux d'actualisation de 10%. Cash-flows nets annuels = 15 000 000 FCFA.
+              </p>
+              <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                <strong>Solution :</strong> VAN = 15 000 000 × [1 - (1,10)^-5] / 0,10 - 50 000 000 = +6 861 802 FCFA > 0 (Projet rentable).
+              </div>
+            </div>
+          `,
+          fichiers: `
+            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
+              <span class="text-[11px] font-bold text-emerald-700">SIMULATEUR FINANCIER EXCEL (.XLSX)</span>
+              <p class="text-xs text-slate-600">
+                Calcul automatique des annuités constantes d'emprunt, de la VAN et du TRI avec graphiques d'évolution de trésorerie.
+              </p>
+            </div>
+          `
+        }
+      },
+      {
+        id: "societes",
+        shortTitle: "Compta des Sociétés",
+        title: "Cours Complet Comptabilité des Sociétés Commerciales (OHADA)",
+        badge: "BTS / Licence / Master / Expertise",
+        priceLabel: "15 000 FCFA",
+        amountRaw: "15000",
+        desc: "Maîtrisez toutes les opérations juridiques et comptables des SARL et SA : constitution, affectation des résultats, augmentation de capital et fusions.",
+        includes: [
+          "Cours intégral PDF conforme à l'Acte Uniforme OHADA (AUSCGIE)",
+          "Schémas d'écritures de constitution (apports purs, mixtes, appels différés)",
+          "Tableaux d'affectation des résultats et calcul de la réserve légale",
+          "Cas pratiques corrigés sur les DPS, DA, réduction de capital et fusions"
+        ],
+        previews: {
+          cours: `
+            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
+              <span class="text-[11px] font-bold text-amber-700">CHAPITRE 2 — AFFECTATION DU RÉSULTAT DANS LES SA & SARL</span>
+              <h4 class="font-bold text-slate-900 text-sm">Dotation obligatoire à la Réserve Légale (10%)</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                À peine de nullité de toute délibération contraire, il est pratiqué sur le bénéfice de l'exercice diminué des pertes antérieures une dotation égale à 10% au moins affectée à la réserve légale (plafonnée à 20% du capital).
+              </p>
+            </div>
+          `,
+          exercices: `
+            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
+              <span class="text-[11px] font-bold text-blue-900">CAS CORRIGÉ — AUGMENTATION DE CAPITAL & CALCUL DU DPS</span>
+              <p class="text-xs text-slate-700">
+                Capital ancien : 10 000 actions de valeur mathématique 25 000 FCFA. Émission de 2 500 actions nouvelles au prix de 20 000 FCFA.
+              </p>
+              <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
+                <strong>Calcul :</strong> Valeur après = 24 000 FCFA ⇒ Droit Préférentiel de Souscription (DPS) = 25 000 - 24 000 = 1 000 FCFA par action ancienne.
+              </div>
+            </div>
+          `,
+          fichiers: `
+            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
+              <span class="text-[11px] font-bold text-emerald-700">DOSSIER COMPLET OPÉRATIONS HAUT DE BILAN</span>
+              <p class="text-xs text-slate-600">
+                Comprend les modèles de tableaux de répartition des bénéfices, d'évaluation des titres sociaux et de fusion-absorption.
+              </p>
+            </div>
+          `
+        }
+      },
+      {
+        id: "paie",
+        shortTitle: "RH, Paie & Comm.",
+        title: "Cours Complet Ressources Humaines, Paie & Communication",
+        badge: "RH / Gestion / Tous Niveaux",
+        priceLabel: "10 000 FCFA",
+        amountRaw: "10000",
+        desc: "Maîtrisez l'administration du personnel, le calcul complet de la paie (CNPS, ITS, FDFP) et les techniques de communication professionnelle.",
+        includes: [
+          "Cours complet GRH & Communication Professionnelle (PDF)",
+          "Guide complet de la paie et fiscalité salariale + 20 études de cas",
+          "Simulateur Excel de bulletin de paie automatique (.XLSX)",
+          "Modèles de notes de service, comptes rendus, rapports et contrats"
+        ],
+        previews: {
+          cours: `
+            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
+              <span class="text-[11px] font-bold text-amber-700">MODULE GRH & PAIE — ADMINISTRATION DU PERSONNEL</span>
+              <h4 class="font-bold text-slate-900 text-sm">Gestion des contrats, heures supplémentaires & communication interne</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Maîtrisez le calcul des majorations (+15%, +50%, +75%, +100%), les cotisations CNPS, l'ITS et la rédaction des actes administratifs en entreprise.
               </p>
             </div>
           `,
@@ -775,7 +1061,7 @@
                 Salaire de base : 450 000 FCFA | Sursalaire : 150 000 FCFA | Prime de transport : 30 000 FCFA.
               </p>
               <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
-                <strong>Résultat Net à Payer :</strong> Détail complet des retenues salariales (Retraite CNPS 6,3%, ITS) et des charges patronales (Prestations familiales, Accident de travail, FDFP).
+                <strong>Résultat Net à Payer :</strong> Détail complet des retenues salariales (Retraite CNPS 6,3%, ITS) et des charges patronales (FDFP, CE).
               </div>
             </div>
           `,
@@ -854,33 +1140,94 @@
       const statusDot = document.getElementById("header-status-dot");
       const statusText = document.getElementById("header-status-text");
 
-      if (locked) {
-        lockedScreen.classList.remove("hidden");
-        storeContent.classList.add("hidden");
-        statusDot.className = "w-2 h-2 rounded-full bg-rose-500 animate-pulse";
-        statusText.textContent = "Portail Temporairement Verrouillé • Maintenance Pédagogique";
-      } else {
-        lockedScreen.classList.add("hidden");
-        storeContent.classList.remove("hidden");
-        statusDot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
-        statusText.textContent = "Session Ouverte • Supports SYSCOHADA Révisé & Cas Pratiques";
+      if (lockedScreen && storeContent) {
+        if (locked) {
+          lockedScreen.classList.remove("hidden");
+          storeContent.classList.add("hidden");
+          if (statusDot) statusDot.className = "w-2 h-2 rounded-full bg-rose-500 animate-pulse";
+          if (statusText) statusText.textContent = "Portail Temporairement Verrouillé • Maintenance Pédagogique";
+        } else {
+          lockedScreen.classList.add("hidden");
+          storeContent.classList.remove("hidden");
+          if (statusDot) statusDot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+          if (statusText) statusText.textContent = "Session Ouverte • Supports SYSCOHADA Révisé & Cas Pratiques";
+        }
       }
 
       const adminBadge = document.getElementById("admin-lock-badge");
       const adminTitle = document.getElementById("admin-lock-title");
       const toggleBtn = document.getElementById("toggle-lock-btn");
 
-      if (locked) {
-        adminBadge.className = "inline-block w-2.5 h-2.5 rounded-full bg-rose-500";
-        adminTitle.textContent = "Site Actuellement Verrouillé";
-        toggleBtn.textContent = "🔓 Déverrouiller le site";
-        toggleBtn.className = "px-5 py-3 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer shrink-0 shadow-xs";
-      } else {
-        adminBadge.className = "inline-block w-2.5 h-2.5 rounded-full bg-emerald-500";
-        adminTitle.textContent = "Site Actuellement Ouvert";
-        toggleBtn.textContent = "🔒 Verrouiller le site";
-        toggleBtn.className = "px-5 py-3 rounded-xl font-bold text-xs sm:text-sm bg-rose-600 hover:bg-rose-700 text-white transition cursor-pointer shrink-0 shadow-xs";
+      if (adminBadge && adminTitle && toggleBtn) {
+        if (locked) {
+          adminBadge.className = "inline-block w-2.5 h-2.5 rounded-full bg-rose-500";
+          adminTitle.textContent = "Site Actuellement Verrouillé";
+          toggleBtn.textContent = "🔓 Déverrouiller le site";
+          toggleBtn.className = "px-5 py-3 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer shrink-0 shadow-xs";
+        } else {
+          adminBadge.className = "inline-block w-2.5 h-2.5 rounded-full bg-emerald-500";
+          adminTitle.textContent = "Site Actuellement Ouvert";
+          toggleBtn.textContent = "🔒 Verrouiller le site";
+          toggleBtn.className = "px-5 py-3 rounded-xl font-bold text-xs sm:text-sm bg-rose-600 hover:bg-rose-700 text-white transition cursor-pointer shrink-0 shadow-xs";
+        }
       }
+    }
+
+    function logVisitorActivity(actionText) {
+      try {
+        const logs = JSON.parse(localStorage.getItem(STORAGE_KEYS.LOGS) || "[]");
+        const isMobile = /Mobi|Android|iPhone/i.test(navigator.userAgent);
+        logs.unshift({
+          time: new Date().toLocaleTimeString("fr-FR"),
+          device: isMobile ? "Mobile" : "Ordinateur",
+          action: actionText
+        });
+        localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(logs.slice(0, 60)));
+        renderActivityLogs();
+      } catch (e) {}
+    }
+
+    function renderActivityLogs() {
+      const container = document.getElementById("activity-logs-container");
+      if (!container) return;
+
+      let logs = [];
+      try {
+        logs = JSON.parse(localStorage.getItem(STORAGE_KEYS.LOGS) || "[]");
+      } catch (e) {
+        logs = [];
+      }
+
+      if (logs.length === 0) {
+        container.innerHTML = `<p class="p-3 text-xs text-slate-500 text-center">Aucune activité récente enregistrée.</p>`;
+        return;
+      }
+
+      container.innerHTML = logs.map((item) => `
+        <div class="px-3.5 py-2.5 text-xs flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <span class="font-bold text-slate-900">${item.action}</span>
+            <span class="ml-2 text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-700">${item.device}</span>
+          </div>
+          <span class="text-[11px] font-mono text-slate-400 shrink-0">${item.time}</span>
+        </div>
+      `).join("");
+    }
+
+    function clearActivityLogs() {
+      localStorage.removeItem(STORAGE_KEYS.LOGS);
+      renderActivityLogs();
+    }
+
+    function triggerSmsAlert() {
+      const alertNumber = atob(CONFIG.encodedAlertSms);
+      let logs = [];
+      try {
+        logs = JSON.parse(localStorage.getItem(STORAGE_KEYS.LOGS) || "[]");
+      } catch (e) {}
+      const lastAction = logs[0] ? `${logs[0].action} (${logs[0].time} - ${logs[0].device})` : "Visiteur actif sur E-learning Comptabilité";
+      const smsBody = encodeURIComponent(`ALERTE E-LEARNING COMPTABILITE : ${lastAction}`);
+      window.location.href = `sms:${alertNumber}?body=${smsBody}`;
     }
 
     function openPinModal() {
@@ -915,6 +1262,7 @@
       applyLockState();
       renderActivityLogs();
       renderAdminPhysicalFiles();
+      renderAdminSageOrders();
       document.getElementById("admin-dashboard-modal").classList.remove("hidden");
     }
 
@@ -1516,70 +1864,179 @@
     }
 
     // =========================================================================
-    // 3. JOURNAL D'ACTIVITÉ DES VISITEURS & ALERTE SMS
+    // 4. INTERACTIONS PÉDAGOGIQUES, NIVEAUX, SAGE, PAIEMENTS & WHATSAPP
     // =========================================================================
-    function getDeviceLabel() {
-      const ua = navigator.userAgent;
-      if (/Android/i.test(ua)) return "Mobile Android";
-      if (/iPhone|iPad|iPod/i.test(ua)) return "iPhone / iPad";
-      return "Ordinateur PC/Mac";
+    function renderAcademicLevels() {
+      const container = document.getElementById("academic-level-buttons");
+      if (!container) return;
+      container.innerHTML = ACADEMIC_LEVELS.map((lvl, idx) => {
+        const active = idx === selectedAcademicLevelIndex;
+        return `
+          <button type="button" onclick="selectAcademicLevel(${idx})"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+              active
+                ? "bg-[#0f172a] text-amber-400 shadow-xs"
+                : "bg-slate-200/80 text-slate-700 hover:bg-slate-300"
+            }">
+            ${lvl.label}
+          </button>
+        `;
+      }).join("");
     }
 
-    function logVisitorActivity(actionLabel) {
+    function selectAcademicLevel(index) {
+      selectedAcademicLevelIndex = index;
+      const lvl = ACADEMIC_LEVELS[index];
+      document.getElementById("active-level-tag").textContent = `Niveau Académique : ${lvl.label}`;
+      document.getElementById("active-level-title").textContent = `Programme Complet — ${lvl.label}`;
+      document.getElementById("active-level-desc").textContent = lvl.desc;
+      renderAcademicLevels();
+      logVisitorActivity(`Sélection niveau d'études : ${lvl.label}`);
+    }
+
+    function selectModuleById(modId) {
+      const idx = MODULES.findIndex((m) => m.id === modId);
+      if (idx !== -1) {
+        selectModule(idx);
+        const target = document.getElementById("module-selector-buttons");
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function selectSageOffer(name, priceLabel, amountRaw) {
+      selectedSagePack = { name, priceLabel, amountRaw };
+      document.getElementById("sage-selected-label").textContent = name;
+      document.getElementById("sage-selected-price").textContent = priceLabel;
+
+      const labels = [
+        "Sage 100 Paie & RH + Vidéos de Formation",
+        "Sage 100 Gestion Commerciale (Gescom) + Vidéos",
+        "Sage 100 Comptabilité + Vidéos de Formation"
+      ];
+      labels.forEach((lbl, idx) => {
+        const card = document.getElementById(`sage-card-${idx}`);
+        if (!card) return;
+        const indicator = card.querySelector("div:last-child");
+        if (lbl === name) {
+          card.className = "rounded-2xl border-2 border-amber-400 bg-white/10 p-5 cursor-pointer transition hover:bg-white/15 flex flex-col justify-between";
+          if (indicator) {
+            indicator.className = "mt-4 pt-3 border-t border-white/10 text-xs font-bold text-amber-300";
+            indicator.textContent = "● Sélectionné";
+          }
+        } else {
+          card.className = "rounded-2xl border border-white/20 bg-white/5 p-5 cursor-pointer transition hover:bg-white/15 flex flex-col justify-between";
+          if (indicator) {
+            indicator.className = "mt-4 pt-3 border-t border-white/10 text-xs font-bold text-slate-300";
+            indicator.textContent = "○ Sélectionner ce pack";
+          }
+        }
+      });
+
+      logVisitorActivity(`Sélection Logiciel Sage : ${name}`);
+    }
+
+    function paySageMobileMoney(provider) {
+      const targetPhone = atob(CONFIG.encodedPayPhone);
+      logVisitorActivity(`Paiement ${provider.toUpperCase()} Logiciel Sage (${selectedSagePack.priceLabel})`);
+      if (provider === "orange") {
+        const ussd = encodeURIComponent(`#144*1*1*${targetPhone}*${selectedSagePack.amountRaw}#`);
+        window.location.href = `tel:${ussd}`;
+      } else if (provider === "tresor") {
+        const ussd = encodeURIComponent(`*760#`);
+        window.location.href = `tel:${ussd}`;
+      }
+    }
+
+    function previewSageProof(event) {
+      const file = event.target.files && event.target.files[0];
+      const label = document.getElementById("sage-proof-filename");
+      if (file && label) {
+        uploadedProofName = file.name;
+        label.textContent = `✓ Capture sélectionnée : ${file.name}`;
+        label.classList.remove("hidden");
+      }
+    }
+
+    function submitSageOrder(event) {
+      event.preventDefault();
+      const clientName = document.getElementById("sage-client-name").value.trim();
+      const clientEmail = document.getElementById("sage-client-email").value.trim();
+      const clientPhone = document.getElementById("sage-client-phone").value.trim();
+      const payMethod = document.getElementById("sage-payment-method").value;
+      const proofFile = uploadedProofName || "Capture jointe";
+
+      const orderRecord = {
+        id: "CMD-" + Date.now(),
+        date: new Date().toLocaleString("fr-FR"),
+        pack: selectedSagePack.name,
+        price: selectedSagePack.priceLabel,
+        name: clientName,
+        email: clientEmail,
+        phone: clientPhone,
+        method: payMethod,
+        proofName: proofFile
+      };
+
       try {
-        const logs = JSON.parse(localStorage.getItem(STORAGE_KEYS.LOGS) || "[]");
-        const now = new Date();
-        const timeStr = now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-        const dateStr = now.toLocaleDateString("fr-FR");
-
-        logs.unshift({
-          timestamp: `${dateStr} à ${timeStr}`,
-          device: getDeviceLabel(),
-          action: actionLabel
-        });
-
-        localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(logs.slice(0, 30)));
-        renderActivityLogs();
+        const orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.SAGE_ORDERS) || "[]");
+        orders.unshift(orderRecord);
+        localStorage.setItem(STORAGE_KEYS.SAGE_ORDERS, JSON.stringify(orders.slice(0, 50)));
       } catch (e) {}
+
+      logVisitorActivity(`Commande Logiciel Sage : ${selectedSagePack.name} (${clientEmail})`);
+
+      const confirmBox = document.getElementById("sage-order-confirmation");
+      confirmBox.innerHTML = `✅ Merci <strong>${clientName}</strong> ! Votre commande pour <strong>${selectedSagePack.name}</strong> est enregistrée. Vous recevrez le logiciel et les vidéos de formation à l'adresse <strong>${clientEmail}</strong> dès vérification de votre capture (<em>${proofFile}</em>).`;
+      confirmBox.classList.remove("hidden");
+
+      const waNumber = atob(CONFIG.encodedWhatsApp);
+      const waMsg = encodeURIComponent(
+        `Bonjour E-learning Comptabilité, je viens de commander un logiciel & vidéos de formation :\n\n` +
+        `📦 Pack : ${selectedSagePack.name} (${selectedSagePack.priceLabel})\n` +
+        `👤 Nom : ${clientName}\n` +
+        `📧 E-mail de livraison : ${clientEmail}\n` +
+        `📱 Téléphone : ${clientPhone}\n` +
+        `💳 Paiement : ${payMethod}\n` +
+        `🖼️ Capture : ${proofFile}\n\n` +
+        `Je vous joins ma capture d'écran de paiement ci-dessous :`
+      );
+      window.open(`https://wa.me/${waNumber}?text=${waMsg}`, "_blank", "noopener,noreferrer");
     }
 
-    function renderActivityLogs() {
-      const container = document.getElementById("activity-logs-container");
+    function renderAdminSageOrders() {
+      const container = document.getElementById("admin-sage-orders-list");
       if (!container) return;
 
-      const logs = JSON.parse(localStorage.getItem(STORAGE_KEYS.LOGS) || "[]");
-      if (logs.length === 0) {
-        container.innerHTML = `<p class="p-4 text-xs text-slate-400 text-center">Aucune activité enregistrée pour le moment.</p>`;
+      let orders = [];
+      try {
+        orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.SAGE_ORDERS) || "[]");
+      } catch (e) {
+        orders = [];
+      }
+
+      if (orders.length === 0) {
+        container.innerHTML = `<p class="p-3 text-xs text-slate-500 bg-white rounded-xl border border-slate-200 text-center">Aucune commande de logiciel Sage enregistrée pour le moment.</p>`;
         return;
       }
 
-      container.innerHTML = logs.map((item) => `
-        <div class="px-4 py-2.5 flex items-center justify-between gap-3 text-xs">
-          <div>
-            <p class="font-bold text-slate-800">${item.action}</p>
-            <p class="text-[11px] text-slate-500">${item.device}</p>
+      container.innerHTML = orders.map((o) => `
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 text-xs space-y-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-extrabold text-slate-900">${o.pack} (${o.price})</span>
+            <span class="text-[11px] font-mono text-slate-400">${o.date}</span>
           </div>
-          <span class="text-[11px] font-mono text-slate-400 shrink-0">${item.timestamp}</span>
+          <p class="text-slate-700"><strong>Client :</strong> ${o.name} • <strong>Tél :</strong> ${o.phone}</p>
+          <p class="text-slate-700"><strong>E-mail livraison :</strong> <span class="text-sky-700 font-bold">${o.email}</span></p>
+          <p class="text-slate-600"><strong>Moyen :</strong> ${o.method} • <strong>Capture :</strong> ${o.proofName}</p>
         </div>
       `).join("");
     }
 
-    function clearActivityLogs() {
-      localStorage.removeItem(STORAGE_KEYS.LOGS);
-      renderActivityLogs();
+    function clearSageOrders() {
+      localStorage.removeItem(STORAGE_KEYS.SAGE_ORDERS);
+      renderAdminSageOrders();
     }
 
-    function triggerSmsAlert() {
-      const alertPhone = atob(CONFIG.encodedAlertSms);
-      const logs = JSON.parse(localStorage.getItem(STORAGE_KEYS.LOGS) || "[]");
-      const lastAction = logs[0] ? `${logs[0].action} (${logs[0].device} - ${logs[0].timestamp})` : "Visiteur actif sur E-learning Comptabilité";
-      const smsBody = encodeURIComponent(`Alerte E-learning Comptabilité : ${lastAction}`);
-      window.location.href = `sms:${alertPhone}?body=${smsBody}`;
-    }
-
-    // =========================================================================
-    // 4. INTERACTIONS PÉDAGOGIQUES, PAIEMENTS & WHATSAPP
-    // =========================================================================
     function renderModuleButtons() {
       const container = document.getElementById("module-selector-buttons");
       container.innerHTML = MODULES.map((mod, idx) => {
@@ -1700,6 +2157,7 @@
       attachSecretTriggers("secret-lock-trigger");
 
       applyLockState();
+      renderAcademicLevels();
       selectModule(0);
       logVisitorActivity("Arrivée d'un visiteur sur E-learning Comptabilité");
       checkUrlAdminTrigger();
