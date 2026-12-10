@@ -1,1 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boutique Numérique - Téléchargement Direct</title>
+  <!-- Chargement de Tailwind CSS pour une mise en page moderne et responsive -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Police Inter pour une lisibilité optimale -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex items-center justify-center p-4 sm:p-6">
 
+  <!-- Conteneur principal centré -->
+  <main class="w-full max-w-2xl bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden">
+    
+    <!-- En-tête de la boutique -->
+    <header class="bg-slate-900 text-white px-6 py-8 sm:px-8 text-center relative overflow-hidden">
+      <div class="inline-flex items-center gap-1.5 bg-slate-800/80 border border-slate-700 text-slate-200 text-xs font-medium px-3 py-1 rounded-full mb-3">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Livraison numérique instantanée
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2">Espace Téléchargement Numérique</h1>
+      <p class="text-slate-300 text-sm sm:text-base">Paiements sécurisés : Wave, Orange Money & Trésor Money</p>
+    </header>
+
+    <!-- Contenu principal -->
+    <div class="p-6 sm:p-8">
+      
+      <!-- Carte de présentation du produit -->
+      <div class="border border-slate-200 rounded-xl p-5 sm:p-6 mb-8 bg-slate-50/70 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+          <span class="inline-block text-xs font-semibold uppercase tracking-wider text-slate-600 bg-slate-200/80 px-2.5 py-1 rounded-md mb-2">
+            Pack Numérique Complet
+          </span>
+          <h2 id="product-name" class="text-lg sm:text-xl font-bold text-slate-900 mb-1">
+            Pack Logiciel / Template Pro v1.0
+          </h2>
+          <p class="text-slate-500 text-sm">
+            Archive complète (.ZIP) + Guide d'installation détaillé inclus
+          </p>
+        </div>
+        <div id="product-price" class="bg-white border border-slate-200 px-4 py-2.5 rounded-xl font-bold text-xl text-slate-900 shadow-sm shrink-0">
+          5 000 FCFA
+        </div>
+      </div>
+
+      <!-- Étape 1 : Sélection du moyen de paiement -->
+      <section class="mb-8">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="bg-slate-900 text-white w-7 h-7 rounded-full inline-flex items-center justify-center text-sm font-bold shrink-0">1</span>
+          <h3 class="text-base sm:text-lg font-bold text-slate-800">Choisissez votre moyen de paiement</h3>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mb-4">
+          
+          <!-- Carte Wave (Lien Marchand officiel) -->
+          <div class="border-2 border-slate-100 hover:border-[#1dc4ff] rounded-xl p-4 text-center transition-all bg-white shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 mx-auto mb-2.5 rounded-full bg-[#1dc4ff]/15 flex items-center justify-center text-[#008cb8] font-bold text-base">
+                W
+              </div>
+              <h4 class="font-semibold text-slate-800 mb-1">Wave</h4>
+              <p class="text-xs text-slate-400 mb-3">Lien marchand</p>
+            </div>
+            <button onclick="payWith('wave')" class="w-full py-2.5 px-4 rounded-lg font-semibold text-sm bg-[#1dc4ff] hover:bg-[#15b5ee] text-slate-950 transition-colors cursor-pointer shadow-sm">
+              Payer via Wave
+            </button>
+          </div>
+
+          <!-- Carte Orange Money (Raccourci USSD masqué) -->
+          <div class="border-2 border-slate-100 hover:border-[#ff7900] rounded-xl p-4 text-center transition-all bg-white shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 mx-auto mb-2.5 rounded-full bg-[#ff7900]/15 flex items-center justify-center text-[#ff7900] font-bold text-sm">
+                OM
+              </div>
+              <h4 class="font-semibold text-slate-800 mb-1">Orange Money</h4>
+              <p class="text-xs text-slate-400 mb-3">Transfert direct</p>
+            </div>
+            <button onclick="payWith('orange')" class="w-full py-2.5 px-4 rounded-lg font-semibold text-sm bg-[#ff7900] hover:bg-[#e66d00] text-white transition-colors cursor-pointer shadow-sm">
+              Payer via Orange
+            </button>
+          </div>
+
+          <!-- Carte Trésor Money (Raccourci USSD masqué) -->
+          <div class="border-2 border-slate-100 hover:border-[#008751] rounded-xl p-4 text-center transition-all bg-white shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 mx-auto mb-2.5 rounded-full bg-[#008751]/15 flex items-center justify-center text-[#008751] font-bold text-sm">
+                TM
+              </div>
+              <h4 class="font-semibold text-slate-800 mb-1">Trésor Money</h4>
+              <p class="text-xs text-slate-400 mb-3">Menu mobile</p>
+            </div>
+            <button onclick="payWith('tresor')" class="w-full py-2.5 px-4 rounded-lg font-semibold text-sm bg-[#008751] hover:bg-[#007344] text-white transition-colors cursor-pointer shadow-sm">
+              Payer via Trésor
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Zone de retour interactif (Feedback) -->
+        <div id="payment-feedback" class="text-sm text-slate-600 bg-slate-50 p-3.5 rounded-xl border-l-4 border-slate-800 transition-all">
+          Cliquez sur l'opérateur de votre choix ci-dessus pour lancer le paiement.
+        </div>
+      </section>
+
+      <!-- Étape 2 : Confirmation WhatsApp -->
+      <section>
+        <div class="flex items-center gap-3 mb-3">
+          <span class="bg-slate-900 text-white w-7 h-7 rounded-full inline-flex items-center justify-center text-sm font-bold shrink-0">2</span>
+          <h3 class="text-base sm:text-lg font-bold text-slate-800">Recevez votre lien de téléchargement</h3>
+        </div>
+        <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+          Une fois le transfert validé, cliquez ci-dessous pour transmettre votre capture d'écran et recevoir immédiatement votre lien d'accès.
+        </p>
+        <button onclick="openSupport()" class="w-full py-3.5 px-5 rounded-xl font-semibold text-base bg-[#25d366] hover:bg-[#20bd5a] text-white transition-all cursor-pointer shadow-md flex items-center justify-center gap-2.5">
+          <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span>Confirmer le paiement et recevoir le lien</span>
+        </button>
+      </section>
+
+    </div>
+
+    <!-- Pied de page -->
+    <footer class="text-center py-4 px-6 text-xs text-slate-400 border-t border-slate-100 bg-slate-50/40">
+      &copy; 2026 - Tous droits réservés. Assistance rapide après validation.
+    </footer>
+
+  </main>
+
+  <script>
+    // CONFIGURATION (Le numéro est encodé en Base64 et n'apparaît nulle part sur l'interface)
+    const CONFIG = {
+      encodedTarget: "MDc0OTg1MDY5Ng==", // 0749850696 encodé en Base64
+      countryCode: "225",
+      productName: "Pack Logiciel / Template Pro v1.0",
+      productPrice: "5 000 FCFA",
+      amountRaw: "5000",
+      waveMerchantLink: "https://pays.wave.com/mM_ci_ozNewQIzpnmb/c/ci"
+    };
+
+    // Décodage interne au moment de l'action utilisateur
+    function getTarget() {
+      try {
+        return atob(CONFIG.encodedTarget);
+      } catch (e) {
+        console.error("Erreur lors du décodage de la cible :", e);
+        return "";
+      }
+    }
+
+    // Déclenchement du paiement selon l'opérateur choisi
+    function payWith(provider) {
+      const target = getTarget();
+      const feedback = document.getElementById("payment-feedback");
+
+      if (provider === 'wave') {
+        feedback.className = "text-sm text-sky-900 bg-sky-50 p-3.5 rounded-xl border-l-4 border-[#1dc4ff] transition-all";
+        feedback.innerHTML = "Redirection vers votre espace de paiement sécurisé <strong>Wave</strong>...";
+        window.open(CONFIG.waveMerchantLink, '_blank');
+      } else if (provider === 'orange') {
+        feedback.className = "text-sm text-orange-900 bg-orange-50 p-3.5 rounded-xl border-l-4 border-[#ff7900] transition-all";
+        feedback.innerHTML = "Lancement du menu de transfert <strong>Orange Money</strong> sur votre téléphone...";
+        const ussd = encodeURIComponent(`#144*1*1*${target}*${CONFIG.amountRaw}#`);
+        window.location.href = `tel:${ussd}`;
+      } else if (provider === 'tresor') {
+        feedback.className = "text-sm text-emerald-900 bg-emerald-50 p-3.5 rounded-xl border-l-4 border-[#008751] transition-all";
+        feedback.innerHTML = "Menu <strong>Trésor Money</strong> lancé. Suivez les instructions sur votre écran.";
+        const ussd = encodeURIComponent(`*760#`);
+        window.location.href = `tel:${ussd}`;
+      }
+    }
+
+    // Ouverture de WhatsApp avec message pré-rempli
+    function openSupport() {
+      const target = getTarget();
+      const message = encodeURIComponent(
+        `Bonjour, je viens d'effectuer le paiement de ${CONFIG.productPrice} pour "${CONFIG.productName}". Voici ma capture d'écran pour recevoir le lien de téléchargement :`
+      );
+      window.open(`https://wa.me/${CONFIG.countryCode}${target}?text=${message}`, '_blank');
+    }
+  </script>
+
+</body>
+</html>
