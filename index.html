@@ -281,16 +281,18 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-          <!-- Wave (Lien marchand officiel) -->
-          <div class="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-xs hover:border-sky-400 transition">
-            <div class="w-11 h-11 mx-auto rounded-full bg-sky-100 text-sky-600 flex items-center justify-center font-extrabold text-base mb-2.5">
-              W
+          <!-- Wave (Lien marchand officiel direct pour éviter tout blocage de pop-up) -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-xs hover:border-sky-400 transition flex flex-col justify-between">
+            <div>
+              <div class="w-11 h-11 mx-auto rounded-full bg-sky-100 text-sky-600 flex items-center justify-center font-extrabold text-base mb-2.5">
+                W
+              </div>
+              <h4 class="font-bold text-slate-900 text-sm mb-1">Wave</h4>
+              <p class="text-[11px] text-slate-500 mb-3">Paiement marchand instantané</p>
             </div>
-            <h4 class="font-bold text-slate-900 text-sm mb-1">Wave</h4>
-            <p class="text-[11px] text-slate-500 mb-3">Paiement marchand instantané</p>
-            <button type="button" onclick="payWith('wave')" class="w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm bg-[#1dc4ff] hover:bg-[#14b4ed] text-slate-950 transition cursor-pointer shadow-xs">
+            <a href="https://pay.wave.com/m/M_ci_oZNewQIzpnmb/c/ci/" target="_blank" rel="noopener noreferrer" onclick="handleWaveClick()" class="block w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm bg-[#1dc4ff] hover:bg-[#14b4ed] text-slate-950 transition cursor-pointer shadow-xs text-center">
               Payer via Wave
-            </button>
+            </a>
           </div>
 
           <!-- Orange Money (USSD encodé sans numéro affiché) -->
@@ -474,7 +476,7 @@
       encodedWhatsApp: "MjI1MDU0NDMyNzkxMA==",
       // 079850696 encodé en Base64 pour l'alerte SMS gestionnaire
       encodedAlertSms: "MDc5ODUwNjk2",
-      waveMerchantUrl: "https://pays.wave.com/mM_ci_ozNewQIzpnmb/c/ci",
+      waveMerchantUrl: "https://pay.wave.com/m/M_ci_oZNewQIzpnmb/c/ci/",
       defaultPin: "2026"
     };
 
@@ -911,6 +913,7 @@
 
       ["cours", "exercices", "fichiers"].forEach((key) => {
         const btn = document.getElementById(`tab-btn-${key}`);
+        if (!btn) return;
         if (key === tabKey) {
           btn.className = "px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 border-amber-600 text-[#0f172a] bg-amber-50/60 cursor-pointer whitespace-nowrap";
         } else {
@@ -924,6 +927,19 @@
       }
     }
 
+    function logActivity(label) {
+      logVisitorActivity(label);
+    }
+
+    function handleWaveClick() {
+      const mod = MODULES[selectedModuleIndex];
+      const feedback = document.getElementById("payment-feedback");
+      logActivity(`Clic paiement Wave (${mod.priceLabel})`);
+      if (feedback) {
+        feedback.innerHTML = "Ouverture de votre espace de paiement sécurisé <strong>Wave</strong> dans un nouvel onglet...";
+      }
+    }
+
     function payWith(provider) {
       const mod = MODULES[selectedModuleIndex];
       const targetPhone = atob(CONFIG.encodedPayPhone);
@@ -933,7 +949,7 @@
 
       if (provider === "wave") {
         feedback.innerHTML = "Redirection vers votre espace de paiement sécurisé <strong>Wave</strong>...";
-        window.open(CONFIG.waveMerchantUrl, "_blank");
+        window.open(CONFIG.waveMerchantUrl, "_blank", "noopener,noreferrer");
       } else if (provider === "orange") {
         const ussd = encodeURIComponent(`#144*1*1*${targetPhone}*${mod.amountRaw}#`);
         feedback.innerHTML = "Lancement du menu de transfert sécurisé <strong>Orange Money</strong> sur votre mobile...";
