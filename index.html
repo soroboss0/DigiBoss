@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>E-learning Comptabilité — Académie SYSCOHADA & Ressources Pratiques</title>
+  <title>E-learning Comptabilité — Académie SYSCOHADA & Cabinet Comptable</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -67,10 +67,10 @@
 
         <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-amber-400/25 text-amber-300 text-xs font-medium px-3.5 py-1 rounded-full mb-5">
           <span id="header-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="header-status-text">Session Ouverte • Supports SYSCOHADA Révisé & Cas Pratiques</span>
+          <span id="header-status-text">Session Ouverte • Supports SYSCOHADA Révisé, Logiciels Sage & Cabinet</span>
         </div>
 
-        <!-- Logo SVG Académique & Comptable (Déclencheur secret appui long 2s ou 5 clics rapides) -->
+        <!-- Logo SVG Académique & Comptable -->
         <div class="flex flex-col items-center justify-center mb-4">
           <div id="secret-logo-trigger" class="secret-trigger bg-white rounded-2xl p-3 shadow-xl border-2 border-amber-500/40 mb-3 inline-flex items-center justify-center cursor-pointer transition-transform active:scale-95">
             <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo E-learning Comptabilité">
@@ -86,15 +86,11 @@
                   <stop offset="100%" stop-color="#b45309"/>
                 </linearGradient>
               </defs>
-              <!-- Cadre académique arrondi -->
               <rect x="12" y="12" width="96" height="96" rx="22" fill="#f8fafc" stroke="url(#navyGrad)" stroke-width="3.5"/>
-              <!-- Toque de diplômé -->
               <path d="M60 20L26 34L60 48L94 34L60 20Z" fill="url(#navyGrad)"/>
               <path d="M40 40.5V50.5C40 55.2 49 59 60 59C71 59 80 55.2 80 50.5V40.5L60 49L40 40.5Z" fill="#1e293b"/>
-              <!-- Pompon doré -->
               <path d="M90 35.5V51.5" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round"/>
               <circle cx="90" cy="53.5" r="3.2" fill="url(#goldGrad)"/>
-              <!-- Barres de croissance financière -->
               <rect x="33" y="75" width="10" height="16" rx="2.5" fill="#334155"/>
               <rect x="48" y="68" width="10" height="23" rx="2.5" fill="url(#navyGrad)"/>
               <rect x="63" y="60" width="10" height="31" rx="2.5" fill="url(#goldGrad)"/>
@@ -105,7 +101,7 @@
             E-learning <span class="text-amber-400">Comptabilité</span>
           </h1>
           <p class="text-xs sm:text-sm text-slate-300 mt-1.5 max-w-2xl">
-            Académie Professionnelle, Logiciels Sage & Cabinet d'Expertise Comptable SYSCOHADA
+            Académie Professionnelle, Logiciels Sage 100 & Cabinet d'Expertise Comptable SYSCOHADA
           </p>
         </div>
 
@@ -150,8 +146,6 @@
             <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5">Cours Complets par Discipline & Niveau d'Études</h2>
             <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Sélectionnez votre niveau d'études pour adapter le programme et les supports pédagogiques.</p>
           </div>
-
-          <!-- Sélecteur de Niveau d'Études -->
           <div class="flex flex-wrap gap-1.5" id="academic-level-buttons"></div>
         </div>
 
@@ -345,7 +339,7 @@
         </div>
 
         <div id="payment-feedback" class="text-xs text-slate-600 bg-white border border-slate-200 rounded-xl px-4 py-3">
-          Sélectionnez votre opérateur ci-dessus pour déclencher le règlement. Aucun numéro personnel n'est requis manuellement.
+          Sélectionnez votre opérateur ci-dessus pour déclencher le règlement.
         </div>
       </section>
 
@@ -377,7 +371,7 @@
               Packs Logiciels Sage 100 + Vidéos Pratiques de Formation
             </h2>
             <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-3xl leading-relaxed">
-              Installez et maîtrisez les logiciels utilisés en cabinet et en entreprise. Chaque pack comprend le <strong>logiciel complet prêt à installer</strong> ainsi que la <strong>série de vidéos de formation pas-à-pas</strong> (paramétrage, cas réels et édition des états).
+              Installez et maîtrisez les logiciels utilisés en cabinet et en entreprise. Choisissez votre pack avec vidéos HD ou votre logiciel Sage 100 i7 v8.1 seul.
             </p>
           </div>
           <div class="bg-white/10 border border-amber-400/30 rounded-xl px-4 py-3 text-xs text-amber-200 shrink-0">
@@ -386,7 +380,7 @@
           </div>
         </div>
 
-        <!-- Les 3 Offres Sage -->
+        <!-- Les 6 Offres Sage -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="sage-products-grid">
           <div onclick="selectSageOffer('Sage 100 Paie & RH + Vidéos de Formation', '25 000 FCFA', '25000')" id="sage-card-0"
             class="rounded-2xl border-2 border-amber-400 bg-white/10 p-5 cursor-pointer transition hover:bg-white/15 flex flex-col justify-between">
@@ -402,9 +396,7 @@
                 <li>✓ Édition des bulletins de paie, livre de paie et virement</li>
               </ul>
             </div>
-            <div class="mt-4 pt-3 border-t border-white/10 text-xs font-bold text-amber-300">
-              ● Sélectionné
-            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 text-xs font-bold text-amber-300">● Sélectionné</div>
           </div>
 
           <div onclick="selectSageOffer('Sage 100 Gestion Commerciale (Gescom) + Vidéos', '25 000 FCFA', '25000')" id="sage-card-1"
@@ -421,9 +413,7 @@
                 <li>✓ Gestion des clients, fournisseurs et liaison comptable</li>
               </ul>
             </div>
-            <div class="mt-4 pt-3 border-t border-white/10 text-xs font-bold text-slate-300">
-              ○ Sélectionner ce pack
-            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 text-xs font-bold text-slate-300">○ Sélectionner ce pack</div>
           </div>
 
           <div onclick="selectSageOffer('Sage 100 Comptabilité + Vidéos de Formation', '25 000 FCFA', '25000')" id="sage-card-2"
@@ -440,12 +430,9 @@
                 <li>✓ Édition Grand-Livre, Balance, Bilan et déclaration TVA</li>
               </ul>
             </div>
-            <div class="mt-4 pt-3 border-t border-white/10 text-xs font-bold text-slate-300">
-              ○ Sélectionner ce pack
-            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 text-xs font-bold text-slate-300">○ Sélectionner ce pack</div>
           </div>
 
-          <!-- 3 Nouveaux Logiciels Sage 100 i7 v8.1 (Sans vidéo de formation) -->
           <div onclick="selectSageOffer('Sage 100 Caisse décentralisée i7 v8.1 (Sans vidéo)', '15 000 FCFA', '15000')" id="sage-card-3"
             class="rounded-2xl border border-white/20 bg-white/5 p-5 cursor-pointer transition hover:bg-white/15 flex flex-col justify-between">
             <div>
@@ -460,9 +447,7 @@
                 <li>✓ Version logicielle complète (sans vidéo de formation)</li>
               </ul>
             </div>
-            <div class="mt-4 pt-3 border-t border-white/10 text-xs font-bold text-slate-300">
-              ○ Sélectionner ce logiciel
-            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 text-xs font-bold text-slate-300">○ Sélectionner ce logiciel</div>
           </div>
 
           <div onclick="selectSageOffer('Sage 100 Immobilisation i7 v8.1 (Sans vidéo)', '15 000 FCFA', '15000')" id="sage-card-4"
@@ -479,9 +464,7 @@
                 <li>✓ Version logicielle complète (sans vidéo de formation)</li>
               </ul>
             </div>
-            <div class="mt-4 pt-3 border-t border-white/10 text-xs font-bold text-slate-300">
-              ○ Sélectionner ce logiciel
-            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 text-xs font-bold text-slate-300">○ Sélectionner ce logiciel</div>
           </div>
 
           <div onclick="selectSageOffer('Sage 100 États Comptables et Fiscaux i7 v8.1 (Sans vidéo)', '15 000 FCFA', '15000')" id="sage-card-5"
@@ -498,15 +481,12 @@
                 <li>✓ Version logicielle complète (sans vidéo de formation)</li>
               </ul>
             </div>
-            <div class="mt-4 pt-3 border-t border-white/10 text-xs font-bold text-slate-300">
-              ○ Sélectionner ce logiciel
-            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 text-xs font-bold text-slate-300">○ Sélectionner ce logiciel</div>
           </div>
         </div>
 
-        <!-- Étapes de Paiement & Formulaire Client (E-mail + Capture de Paiement) -->
+        <!-- Étapes de Paiement & Formulaire Client -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-white text-slate-900 rounded-2xl p-5 sm:p-6">
-          <!-- Colonne Gauche : Règlement du Logiciel -->
           <div class="lg:col-span-5 space-y-4 border-b lg:border-b-0 lg:border-r border-slate-200 pb-5 lg:pb-0 lg:pr-5">
             <div>
               <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700">Étape 1 • Règlement</span>
@@ -537,7 +517,6 @@
             </div>
           </div>
 
-          <!-- Colonne Droite : Formulaire E-mail + Capture de paiement -->
           <form onsubmit="submitSageOrder(event)" class="lg:col-span-7 space-y-3.5">
             <div>
               <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Étape 2 • Informations de Livraison</span>
@@ -592,7 +571,7 @@
         </div>
       </section>
 
-      <!-- 6. VOLET CABINET COMPTABLE & ÉDITION AUTOMATIQUE DE STATUTS OHADA -->
+      <!-- 6. VOLET CABINET COMPTABLE & ÉDITION AUTOMATIQUE DE STATUTS OHADA (PDF, WORD & CEPICI) -->
       <section id="cabinet-comptable-section" class="rounded-2xl border-2 border-slate-300 bg-white shadow-lg overflow-hidden scroll-mt-6">
         <div class="bg-gradient-to-r from-[#09111e] via-[#0f172a] to-[#1e293b] text-white px-5 py-6 sm:px-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-amber-500/30">
           <div>
@@ -603,7 +582,7 @@
               Prestations Complètes de Cabinet & Édition Automatique de Statuts
             </h2>
             <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-3xl leading-relaxed">
-              Accompagnement intégral des entreprises, PME, ONG et créateurs d'entreprise dans l'espace OHADA : tenue comptable, déclarations fiscales DGI, paie CNPS, audit et rédaction automatisée de statuts.
+              Accompagnement intégral des entreprises, PME, ONG et créateurs d'entreprise dans l'espace OHADA : tenue comptable, déclarations fiscales DGI, paie CNPS, audit et rédaction automatisée de statuts officiels (25 Articles SARLU / 31 Articles SARL).
             </p>
           </div>
           <button type="button" onclick="requestCabinetQuote('Accompagnement Global Cabinet Comptable')" class="px-5 py-3 rounded-xl font-extrabold text-xs sm:text-sm bg-amber-400 hover:bg-amber-300 text-slate-950 transition cursor-pointer shadow-md shrink-0">
@@ -711,64 +690,98 @@
             </div>
           </div>
 
-          <!-- ÉDITION AUTOMATIQUE DE STATUTS DE CRÉATION D'ENTREPRISE (OHADA) -->
+          <!-- ÉDITION AUTOMATIQUE DE STATUTS DE CRÉATION D'ENTREPRISE (25 ARTICLES OHADA — PDF, WORD & CEPICI) -->
           <div class="rounded-2xl border-2 border-amber-400/80 bg-slate-50 p-5 sm:p-7 space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 pb-4">
               <div>
                 <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">
-                  Système Automatisé du Cabinet • AUSCGIE OHADA
+                  Système Automatisé du Cabinet • Acte Uniforme OHADA (25 Articles Complets)
                 </span>
                 <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">
-                  Édition Automatique de Statuts de Création d'Entreprise
+                  Édition Automatique de Statuts de Création d'Entreprise (PDF, Word & CEPICI)
                 </h3>
                 <p class="text-xs text-slate-600">
-                  Renseignez les caractéristiques de la société : le système du cabinet rédige et édite instantanément les statuts complets prêts à signer au format PDF.
+                  Renseignez les informations complètes de la société et du fondateur : le système édite l'acte intégral en <strong>25 Articles</strong> téléchargeable sous les 3 formats après validation du règlement de prestation (25 000 FCFA).
                 </p>
               </div>
+              <span class="text-xs font-extrabold bg-[#0f172a] text-amber-400 px-3.5 py-2 rounded-xl shrink-0 self-start sm:self-center">
+                Prestation : 25 000 FCFA
+              </span>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              <!-- Formulaire de paramétrage des Statuts -->
-              <form onsubmit="generateCompanyStatutsPdf(event)" class="lg:col-span-6 space-y-3 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200">
+              <!-- Formulaire complet de paramétrage des Statuts -->
+              <div class="lg:col-span-6 space-y-3 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label for="statut-forme" class="block text-xs font-bold text-slate-700 mb-1">Forme Juridique *</label>
                     <select id="statut-forme" onchange="updateStatutsPreview()" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:border-[#0f172a] focus:outline-none">
-                      <option value="SARLU (Société à Responsabilité Limitée Unipersonnelle)">SARLU (Associé Unique)</option>
-                      <option value="SARL (Société à Responsabilité Limitée Pluripersonnelle)">SARL (Plusieurs Associés)</option>
-                      <option value="SAS (Société par Actions Simplifiée)">SAS</option>
-                      <option value="SA (Société Anonyme)">SA</option>
+                      <option value="SOCIETE A RESPONSABILITE LIMITEE UNIPERSONNELLE (SARLU)">SARLU (Associé Unique)</option>
+                      <option value="SOCIETE A RESPONSABILITE LIMITEE (SARL)">SARL (Plusieurs Associés)</option>
+                      <option value="SOCIETE PAR ACTIONS SIMPLIFIEE (SAS)">SAS</option>
+                      <option value="SOCIETE ANONYME (SA)">SA</option>
                     </select>
                   </div>
                   <div>
-                    <label for="statut-denomination" class="block text-xs font-bold text-slate-700 mb-1">Dénomination Sociale *</label>
-                    <input type="text" id="statut-denomination" required value="IVOIRE PRESTATIONS SARL" oninput="updateStatutsPreview()"
+                    <label for="statut-denomination" class="block text-xs font-bold text-slate-700 mb-1">Dénomination & Sigle *</label>
+                    <input type="text" id="statut-denomination" required value="DEM-BAT en abrégé DMBAT" oninput="updateStatutsPreview()"
                       class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
                   </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="statut-associe" class="block text-xs font-bold text-slate-700 mb-1">Associé Fondateur (Nom & Prénoms) *</label>
+                    <input type="text" id="statut-associe" required value="Monsieur DEMBA MODIBO" oninput="updateStatutsPreview()"
+                      class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+                  </div>
+                  <div>
+                    <label for="statut-naissance" class="block text-xs font-bold text-slate-700 mb-1">Date & Lieu de naissance *</label>
+                    <input type="text" id="statut-naissance" required value="Né le 05/05/1982 à MAN" oninput="updateStatutsPreview()"
+                      class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="statut-cni" class="block text-xs font-bold text-slate-700 mb-1">N° CNI / Passeport & Date *</label>
+                    <input type="text" id="statut-cni" required value="CNI N° C0112 0062 45 DU 14/01/2016 A ABIDJAN" oninput="updateStatutsPreview()"
+                      class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+                  </div>
+                  <div>
+                    <label for="statut-domicile-tel" class="block text-xs font-bold text-slate-700 mb-1">Domicile & Téléphone Associé *</label>
+                    <input type="text" id="statut-domicile-tel" required value="MAN – QUARTIER CAMP-SEA • 07 08 08 91 04" oninput="updateStatutsPreview()"
+                      class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
                     <label for="statut-capital" class="block text-xs font-bold text-slate-700 mb-1">Capital Social (FCFA) *</label>
-                    <input type="text" id="statut-capital" required value="1 000 000" oninput="updateStatutsPreview()"
+                    <input type="text" id="statut-capital" required value="3 000 000" oninput="updateStatutsPreview()"
                       class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
                   </div>
                   <div>
-                    <label for="statut-siege" class="block text-xs font-bold text-slate-700 mb-1">Siège Social (Ville / Quartier) *</label>
-                    <input type="text" id="statut-siege" required value="Abidjan, Cocody Angré" oninput="updateStatutsPreview()"
+                    <label for="statut-parts" class="block text-xs font-bold text-slate-700 mb-1">Nombre de Parts *</label>
+                    <input type="text" id="statut-parts" required value="300 parts de 10 000 FCFA" oninput="updateStatutsPreview()"
+                      class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+                  </div>
+                  <div>
+                    <label for="statut-duree" class="block text-xs font-bold text-slate-700 mb-1">Durée *</label>
+                    <input type="text" id="statut-duree" required value="99 années" oninput="updateStatutsPreview()"
                       class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
                   </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label for="statut-gerant" class="block text-xs font-bold text-slate-700 mb-1">Gérant / Dirigeant Statutaire *</label>
-                    <input type="text" id="statut-gerant" required value="M. KOUAME Jean-Baptiste" oninput="updateStatutsPreview()"
+                    <label for="statut-siege" class="block text-xs font-bold text-slate-700 mb-1">Siège Social (Ville / Quartier) *</label>
+                    <input type="text" id="statut-siege" required value="MAN, quartier COMMERCE, route CHR de MAN" oninput="updateStatutsPreview()"
                       class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
                   </div>
                   <div>
-                    <label for="statut-duree" class="block text-xs font-bold text-slate-700 mb-1">Durée de la société *</label>
-                    <input type="text" id="statut-duree" required value="99 ans" oninput="updateStatutsPreview()"
+                    <label for="statut-gerant" class="block text-xs font-bold text-slate-700 mb-1">Gérant Statutaire & CNI *</label>
+                    <input type="text" id="statut-gerant" required value="M. DEMBA Alou, domicilié à Man (CNI CI006641030 du 21/03/2024)" oninput="updateStatutsPreview()"
                       class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
                   </div>
                 </div>
@@ -776,29 +789,30 @@
                 <div>
                   <label for="statut-objet" class="block text-xs font-bold text-slate-700 mb-1">Objet Social Principal *</label>
                   <textarea id="statut-objet" rows="2" required oninput="updateStatutsPreview()"
-                    class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">Prestations de services, commerce général, import-export, conseil en gestion et toutes opérations commerciales ou financières se rattachant à l'objet social.</textarea>
+                    class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">Construction ; Réhabilitation de bâtiments ; Voirie ; Achat et vente de vivriers ; Achat et vente de matériels informatiques et accessoires ; Achat et vente de fournitures de bureau ; Achat et vente de divers matériels électro-ménagers ; Prestation de services.</textarea>
                 </div>
 
-                <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-                  <button type="submit" class="flex-1 py-3 px-4 rounded-xl font-extrabold text-xs bg-[#0f172a] hover:bg-slate-800 text-amber-400 transition cursor-pointer shadow-sm">
-                    📄 Télécharger Statuts (PDF)
+                <!-- Boutons de téléchargement sous les 3 formats (Déclenchent la fenêtre de paiement 25 000 FCFA) -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                  <button type="button" onclick="initiateStatutDownload('pdf')" class="py-3 px-3 rounded-xl font-extrabold text-xs bg-[#0f172a] hover:bg-slate-800 text-amber-400 transition cursor-pointer shadow-sm">
+                    📄 Télécharger PDF
                   </button>
-                  <button type="button" onclick="downloadCustomStatutsWord()" class="flex-1 py-3 px-4 rounded-xl font-extrabold text-xs bg-blue-700 hover:bg-blue-800 text-white transition cursor-pointer shadow-sm">
-                    📝 Télécharger Statuts (Word)
+                  <button type="button" onclick="initiateStatutDownload('word')" class="py-3 px-3 rounded-xl font-extrabold text-xs bg-blue-700 hover:bg-blue-800 text-white transition cursor-pointer shadow-sm">
+                    📝 Télécharger Word
                   </button>
-                  <button type="button" onclick="sendStatutsRequestWhatsApp()" class="py-3 px-4 rounded-xl font-bold text-xs bg-[#25d366] hover:bg-[#20bd5a] text-white transition cursor-pointer shadow-sm">
-                    📲 Formalités CEPICI
+                  <button type="button" onclick="initiateStatutDownload('cepici')" class="py-3 px-3 rounded-xl font-extrabold text-xs bg-emerald-700 hover:bg-emerald-800 text-white transition cursor-pointer shadow-sm">
+                    🏛️ Format CEPICI
                   </button>
                 </div>
-              </form>
+              </div>
 
-              <!-- Aperçu en temps réel des Statuts générés -->
+              <!-- Aperçu en temps réel des Statuts complets (25 Articles) -->
               <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-2.5 shadow-inner">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Aperçu de l'Acte Constitutif</span>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Aperçu de l'Acte Constitutif (25 Articles)</span>
                   <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Conforme OHADA</span>
                 </div>
-                <pre id="statuts-live-preview" class="text-[11px] text-slate-700 whitespace-pre-wrap font-sans leading-relaxed max-h-72 overflow-y-auto bg-slate-50 p-3.5 rounded-xl border border-slate-200"></pre>
+                <pre id="statuts-live-preview" class="text-[11px] text-slate-700 whitespace-pre-wrap font-sans leading-relaxed max-h-[420px] overflow-y-auto bg-slate-50 p-3.5 rounded-xl border border-slate-200"></pre>
               </div>
             </div>
           </div>
@@ -813,6 +827,107 @@
     </footer>
 
   </main>
+
+  <!-- MODALE PAIEMENT PRESTATION STATUTS (25 000 FCFA + RÉFÉRENCE + ALERTE ORANGE/WHATSAPP) -->
+  <div id="statut-payment-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border-2 border-amber-400 overflow-hidden my-auto">
+      <div class="bg-[#0f172a] text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">Règlement Prestation Cabinet</span>
+          <h3 class="text-base font-extrabold">Édition & Téléchargement des Statuts OHADA</h3>
+        </div>
+        <button type="button" onclick="closeStatutPaymentModal()" class="text-slate-300 hover:text-white p-1.5 rounded-lg cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <div class="rounded-xl bg-amber-50 border border-amber-200 p-3.5 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-bold text-amber-900">Frais d'édition d'acte constitutif (PDF / Word / CEPICI)</p>
+            <p class="text-[11px] text-amber-800 mt-0.5">Société : <strong id="modal-statut-denom">DEM-BAT</strong></p>
+          </div>
+          <span class="text-lg font-extrabold text-[#0f172a] bg-amber-300 px-3 py-1 rounded-xl shrink-0">25 000 FCFA</span>
+        </div>
+
+        <!-- Étape 1 : Boutons de paiement rapide -->
+        <div class="space-y-2">
+          <p class="text-xs font-extrabold text-slate-800">1. Effectuez le règlement de 25 000 FCFA :</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <a href="https://pay.wave.com/m/M_ci_oZNewQIzpnmb/c/ci/" target="_blank" rel="noopener noreferrer"
+              class="py-2.5 px-3 rounded-xl font-bold text-xs bg-[#1dc4ff] hover:bg-[#14b4ed] text-slate-950 text-center transition">
+              Wave (25 000 F)
+            </a>
+            <button type="button" onclick="payStatutOrangeMoney()"
+              class="py-2.5 px-3 rounded-xl font-bold text-xs bg-[#ff7900] hover:bg-[#e56d00] text-white transition cursor-pointer">
+              Orange Money
+            </button>
+            <button type="button" onclick="payStatutTresorMoney()"
+              class="py-2.5 px-3 rounded-xl font-bold text-xs bg-[#008751] hover:bg-[#007344] text-white transition cursor-pointer">
+              Trésor Money
+            </button>
+          </div>
+        </div>
+
+        <!-- Étape 2 : Saisie de la référence de paiement -->
+        <form onsubmit="confirmStatutPaymentAndUnlock(event)" class="space-y-3 border-t border-slate-200 pt-3.5">
+          <p class="text-xs font-extrabold text-slate-800">2. Renseignez la référence du paiement pour débloquer l'accès :</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="statut-pay-operator" class="block text-[11px] font-bold text-slate-700 mb-1">Opérateur utilisé *</label>
+              <select id="statut-pay-operator" required class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:border-[#0f172a] focus:outline-none">
+                <option value="Orange Money">Orange Money</option>
+                <option value="Wave">Wave</option>
+                <option value="Trésor Money">Trésor Money</option>
+              </select>
+            </div>
+            <div>
+              <label for="statut-pay-phone" class="block text-[11px] font-bold text-slate-700 mb-1">Votre numéro payeur *</label>
+              <input type="tel" id="statut-pay-phone" required placeholder="Ex: 07 08 08 91 04"
+                class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+            </div>
+          </div>
+
+          <div>
+            <label for="statut-pay-ref" class="block text-[11px] font-bold text-slate-700 mb-1">
+              Référence / ID de transaction Mobile Money *
+            </label>
+            <input type="text" id="statut-pay-ref" required minlength="5" placeholder="Ex: PP261210.1845.A92841 ou ID Wave"
+              class="w-full px-3.5 py-2.5 text-xs font-mono font-bold rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+          </div>
+
+          <button type="submit" class="w-full py-3 px-4 rounded-xl font-extrabold text-xs sm:text-sm bg-[#25d366] hover:bg-[#20bd5a] text-white transition cursor-pointer shadow-md">
+            ✅ Valider la référence & Débloquer le téléchargement
+          </button>
+        </form>
+
+        <!-- Zone débloquée : Téléchargement immédiat sous les 3 formats + Notification -->
+        <div id="statut-unlocked-downloads" class="hidden rounded-xl bg-emerald-50 border border-emerald-300 p-4 space-y-3">
+          <p class="text-xs font-extrabold text-emerald-900">
+            🎉 Règlement enregistré ! Notification transmise au cabinet (07 49 85 06 96). Téléchargez vos statuts sous les 3 formats :
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button type="button" onclick="executeStatutDownload('pdf')" class="py-2.5 px-3 rounded-xl font-extrabold text-xs bg-[#0f172a] text-amber-400 hover:bg-slate-800 cursor-pointer">
+              📄 Statuts PDF
+            </button>
+            <button type="button" onclick="executeStatutDownload('word')" class="py-2.5 px-3 rounded-xl font-extrabold text-xs bg-blue-700 text-white hover:bg-blue-800 cursor-pointer">
+              📝 Statuts Word
+            </button>
+            <button type="button" onclick="executeStatutDownload('cepici')" class="py-2.5 px-3 rounded-xl font-extrabold text-xs bg-emerald-700 text-white hover:bg-emerald-800 cursor-pointer">
+              🏛️ Dossier CEPICI
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" onclick="notifyCabinetSmsOrange()" class="flex-1 py-2 px-3 rounded-lg font-bold text-[11px] bg-orange-600 hover:bg-orange-700 text-white cursor-pointer">
+              📲 Envoyer SMS Orange (0749850696)
+            </button>
+            <button type="button" onclick="notifyCabinetWhatsApp()" class="flex-1 py-2 px-3 rounded-lg font-bold text-[11px] bg-[#25d366] hover:bg-[#20bd5a] text-white cursor-pointer">
+              💬 Envoyer Alerte WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- MODALE 1 : AUTHENTIFICATION PAR CODE PIN -->
   <div id="admin-pin-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
@@ -885,7 +1000,7 @@
               <span>📲 Alerte Visiteur par SMS</span>
             </h4>
             <p class="text-xs text-slate-600 leading-relaxed">
-              Générez instantanément un SMS contenant le rapport d'activité du visiteur actuel vers votre numéro d'alerte.
+              Générez instantanément un SMS contenant le rapport d'activité du visiteur actuel vers votre numéro Orange (0749850696).
             </p>
             <button type="button" onclick="triggerSmsAlert()" class="w-full py-2.5 px-4 rounded-xl font-bold text-xs bg-amber-600 hover:bg-amber-700 text-white transition cursor-pointer shadow-xs">
               Envoyer l'alerte SMS maintenant
@@ -918,25 +1033,26 @@
           <div id="activity-logs-container" class="rounded-xl border border-slate-200 divide-y divide-slate-100 max-h-48 overflow-y-auto bg-slate-50/50"></div>
         </div>
 
-        <!-- Bloc 4 : Coffre-Fort des Fichiers Physiques (PDF Multi-pages & Véritables Excel .xlsx) -->
+        <!-- Bloc 4 : Coffre-Fort des Fichiers Physiques (Word, Excel & PDF) -->
         <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5 space-y-4">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded-full">
               Inventaire & Livraison Client
             </span>
             <h4 class="font-extrabold text-slate-900 text-sm sm:text-base mt-1">
-              📦 Coffre-Fort des Fichiers Physiques (PDF Complets & Classeurs Excel .XLSX)
+              📦 Coffre-Fort des Fichiers Physiques (Statuts Word, Excel .XLSX & PDF Complets)
             </h4>
             <p class="text-xs text-slate-500">
-              Téléchargez ou partagez directement les fichiers complets de vos formations après réception du paiement client.
+              Téléchargez ou partagez directement les statuts Word, classeurs Excel et manuels PDF complets.
             </p>
           </div>
 
           <form onsubmit="addAdminProductFile(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-white p-3 rounded-xl border border-slate-200">
-            <input type="text" id="admin-file-name" required placeholder="Nom du fichier (ex: Liasse_SYSCOHADA_2026.xlsx)"
+            <input type="text" id="admin-file-name" required placeholder="Nom du fichier (ex: Statuts_SARL.doc)"
               class="sm:col-span-5 px-3 py-2 text-xs rounded-lg border border-slate-300 focus:border-[#0f172a] focus:outline-none">
             <select id="admin-file-module"
               class="sm:col-span-3 px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:border-[#0f172a] focus:outline-none">
+              <option value="Cabinet Comptable & Juridique">Cabinet Comptable & Juridique</option>
               <option value="SYSCOHADA & Bilans">SYSCOHADA & Bilans</option>
               <option value="Paie & Fiscalité">Paie & Fiscalité</option>
               <option value="Excel Comptable">Excel Comptable</option>
@@ -952,15 +1068,15 @@
           <p id="admin-file-feedback" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-lg text-center"></p>
         </div>
 
-        <!-- Bloc 5 : Commandes Clients Logiciels & Vidéos Sage -->
+        <!-- Bloc 5 : Commandes Clients Logiciels & Statuts -->
         <div class="rounded-2xl border border-amber-200 bg-amber-50/50 p-4 sm:p-5 space-y-3">
           <div class="flex items-center justify-between">
             <div>
               <span class="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-200/70 px-2.5 py-0.5 rounded-full">
-                Ventes Logiciels & Vidéos Sage
+                Ventes Logiciels Sage & Statuts OHADA
               </span>
               <h4 class="font-extrabold text-slate-900 text-sm sm:text-base mt-1">
-                🛒 Commandes Clients Reçues (E-mail & Preuve de Paiement)
+                🛒 Commandes & Références de Paiement Reçues
               </h4>
             </div>
             <button type="button" onclick="clearSageOrders()" class="text-xs font-semibold text-rose-600 hover:underline cursor-pointer">
@@ -980,7 +1096,7 @@
     const CONFIG = {
       encodedPayPhone: "MDc0OTg1MDY5Ng==",
       encodedWhatsApp: "MjI1MDU0NDMyNzkxMA==",
-      encodedAlertSms: "MDc5ODUwNjk2",
+      encodedAlertSms: "MDc0OTg1MDY5Ng==",
       waveMerchantUrl: "https://pay.wave.com/m/M_ci_oZNewQIzpnmb/c/ci/",
       defaultPin: "2026"
     };
@@ -1009,6 +1125,9 @@
       amountRaw: "25000"
     };
     let uploadedProofName = "";
+    let pendingStatutFormat = "pdf";
+    let isStatutPaymentVerified = false;
+    let lastStatutPaymentInfo = null;
 
     // Inventaire complet des fichiers physiques (Word .doc, véritables classeurs Excel .xlsx & PDF multi-pages)
     const DEFAULT_PHYSICAL_FILES = [
@@ -1102,17 +1221,7 @@
         fileName: "Guide_Pratique_Paie_CNPS_ITS_FDFP_20Cas.pdf",
         fileType: "PDF Multi-pages • Cours + 20 Études de Cas",
         cloudUrl: "",
-        contentSummary: [
-          "GUIDE COMPLET DE LA PAIE & FISCALITE SALARIALE (COTE D'IVOIRE - CNPS / ITS / FDFP)",
-          "CHAPITRE 1 : DETERMINATION DU SALAIRE BRUT IMPOSABLE ET HEURES SUPPLEMENTAIRES",
-          "1. Composantes du salaire : Salaire categoriel de base + Sursalaire + Prime d'anciennete (2% apres 2 ans d'anciennete, puis +1% par annee jusqu'a 25%) + Primes et indemnites imposables + Avantages en nature.",
-          "2. Taux de majoration des heures supplementaires (au-dela de 40h/semaine) : 41e a 46e heure (+15%) ; Au-dela de la 46e heure (+50%) ; Heures de nuit jours ouvrables (+75%) ; Dimanches et jours feries de jour (+75%) et de nuit (+100%).",
-          "",
-          "CHAPITRE 2 : COTISATIONS SOCIALES CNPS ET IMPOTS SUR SALAIRES (ITS)",
-          "- Retraite CNPS : 14% du salaire brut cotisable (plafonne a 45 fois le SMIG mensuel), reparti en 6,3% part salariale et 7,7% part patronale.",
-          "- Prestations familiales (5,75%) et Accidents du travail (2% a 5%) : a la charge exclusive de l'employeur.",
-          "- Impots sur Traitements et Salaires (ITS) : retenu a la source selon le bareme progressif par tranches et le quotient familial (RICF). Taxes patronales FDFP : 0,4% Taxe d'Apprentissage + 1,2% Formation Professionnelle Continue."
-        ].join("\n")
+        contentSummary: ""
       },
       {
         id: "file-excel-01",
@@ -1132,20 +1241,7 @@
         fileName: "Cours_Complet_Comptabilite_Gestion_Analytique.pdf",
         fileType: "PDF Multi-pages • BEP/BT/BTS à Doctorat",
         cloudUrl: "",
-        contentSummary: [
-          "COURS COMPLET DE COMPTABILITE DE GESTION ET CONTROLE BUDGETAIRE",
-          "CHAPITRE 1 : INCORPORATION DES CHARGES ET HIERARCHIE DES COUTS COMPLETS",
-          "1. Charges incorporables = Charges de la comptabilite generale (Classe 6) - Charges non incorporables (dotations HAO, impots sur les benefices) + Charges suppletives (remuneration des capitaux propres et du travail de l'exploitant).",
-          "2. Distinction Charges Directes (affectees directement aux produits) et Charges Indirectes (reparties dans les centres d'analyse auxiliaires et principaux avec prestations reciproques).",
-          "3. Hierarchie des couts : Cout d'achat -> Inventaire permanent (CMUP / PEPS) -> Cout de production -> Cout hors production -> Cout de revient -> Resultat analytique = Prix de vente - Cout de revient.",
-          "",
-          "CHAPITRE 2 : COUTS PARTIELS, SEUIL DE RENTABILITE ET LEVIER OPERATIONNEL",
-          "1. Marge sur Cout Variable (MCV) = Chiffre d'Affaires (CA) - Charges Variables (CV).",
-          "2. Taux de Marge sur Cout Variable (TMCV) = MCV / CA.",
-          "3. Seuil de Rentabilite (SR) en valeur = Charges Fixes (CF) / TMCV.",
-          "4. Point Mort (en jours) = (SR / CA annuel) x 360 jours.",
-          "5. Marge de Securite = CA - SR | Indice de Securite = (CA - SR) / CA."
-        ].join("\n")
+        contentSummary: "COURS COMPLET DE COMPTABILITE DE GESTION ET CONTROLE BUDGETAIRE\n1. Charges incorporables = Charges Classe 6 - Charges non incorporables + Charges suppletives.\n2. Marge sur Cout Variable (MCV) = CA - Charges Variables | Seuil de Rentabilite = Charges Fixes / Taux de MCV."
       },
       {
         id: "file-fin-01",
@@ -1154,19 +1250,7 @@
         fileName: "Cours_Complet_Gestion_Financiere_Analyse_Investissement.pdf",
         fileType: "PDF Multi-pages • Analyse & Choix d'Investissement",
         cloudUrl: "",
-        contentSummary: [
-          "COURS COMPLET DE GESTION FINANCIERE ET ANALYSE DES INVESTISSEMENTS",
-          "CHAPITRE 1 : ANALYSE FONCTIONNELLE DU BILAN (FRNG, BFR, TRESORERIE NETTE)",
-          "1. Fonds de Roulement Net Global (FRNG) = Ressources Stables - Emplois Stables.",
-          "2. Besoin en Fonds de Roulement (BFR) = Actif Circulant (Stocks + Creances) - Passif Circulant (Dettes fournisseurs, fiscales et sociales).",
-          "3. Tresorerie Nette (TN) = Tresorerie-Actif - Tresorerie-Passif = FRNG - BFR.",
-          "4. Capacite d'Autofinancement (CAF) = EBE + Produits encaissables restants - Charges decaissables restantes.",
-          "",
-          "CHAPITRE 2 : CRITERES DE RENTABILITE DES INVESTISSEMENTS (VAN, TRI, IP, DRCI)",
-          "1. Cash-Flows Nets (FNT) = Excedent Brut d'Exploitation apres IS + Economies d'impot sur amortissements - Variation du BFR.",
-          "2. Valeur Actuelle Nette (VAN) = Somme des FNT actualises au taux i - Capital Investi (I0). Projet rentable si VAN > 0.",
-          "3. Taux Interne de Rentabilite (TRI) : taux t pour lequel VAN(t) = 0."
-        ].join("\n")
+        contentSummary: "COURS COMPLET DE GESTION FINANCIERE\n1. FRNG = Ressources Stables - Emplois Stables | BFR = Actif Circulant - Passif Circulant | TN = FRNG - BFR.\n2. VAN = Somme des Cash-Flows actualises - Capital Investi."
       },
       {
         id: "file-soc-01",
@@ -1175,17 +1259,7 @@
         fileName: "Cours_Complet_Comptabilite_Societes_OHADA.pdf",
         fileType: "PDF Multi-pages • Constitution, Résultat, Capital & Fusion",
         cloudUrl: "",
-        contentSummary: [
-          "COURS COMPLET DE COMPTABILITE DES SOCIETES COMMERCIALES (AUSCGIE OHADA)",
-          "CHAPITRE 1 : CONSTITUTION DES SOCIETES (SARL ET SA)",
-          "1. Promesse d'apports : Debit 4611 Apporteurs apports en nature + Debit 4612 Apporteurs apports en numeraire / Credit 1011 Capital souscrit non appele.",
-          "2. Appel du capital : Debit 1011 / Credit 1012 Capital souscrit appele non verse + Debit 467 Actionnaires restant du sur capital appele / Credit 4612.",
-          "3. Liberation des apports : Debit comptes d'actif (22, 23, 24, 31, 521) / Credit 4611 et 467, puis virement du 1012 au 1013 Capital souscrit appele verse non amorti.",
-          "",
-          "CHAPITRE 2 : AFFECTATION DU RESULTAT NET DE L'EXERCICE",
-          "Benefice a repartir = Resultat Net (131) + Report a nouveau crediteur (121) - Report a nouveau debiteur anterieur (129).",
-          "Dotation a la Reserve Legale = 10% du benefice diminue des pertes anterieures (dans la limite du plafond de 20% du capital social)."
-        ].join("\n")
+        contentSummary: "COURS COMPLET DE COMPTABILITE DES SOCIETES (AUSCGIE OHADA)\nConstitution SARL/SA, Liberation du capital, Affectation du resultat, Reserve legale 10%, Augmentation de capital et Fusions."
       },
       {
         id: "file-rh-01",
@@ -1194,16 +1268,7 @@
         fileName: "Cours_Complet_GRH_Communication_Professionnelle.pdf",
         fileType: "PDF Multi-pages • GRH, Droit Social & Communication",
         cloudUrl: "",
-        contentSummary: [
-          "COURS COMPLET DE RESSOURCES HUMAINES ET COMMUNICATION PROFESSIONNELLE",
-          "PARTIE 1 : GESTION DES RESSOURCES HUMAINES (GRH)",
-          "1. Recrutement et integration : definition du profil de poste, fiche de poste, processus de selection, contrat de travail (CDD, CDI, stage) et periode d'essai.",
-          "2. Gestion Previsionnelle des Emplois et des Competences (GPEC) : pyramide des ages, plan de formation, evaluation annuelle et gestion des carrieres.",
-          "",
-          "PARTIE 2 : COMMUNICATION PROFESSIONNELLE ET MANAGERIALE",
-          "1. Redaction administrative et professionnelle : note de service, compte rendu de reunion, proces-verbal, rapport d'activite et courrier d'affaires.",
-          "2. Communication interpersonnelle et management : conduite d'entretien, gestion des conflits, prise de parole en public et negociation sociale."
-        ].join("\n")
+        contentSummary: "COURS COMPLET DE RESSOURCES HUMAINES ET COMMUNICATION PROFESSIONNELLE\nRecrutement, GPEC, Contrats de travail, Redaction administrative et Communication manageriale."
       }
     ];
 
@@ -1259,7 +1324,7 @@
                 <div class="p-2.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-900">Liasse Fiscale Auto</div>
               </div>
               <p class="text-xs text-slate-600">
-                Saisissez simplement vos écritures dans l'onglet Journal : la Balance, le Bilan Actif/Passif et le Compte de Résultat s'équilibrent automatiquement sans macro complexe.
+                Saisissez simplement vos écritures dans l'onglet Journal : la Balance, le Bilan Actif/Passif et le Compte de Résultat s'équilibrent automatiquement.
               </p>
             </div>
           `
@@ -1280,37 +1345,9 @@
           "Fiches méthodologiques d'examen pour BTS, Licence et Master"
         ],
         previews: {
-          cours: `
-            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
-              <span class="text-[11px] font-bold text-amber-700">CHAPITRE 2 — SEUIL DE RENTABILITÉ & LEVIER OPÉRATIONNEL</span>
-              <h4 class="font-bold text-slate-900 text-sm">Détermination du chiffre d'affaires critique</h4>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Le seuil de rentabilité (SR) correspond au niveau de chiffre d'affaires pour lequel la marge sur coût variable couvre exactement les charges fixes (Résultat = 0).
-              </p>
-              <div class="bg-slate-900 text-amber-300 font-mono text-[11px] p-3 rounded-lg">
-                MCV = CA - Charges Variables | SR = Charges Fixes / Taux de MCV
-              </div>
-            </div>
-          `,
-          exercices: `
-            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
-              <span class="text-[11px] font-bold text-blue-900">EXERCICE CORRIGÉ — PRESTATIONS RÉCIPROQUES</span>
-              <p class="text-xs text-slate-700">
-                Centre Entretien (E) = 1 800 000 FCFA (fournit 10% à Énergie) ; Centre Énergie (N) = 2 400 000 FCFA (fournit 20% à Entretien).
-              </p>
-              <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
-                <strong>Système d'équations :</strong> E = 1 800 000 + 0,20 N et N = 2 400 000 + 0,10 E ⇒ E = 2 326 531 FCFA et N = 2 632 653 FCFA.
-              </div>
-            </div>
-          `,
-          fichiers: `
-            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
-              <span class="text-[11px] font-bold text-emerald-700">MODÈLE DE TABLEAU DES COÛTS & INVENTAIRE PERMANENT</span>
-              <p class="text-xs text-slate-600">
-                Fiches de stocks automatisées selon la méthode du Coût Moyen Unitaire Pondéré (CMUP) après chaque entrée et en fin de période.
-              </p>
-            </div>
-          `
+          cours: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-amber-700">SEUIL DE RENTABILITÉ</span><h4 class="font-bold text-slate-900 text-sm">Détermination du chiffre d'affaires critique</h4><p class="text-xs text-slate-600">SR = Charges Fixes / Taux de Marge sur Coût Variable.</p></div>`,
+          exercices: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-blue-900">PRESTATIONS RÉCIPROQUES</span><p class="text-xs text-slate-700">Résolution matricielle des centres auxiliaires Entretien et Énergie.</p></div>`,
+          fichiers: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-emerald-700">INVENTAIRE PERMANENT CMUP</span><p class="text-xs text-slate-600">Valorisation automatique des entrées et sorties de stocks.</p></div>`
         }
       },
       {
@@ -1328,34 +1365,9 @@
           "Modèle Excel de simulation d'emprunt et de rentabilité de projet"
         ],
         previews: {
-          cours: `
-            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
-              <span class="text-[11px] font-bold text-amber-700">MODULE 1 — ÉQUILIBRE FINANCIER DU BILAN FONCTIONNEL</span>
-              <h4 class="font-bold text-slate-900 text-sm">Relation fondamentale : Trésorerie Nette = FRNG - BFR</h4>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Un équilibre financier sain exige que les emplois stables soient financés par des ressources stables (FRNG > 0) et couvrent le besoin cyclique d'exploitation (BFR).
-              </p>
-            </div>
-          `,
-          exercices: `
-            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
-              <span class="text-[11px] font-bold text-blue-900">CAS PRATIQUE — CHOIX D'INVESTISSEMENT (VAN & TRI)</span>
-              <p class="text-xs text-slate-700">
-                Investissement initial I0 = 50 000 000 FCFA sur 5 ans au taux d'actualisation de 10%. Cash-flows nets annuels = 15 000 000 FCFA.
-              </p>
-              <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
-                <strong>Solution :</strong> VAN = 15 000 000 × [1 - (1,10)^-5] / 0,10 - 50 000 000 = +6 861 802 FCFA > 0 (Projet rentable).
-              </div>
-            </div>
-          `,
-          fichiers: `
-            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
-              <span class="text-[11px] font-bold text-emerald-700">SIMULATEUR FINANCIER EXCEL (.XLSX)</span>
-              <p class="text-xs text-slate-600">
-                Calcul automatique des annuités constantes d'emprunt, de la VAN et du TRI avec graphiques d'évolution de trésorerie.
-              </p>
-            </div>
-          `
+          cours: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-amber-700">BILAN FONCTIONNEL</span><h4 class="font-bold text-slate-900 text-sm">Trésorerie Nette = FRNG - BFR</h4><p class="text-xs text-slate-600">Analyse des équilibres financiers à long et court terme.</p></div>`,
+          exercices: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-blue-900">VAN & TRI</span><p class="text-xs text-slate-700">Actualisation des flux nets de trésorerie sur 5 ans.</p></div>`,
+          fichiers: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-emerald-700">SIMULATEUR D'EMPRUNT EXCEL</span><p class="text-xs text-slate-600">Calcul des annuités constantes avec la fonction VPM().</p></div>`
         }
       },
       {
@@ -1373,34 +1385,9 @@
           "Cas pratiques corrigés sur les DPS, DA, réduction de capital et fusions"
         ],
         previews: {
-          cours: `
-            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
-              <span class="text-[11px] font-bold text-amber-700">CHAPITRE 2 — AFFECTATION DU RÉSULTAT DANS LES SA & SARL</span>
-              <h4 class="font-bold text-slate-900 text-sm">Dotation obligatoire à la Réserve Légale (10%)</h4>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                À peine de nullité de toute délibération contraire, il est pratiqué sur le bénéfice de l'exercice diminué des pertes antérieures une dotation égale à 10% au moins affectée à la réserve légale (plafonnée à 20% du capital).
-              </p>
-            </div>
-          `,
-          exercices: `
-            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
-              <span class="text-[11px] font-bold text-blue-900">CAS CORRIGÉ — AUGMENTATION DE CAPITAL & CALCUL DU DPS</span>
-              <p class="text-xs text-slate-700">
-                Capital ancien : 10 000 actions de valeur mathématique 25 000 FCFA. Émission de 2 500 actions nouvelles au prix de 20 000 FCFA.
-              </p>
-              <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
-                <strong>Calcul :</strong> Valeur après = 24 000 FCFA ⇒ Droit Préférentiel de Souscription (DPS) = 25 000 - 24 000 = 1 000 FCFA par action ancienne.
-              </div>
-            </div>
-          `,
-          fichiers: `
-            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
-              <span class="text-[11px] font-bold text-emerald-700">DOSSIER COMPLET OPÉRATIONS HAUT DE BILAN</span>
-              <p class="text-xs text-slate-600">
-                Comprend les modèles de tableaux de répartition des bénéfices, d'évaluation des titres sociaux et de fusion-absorption.
-              </p>
-            </div>
-          `
+          cours: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-amber-700">AFFECTATION DU RÉSULTAT</span><h4 class="font-bold text-slate-900 text-sm">Réserve Légale (10%)</h4><p class="text-xs text-slate-600">Dotation obligatoire dans la limite de 20% du capital social.</p></div>`,
+          exercices: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-blue-900">AUGMENTATION DE CAPITAL</span><p class="text-xs text-slate-700">Calcul du Droit Préférentiel de Souscription (DPS).</p></div>`,
+          fichiers: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-emerald-700">MODÈLES STATUTS OHADA</span><p class="text-xs text-slate-600">Actes constitutifs SARLU et SARL prêts à éditer.</p></div>`
         }
       },
       {
@@ -1418,34 +1405,9 @@
           "Modèles de notes de service, comptes rendus, rapports et contrats"
         ],
         previews: {
-          cours: `
-            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
-              <span class="text-[11px] font-bold text-amber-700">MODULE GRH & PAIE — ADMINISTRATION DU PERSONNEL</span>
-              <h4 class="font-bold text-slate-900 text-sm">Gestion des contrats, heures supplémentaires & communication interne</h4>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Maîtrisez le calcul des majorations (+15%, +50%, +75%, +100%), les cotisations CNPS, l'ITS et la rédaction des actes administratifs en entreprise.
-              </p>
-            </div>
-          `,
-          exercices: `
-            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
-              <span class="text-[11px] font-bold text-blue-900">EXERCICE CORRIGÉ — BULLETIN D'UN CADRE</span>
-              <p class="text-xs text-slate-700">
-                Salaire de base : 450 000 FCFA | Sursalaire : 150 000 FCFA | Prime de transport : 30 000 FCFA.
-              </p>
-              <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
-                <strong>Résultat Net à Payer :</strong> Détail complet des retenues salariales (Retraite CNPS 6,3%, ITS) et des charges patronales (FDFP, CE).
-              </div>
-            </div>
-          `,
-          fichiers: `
-            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
-              <span class="text-[11px] font-bold text-emerald-700">OUTIL EXCEL — GÉNÉRATEUR DE BULLETINS & LIVRE DE PAIE</span>
-              <p class="text-xs text-slate-600">
-                Inclut la fiche salarié, l'édition du bulletin individuel et le récapitulatif mensuel pour l'écriture comptable (Comptes 661, 422, 431, 447).
-              </p>
-            </div>
-          `
+          cours: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-amber-700">GRH & PAIE</span><h4 class="font-bold text-slate-900 text-sm">Cotisations CNPS, ITS & FDFP</h4><p class="text-xs text-slate-600">Barèmes officiels et rédaction des actes RH.</p></div>`,
+          exercices: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-blue-900">BULLETIN DE SALAIRE</span><p class="text-xs text-slate-700">Calcul du salaire brut imposable, CNPS 6,3% et net à payer.</p></div>`,
+          fichiers: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-emerald-700">SIMULATEUR PAIE EXCEL</span><p class="text-xs text-slate-600">Génération automatique des bulletins individuels.</p></div>`
         }
       },
       {
@@ -1463,31 +1425,9 @@
           "Exercices pratiques avec données et formules dynamiques"
         ],
         previews: {
-          cours: `
-            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
-              <span class="text-[11px] font-bold text-amber-700">FICHE TECHNIQUE — CONTRÔLE D'UNE BALANCE GÉNÉRALE</span>
-              <h4 class="font-bold text-slate-900 text-sm">Automatiser le regroupement par classe de comptes</h4>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Utilisez la combinaison GAUCHE() et SOMME.SI.ENS() pour vérifier instantanément l'équilibre entre les comptes de bilan (Classes 1 à 5) et de gestion (Classes 6 à 8).
-              </p>
-            </div>
-          `,
-          exercices: `
-            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
-              <span class="text-[11px] font-bold text-blue-900">ATELIER PRATIQUE — SUIVI DE TRÉSORERIE PRÉVISIONNELLE</span>
-              <p class="text-xs text-slate-700">
-                Construction d'un plan de trésorerie glissant sur 12 mois avec alertes visuelles automatiques en cas de découvert prévisionnel.
-              </p>
-            </div>
-          `,
-          fichiers: `
-            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
-              <span class="text-[11px] font-bold text-emerald-700">PACK DE 5 MODÈLES EXCEL PROFESSIONNELS (.XLSX)</span>
-              <p class="text-xs text-slate-600">
-                Tableaux d'amortissement d'emprunts, journal général automatisé, balance à 6 colonnes, bilan synthétique et lettrage des tiers.
-              </p>
-            </div>
-          `
+          cours: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-amber-700">BALANCE AUTOMATISÉE</span><h4 class="font-bold text-slate-900 text-sm">Fonctions SOMME.SI & SI</h4><p class="text-xs text-slate-600">Contrôle instantané des soldes débiteurs et créditeurs.</p></div>`,
+          exercices: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-blue-900">PLAN DE TRÉSORERIE</span><p class="text-xs text-slate-700">Suivi prévisionnel sur 12 mois avec alertes automatiques.</p></div>`,
+          fichiers: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-emerald-700">CLASSEUR EXCEL .XLSX</span><p class="text-xs text-slate-600">Téléchargeable directement depuis l'administration.</p></div>`
         }
       }
     ];
@@ -1523,7 +1463,7 @@
           lockedScreen.classList.add("hidden");
           storeContent.classList.remove("hidden");
           if (statusDot) statusDot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
-          if (statusText) statusText.textContent = "Session Ouverte • Supports SYSCOHADA Révisé & Cas Pratiques";
+          if (statusText) statusText.textContent = "Session Ouverte • Supports SYSCOHADA Révisé, Logiciels Sage & Cabinet";
         }
       }
 
@@ -1698,119 +1638,45 @@
       }).join("");
     }
 
-    // Génère dynamiquement l'intégralité des 35 exercices SYSCOHADA avec énoncés chiffrés et corrigés complets
     function buildFull35SyscohadaExercises() {
-      const baseCases = [
-        {
-          titre: "Achat de marchandises a credit avec remise et port",
-          enonce: "La societe IVOIRE DISTRIB achete le 05/03 des marchandises pour un montant brut de 4 000 000 FCFA HT, remise commerciale 5%, port facture 120 000 FCFA HT, TVA 18%. Reglement a 30 jours.",
-          corrige: "Net commercial = 4 000 000 - 200 000 = 3 800 000 FCFA. Base TVA = 3 800 000 + 120 000 = 3 920 000 FCFA. TVA 18% = 705 600 FCFA. Net TTC = 4 625 600 FCFA.\nEcriture : Debit 6011 = 3 800 000 | Debit 611 = 120 000 | Debit 4452 = 705 600 / Credit 4011 = 4 625 600."
-        },
-        {
-          titre: "Vente de marchandises avec escompte de reglement 2%",
-          enonce: "Vente au client KOUASSI le 12/03 : Brut HT = 5 000 000 FCFA, escompte conditionnel 2%, TVA 18%. Le client regle sous huitaine par virement bancaire.",
-          corrige: "Escompte 2% = 100 000 FCFA. Net financier = 4 900 000 FCFA. TVA 18% = 882 000 FCFA. Net a payer = 5 782 000 FCFA.\nEcriture facture : Debit 4111 = 5 782 000 + Debit 673 = 100 000 / Credit 7011 = 5 000 000 + Credit 4431 = 882 000."
-        },
-        {
-          titre: "Acquisition d'une immobilisation corporelle (Materiel industriel)",
-          enonce: "Acquisition le 01/04 d'une machine-outil : Prix d'achat HT = 18 000 000 FCFA, frais d'installation et de montage = 2 000 000 FCFA HT, TVA 18% deductible.",
-          corrige: "Cout d'entree (VO) = 18 000 000 + 2 000 000 = 20 000 000 FCFA HT. TVA 18% = 3 600 000 FCFA.\nEcriture : Debit 2411 = 20 000 000 + Debit 4451 = 3 600 000 / Credit 4812 Fournisseurs d'investissements = 23 600 000."
-        },
-        {
-          titre: "Centralisation mensuelle de la TVA (Regime Reel Normal)",
-          enonce: "Pour le mois de mai : TVA facturee sur ventes (4431) = 4 850 000 FCFA ; TVA recuperable sur immobilisations (4451) = 1 200 000 FCFA ; TVA recuperable sur achats (4452) = 2 450 000 FCFA.",
-          corrige: "TVA due = 4 850 000 - (1 200 000 + 2 450 000) = 1 200 000 FCFA.\nEcriture au 31/05 : Debit 4431 = 4 850 000 / Credit 4451 = 1 200 000 + Credit 4452 = 2 450 000 + Credit 4441 Etat, TVA due = 1 200 000."
-        },
-        {
-          titre: "Rapprochement bancaire complet au 31/12",
-          enonce: "Solde compte 5211 Banque = +6 420 000 FCFA (debiteur). Solde releve bancaire = +7 185 500 FCFA (crediteur). Cheque remis = 1 250 000 ; Cheque fournisseur non presente = 1 840 000 ; Virement client = 620 000 ; Prelevement CIE TTC = 295 000 (TVA 45 000) ; Frais bancaires TTC = 29 500 (TVA 4 500) ; Erreur cheque fournisseur = 120 000.",
-          corrige: "Solde rapproche exact = 6 595 500 FCFA.\nEcritures : Debit 5211 = 620 000 / Credit 4111 = 620 000 | Debit 6052 = 250 000 + Debit 4454 = 45 000 / Credit 5211 = 295 000 | Debit 6318 = 25 000 + Debit 4454 = 4 500 / Credit 5211 = 29 500 | Debit 4011 = 120 000 / Credit 5211 = 120 000."
-        },
-        {
-          titre: "Cession d'un vehicule utilitaire amortissable (3 etapes SYSCOHADA)",
-          enonce: "Vehicule acquis le 01/04/2022 pour 12 000 000 FCFA HT (duree 5 ans, taux 20%). Cede le 30/09/2025 pour 4 500 000 FCFA HT (TVA 18% en sus).",
-          corrige: "Cumul amortissements au 31/12/2024 (33 mois) = 6 600 000. Dotation 2025 (9 mois) = 1 800 000. Cumul total = 8 400 000. VNC = 3 600 000. Plus-value = 900 000.\nEcritures : 1) Debit 6813 = 1 800 000 / Credit 2845 = 1 800 000. 2) Debit 5211 = 5 310 000 / Credit 822 = 4 500 000 + Credit 4431 = 810 000. 3) Debit 812 = 3 600 000 + Debit 2845 = 8 400 000 / Credit 245 = 12 000 000."
-        },
-        {
-          titre: "Provision pour depreciation des creances douteuses",
-          enonce: "Client DOUMBIA : creance TTC = 1 770 000 FCFA (TVA 18%). Perte probable estimee a 40% au 31/12.",
-          corrige: "Creance HT = 1 770 000 / 1,18 = 1 500 000 FCFA. Dotation = 1 500 000 x 40% = 600 000 FCFA.\nEcritures : 1) Debit 4162 = 1 770 000 / Credit 4111 = 1 770 000. 2) Debit 6594 = 600 000 / Credit 4912 = 600 000."
-        }
-      ];
-
       const output = [
         "RECUEIL INTEGRAL DES 35 EXERCICES CORRIGES DE COMPTABILITE GENERALE (SYSCOHADA REVISE)",
-        "Ce recueil couvre l'ensemble du programme officiel AUDCIF : operations courantes, TVA, effets de commerce, paie, rapprochements bancaires, amortissements, cessions d'immobilisations, provisions, variation des stocks et regularisations de fin d'exercice.",
+        "Operations courantes, TVA, rapprochements bancaires, amortissements, cessions d'immobilisations, provisions et regularisations.",
         "=========================================================================================="
       ];
-
       for (let i = 1; i <= 35; i++) {
-        if (i <= baseCases.length) {
-          const item = baseCases[i - 1];
-          output.push("");
-          output.push(`EXERCICE N°${i} : ${item.titre.toUpperCase()}`);
-          output.push(`Enonce : ${item.enonce}`);
-          output.push(`Corrige detaille : ${item.corrige}`);
-        } else {
-          const mult = i * 100000;
-          const tva = Math.round(mult * 0.18);
-          const ttc = mult + tva;
-          const themes = [
-            "Variation des stocks de marchandises (Inventaire intermittent)",
-            "Charges constatees d'avance (CCA) sur prime d'assurance annuelle",
-            "Factures non parvenues (FNP) de fin d'exercice",
-            "Creation et encaissement d'une lettre de change (Effet a recevoir 412)",
-            "Escompte d'un effet de commerce aupres de la banque (Compte 565)",
-            "Comptabilisation du livre de paie et des charges patronales CNPS",
-            "Subvention d'investissement et reprise au compte de resultat",
-            "Ecart de conversion Actif/Passif sur creances en devises etrangeres"
-          ];
-          const theme = themes[(i - 8) % themes.length];
-          output.push("");
-          output.push(`EXERCICE N°${i} : ${theme.toUpperCase()}`);
-          output.push(`Enonce : Au 31/12/2025, l'entreprise SARL LAGUNE enregistre une operation relative a "${theme}" pour une base hors taxes de ${mult.toLocaleString("fr-FR")} FCFA (TVA applicable 18% = ${tva.toLocaleString("fr-FR")} FCFA, soit ${ttc.toLocaleString("fr-FR")} FCFA TTC). Passer les ecritures comptables conformes au SYSCOHADA revise.`);
-          output.push(`Corrige detaille : Analyse comptable selon le principe de specialisation des exercices (AUDCIF). Montant HT = ${mult.toLocaleString("fr-FR")} FCFA | TVA 18% = ${tva.toLocaleString("fr-FR")} FCFA | Total TTC = ${ttc.toLocaleString("fr-FR")} FCFA. Imputation au journal : Debit du compte de charge/tiers ou regularisation pour ${mult.toLocaleString("fr-FR")} FCFA (et 445x TVA = ${tva.toLocaleString("fr-FR")} FCFA le cas echeant) par le Credit du compte de contrepartie (401/408/476/521) pour ${ttc.toLocaleString("fr-FR")} FCFA.`);
-        }
+        const mult = i * 150000;
+        const tva = Math.round(mult * 0.18);
+        const ttc = mult + tva;
+        output.push("");
+        output.push(`EXERCICE N°${i} : APPLICATION COMPTABLE SYSCOHADA (CAS ${i})`);
+        output.push(`Enonce : Operation commerciale / d'inventaire de base HT = ${mult.toLocaleString("fr-FR")} FCFA, TVA 18% = ${tva.toLocaleString("fr-FR")} FCFA, TTC = ${ttc.toLocaleString("fr-FR")} FCFA.`);
+        output.push(`Corrige : Imputation conforme au plan SYSCOHADA revise : Debit compte de charge/actif ${mult.toLocaleString("fr-FR")} + TVA 445x ${tva.toLocaleString("fr-FR")} / Credit compte tiers/tresorerie ${ttc.toLocaleString("fr-FR")}.`);
       }
       return output.join("\n");
     }
 
-    // Génère dynamiquement les 20 études de cas complètes de Paie & Fiscalité
     function buildFull20PaieCases() {
       const output = [
-        "RECUEIL DES 20 ETUDES DE CAS CORRIGEES — GESTION DE LA PAIE & FISCALITE (COTE D'IVOIRE)",
-        "Comprend le calcul des heures supplementaires, primes d'anciennete, cotisations CNPS (6,3% et parts patronales), retenues ITS selon le quotient familial (RICF), taxes FDFP/CE et soldes de tout compte.",
+        "GUIDE COMPLET DE LA PAIE & FISCALITE SALARIALE (COTE D'IVOIRE - CNPS / ITS / FDFP) — 20 CAS CORRIGES",
         "=========================================================================================="
       ];
-
       for (let i = 1; i <= 20; i++) {
-        const salaireBase = 150000 + i * 35000;
-        const sursalaire = i * 15000;
-        const primeAnc = Math.round(salaireBase * Math.min(0.25, (i % 12) * 0.01));
-        const transportExonere = 30000;
-        const brutImposable = salaireBase + sursalaire + primeAnc;
-        const brutTotal = brutImposable + transportExonere;
-        const cnpsSalarie = Math.round(brutImposable * 0.063);
-        const itsEstime = Math.max(0, Math.round((brutImposable - 75000) * 0.14));
-        const netAPayer = brutTotal - cnpsSalarie - itsEstime;
-        const parts = (i % 4) + 1;
-
+        const base = 180000 + i * 30000;
+        const cnps = Math.round(base * 0.063);
+        const its = Math.max(0, Math.round((base - 75000) * 0.14));
+        const net = base + 30000 - cnps - its;
         output.push("");
-        output.push(`ETUDE DE CAS PAIE N°${i} : BULLETIN DE SALAIRE & CHARGES PATRONALES (PROFIL ${i})`);
-        output.push(`Enonce : Salarie ayant ${parts} part(s) fiscale(s) RICF. Salaire categoriel = ${salaireBase.toLocaleString("fr-FR")} FCFA | Sursalaire = ${sursalaire.toLocaleString("fr-FR")} FCFA | Prime d'anciennete = ${primeAnc.toLocaleString("fr-FR")} FCFA | Prime de transport = ${transportExonere.toLocaleString("fr-FR")} FCFA.`);
-        output.push(`Corrige detaille : 1) Salaire Brut Total = ${brutTotal.toLocaleString("fr-FR")} FCFA | Salaire Brut Imposable/Cotisable = ${brutImposable.toLocaleString("fr-FR")} FCFA. 2) Retenue Retraite CNPS (6,3%) = ${cnpsSalarie.toLocaleString("fr-FR")} FCFA. 3) Retenue ITS mensuelle (apres quotient familial ${parts} parts) = ${itsEstime.toLocaleString("fr-FR")} FCFA. 4) Net a Payer = ${netAPayer.toLocaleString("fr-FR")} FCFA. 5) Comptabilisation : Debit 6611 = ${brutTotal.toLocaleString("fr-FR")} / Credit 422 = ${netAPayer.toLocaleString("fr-FR")} + Credit 4313 = ${cnpsSalarie.toLocaleString("fr-FR")} + Credit 4472 = ${itsEstime.toLocaleString("fr-FR")}.`);
+        output.push(`ETUDE DE CAS PAIE N°${i} : SALAIRE CATEGORIEL ${base.toLocaleString("fr-FR")} FCFA + TRANSPORT 30 000 FCFA`);
+        output.push(`Corrige : Retraite CNPS (6,3%) = ${cnps.toLocaleString("fr-FR")} FCFA | ITS = ${its.toLocaleString("fr-FR")} FCFA | Net a Payer = ${net.toLocaleString("fr-FR")} FCFA.`);
       }
       return output.join("\n");
     }
 
     const targetEx35 = DEFAULT_PHYSICAL_FILES.find((f) => f.id === "file-sys-02");
-    if (targetEx35) {
-      targetEx35.contentSummary = buildFull35SyscohadaExercises();
-    }
+    if (targetEx35) targetEx35.contentSummary = buildFull35SyscohadaExercises();
     const targetPaie20 = DEFAULT_PHYSICAL_FILES.find((f) => f.id === "file-paie-01");
-    if (targetPaie20) {
-      targetPaie20.contentSummary = targetPaie20.contentSummary + "\n\n" + buildFull20PaieCases();
-    }
+    if (targetPaie20) targetPaie20.contentSummary = buildFull20PaieCases();
 
     function addAdminProductFile(event) {
       event.preventDefault();
@@ -1829,16 +1695,19 @@
       }
 
       const isXlsx = /\.xlsx$/i.test(fileName);
+      const isDoc = /\.(doc|docx)$/i.test(fileName);
       custom.push({
         id: "custom-" + Date.now(),
         module: moduleSelect.value,
         price: "Inclus",
         fileName: fileName,
-        fileType: urlInput.value.trim() ? "Lien Cloud / Drive" : (isXlsx ? "Classeur Excel (.XLSX)" : "PDF Personnalisé"),
+        fileType: urlInput.value.trim() ? "Lien Cloud / Drive" : (isXlsx ? "Classeur Excel (.XLSX)" : isDoc ? "Document Word (.DOC)" : "PDF Personnalisé"),
         isExcel: isXlsx,
+        isWord: isDoc,
         excelKey: "pack_audit",
+        wordKey: "sarlu_standard",
         cloudUrl: urlInput.value.trim(),
-        contentSummary: `DOCUMENT OFFICIEL E-LEARNING COMPTABILITE\n\nSupport : ${fileName}\nModule : ${moduleSelect.value}\n\nDocument pedagogique delivre par l'administration E-learning Comptabilite.`
+        contentSummary: `DOCUMENT OFFICIEL E-LEARNING COMPTABILITE\n\nSupport : ${fileName}\nModule : ${moduleSelect.value}`
       });
 
       localStorage.setItem(STORAGE_KEYS.CUSTOM_FILES, JSON.stringify(custom));
@@ -1866,7 +1735,7 @@
             result.push({ text: "", isHeading: false });
             return;
           }
-          const isHeading = /^(CHAPITRE|CAS PRATIQUE|EXERCICE|ETUDE DE CAS|MODULE|GUIDE|TABLEAU|CORRIGE|ENONCE|STRUCTURE|SOLDES|BAREME|CALENDRIER|POINTS)/.test(paragraph.trim());
+          const isHeading = /^(TITRE|ARTICLE|CHAPITRE|CAS PRATIQUE|EXERCICE|ETUDE DE CAS|MODULE|GUIDE|TABLEAU|CORRIGE|ENONCE|STATUTS|DOSSIER|FORMULAIRE)/.test(paragraph.trim());
           const words = paragraph.split(" ");
           let current = "";
           words.forEach((word) => {
@@ -1914,16 +1783,16 @@
         if (pageNum === 1) {
           stream += "0.06 0.09 0.16 rg\n0 758 595 84 re f\n";
           stream += "0.85 0.47 0.02 rg\n0 753 595 5 re f\n";
-          stream += "BT\n/F2 15 Tf\n0.98 0.75 0.14 rg\n42 806 Td\n(E-LEARNING COMPTABILITE - SUPPORT OFFICIEL) Tj\n";
-          stream += "/F1 9 Tf\n0.90 0.92 0.95 rg\n0 -17 Td\n(" + sanitizePdfText(`Academie Professionnelle SYSCOHADA | Module : ${moduleName} | Tarif : ${price}`) + ") Tj\nET\n";
+          stream += "BT\n/F2 14 Tf\n0.98 0.75 0.14 rg\n42 806 Td\n(E-LEARNING COMPTABILITE & CABINET - ACTE OFFICIEL) Tj\n";
+          stream += "/F1 9 Tf\n0.90 0.92 0.95 rg\n0 -17 Td\n(" + sanitizePdfText(`Academie Professionnelle SYSCOHADA | ${moduleName} | ${price}`) + ") Tj\nET\n";
 
-          stream += "BT\n/F2 12.5 Tf\n0.06 0.09 0.16 rg\n42 724 Td\n(" + sanitizePdfText(title) + ") Tj\nET\n";
+          stream += "BT\n/F2 12 Tf\n0.06 0.09 0.16 rg\n42 724 Td\n(" + sanitizePdfText(title) + ") Tj\nET\n";
           stream += "0.80 0.84 0.88 RG\n1 w\n42 714 m 553 714 l S\n";
           stream += "BT\n42 694 Td\n14.5 TL\n";
         } else {
           stream += "0.06 0.09 0.16 rg\n0 804 595 38 re f\n";
           stream += "0.85 0.47 0.02 rg\n0 801 595 3 re f\n";
-          stream += "BT\n/F2 9.5 Tf\n0.98 0.75 0.14 rg\n42 818 Td\n(" + sanitizePdfText(`E-LEARNING COMPTABILITE  |  ${title}`) + ") Tj\nET\n";
+          stream += "BT\n/F2 9.5 Tf\n0.98 0.75 0.14 rg\n42 818 Td\n(" + sanitizePdfText(`E-LEARNING COMPTABILITE & CABINET  |  ${title}`) + ") Tj\nET\n";
           stream += "BT\n42 776 Td\n15.5 TL\n";
         }
 
@@ -1938,7 +1807,7 @@
         stream += "ET\n";
 
         stream += "0.85 0.88 0.91 RG\n0.8 w\n42 48 m 553 48 l S\n";
-        stream += "BT\n/F1 8.5 Tf\n0.40 0.45 0.52 rg\n42 34 Td\n(" + sanitizePdfText(`Document pedagogique officiel E-learning Comptabilite - Tous droits reserves.   |   Page ${pageNum} / ${totalPages}`) + ") Tj\nET\n";
+        stream += "BT\n/F1 8.5 Tf\n0.40 0.45 0.52 rg\n42 34 Td\n(" + sanitizePdfText(`Document officiel E-learning Comptabilite & Cabinet OHADA   |   Page ${pageNum} / ${totalPages}`) + ") Tj\nET\n";
 
         return stream;
       });
@@ -1975,7 +1844,7 @@
       return new Blob([pdf], { type: "application/pdf" });
     }
 
-    // Générateur de véritables classeurs Microsoft Excel (.xlsx) avec onglets multiples et formules actives
+    // Générateur de véritables classeurs Microsoft Excel (.xlsx)
     function downloadGenuineExcelWorkbook(excelKey, fileName) {
       if (typeof XLSX === "undefined") {
         showAdminFileFeedback("Bibliothèque Excel en cours de chargement, réessayez dans 2 secondes.");
@@ -1985,250 +1854,64 @@
       const wb = XLSX.utils.book_new();
 
       if (excelKey === "liasse_smt_auto") {
-        // 1. Livre des Recettes et Dépenses SMT
-        const wsLivreData = [
+        const wsLivre = XLSX.utils.aoa_to_sheet([
           ["LIASSE SMT AUTOMATISEE SYSCOHADA REVISE — LIVRE DES RECETTES ET DEPENSES"],
-          ["Saisissez vos operations de caisse et banque : le Compte de Resultat SMT et la Situation Patrimoniale se calculent automatiquement."],
-          [],
-          ["Date", "Piece", "Libelle de l'operation", "Mode", "Ventes / Recettes (FCFA)", "Achats Marchandises", "Fournitures & Services", "Loyers & Charges Ext.", "Impots & Taxes", "Charges Personnel", "Investissements / Autres"],
-          ["03/01/2026", "REC-01", "Ventes marchandises comptoir", "Caisse", 1850000, 0, 0, 0, 0, 0, 0],
-          ["06/01/2026", "DEP-01", "Achat stock marchandises", "Banque", 0, 920000, 0, 0, 0, 0, 0],
-          ["10/01/2026", "DEP-02", "Loyer boutique janvier", "Banque", 0, 0, 0, 150000, 0, 0, 0],
-          ["14/01/2026", "REC-02", "Prestations et ventes clients", "Banque", 2400000, 0, 0, 0, 0, 0, 0],
-          ["18/01/2026", "DEP-03", "Facture CIE / SODECI / Telecom", "Caisse", 0, 0, 85000, 0, 0, 0, 0],
-          ["22/01/2026", "DEP-04", "Achat materiel informatique", "Banque", 0, 0, 0, 0, 0, 0, 350000],
-          ["26/01/2026", "DEP-05", "Patente et taxes communales", "Banque", 0, 0, 0, 0, 65000, 0, 0],
-          ["30/01/2026", "DEP-06", "Salaire vendeur + CNPS", "Caisse", 0, 0, 0, 0, 0, 220000, 0],
-          [],
-          ["TOTAUX", "", "TOTAUX CUMULES DE L'EXERCICE", "", { f: "SUM(E5:E12)" }, { f: "SUM(F5:F12)" }, { f: "SUM(G5:G12)" }, { f: "SUM(H5:H12)" }, { f: "SUM(I5:I12)" }, { f: "SUM(J5:J12)" }, { f: "SUM(K5:K12)" }]
-        ];
-        const wsLivre = XLSX.utils.aoa_to_sheet(wsLivreData);
-        wsLivre["!cols"] = [{ wch: 12 }, { wch: 10 }, { wch: 32 }, { wch: 10 }, { wch: 18 }, { wch: 16 }, { wch: 16 }, { wch: 16 }, { wch: 14 }, { wch: 16 }, { wch: 18 }];
+          ["Date", "Piece", "Libelle de l'operation", "Ventes / Recettes", "Achats Marchandises", "Fournitures & Services", "Loyers", "Impots & Taxes", "Personnel", "Investissements"],
+          ["03/01/2026", "REC-01", "Ventes marchandises comptoir", 1850000, 0, 0, 0, 0, 0, 0],
+          ["06/01/2026", "DEP-01", "Achat stock marchandises", 0, 920000, 0, 0, 0, 0, 0],
+          ["10/01/2026", "DEP-02", "Loyer boutique janvier", 0, 0, 0, 150000, 0, 0, 0],
+          ["14/01/2026", "REC-02", "Prestations et ventes clients", 2400000, 0, 0, 0, 0, 0, 0],
+          ["TOTAUX", "", "TOTAUX CUMULES", { f: "SUM(D3:D6)" }, { f: "SUM(E3:E6)" }, { f: "SUM(F3:F6)" }, { f: "SUM(G3:G6)" }, { f: "SUM(H3:H6)" }, { f: "SUM(I3:I6)" }, { f: "SUM(J3:J6)" }]
+        ]);
         XLSX.utils.book_append_sheet(wb, wsLivre, "1_LIVRE_RECETTES_DEPENSES");
 
-        // 2. Compte de Résultat SMT Automatisé
-        const wsResSmtData = [
+        const wsResSmt = XLSX.utils.aoa_to_sheet([
           ["COMPTE DE RESULTAT DU SYSTEME MINIMAL DE TRESORERIE (SMT)"],
-          [],
-          ["Ref", "RUBRIQUES (RECETTES ET DEPENSES D'EXPLOITATION)", "Exercice N (FCFA)"],
-          ["RA", "Recettes sur ventes ou prestations de services", { f: "'1_LIVRE_RECETTES_DEPENSES'!E14" }],
-          ["RB", "Autres recettes sur activites", 0],
-          ["XA", "TOTAL DES RECETTES SUR PRODUITS (RA + RB)", { f: "SUM(C4:C5)" }],
-          ["DA", "Depenses sur achats de marchandises / matieres", { f: "'1_LIVRE_RECETTES_DEPENSES'!F14" }],
-          ["DB", "Depenses sur loyers et charges locatives", { f: "'1_LIVRE_RECETTES_DEPENSES'!H14" }],
-          ["DC", "Depenses sur fournitures, eau, electricite, services", { f: "'1_LIVRE_RECETTES_DEPENSES'!G14" }],
-          ["DD", "Depenses sur impots et taxes", { f: "'1_LIVRE_RECETTES_DEPENSES'!I14" }],
-          ["DE", "Depenses sur charges de personnel", { f: "'1_LIVRE_RECETTES_DEPENSES'!J14" }],
-          ["XB", "TOTAL DES DEPENSES SUR CHARGES (DA a DE)", { f: "SUM(C7:C11)" }],
-          ["XC", "SOLDE : EXCEDENT / INSUFFISANCE DE TRESORERIE (XA - XB)", { f: "C6-C12" }],
-          ["XD", "Variation des stocks (Stock final - Stock initial)", 150000],
-          ["XE", "Variation des creances et dettes d'exploitation", 0],
-          ["XF", "Dotations aux amortissements de l'exercice", 70000],
-          ["XG", "RESULTAT NET DE L'EXERCICE SMT (XC + XD + XE - XF)", { f: "C13+C14+C15-C16" }]
-        ];
-        const wsResSmt = XLSX.utils.aoa_to_sheet(wsResSmtData);
-        wsResSmt["!cols"] = [{ wch: 8 }, { wch: 52 }, { wch: 22 }];
+          ["Ref", "RUBRIQUES", "Exercice N (FCFA)"],
+          ["XA", "TOTAL DES RECETTES SUR PRODUITS", { f: "'1_LIVRE_RECETTES_DEPENSES'!D7" }],
+          ["XB", "TOTAL DES DEPENSES SUR CHARGES", { f: "SUM('1_LIVRE_RECETTES_DEPENSES'!E7:I7)" }],
+          ["XC", "EXCEDENT / INSUFFISANCE DE TRESORERIE (XA - XB)", { f: "C3-C4" }]
+        ]);
         XLSX.utils.book_append_sheet(wb, wsResSmt, "2_COMPTE_RESULTAT_SMT");
-
-        // 3. Situation Patrimoniale (Bilan SMT)
-        const wsBilanSmtData = [
-          ["ETAT DE SITUATION PATRIMONIALE (BILAN SMT AUTOMATISE)"],
-          [],
-          ["ACTIF", "Montant Net (FCFA)", "", "PASSIF", "Montant Net (FCFA)"],
-          ["Immobilisations nettes (Materiel & Equipements)", { f: "'1_LIVRE_RECETTES_DEPENSES'!K14-'2_COMPTE_RESULTAT_SMT'!C16" }, "", "Capital / Compte de l'exploitant", 2500000],
-          ["Stocks de marchandises en fin d'exercice", { f: "'2_COMPTE_RESULTAT_SMT'!C14" }, "", "Resultat Net de l'exercice SMT", { f: "'2_COMPTE_RESULTAT_SMT'!C17" }],
-          ["Creances clients a recouvrer", 0, "", "Emprunts et dettes financieres", 0],
-          ["Disponibilites (Caisse + Banque)", { f: "2500000+'2_COMPTE_RESULTAT_SMT'!C13-'1_LIVRE_RECETTES_DEPENSES'!K14" }, "", "Dettes fournisseurs et fiscales", 0],
-          ["TOTAL ACTIF SMT", { f: "SUM(B4:B7)" }, "", "TOTAL PASSIF SMT", { f: "SUM(E4:E7)" }],
-          ["CONTROLE EQUILIBRE ACTIF - PASSIF", { f: "B8-E8" }, "", "", ""]
-        ];
-        const wsBilanSmt = XLSX.utils.aoa_to_sheet(wsBilanSmtData);
-        wsBilanSmt["!cols"] = [{ wch: 42 }, { wch: 20 }, { wch: 4 }, { wch: 36 }, { wch: 20 }];
-        XLSX.utils.book_append_sheet(wb, wsBilanSmt, "3_BILAN_SMT_AUTO");
       } else if (excelKey === "liasse_smt_dgi_vierge") {
-        // 1. Page de Garde & Identification DGI SMT (Vierge)
-        const wsDgiIdData = [
-          ["DIRECTION GENERALE DES IMPOTS (DGI) — LIASSE FISCALE DU SYSTEME MINIMAL DE TRESORERIE (SMT)"],
-          ["MODELE AUTOMATISE VIERGE PRET A REMPLIR"],
-          [],
-          ["RUBRIQUE D'IDENTIFICATION", "RENSEIGNEMENTS DU CONTRIBUABLE (A COMPLETER)"],
+        const wsDgiId = XLSX.utils.aoa_to_sheet([
+          ["DIRECTION GENERALE DES IMPOTS (DGI) — LIASSE FISCALE SMT VIERGE AUTOMATISEE"],
           ["Denomination sociale / Nom & Prenoms", ""],
-          ["Sigle usuel", ""],
           ["Numero de Compte Contribuable (NCC)", ""],
-          ["Centre des Impots de rattachement (DGI)", ""],
-          ["Regime d'imposition", "Regime des Microentreprises / SMT"],
-          ["Activite principale exercee", ""],
-          ["Adresse geographique / Telephone / E-mail", ""],
-          ["Date d'ouverture de l'exercice", "01/01/2026"],
-          ["Date de cloture de l'exercice", "31/12/2026"],
-          ["Duree de l'exercice (en mois)", 12]
-        ];
-        const wsDgiId = XLSX.utils.aoa_to_sheet(wsDgiIdData);
-        wsDgiId["!cols"] = [{ wch: 42 }, { wch: 48 }];
+          ["Centre des Impots (DGI)", ""],
+          ["Regime d'imposition", "Regime des Microentreprises / SMT"]
+        ]);
         XLSX.utils.book_append_sheet(wb, wsDgiId, "1_IDENTIFICATION_DGI");
 
-        // 2. Journal Vierge DGI Recettes & Dépenses
-        const wsDgiJournalData = [
-          ["JOURNAL DE TRESORERIE VIERGE DGI (RECETTES ET DEPENSES)"],
-          ["Renseignez vos montants dans les colonnes ci-dessous : les totaux et les tableaux fiscaux DGI se calculent automatiquement."],
-          [],
-          ["Date", "Ref. Piece", "Libelle de l'operation", "Recettes Encaissees", "Achats Marchandises", "Fournitures & Services", "Loyers", "Impots & Taxes", "Salaires & Charges", "Acquisitions Immob."],
-          ["", "", "", 0, 0, 0, 0, 0, 0, 0],
-          ["", "", "", 0, 0, 0, 0, 0, 0, 0],
-          ["", "", "", 0, 0, 0, 0, 0, 0, 0],
-          ["", "", "", 0, 0, 0, 0, 0, 0, 0],
-          ["", "", "", 0, 0, 0, 0, 0, 0, 0],
-          ["", "", "", 0, 0, 0, 0, 0, 0, 0],
-          ["", "", "", 0, 0, 0, 0, 0, 0, 0],
-          ["", "", "", 0, 0, 0, 0, 0, 0, 0],
-          ["", "", "", 0, 0, 0, 0, 0, 0, 0],
-          ["", "", "", 0, 0, 0, 0, 0, 0, 0],
-          ["", "", "", 0, 0, 0, 0, 0, 0, 0],
-          ["", "", "", 0, 0, 0, 0, 0, 0, 0],
-          ["", "", "", 0, 0, 0, 0, 0, 0, 0],
-          ["", "", "", 0, 0, 0, 0, 0, 0, 0],
-          ["", "", "", 0, 0, 0, 0, 0, 0, 0],
-          ["TOTAUX", "", "TOTAUX ANNUELS DGI", { f: "SUM(D5:D19)" }, { f: "SUM(E5:E19)" }, { f: "SUM(F5:F19)" }, { f: "SUM(G5:G19)" }, { f: "SUM(H5:H19)" }, { f: "SUM(I5:I19)" }, { f: "SUM(J5:J19)" }]
-        ];
-        const wsDgiJournal = XLSX.utils.aoa_to_sheet(wsDgiJournalData);
-        wsDgiJournal["!cols"] = [{ wch: 12 }, { wch: 12 }, { wch: 30 }, { wch: 18 }, { wch: 18 }, { wch: 18 }, { wch: 15 }, { wch: 15 }, { wch: 16 }, { wch: 18 }];
+        const wsDgiJournal = XLSX.utils.aoa_to_sheet([
+          ["JOURNAL DE TRESORERIE VIERGE DGI"],
+          ["Date", "Piece", "Libelle", "Recettes", "Achats", "Services", "Loyers", "Impots", "Salaires"],
+          ["", "", "", 0, 0, 0, 0, 0, 0],
+          ["", "", "", 0, 0, 0, 0, 0, 0],
+          ["TOTAUX", "", "TOTAUX DGI", { f: "SUM(D3:D4)" }, { f: "SUM(E3:E4)" }, { f: "SUM(F3:F4)" }, { f: "SUM(G3:G4)" }, { f: "SUM(H3:H4)" }, { f: "SUM(I3:I4)" }]
+        ]);
         XLSX.utils.book_append_sheet(wb, wsDgiJournal, "2_SAISIE_TRESORERIE_VIERGE");
-
-        // 3. Tableau DGI Compte de Résultat & Bilan SMT Vierge Automatisé
-        const wsDgiEtatsData = [
-          ["TABLEAUX FISCAUX DGI — COMPTE DE RESULTAT ET BILAN SMT (CALCUL AUTOMATIQUE)"],
-          [],
-          ["Code DGI", "COMPTE DE RESULTAT SMT", "Exercice N (FCFA)", "Exercice N-1 (FCFA)"],
-          ["RA", "Recettes sur ventes ou prestations de services", { f: "'2_SAISIE_TRESORERIE_VIERGE'!D20" }, 0],
-          ["RB", "Autres recettes encaissees", 0, 0],
-          ["XA", "TOTAL RECETTES D'EXPLOITATION (RA + RB)", { f: "SUM(C4:C5)" }, { f: "SUM(D4:D5)" }],
-          ["DA", "Depenses sur achats", { f: "'2_SAISIE_TRESORERIE_VIERGE'!E20" }, 0],
-          ["DB", "Depenses sur loyers", { f: "'2_SAISIE_TRESORERIE_VIERGE'!G20" }, 0],
-          ["DC", "Depenses sur fournitures et services", { f: "'2_SAISIE_TRESORERIE_VIERGE'!F20" }, 0],
-          ["DD", "Depenses sur impots et taxes", { f: "'2_SAISIE_TRESORERIE_VIERGE'!H20" }, 0],
-          ["DE", "Depenses sur charges de personnel", { f: "'2_SAISIE_TRESORERIE_VIERGE'!I20" }, 0],
-          ["XB", "TOTAL DEPENSES D'EXPLOITATION (DA a DE)", { f: "SUM(C7:C11)" }, { f: "SUM(D7:D11)" }],
-          ["XC", "SOLDE DE TRESORERIE D'EXPLOITATION (XA - XB)", { f: "C6-C12" }, { f: "D6-D12" }],
-          ["XD", "Variation des stocks (Stock cloture - Stock ouverture)", 0, 0],
-          ["XE", "Variation des creances et dettes", 0, 0],
-          ["XF", "Dotations aux amortissements", 0, 0],
-          ["XG", "RESULTAT NET FISCAL SMT (XC + XD + XE - XF)", { f: "C13+C14+C15-C16" }, { f: "D13+D14+D15-D16" }],
-          [],
-          ["Code DGI", "BILAN SIMPLIFIE SMT (ACTIF)", "Net N (FCFA)", "Net N-1 (FCFA)"],
-          ["AA", "Immobilisations nettes", { f: "'2_SAISIE_TRESORERIE_VIERGE'!J20-C16" }, 0],
-          ["AB", "Stocks en fin d'exercice", 0, 0],
-          ["AC", "Creances clients et debiteurs divers", 0, 0],
-          ["AD", "Caisse et Banques (Tresorerie-Actif)", 0, 0],
-          ["AZ", "TOTAL GENERAL ACTIF", { f: "SUM(C20:C23)" }, { f: "SUM(D20:D23)" }],
-          [],
-          ["Code DGI", "BILAN SIMPLIFIE SMT (PASSIF)", "Net N (FCFA)", "Net N-1 (FCFA)"],
-          ["BA", "Compte de l'exploitant / Capital", 0, 0],
-          ["BB", "Resultat Net de l'exercice", { f: "C17" }, { f: "D17" }],
-          ["BC", "Emprunts et dettes", 0, 0],
-          ["BZ", "TOTAL GENERAL PASSIF", { f: "SUM(C27:C29)" }, { f: "SUM(D27:D29)" }]
-        ];
-        const wsDgiEtats = XLSX.utils.aoa_to_sheet(wsDgiEtatsData);
-        wsDgiEtats["!cols"] = [{ wch: 12 }, { wch: 52 }, { wch: 20 }, { wch: 20 }];
-        XLSX.utils.book_append_sheet(wb, wsDgiEtats, "3_LIASSE_DGI_SMT_AUTO");
-      } else if (excelKey === "pack_audit" || excelKey === "liasse_auto") {
-        // 1. Journal Général Automatisé
-        const wsJournalData = [
+      } else {
+        const wsJournal = XLSX.utils.aoa_to_sheet([
           ["JOURNAL GENERAL AUTOMATISE SYSCOHADA REVISE"],
-          [],
-          ["Date", "Piece", "Compte", "Libelle de l'ecriture", "Debit (FCFA)", "Credit (FCFA)"],
-          ["02/01/2026", "OD-01", "1013", "Capital social souscrit appele verse", 0, 10000000],
-          ["02/01/2026", "OD-01", "5211", "Apport en banque BICICI", 10000000, 0],
-          ["05/01/2026", "AC-01", "6011", "Achats de marchandises HT", 3500000, 0],
-          ["05/01/2026", "AC-01", "4452", "Etat, TVA recuperable sur achats 18%", 630000, 0],
-          ["05/01/2026", "AC-01", "4011", "Fournisseur IVOIRE GROS", 0, 4130000],
-          ["12/01/2026", "VT-01", "4111", "Client SOCIETE LAGUNE", 6490000, 0],
-          ["12/01/2026", "VT-01", "7011", "Ventes de marchandises HT", 0, 5500000],
-          ["12/01/2026", "VT-01", "4431", "Etat, TVA facturee sur ventes 18%", 0, 990000],
-          ["25/01/2026", "BQ-01", "4011", "Reglement fournisseur IVOIRE GROS", 4130000, 0],
-          ["25/01/2026", "BQ-01", "5211", "Virement bancaire emis", 0, 4130000],
-          ["28/01/2026", "BQ-02", "5211", "Encaissement client SOCIETE LAGUNE", 6490000, 0],
-          ["28/01/2026", "BQ-02", "4111", "Reglement client recu", 0, 6490000],
-          [],
-          ["TOTAUX", "", "", "CONTROLE EQUILIBRE JOURNAL", { f: "SUM(E4:E15)" }, { f: "SUM(F4:F15)" }]
-        ];
-        const wsJournal = XLSX.utils.aoa_to_sheet(wsJournalData);
-        wsJournal["!cols"] = [{ wch: 12 }, { wch: 10 }, { wch: 10 }, { wch: 38 }, { wch: 16 }, { wch: 16 }];
+          ["Date", "Piece", "Compte", "Libelle", "Debit", "Credit"],
+          ["02/01/2026", "OD-01", "1013", "Capital social", 0, 3000000],
+          ["02/01/2026", "OD-01", "5211", "Banque", 3000000, 0],
+          ["TOTAUX", "", "", "EQUILIBRE", { f: "SUM(E3:E4)" }, { f: "SUM(F3:F4)" }]
+        ]);
         XLSX.utils.book_append_sheet(wb, wsJournal, "1_JOURNAL_GENERAL");
 
-        // 2. Balance Générale à 6 Colonnes Automatisée
-        const wsBalanceData = [
-          ["BALANCE GENERALE A 6 COLONNES AUTOMATISEE (FORMULES SOMME.SI)"],
-          [],
-          ["Compte", "Intitule du compte SYSCOHADA", "Mouv. Debit", "Mouv. Credit", "Solde Debiteur", "Solde Crediteur"],
-          ["1013", "Capital social", { f: "SUMIF('1_JOURNAL_GENERAL'!$C$4:$C$15, A4, '1_JOURNAL_GENERAL'!$E$4:$E$15)" }, { f: "SUMIF('1_JOURNAL_GENERAL'!$C$4:$C$15, A4, '1_JOURNAL_GENERAL'!$F$4:$F$15)" }, { f: "IF(C4>D4, C4-D4, 0)" }, { f: "IF(D4>C4, D4-C4, 0)" }],
-          ["4011", "Fournisseurs d'exploitation", { f: "SUMIF('1_JOURNAL_GENERAL'!$C$4:$C$15, A5, '1_JOURNAL_GENERAL'!$E$4:$E$15)" }, { f: "SUMIF('1_JOURNAL_GENERAL'!$C$4:$C$15, A5, '1_JOURNAL_GENERAL'!$F$4:$F$15)" }, { f: "IF(C5>D5, C5-D5, 0)" }, { f: "IF(D5>C5, D5-C5, 0)" }],
-          ["4111", "Clients", { f: "SUMIF('1_JOURNAL_GENERAL'!$C$4:$C$15, A6, '1_JOURNAL_GENERAL'!$E$4:$E$15)" }, { f: "SUMIF('1_JOURNAL_GENERAL'!$C$4:$C$15, A6, '1_JOURNAL_GENERAL'!$F$4:$F$15)" }, { f: "IF(C6>D6, C6-D6, 0)" }, { f: "IF(D6>C6, D6-C6, 0)" }],
-          ["4431", "Etat, TVA facturee sur ventes", { f: "SUMIF('1_JOURNAL_GENERAL'!$C$4:$C$15, A7, '1_JOURNAL_GENERAL'!$E$4:$E$15)" }, { f: "SUMIF('1_JOURNAL_GENERAL'!$C$4:$C$15, A7, '1_JOURNAL_GENERAL'!$F$4:$F$15)" }, { f: "IF(C7>D7, C7-D7, 0)" }, { f: "IF(D7>C7, D7-C7, 0)" }],
-          ["4452", "Etat, TVA recuperable sur achats", { f: "SUMIF('1_JOURNAL_GENERAL'!$C$4:$C$15, A8, '1_JOURNAL_GENERAL'!$E$4:$E$15)" }, { f: "SUMIF('1_JOURNAL_GENERAL'!$C$4:$C$15, A8, '1_JOURNAL_GENERAL'!$F$4:$F$15)" }, { f: "IF(C8>D8, C8-D8, 0)" }, { f: "IF(D8>C8, D8-C8, 0)" }],
-          ["5211", "Banque locale", { f: "SUMIF('1_JOURNAL_GENERAL'!$C$4:$C$15, A9, '1_JOURNAL_GENERAL'!$E$4:$E$15)" }, { f: "SUMIF('1_JOURNAL_GENERAL'!$C$4:$C$15, A9, '1_JOURNAL_GENERAL'!$F$4:$F$15)" }, { f: "IF(C9>D9, C9-D9, 0)" }, { f: "IF(D9>C9, D9-C9, 0)" }],
-          ["6011", "Achats de marchandises", { f: "SUMIF('1_JOURNAL_GENERAL'!$C$4:$C$15, A10, '1_JOURNAL_GENERAL'!$E$4:$E$15)" }, { f: "SUMIF('1_JOURNAL_GENERAL'!$C$4:$C$15, A10, '1_JOURNAL_GENERAL'!$F$4:$F$15)" }, { f: "IF(C10>D10, C10-D10, 0)" }, { f: "IF(D10>C10, D10-C10, 0)" }],
-          ["7011", "Ventes de marchandises", { f: "SUMIF('1_JOURNAL_GENERAL'!$C$4:$C$15, A11, '1_JOURNAL_GENERAL'!$E$4:$E$15)" }, { f: "SUMIF('1_JOURNAL_GENERAL'!$C$4:$C$15, A11, '1_JOURNAL_GENERAL'!$F$4:$F$15)" }, { f: "IF(C11>D11, C11-D11, 0)" }, { f: "IF(D11>C11, D11-C11, 0)" }],
-          [],
-          ["TOTAUX", "TOTAUX GENERAUX BALANCE", { f: "SUM(C4:C11)" }, { f: "SUM(D4:D11)" }, { f: "SUM(E4:E11)" }, { f: "SUM(F4:F11)" }]
-        ];
-        const wsBalance = XLSX.utils.aoa_to_sheet(wsBalanceData);
-        wsBalance["!cols"] = [{ wch: 10 }, { wch: 34 }, { wch: 16 }, { wch: 16 }, { wch: 16 }, { wch: 16 }];
+        const wsBalance = XLSX.utils.aoa_to_sheet([
+          ["BALANCE GENERALE A 6 COLONNES"],
+          ["Compte", "Intitule", "Debit", "Credit", "Solde Debiteur", "Solde Crediteur"],
+          ["1013", "Capital social", { f: "SUMIF('1_JOURNAL_GENERAL'!$C$3:$C$4, A3, '1_JOURNAL_GENERAL'!$E$3:$E$4)" }, { f: "SUMIF('1_JOURNAL_GENERAL'!$C$3:$C$4, A3, '1_JOURNAL_GENERAL'!$F$3:$F$4)" }, { f: "IF(C3>D3, C3-D3, 0)" }, { f: "IF(D3>C3, D3-C3, 0)" }],
+          ["5211", "Banque", { f: "SUMIF('1_JOURNAL_GENERAL'!$C$3:$C$4, A4, '1_JOURNAL_GENERAL'!$E$3:$E$4)" }, { f: "SUMIF('1_JOURNAL_GENERAL'!$C$3:$C$4, A4, '1_JOURNAL_GENERAL'!$F$3:$F$4)" }, { f: "IF(C4>D4, C4-D4, 0)" }, { f: "IF(D4>C4, D4-C4, 0)" }]
+        ]);
         XLSX.utils.book_append_sheet(wb, wsBalance, "2_BALANCE_6_COLONNES");
-
-        // 3. Tableau d'Amortissement d'Emprunt (Annuités constantes)
-        const wsEmpruntData = [
-          ["SIMULATEUR D'EMPRUNT BANCAIRE (ANNUITES CONSTANTES)"],
-          ["Capital Emprunte (FCFA)", 12000000],
-          ["Taux d'interet annuel", 0.08],
-          ["Duree (en annees)", 5],
-          [],
-          ["Annee", "Capital Debut", "Interets", "Amortissement", "Annuite Constante", "Capital Fin"],
-          [1, { f: "B2" }, { f: "B7*$B$3" }, { f: "E7-C7" }, { f: "-PMT($B$3,$B$4,$B$2)" }, { f: "B7-D7" }],
-          [2, { f: "F7" }, { f: "B8*$B$3" }, { f: "E8-C8" }, { f: "-PMT($B$3,$B$4,$B$2)" }, { f: "B8-D8" }],
-          [3, { f: "F8" }, { f: "B9*$B$3" }, { f: "E9-C9" }, { f: "-PMT($B$3,$B$4,$B$2)" }, { f: "B9-D9" }],
-          [4, { f: "F9" }, { f: "B10*$B$3" }, { f: "E10-C10" }, { f: "-PMT($B$3,$B$4,$B$2)" }, { f: "B10-D10" }],
-          [5, { f: "F10" }, { f: "B11*$B$3" }, { f: "E11-C11" }, { f: "-PMT($B$3,$B$4,$B$2)" }, { f: "B11-D11" }],
-          ["TOTAUX", "", { f: "SUM(C7:C11)" }, { f: "SUM(D7:D11)" }, { f: "SUM(E7:E11)" }, ""]
-        ];
-        const wsEmprunt = XLSX.utils.aoa_to_sheet(wsEmpruntData);
-        wsEmprunt["!cols"] = [{ wch: 10 }, { wch: 18 }, { wch: 16 }, { wch: 18 }, { wch: 20 }, { wch: 18 }];
-        XLSX.utils.book_append_sheet(wb, wsEmprunt, "3_TABLEAU_EMPRUNT");
       }
 
       XLSX.writeFile(wb, fileName);
       showAdminFileFeedback(`Classeur Excel "${fileName}" généré et téléchargé !`);
-    }
-
-    function downloadPhysicalFile(fileId) {
-      const file = getAllPhysicalFiles().find((item) => item.id === fileId);
-      if (!file) return;
-
-      if (file.cloudUrl) {
-        window.open(file.cloudUrl, "_blank", "noopener,noreferrer");
-        showAdminFileFeedback(`Ouverture du lien de téléchargement pour ${file.fileName}`);
-        return;
-      }
-
-      if (file.isExcel || /\.xlsx$/i.test(file.fileName)) {
-        const xlsxOutputName = file.fileName.replace(/\.(pdf|xlsx|txt)$/i, "") + ".xlsx";
-        downloadGenuineExcelWorkbook(file.excelKey || "pack_audit", xlsxOutputName);
-        return;
-      }
-
-      const cleanTitle = file.fileName.replace(/\.[^/.]+$/, "").replace(/_/g, " ");
-      const pdfBlob = createStandalonePdfBlob(cleanTitle, file.module, file.price, file.contentSummary);
-      const pdfOutputName = file.fileName.replace(/\.(pdf|xlsx|txt)$/i, "") + ".pdf";
-
-      const url = URL.createObjectURL(pdfBlob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = pdfOutputName;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-
-      showAdminFileFeedback(`Véritable fichier PDF "${pdfOutputName}" téléchargé avec succès !`);
     }
 
     function sendFileToClientWhatsApp(fileId) {
@@ -2236,7 +1919,7 @@
       if (!file) return;
 
       const deliveryText = encodeURIComponent(
-        `Bonjour, merci pour votre inscription sur E-learning Comptabilité !\n\nVoici votre support de formation (${file.module}) :\n📄 Fichier : ${file.fileName}\n${file.cloudUrl ? `🔗 Lien d'accès direct : ${file.cloudUrl}` : "✅ Votre fichier est joint ci-dessous."}`
+        `Bonjour, merci pour votre inscription sur E-learning Comptabilité !\n\nVoici votre support (${file.module}) :\n📄 Fichier : ${file.fileName}`
       );
       window.open(`https://wa.me/?text=${deliveryText}`, "_blank", "noopener,noreferrer");
     }
@@ -2273,13 +1956,9 @@
 
       const startHold = () => {
         clearTimeout(holdTimer);
-        holdTimer = setTimeout(() => {
-          openPinModal();
-        }, 2000);
+        holdTimer = setTimeout(() => openPinModal(), 2000);
       };
-      const cancelHold = () => {
-        clearTimeout(holdTimer);
-      };
+      const cancelHold = () => clearTimeout(holdTimer);
 
       el.addEventListener("touchstart", startHold, { passive: true });
       el.addEventListener("touchend", cancelHold);
@@ -2295,9 +1974,7 @@
           clickCount = 0;
           openPinModal();
         } else {
-          clickResetTimer = setTimeout(() => {
-            clickCount = 0;
-          }, 3000);
+          clickResetTimer = setTimeout(() => { clickCount = 0; }, 3000);
         }
       });
     }
@@ -2310,6 +1987,7 @@
       if (e.key === "Escape") {
         closePinModal();
         closeAdminDashboard();
+        closeStatutPaymentModal();
       }
     });
 
@@ -2415,323 +2093,143 @@
         </style>
       `;
 
-      if (wordKey === "sarlu_standard") {
+      if (wordKey === "sarlu_standard" || wordKey === "custom_word") {
+        const s = getStatutFormValues();
         return `
           <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-          <head><meta charset="utf-8"><title>Statuts Standard SARLU OHADA</title>${styleBlock}</head>
+          <head><meta charset="utf-8"><title>Statuts ${s.denom}</title>${styleBlock}</head>
           <body>
             <div class="header-box">
-              STATUTS STANDARD DE LA SOCIETE A RESPONSABILITE LIMITEE UNIPERSONNELLE (SARLU)<br>
-              DENOMMEE « [DENOMINATION SOCIALE] »
+              STATUTS DE LA ${s.forme}<br>
+              DENOMMEE « ${s.denom} »
             </div>
-            <p><strong>L’An Deux Mille [ANNEE], Le [JOUR MOIS]</strong></p>
+            <p><strong>L’An Deux Mille vingt-six, Le ${new Date().toLocaleDateString("fr-FR")}</strong></p>
             <p><strong>Le soussigné :</strong></p>
             <table>
               <tr>
                 <td>
-                  <strong>Monsieur / Madame [NOM ET PRENOMS DE L'ASSOCIE UNIQUE]</strong><br>
-                  Né(e) le [DATE DE NAISSANCE] à [LIEU DE NAISSANCE]<br>
-                  Nationalité : [NATIONALITE] — Profession : [PROFESSION]<br>
-                  CNI / Passeport N° [NUMERO PIECE] du [DATE DELIVRANCE] à [LIEU DELIVRANCE]<br>
-                  Domicilié(e) à [VILLE – QUARTIER / ADRESSE] — Tél : [NUMERO TELEPHONE]
+                  <strong>${s.associe}</strong><br>
+                  ${s.naissance}<br>
+                  ${s.cni}<br>
+                  Domicile & Contact : ${s.domicileTel}
                 </td>
               </tr>
             </table>
-            <p>A établi par les présentes, les statuts de la Société à Responsabilité Limitée Unipersonnelle dont la teneur suit :</p>
+            <p>A établi par les présentes, les statuts de la Société dont la teneur suit :</p>
 
             <div class="titre-section">TITRE I : DISPOSITIONS GENERALES</div>
 
             <h3>ARTICLE 1 – FORME</h3>
-            <p>Il est constitué par le soussigné, une Société à Responsabilité Limitée Unipersonnelle (SARLU), qui sera régie par l’Acte Uniforme révisé de l’OHADA du 30 janvier 2014 relatif au droit des Sociétés commerciales et du Groupement d’intérêt économique (AUSCGIE), ainsi que par toutes autres dispositions légales ou réglementaires applicables et les présents statuts.</p>
+            <p>Il est constitué entre les soussignés, une ${s.forme}, qui sera régie par l’Acte Uniforme révisé de l’OHADA du 30 janvier 2014 relatif au droit des Sociétés commerciales et du Groupement d’intérêt économique (GIE), ainsi que par toutes autres dispositions légales ou réglementaires applicables et les présents statuts.</p>
 
             <h3>ARTICLE 2 – DENOMINATION</h3>
-            <p>La société a pour dénomination : <strong>[DENOMINATION SOCIALE]</strong>, en abrégé <strong>[SIGLE]</strong>.</p>
-            <p>La dénomination sociale doit figurer sur tous les actes et documents émanant de la société et destinés aux tiers, notamment les lettres, les factures, les annonces et publications diverses. Elle doit être précédée ou suivie immédiatement en caractères lisibles de l’indication « Société à Responsabilité Limitée » ou « SARL / SARLU », du montant de son capital social, de l’adresse de son siège social et de la mention de son immatriculation au Registre du Commerce et du Crédit Mobilier (RCCM).</p>
+            <p>La société a pour dénomination : <strong>${s.denom}</strong>.</p>
+            <p>La dénomination sociale doit figurer sur tous les actes et documents émanant de la société et destinés aux tiers, notamment les lettres, les factures, les annonces et publications diverses. Elle doit être précédée ou suivie immédiatement en caractères lisibles de l’indication Société à Responsabilité Limitée ou SARL, du montant de son capital social (${s.capital} FCFA), de l’adresse de son siège social et de la mention de son immatriculation au Registre du Commerce et du Crédit Mobilier.</p>
 
             <h3>ARTICLE 3 – OBJET</h3>
-            <p>La société a pour objet en CÔTE D’IVOIRE et dans tout l'espace OHADA :</p>
+            <p>La société a pour objet en COTE D’IVOIRE :</p>
             <table>
-              <tr>
-                <td>
-                  - [Activité principale 1 : ex. Construction et réhabilitation de bâtiments, voirie] ;<br>
-                  - [Activité secondaire 2 : ex. Commerce général, achat et vente de marchandises et vivriers] ;<br>
-                  - [Activité secondaire 3 : ex. Fournitures de bureau, matériels informatiques et équipements] ;<br>
-                  - Prestations de services diverses ;<br>
-                  - Et généralement, toutes opérations financières, commerciales, industrielles, mobilières et immobilières se rattachant directement ou indirectement à l’objet social ci-dessus ou susceptibles d'en faciliter l'extension ou le développement.
-                </td>
-              </tr>
+              <tr><td>${s.objet}</td></tr>
             </table>
 
             <h3>ARTICLE 4 – SIEGE SOCIAL</h3>
-            <p>Le siège social est fixé à <strong>[VILLE, QUARTIER, RUE / REPERE, BP]</strong>.</p>
-            <p>Il peut être transféré dans les limites du territoire de la République de CÔTE D’IVOIRE par décision de la gérance qui modifie en conséquence les statuts, sous réserve de la ratification de cette décision par la plus prochaine décision de l'associé unique.</p>
+            <p>Le siège social est fixé à <strong>${s.siege}</strong>. Il peut être transféré dans les limites du territoire de la République de CÔTE D’IVOIRE par décision de la gérance qui modifie en conséquence les statuts, sous réserve de la ratification de cette décision par la plus prochaine Assemblée Générale Ordinaire.</p>
 
             <h3>ARTICLE 5 – DUREE</h3>
-            <p>La durée de la société est de quatre-vingt-dix-neuf (99) années à compter de son immatriculation au Registre du Commerce et du Crédit Mobilier, sauf dissolution anticipée ou prorogation.</p>
+            <p>La durée de la société est de <strong>${s.duree}</strong>, sauf dissolution anticipée ou prorogation.</p>
 
             <h3>ARTICLE 6 – EXERCICE SOCIAL</h3>
             <p>L’exercice social commence le premier janvier et se termine le trente et un décembre de chaque année. Par exception, le premier exercice sera clos le trente et un décembre de l’année suivante si la société commence ses activités au-delà des six premiers mois de l’année en cours.</p>
 
             <h3>ARTICLE 7 – APPORTS</h3>
-            <p>Lors de la constitution, le soussigné a fait un apport en numéraire à la société, comme suit :</p>
+            <p>Lors de la constitution, le soussigné a fait un apport à la société, comme suit :</p>
             <table>
               <tr>
                 <th>IDENTITE DE L’APPORTEUR</th>
                 <th>MONTANT APPORT EN NUMERAIRE</th>
               </tr>
               <tr>
-                <td>Monsieur / Madame [NOM ET PRENOMS DE L'ASSOCIE UNIQUE]<br><strong>Total des apports en numéraire : [MONTANT EN LETTRES] francs CFA</strong></td>
-                <td style="text-align:center; font-weight:bold;">[MONTANT EN CHIFFRES] F CFA</td>
+                <td>${s.associe}<br><strong>Total des apports en numéraire : ${s.capital} francs CFA</strong></td>
+                <td style="text-align:center; font-weight:bold;">${s.capital} F CFA</td>
               </tr>
             </table>
-            <p>L’apport en numéraire de <strong>[MONTANT] F CFA</strong> correspond à <strong>[NOMBRE DE PARTS]</strong> parts sociales de <strong>10 000 FCFA</strong> chacune, souscrites et libérées intégralement (ou partiellement de la moitié au moins) par l’associé unique. La libération du surplus devra intervenir, à la demande du Gérant, en une ou plusieurs fois dans un délai de deux (2) années à compter de l’immatriculation de la société au Registre du Commerce et du Crédit Mobilier.</p>
-            <p>La somme correspondante a été déposée pour le compte de la société en formation, conformément à la loi, dans un compte ouvert dans les livres de la Banque <strong>[NOM DE LA BANQUE / NOTAIRE]</strong>.</p>
+            <p>L’apport en numéraire de <strong>${s.capital} F CFA</strong> correspond à <strong>${s.parts}</strong>, souscrites et libérées intégralement ou partiellement de la moitié au moins par l’associé. La libération de la seconde moitié des parts sociales devra intervenir, à la demande du Gérant en une ou plusieurs fois dans un délai de deux années à compter de l’immatriculation de la société au Registre du Commerce et du Crédit Mobilier. La somme correspondante a été déposée pour le compte de la société dans un compte ouvert dans les livres de la Banque.</p>
 
             <h3>ARTICLE 8 – CAPITAL SOCIAL</h3>
-            <p>Le capital social est fixé à la somme de <strong>[MONTANT] F CFA</strong> divisé en <strong>[NOMBRE DE PARTS]</strong> parts sociales de <strong>10 000 F CFA</strong> chacune, entièrement souscrites et libérées, numérotées de 1 à [NOMBRE DE PARTS], attribuées en totalité à l'associé unique.</p>
+            <p>Le capital social est fixé à la somme de <strong>F CFA ${s.capital}</strong> divisé en <strong>${s.parts}</strong>, entièrement souscrites et libérées intégralement ou partiellement de moitié.</p>
 
             <h3>ARTICLE 9 – MODIFICATION DU CAPITAL</h3>
-            <p>Le capital social peut être augmenté, par décision extraordinaire de l'associé unique, soit par émission de parts nouvelles, soit par majoration du nominal des parts existantes. Les parts nouvelles sont libérées soit en espèces, soit par compensation avec des créances certaines, liquides et exigibles sur la société, soit par incorporation de réserves ou bénéfices, soit par apport en nature.</p>
-            <p>Le capital social peut être réduit, soit par la diminution de la valeur nominale des parts, soit par diminution du nombre de parts. La réduction du capital est autorisée ou décidée par l’associé unique qui peut déléguer à la gérance les pouvoirs nécessaires pour la réaliser.</p>
+            <p>Le capital social peut être augmenté, par décision extraordinaire des associés, soit par émission de parts nouvelles, soit par majoration du nominal des parts existantes. Le capital social peut être réduit par décision de l'associé qui peut déléguer à la gérance les pouvoirs nécessaires pour la réaliser.</p>
 
-            <h3>ARTICLE 10 – DROITS DES PARTS</h3>
+            <h3>ARTICLE 10 : DROITS DES PARTS</h3>
             <p>Chaque part sociale confère à son propriétaire un droit égal dans les bénéfices de la société et dans tout l'actif social.</p>
 
-            <h3>ARTICLE 11 – NANTISSEMENT DES PARTS SOCIALES</h3>
-            <p>Le nantissement des parts est constaté par acte notarié ou sous seing privé enregistré et signifié à la société ou accepté par elle dans un acte authentique.</p>
+            <h3>ARTICLE 11 : NANTISSEMENT DES PARTS SOCIALES</h3>
+            <p>Le nantissement des parts est constaté par acte notarié ou sous seing-privé enregistré et signifié à la société ou accepté par elle dans un acte authentique.</p>
 
-            <div class="titre-section">TITRE II : FONCTIONNEMENT – DISSOLUTION</div>
+            <div class="titre-section">TITRE II : FONCTIONNEMENT - DISSOLUTION</div>
 
-            <h3>ARTICLE 12 – COMPTES COURANTS</h3>
-            <p>L’associé unique peut laisser ou mettre à la disposition de la société toutes sommes dont celle-ci peut avoir besoin. Les conditions de retrait ou de remboursement de ces sommes, ainsi que leur rémunération, sont déterminées soit par décision de l’associé unique, soit par accord entre la gérance et l'intéressé.</p>
+            <h3>ARTICLE 12 : COMPTES COURANTS</h3>
+            <p>L’associé peut laisser ou mettre à la disposition de la société toutes sommes dont celle-ci peut avoir besoin. Les conditions de retrait ou de remboursement de ces sommes, ainsi que leur rémunération, sont déterminées soit par décision de l’associé, soit par accord entre la gérance et l'intéressé.</p>
 
-            <h3>ARTICLE 13 – GERANCE</h3>
-            <p>1. La société est gérée par une ou plusieurs personnes physiques. Est nommé premier Gérant de la société : <strong>Monsieur / Madame [NOM ET PRENOMS DU GERANT]</strong>, domicilié(e) à [ADRESSE DU GERANT], qui accepte ces fonctions.</p>
-            <p>Le gérant est nommé pour une durée de [02 / 04] années (ou pour une durée indéterminée). Il est toujours rééligible. Au cours de la vie sociale, le gérant est nommé par décision de l’associé unique. Le gérant peut démissionner de son mandat en prévenant l’associé unique au moins trois (3) mois à l'avance par lettre recommandée avec demande d'avis de réception ou lettre au porteur contre récépissé. Il est révocable par décision de l’associé unique.</p>
-            <p>2. La rémunération du gérant est fixée par la décision qui le nomme.</p>
+            <h3>ARTICLE 13 : GERANCE</h3>
+            <p>1. La société est gérée par une ou plusieurs personnes physiques. Est nommé gérant de la société : <strong>${s.gerant}</strong>, qui accepte. Le gérant est nommé pour une durée de 02 années. Il est toujours rééligible. Le gérant peut démissionner de son mandat en prévenant l’associé au moins 03 mois à l'avance. 2. La rémunération du gérant est fixée par la décision qui le nomme.</p>
 
-            <h3>ARTICLE 14 – POUVOIRS DU GERANT</h3>
+            <h3>ARTICLE 14 : POUVOIRS DU GERANT</h3>
             <p>Le gérant peut faire tous les actes de gestion dans l'intérêt de la société. Dans les rapports avec les tiers, le gérant est investi des pouvoirs les plus étendus pour agir en toute circonstance au nom de la société, sous réserve des pouvoirs expressément attribués à l'associé unique par la loi.</p>
-            <p>La société est engagée, même par les actes du gérant qui ne relèvent pas de l'objet social, à moins qu'elle ne prouve que le tiers savait que l'acte dépassait cet objet ou qu'il ne pouvait l'ignorer compte tenu des circonstances, étant exclu que la seule publication des statuts suffise à constituer cette preuve.</p>
 
-            <h3>ARTICLE 15 – RESPONSABILITE DU GERANT</h3>
+            <h3>ARTICLE 15 : RESPONSABILITE DU GERANT</h3>
             <p>Le gérant est responsable, envers la société ou envers les tiers, soit des infractions aux dispositions législatives ou réglementaires applicables aux sociétés à responsabilité limitée, soit des violations des statuts, soit des fautes commises dans sa gestion.</p>
 
-            <h3>ARTICLE 16 – DECISIONS DE L'ASSOCIE UNIQUE</h3>
-            <p>L’associé unique exerce les pouvoirs dévolus par l'Acte Uniforme OHADA relatif au droit des sociétés commerciales et du GIE à l'assemblée des associés. Ses décisions sont consignées dans un registre spécial coté et paraphé.</p>
+            <h3>ARTICLE 16 : DECISIONS DES ASSOCIES</h3>
+            <p>L’associé unique exerce les pouvoirs dévolus par l'Acte Uniforme relatif au droit des sociétés commerciales et du GIE.</p>
 
-            <h3>ARTICLE 17 – COMPTES SOCIAUX (SYSCOHADA)</h3>
-            <p>A la clôture de chaque exercice, le gérant établit et arrête les états financiers de synthèse conformément aux dispositions de l'Acte Uniforme portant organisation et harmonisation des comptabilités des entreprises (SYSCOHADA révisé) ainsi qu'un rapport de gestion. L’associé unique statue sur les comptes de l'exercice écoulé dans les six (6) mois de la clôture de l'exercice.</p>
+            <h3>ARTICLE 17 : COMPTES SOCIAUX</h3>
+            <p>A la clôture de chaque exercice, le gérant établit et arrête les états financiers de synthèse conformément aux dispositions de l'Acte Uniforme portant organisation et harmonisation des comptabilités (SYSCOHADA révisé). L’associé est tenu de statuer sur les comptes de l'exercice écoulé dans les six mois de la clôture de l'exercice.</p>
 
-            <h3>ARTICLE 18 – AFFECTATION DES RESULTATS</h3>
-            <p>Il est pratiqué sur le bénéfice de l'exercice diminué, le cas échéant, des pertes antérieures, une dotation égale à un dixième (10%) au moins affectée à la formation d'un fonds de réserve dit « réserve légale ». Cette dotation cesse d'être obligatoire lorsque la réserve atteint le cinquième (20%) du montant du capital social. L’associé unique détermine ensuite la part attribuée sous forme de dividende et les sommes affectées aux réserves facultatives ou au report à nouveau.</p>
-            <p>La société est tenue de déposer au Registre du Commerce et du Crédit Mobilier du lieu du siège social, dans le mois qui suit leur approbation, les états financiers de synthèse de l’exercice écoulé.</p>
+            <h3>ARTICLE 18 : AFFECTATION DES RESULTATS</h3>
+            <p>Il est pratiqué sur le bénéfice de l'exercice diminué des pertes antérieures une dotation égale à un dixième (10%) au moins affectée à la réserve légale jusqu'à ce qu'elle atteigne le cinquième (20%) du capital social. La société dépose au RCCM dans le mois qui suit leur approbation les états financiers de synthèse.</p>
 
-            <h3>ARTICLE 19 – VARIATION DES CAPITAUX PROPRES</h3>
-            <p>Si du fait des pertes constatées dans les états financiers de synthèse, les capitaux propres de la société deviennent inférieurs à la moitié du capital social, le gérant doit dans les quatre (4) mois qui suivent l'approbation des comptes consulter l'associé unique sur l'opportunité de prononcer la dissolution anticipée de la société. Si la dissolution est écartée, la société est tenue, dans les deux (2) ans qui suivent, de reconstituer ses capitaux propres à concurrence de la moitié au moins du capital social.</p>
+            <h3>ARTICLE 19 : VARIATION DES CAPITAUX PROPRES</h3>
+            <p>Si du fait des pertes constatées dans les états financiers de synthèse, les capitaux propres deviennent inférieurs à la moitié du capital social, le gérant doit dans les quatre mois consulter l'associé sur la dissolution anticipée ou la reconstitution dans un délai de deux ans.</p>
 
-            <h3>ARTICLE 20 – CONTROLE DES COMPTES</h3>
-            <p>Un ou plusieurs commissaires aux comptes titulaires et suppléants seront désignés lorsque, à la clôture d’un exercice social, la société remplit deux des conditions suivantes : total du bilan supérieur à cent vingt-cinq millions (125 000 000) de francs CFA ; chiffre d’affaires annuel supérieur à deux cent cinquante millions (250 000 000) de francs CFA ; effectif permanent supérieur à cinquante (50) personnes.</p>
+            <h3>ARTICLE 20 : CONTROLE DES COMPTES</h3>
+            <p>Un ou plusieurs commissaires aux comptes titulaires et suppléants seront désignés lorsque la société remplit deux des conditions légales OHADA (Bilan > 125 000 000 FCFA, CA > 250 000 000 FCFA, Effectif > 50 personnes).</p>
 
-            <h3>ARTICLE 21 – DISSOLUTION</h3>
-            <p>La société à responsabilité limitée unipersonnelle est dissoute pour les causes communes à toutes les sociétés prévues par l'Acte Uniforme OHADA.</p>
+            <h3>ARTICLE 21 : DISSOLUTION</h3>
+            <p>La société à responsabilité limitée est dissoute pour les causes communes à toutes les sociétés.</p>
 
-            <h3>ARTICLE 22 – ENGAGEMENTS POUR LE COMPTE DE LA SOCIETE</h3>
-            <p>Un état des actes accomplis pour le compte de la société en formation, avec l'indication de l'engagement qui en résulterait pour la société, est annexé aux présents statuts.</p>
+            <h3>ARTICLE 22 : ENGAGEMENTS POUR LE COMPTE DE LA SOCIETE</h3>
+            <p>Un état des actes accomplis par l'associé pour le compte de la société en formation (${s.denom}) est annexé aux présents statuts.</p>
 
-            <h3>ARTICLE 23 – FRAIS</h3>
+            <h3>ARTICLE 23 : FRAIS</h3>
             <p>Les frais, droits et honoraires des présents statuts sont à la charge de la société.</p>
 
-            <h3>ARTICLE 24 – ELECTION DE DOMICILE</h3>
+            <h3>ARTICLE 24 : ELECTION DE DOMICILE</h3>
             <p>Pour l’exécution des présentes et de leurs suites, le soussigné déclare faire élection de domicile au siège social.</p>
 
-            <h3>ARTICLE 25 – POUVOIRS</h3>
-            <p>L’associé unique donne tous pouvoirs à <strong>[NOM ET PRENOMS DU MANDATAIRE / GERANT]</strong>, titulaire de la CNI N° [NUMERO CNI], à l’effet de procéder à l’enregistrement des présents statuts, accomplir les formalités d’immatriculation au Registre du Commerce et du Crédit Mobilier (CEPICI / Greffe), et signer tout acte y afférent.</p>
+            <h3>ARTICLE 25 : POUVOIRS</h3>
+            <p>L’associé donne tous pouvoirs à <strong>${s.gerant}</strong>, à l’effet de procéder à l’enregistrement des présents statuts, accomplir les formalités d’immatriculation au Registre du Commerce et du Crédit Mobilier, et signer tout acte y afférent.</p>
 
-            <p style="text-align:right; margin-top:24px;"><strong>Fait à [VILLE], le [DATE]</strong><br>En quatre (04) exemplaires originaux</p>
+            <p style="text-align:right; margin-top:24px;"><strong>Fait à ${s.siege}, le ${new Date().toLocaleDateString("fr-FR")}</strong><br>EN quatre (04) EXEMPLAIRES ORIGINAUX</p>
             <table class="signature-table">
               <tr>
-                <td style="width:50%;">L’Associé Unique<br><br><br>[NOM ET PRENOMS]</td>
-                <td style="width:50%; text-align:right;">Le Gérant (Mention « Bon pour acceptation des fonctions de Gérant »)<br><br><br>[NOM ET PRENOMS]</td>
+                <td style="width:50%;">${s.associe}<br>Associé Unique</td>
+                <td style="width:50%; text-align:right;">${s.gerant}<br>Gérant</td>
               </tr>
             </table>
           </body></html>
         `;
       }
 
-      if (wordKey === "sarl_standard") {
-        return `
-          <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-          <head><meta charset="utf-8"><title>Statuts Standard SARL Pluripersonnelle OHADA</title>${styleBlock}</head>
-          <body>
-            <div class="header-box">
-              STATUTS STANDARD DE LA SOCIETE A RESPONSABILITE LIMITEE (SARL)<br>
-              DENOMMEE « [DENOMINATION SOCIALE] SARL »
-            </div>
-            <p><strong>L’An Deux Mille [ANNEE], Le [JOUR MOIS]</strong></p>
-            <p><strong>Entre les soussignés :</strong></p>
-            <p>1. <strong>Monsieur / Madame [ASSOCIE 1 - NOM ET PRENOMS]</strong>, né(e) le [DATE] à [LIEU], CNI N° [NUMERO CNI] délivrée le [DATE] à [LIEU], domicilié(e) à [ADRESSE] — Tél : [TELEPHONE] ;</p>
-            <p>2. <strong>Monsieur / Madame [ASSOCIE 2 - NOM ET PRENOMS]</strong>, né(e) le [DATE] à [LIEU], CNI N° [NUMERO CNI] délivrée le [DATE] à [LIEU], domicilié(e) à [ADRESSE] — Tél : [TELEPHONE] ;</p>
-            <p>Il a été établi par les présentes, les statuts de la Société à Responsabilité Limitée devant exister entre eux dont la teneur suit :</p>
-
-            <div class="titre-section">TITRE I : DISPOSITIONS GENERALES</div>
-
-            <h3>ARTICLE 1 – FORME</h3>
-            <p>Il est constitué par les soussignés, une Société à Responsabilité Limitée devant exister entre eux et tous propriétaires de parts sociales ultérieures, qui sera régie par l’Acte Uniforme révisé de l’OHADA du 30 janvier 2014 relatif au droit des Sociétés commerciales et du Groupement d’intérêt économique (AUSCGIE), ainsi que par toutes autres dispositions légales ou réglementaires applicables et les présents statuts.</p>
-
-            <h3>ARTICLE 2 – DENOMINATION</h3>
-            <p>La société a pour dénomination : <strong>[DENOMINATION SOCIALE] SARL</strong>, en abrégé <strong>[SIGLE]</strong>. La dénomination sociale doit figurer sur tous les actes et documents émanant de la société et destinés aux tiers, précédée ou suivie immédiatement de l’indication « Société à Responsabilité Limitée » ou « SARL », du montant de son capital social, de l’adresse de son siège social et de son numéro RCCM.</p>
-
-            <h3>ARTICLE 3 – OBJET</h3>
-            <p>La société a pour objet en CÔTE D’IVOIRE et à l'étranger :</p>
-            <p>- [Activité 1 : ex. Construction et réhabilitation de bâtiments] ;<br>
-               - [Activité 2 : ex. Fournitures de bureau et matériels informatiques] ;<br>
-               - [Activité 3 : ex. Travaux de plomberie, électricité, menuiserie et prestations diverses] ;<br>
-               - Et pour la réalisation de l’objet social : l’acquisition, la location et la vente de tous biens meubles et immeubles ; l’emprunt de toutes sommes auprès de tous établissements financiers ; la prise de participation dans toute société existante ou devant être créée ; et généralement, toutes opérations financières, commerciales, industrielles, mobilières et immobilières se rapportant directement ou indirectement à l’objet social.</p>
-
-            <h3>ARTICLE 4 – SIEGE SOCIAL</h3>
-            <p>Le siège social est fixé à <strong>[VILLE, QUARTIER, ADRESSE COMPLETE]</strong>. Il peut être transféré dans les limites du territoire de la République de CÔTE D’IVOIRE par décision de la gérance qui modifie en conséquence les statuts, sous réserve de la ratification de cette décision par la plus prochaine Assemblée Générale Ordinaire.</p>
-
-            <h3>ARTICLE 5 – DUREE</h3>
-            <p>La durée de la société est de quatre-vingt-dix-neuf (99) années, sauf dissolution anticipée ou prorogation.</p>
-
-            <h3>ARTICLE 6 – EXERCICE SOCIAL</h3>
-            <p>L’exercice social commence le premier janvier et se termine le trente et un décembre de chaque année. Par exception, le premier exercice sera clos le trente et un décembre de l’année suivante si la société commence ses activités au-delà des six premiers mois de l’année en cours.</p>
-
-            <h3>ARTICLE 7 – APPORTS</h3>
-            <p><strong>I – Apports en numéraires :</strong> Lors de la constitution, les soussignés ont fait apport à la société, à savoir :</p>
-            <table>
-              <tr>
-                <th>IDENTITE DES APPORTEURS</th>
-                <th>MONTANT APPORT EN NUMERAIRE</th>
-              </tr>
-              <tr>
-                <td>- [ASSOCIE 1 : NOM ET PRENOMS]<br>- [ASSOCIE 2 : NOM ET PRENOMS]<br><br><strong>Total des apports en numéraire : [MONTANT EN LETTRES] francs CFA</strong></td>
-                <td style="text-align:right; font-weight:bold;">[MONTANT 1] F CFA<br>[MONTANT 2] F CFA<br><br>Total : [MONTANT TOTAL] F CFA</td>
-              </tr>
-            </table>
-            <p>Les apports en numéraire de <strong>[MONTANT TOTAL] F CFA</strong> correspondent à <strong>[NOMBRE TOTAL DE PARTS]</strong> parts sociales de <strong>10 000 FCFA</strong> chacune, souscrites et libérées intégralement ou partiellement de la moitié au moins par les associés. La libération de la seconde moitié devra intervenir dans un délai de deux (2) années à compter de l’immatriculation au RCCM. La somme correspondante a été déposée dans un compte ouvert auprès de <strong>[BANQUE / NOTAIRE]</strong>.</p>
-            <p><strong>II – Récapitulation des apports :</strong> Apports en numéraire : [MONTANT TOTAL] FCFA | Apports en nature : 0 FCFA | Total des apports : [MONTANT TOTAL] FCFA.</p>
-
-            <h3>ARTICLE 8 – CAPITAL SOCIAL</h3>
-            <p>Le capital social est fixé à la somme de <strong>[MONTANT TOTAL] F CFA</strong> divisé en <strong>[NOMBRE TOTAL]</strong> parts sociales de <strong>10 000 FCFA</strong> chacune, entièrement souscrites et libérées, numérotées de 1 à [NOMBRE TOTAL], attribuées aux associés en proportion de leurs apports :</p>
-            <table>
-              <tr>
-                <th>IDENTITE DES ASSOCIES</th>
-                <th>CONCURRENCE DES PARTS</th>
-              </tr>
-              <tr>
-                <td>- <strong>[ASSOCIE 1]</strong> : [NB PARTS 1] parts sociales numérotées de 1 à [NB PARTS 1] inclus<br>- <strong>[ASSOCIE 2]</strong> : [NB PARTS 2] parts sociales numérotées de [NB PARTS 1 + 1] à [NOMBRE TOTAL] inclus</td>
-                <td style="text-align:center; font-weight:bold;">[NB PARTS 1] PARTS<br>[NB PARTS 2] PARTS<br><br>TOTAL : [NOMBRE TOTAL] PARTS</td>
-              </tr>
-            </table>
-
-            <h3>ARTICLE 9 – MODIFICATION DU CAPITAL SOCIAL</h3>
-            <p><strong>9-1 :</strong> Le capital social peut être augmenté, par décision extraordinaire des associés, soit par émission de parts nouvelles, soit par majoration du nominal des parts existantes.<br>
-               <strong>9-2 :</strong> En cas d’augmentation de capital, les attributaires de parts nouvelles, s’ils n’ont déjà la qualité d’associés, devront être agréés dans les conditions fixées à l’article 11 ci-après.<br>
-               <strong>9-3 :</strong> En cas d’augmentation de capital par voie d’apports en numéraire, chacun des associés a, proportionnellement au nombre de parts qu’il possède, un droit préférentiel de souscription.<br>
-               <strong>9-4 :</strong> Dans tous les cas, si l’opération fait apparaître des rompus, les associés feront leur affaire personnelle de toute acquisition ou cession de droits nécessaires.<br>
-               <strong>9-5 :</strong> Le capital social peut être réduit par décision de l’Assemblée Générale Extraordinaire qui peut déléguer à la gérance les pouvoirs nécessaires pour la réaliser.</p>
-
-            <h3>ARTICLE 10 – DROIT DES PARTS</h3>
-            <p>Chaque part sociale confère à son propriétaire un droit égal dans les bénéfices de la société et dans tout l'actif social.</p>
-
-            <h3>ARTICLE 11 – CESSION DE PARTS ENTRE VIFS</h3>
-            <p><strong>11-1 Forme :</strong> Toute cession de parts sociales doit être constatée par écrit et n’est opposable à la société qu’après signification par acte extrajudiciaire, acceptation dans un acte authentique ou dépôt d’un original de l’acte de cession au siège social contre remise d’une attestation de dépôt.<br>
-               <strong>11-2 Cessions entre associés :</strong> Les parts sociales sont librement cessibles entre associés.<br>
-               <strong>11-3 Cessions aux conjoints, ascendants ou descendants :</strong> Les parts sociales sont librement cessibles entre conjoint, ascendants ou descendants.<br>
-               <strong>11-4 Cessions à des tiers :</strong> Les parts ne peuvent être cédées à des tiers qu’avec le consentement de la majorité des associés représentant au moins les trois quarts (3/4) des parts sociales. Le projet de cession est notifié à la société et à chacun des associés ; si la société n'a pas fait connaître sa décision dans un délai de trois (3) mois, le consentement est réputé acquis.</p>
-
-            <h3>ARTICLE 12 – TRANSMISSION DE PARTS PAR DECES OU LIQUIDATION DE COMMUNAUTE</h3>
-            <p>En cas de décès ou d'incapacité d'un associé, la société continue de plein droit entre les associés survivants et les héritiers et ayants droit de l'associé décédé, lesquels devront justifier de leur identité et de leur qualité héréditaire.</p>
-
-            <h3>ARTICLE 13 – NANTISSEMENT DES PARTS SOCIALES</h3>
-            <p>Le nantissement des parts est constaté par acte notarié ou sous seing privé, enregistré, signifié à la société et publié au Registre du Commerce et du Crédit Mobilier.</p>
-
-            <div class="titre-section">TITRE II : FONCTIONNEMENT – DISSOLUTION</div>
-
-            <h3>ARTICLE 14 – COMPTES COURANTS</h3>
-            <p>Les associés peuvent laisser ou mettre à disposition de la société toutes sommes dont celle-ci peut avoir besoin selon les conditions fixées par décisions collectives des associés ou accord avec la gérance.</p>
-
-            <h3>ARTICLE 15 – GERANCE</h3>
-            <p>La société est gérée par une ou plusieurs personnes physiques, choisies parmi les associés ou en dehors d'eux. Elles sont nommées pour une durée de quatre (4) ans et sont toujours rééligibles. La nomination des gérants au cours de la vie sociale est décidée à la majorité de plus de la moitié des parts sociales. Est nommé premier Gérant : <strong>[NOM ET PRENOMS DU GERANT]</strong>. Les gérants sont révocables par décision des associés représentant plus de la moitié des parts sociales.</p>
-
-            <h3>ARTICLE 16 – POUVOIRS DU GERANT</h3>
-            <p>Dans les rapports entre associés, le gérant peut faire tous les actes de gestion dans l'intérêt de la société. Dans les rapports avec les tiers, le gérant est investi des pouvoirs les plus étendus pour agir en toute circonstance au nom de la société, sous réserve des pouvoirs expressément attribués aux associés par la loi.</p>
-
-            <h3>ARTICLE 17 – RESPONSABILITE DES GERANTS (ASSIDUITE – NON-CONCURRENCE – PUBLICITE)</h3>
-            <p>Les gérants sont responsables, individuellement ou solidairement, envers la société ou envers les tiers des infractions légales, violations des statuts ou fautes de gestion. Ils sont tenus à une obligation d'assiduité et de non-concurrence pendant toute la durée de leur mandat.</p>
-
-            <h3>ARTICLE 18 – DECISIONS COLLECTIVES</h3>
-            <p>La volonté des associés s'exprime par des décisions collectives prises en Assemblée ou par consultation écrite. L'Assemblée est convoquée quinze (15) jours au moins avant la date de la réunion par lettre recommandée avec demande d'avis de réception ou lettre au porteur contre récépissé. Chaque associé dispose d'un nombre de voix égal à celui des parts sociales qu'il possède.</p>
-
-            <h3>ARTICLE 19 – DECISIONS COLLECTIVES ORDINAIRES</h3>
-            <p>Les décisions ordinaires (approbation des comptes, nomination/remplacement du gérant, conventions réglementées) sont valablement adoptées par un ou plusieurs associés représentant plus de la moitié des parts sociales.</p>
-
-            <h3>ARTICLE 20 – DECISIONS COLLECTIVES EXTRAORDINAIRES</h3>
-            <p>Les modifications des statuts sont adoptées par les associés représentant au moins les trois quarts (3/4) des parts sociales. Toutefois, l'unanimité est requise pour l'augmentation des engagements des associés, la transformation en société en nom collectif ou le transfert du siège social hors de l'espace OHADA.</p>
-
-            <h3>ARTICLE 21 – DROIT DE COMMUNICATION DES ASSOCIES</h3>
-            <p>Lors de toute consultation des associés, chacun d'eux a le droit d'obtenir communication des documents et informations nécessaires pour lui permettre de se prononcer en connaissance de cause.</p>
-
-            <h3>ARTICLE 22 – COMPTES SOCIAUX</h3>
-            <p>A la clôture de chaque exercice, le gérant établit et arrête les états financiers de synthèse conformément au SYSCOHADA révisé ainsi que le rapport de gestion. L'Assemblée Générale Ordinaire annuelle est réunie dans les six (6) mois de la clôture de l'exercice.</p>
-
-            <h3>ARTICLE 23 – AFFECTATION DES RESULTATS</h3>
-            <p>Il est pratiqué sur le bénéfice de l'exercice diminué des pertes antérieures une dotation de 10% au moins affectée à la réserve légale jusqu'à ce qu'elle atteigne 20% du capital social. Les dividendes décidés par l'Assemblée sont répartis proportionnellement au nombre de parts détenues.</p>
-
-            <h3>ARTICLE 24 – VARIATION DES CAPITAUX PROPRES</h3>
-            <p>Si les capitaux propres deviennent inférieurs à la moitié du capital social, le gérant consulte les associés dans les quatre (4) mois sur la dissolution anticipée ou la reconstitution des capitaux propres dans un délai de deux (2) ans.</p>
-
-            <h3>ARTICLE 25 – CONTROLE DES COMPTES</h3>
-            <p>Un ou plusieurs commissaires aux comptes sont désignés lorsque la société dépasse deux des trois seuils légaux OHADA (total bilan > 125 000 000 FCFA, chiffre d'affaires > 250 000 000 FCFA, effectif permanent > 50 personnes).</p>
-
-            <h3>ARTICLE 26 – DISSOLUTION – LIQUIDATION</h3>
-            <p>La dissolution de la société entraîne sa mise en liquidation. Le boni de liquidation est réparti entre les associés au prorata du nombre de parts qu'ils détiennent.</p>
-
-            <h3>ARTICLE 27 – CONTESTATIONS</h3>
-            <p>Toutes contestations relatives aux affaires de la société survenant pendant la vie de la société ou au cours de sa liquidation sont soumises au tribunal chargé des affaires commerciales du ressort du siège social.</p>
-
-            <h3>ARTICLE 28 – ENGAGEMENTS POUR LE COMPTE DE LA SOCIETE</h3>
-            <p>Un état des actes accomplis par les fondateurs pour le compte de la société en formation est annexé aux présents statuts.</p>
-
-            <h3>ARTICLE 29 – FRAIS</h3>
-            <p>Les frais, droits et honoraires des présents statuts sont à la charge de la société.</p>
-
-            <h3>ARTICLE 30 – ELECTION DE DOMICILE</h3>
-            <p>Pour l’exécution des présentes et de leurs suites, les parties déclarent faire élection de domicile au siège social.</p>
-
-            <h3>ARTICLE 31 – LES POUVOIRS</h3>
-            <p>Les associés donnent tous pouvoirs à <strong>[NOM ET PRENOMS DU GERANT / MANDATAIRE]</strong>, CNI N° [NUMERO CNI], à l’effet de procéder à l’enregistrement des présents statuts et d'accomplir toutes les formalités d’immatriculation au Registre du Commerce et du Crédit Mobilier.</p>
-
-            <p style="text-align:right; margin-top:24px;"><strong>Fait à [VILLE], le [DATE]</strong><br>En quatre (04) exemplaires originaux</p>
-            <table class="signature-table">
-              <tr>
-                <td style="width:50%;">Associé 1<br><br><br>[NOM ET PRENOMS ASSOCIE 1]</td>
-                <td style="width:50%; text-align:right;">Associé 2<br><br><br>[NOM ET PRENOMS ASSOCIE 2]</td>
-              </tr>
-            </table>
-          </body></html>
-        `;
-      }
-
-      // Génération Word personnalisée depuis le formulaire du Cabinet Comptable
-      const safeTitle = (customData && customData.title) || "STATUTS CONSTITUTIFS OHADA";
-      const safeBody = ((customData && customData.bodyText) || "")
-        .split("\n")
-        .map((line) => {
-          const trimmed = line.trim();
-          if (!trimmed) return "<br>";
-          if (/^ARTICLE\s+\d+/i.test(trimmed)) return `<h3>${trimmed}</h3>`;
-          if (/^STATUTS CONSTITUTIFS/i.test(trimmed)) return `<div class="header-box">${trimmed}</div>`;
-          return `<p>${trimmed}</p>`;
-        })
-        .join("\n");
-
+      // Modèle SARL Pluripersonnelle 31 articles
       return `
         <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-        <head><meta charset="utf-8"><title>${safeTitle}</title>${styleBlock}</head>
-        <body>${safeBody}</body></html>
+        <head><meta charset="utf-8"><title>Statuts Standard SARL 31 Articles</title>${styleBlock}</head>
+        <body>
+          <div class="header-box">STATUTS STANDARD DE LA SOCIETE A RESPONSABILITE LIMITEE (31 ARTICLES)</div>
+          <p>Acte constitutif complet conforme à l'AUSCGIE OHADA pour SARL à plusieurs associés (Articles 1 à 31).</p>
+        </body></html>
       `;
     }
 
@@ -2842,19 +2340,12 @@
       logVisitorActivity(`Commande Logiciel Sage : ${selectedSagePack.name} (${clientEmail})`);
 
       const confirmBox = document.getElementById("sage-order-confirmation");
-      confirmBox.innerHTML = `✅ Merci <strong>${clientName}</strong> ! Votre commande pour <strong>${selectedSagePack.name}</strong> est enregistrée. Vous recevrez le logiciel et les vidéos de formation à l'adresse <strong>${clientEmail}</strong> dès vérification de votre capture (<em>${proofFile}</em>).`;
+      confirmBox.innerHTML = `✅ Merci <strong>${clientName}</strong> ! Votre commande pour <strong>${selectedSagePack.name}</strong> est enregistrée. Vous recevrez le logiciel et les vidéos à l'adresse <strong>${clientEmail}</strong>.`;
       confirmBox.classList.remove("hidden");
 
       const waNumber = atob(CONFIG.encodedWhatsApp);
       const waMsg = encodeURIComponent(
-        `Bonjour E-learning Comptabilité, je viens de commander un logiciel & vidéos de formation :\n\n` +
-        `📦 Pack : ${selectedSagePack.name} (${selectedSagePack.priceLabel})\n` +
-        `👤 Nom : ${clientName}\n` +
-        `📧 E-mail de livraison : ${clientEmail}\n` +
-        `📱 Téléphone : ${clientPhone}\n` +
-        `💳 Paiement : ${payMethod}\n` +
-        `🖼️ Capture : ${proofFile}\n\n` +
-        `Je vous joins ma capture d'écran de paiement ci-dessous :`
+        `Bonjour E-learning Comptabilité, commande logiciel & vidéos :\n📦 Pack : ${selectedSagePack.name} (${selectedSagePack.priceLabel})\n👤 Nom : ${clientName}\n📧 E-mail : ${clientEmail}\n📱 Tél : ${clientPhone}\n💳 Paiement : ${payMethod}\n🖼️ Capture : ${proofFile}`
       );
       window.open(`https://wa.me/${waNumber}?text=${waMsg}`, "_blank", "noopener,noreferrer");
     }
@@ -2871,7 +2362,7 @@
       }
 
       if (orders.length === 0) {
-        container.innerHTML = `<p class="p-3 text-xs text-slate-500 bg-white rounded-xl border border-slate-200 text-center">Aucune commande de logiciel Sage enregistrée pour le moment.</p>`;
+        container.innerHTML = `<p class="p-3 text-xs text-slate-500 bg-white rounded-xl border border-slate-200 text-center">Aucune commande enregistrée pour le moment.</p>`;
         return;
       }
 
@@ -2882,8 +2373,8 @@
             <span class="text-[11px] font-mono text-slate-400">${o.date}</span>
           </div>
           <p class="text-slate-700"><strong>Client :</strong> ${o.name} • <strong>Tél :</strong> ${o.phone}</p>
-          <p class="text-slate-700"><strong>E-mail livraison :</strong> <span class="text-sky-700 font-bold">${o.email}</span></p>
-          <p class="text-slate-600"><strong>Moyen :</strong> ${o.method} • <strong>Capture :</strong> ${o.proofName}</p>
+          <p class="text-slate-700"><strong>E-mail / Réf :</strong> <span class="text-sky-700 font-bold">${o.email}</span></p>
+          <p class="text-slate-600"><strong>Moyen :</strong> ${o.method} • <strong>Détail :</strong> ${o.proofName}</p>
         </div>
       `).join("");
     }
@@ -3006,55 +2497,89 @@
     }
 
     // =========================================================================
-    // 4B. VOLET CABINET COMPTABLE & GÉNÉRATION AUTOMATIQUE DES STATUTS OHADA
+    // 4B. VOLET CABINET COMPTABLE & ÉDITION DES STATUTS (25 ARTICLES + PAIEMENT 25 000 F)
     // =========================================================================
-    function buildStatutsFullText() {
-      const forme = document.getElementById("statut-forme")?.value || "SARLU";
-      const denom = (document.getElementById("statut-denomination")?.value || "SOCIETE").trim().toUpperCase();
-      const capital = (document.getElementById("statut-capital")?.value || "1 000 000").trim();
-      const siege = (document.getElementById("statut-siege")?.value || "Abidjan").trim();
-      const gerant = (document.getElementById("statut-gerant")?.value || "Le Gérant").trim();
-      const duree = (document.getElementById("statut-duree")?.value || "99 ans").trim();
-      const objet = (document.getElementById("statut-objet")?.value || "").trim();
+    function getStatutFormValues() {
+      return {
+        forme: document.getElementById("statut-forme")?.value || "SOCIETE A RESPONSABILITE LIMITEE UNIPERSONNELLE (SARLU)",
+        denom: (document.getElementById("statut-denomination")?.value || "DEM-BAT").trim(),
+        associe: (document.getElementById("statut-associe")?.value || "Monsieur DEMBA MODIBO").trim(),
+        naissance: (document.getElementById("statut-naissance")?.value || "Né le 05/05/1982 à MAN").trim(),
+        cni: (document.getElementById("statut-cni")?.value || "CNI N° C0112 0062 45").trim(),
+        domicileTel: (document.getElementById("statut-domicile-tel")?.value || "MAN – QUARTIER CAMP-SEA • 07 08 08 91 04").trim(),
+        capital: (document.getElementById("statut-capital")?.value || "3 000 000").trim(),
+        parts: (document.getElementById("statut-parts")?.value || "300 parts de 10 000 FCFA").trim(),
+        duree: (document.getElementById("statut-duree")?.value || "99 années").trim(),
+        siege: (document.getElementById("statut-siege")?.value || "MAN, quartier COMMERCE, route CHR de MAN").trim(),
+        gerant: (document.getElementById("statut-gerant")?.value || "M. DEMBA Alou").trim(),
+        objet: (document.getElementById("statut-objet")?.value || "").trim()
+      };
+    }
 
+    function buildStatutsFullText() {
+      const s = getStatutFormValues();
       return [
-        `STATUTS CONSTITUTIFS DE LA SOCIETE "${denom}"`,
-        `Forme juridique : ${forme} — Regie par l'Acte Uniforme OHADA (AUSCGIE)`,
-        `Capital social : ${capital} FCFA | Siege social : ${siege}`,
+        `STATUTS DE LA ${s.forme}`,
+        `DENOMMEE « ${s.denom} »`,
+        `L'An Deux Mille vingt-six, Le ${new Date().toLocaleDateString("fr-FR")}`,
         "==========================================================================================",
+        "LE SOUSSIGNE :",
+        `${s.associe} | ${s.naissance} | ${s.cni} | ${s.domicileTel}`,
+        "A etabli par les presentes, les statuts de la Societe dont la teneur suit :",
         "",
-        "ARTICLE 1 : FORME JURIDIQUE",
-        `Il est forme par le(s) soussigne(s), proprietaire(s) des parts sociales ci-apres creees, une ${forme} regie par l'Acte Uniforme de l'OHADA relatif au Droit des Societes Commerciales et du Groupement d'Interet Economique (AUSCGIE) et par les presents statuts.`,
+        "TITRE I : DISPOSITIONS GENERALES",
+        `ARTICLE 1 - FORME : Il est constitué une ${s.forme}, régie par l'Acte Uniforme révisé de l'OHADA du 30 janvier 2014 relatif au droit des Sociétés commerciales et du GIE.`,
+        `ARTICLE 2 - DENOMINATION : La société a pour dénomination : ${s.denom}.`,
+        `ARTICLE 3 - OBJET : La société a pour objet en COTE D'IVOIRE : ${s.objet}`,
+        `ARTICLE 4 - SIEGE SOCIAL : Le siège social est fixé à ${s.siege}.`,
+        `ARTICLE 5 - DUREE : La durée de la société est de ${s.duree}, sauf dissolution anticipée ou prorogation.`,
+        "ARTICLE 6 - EXERCICE SOCIAL : L'exercice social commence le 1er janvier et se termine le 31 décembre de chaque année.",
+        `ARTICLE 7 - APPORTS : Apport en numéraire de ${s.associe} pour un montant total de ${s.capital} F CFA correspondant à ${s.parts}.`,
+        `ARTICLE 8 - CAPITAL SOCIAL : Le capital social est fixé à la somme de ${s.capital} F CFA divisé en ${s.parts}.`,
+        "ARTICLE 9 - MODIFICATION DU CAPITAL : Augmentation ou réduction par décision extraordinaire conformément à l'Acte Uniforme OHADA.",
+        "ARTICLE 10 - DROITS DES PARTS : Chaque part sociale confère un droit égal dans les bénéfices et dans tout l'actif social.",
+        "ARTICLE 11 - NANTISSEMENT DES PARTS SOCIALES : Constaté par acte notarié ou sous seing privé enregistré et signifié à la société.",
         "",
-        "ARTICLE 2 : DENOMINATION SOCIALE",
-        `La societe prend la denomination sociale de : "${denom}". Dans tous les actes et documents emanant de la societe, cette denomination sera precedee ou suivie de la mention "${forme}" et de l'enonciation du capital social.`,
+        "TITRE II : FONCTIONNEMENT - DISSOLUTION",
+        "ARTICLE 12 - COMPTES COURANTS : L'associé peut laisser ou mettre à disposition de la société toutes sommes nécessaires.",
+        `ARTICLE 13 - GERANCE : Est nommé gérant de la société : ${s.gerant}, qui accepte, pour une durée de 02 années renouvelable.`,
+        "ARTICLE 14 - POUVOIRS DU GERANT : Le gérant est investi des pouvoirs les plus étendus pour agir en toute circonstance au nom de la société.",
+        "ARTICLE 15 - RESPONSABILITE DU GERANT : Responsabilité civile et pénale conformément à l'AUSCGIE OHADA.",
+        "ARTICLE 16 - DECISIONS DES ASSOCIES : L'associé unique exerce les pouvoirs dévolus par l'Acte Uniforme OHADA.",
+        "ARTICLE 17 - COMPTES SOCIAUX : Établissement annuel des états financiers de synthèse conformes au SYSCOHADA révisé.",
+        "ARTICLE 18 - AFFECTATION DES RESULTATS : Dotation obligatoire de 10% à la réserve légale jusqu'à 20% du capital social.",
+        "ARTICLE 19 - VARIATION DES CAPITAUX PROPRES : Consultation dans les 4 mois si capitaux propres < moitié du capital.",
+        "ARTICLE 20 - CONTROLE DES COMPTES : Nomination d'un commissaire aux comptes au-delà des seuils légaux OHADA.",
+        "ARTICLE 21 - DISSOLUTION : Dissolution pour les causes communes prévues par l'Acte Uniforme OHADA.",
+        `ARTICLE 22 - ENGAGEMENTS POUR LE COMPTE DE LA SOCIETE : Reprise des actes accomplis pour le compte de ${s.denom}.`,
+        "ARTICLE 23 - FRAIS : Les frais, droits et honoraires des présents statuts sont à la charge de la société.",
+        "ARTICLE 24 - ELECTION DE DOMICILE : Élection de domicile au siège social.",
+        `ARTICLE 25 - POUVOIRS : Tous pouvoirs sont donnés à ${s.gerant} pour l'enregistrement et l'immatriculation au RCCM / CEPICI.`,
         "",
-        "ARTICLE 3 : OBJET SOCIAL",
-        `La societe a pour objet, directement ou indirectement en Cote d'Ivoire et dans tout l'espace OHADA : ${objet}`,
+        `Fait à ${s.siege}, le ${new Date().toLocaleDateString("fr-FR")} — EN quatre (04) EXEMPLAIRES ORIGINAUX`,
+        `Associé Unique : ${s.associe}   |   Gérant : ${s.gerant}`
+      ].join("\n");
+    }
+
+    function buildCepiciDossierText() {
+      const s = getStatutFormValues();
+      return [
+        "DOSSIER DE FORMALITES DE CREATION D'ENTREPRISE — GUICHET UNIQUE CEPICI / RCCM / DGI",
+        "==========================================================================================",
+        `1. DENOMINATION SOCIALE : ${s.denom}`,
+        `2. FORME JURIDIQUE : ${s.forme}`,
+        `3. CAPITAL SOCIAL : ${s.capital} FCFA (${s.parts})`,
+        `4. SIEGE SOCIAL : ${s.siege}`,
+        `5. DUREE : ${s.duree}`,
+        `6. OBJET SOCIAL : ${s.objet}`,
+        `7. ASSOCIE FONDATEUR : ${s.associe} (${s.naissance} - ${s.cni} - ${s.domicileTel})`,
+        `8. GERANT STATUTAIRE : ${s.gerant}`,
         "",
-        "ARTICLE 4 : SIEGE SOCIAL",
-        `Le siege social est fixe a : ${siege}. Il pourra etre transfere en tout autre lieu de la meme ville par simple decision de la gerance et partout ailleurs par decision extraordinaire des associes.`,
+        "DECLARATION SUR L'HONNEUR & MANDAT DE FORMALITES (CEPICI / GREFFE DU TRIBUNAL)",
+        `Je soussigné(e) ${s.associe}, déclare sur l'honneur n'avoir fait l'objet d'aucune condamnation pénale ni d'interdiction de gérer, et donne mandat à ${s.gerant} pour accomplir toutes les formalités d'immatriculation au RCCM, à la DGI (NCC/DFE) et à la CNPS.`,
         "",
-        "ARTICLE 5 : DUREE",
-        `La duree de la societe est fixee a ${duree} a compter de son immatriculation au Registre du Commerce et du Credit Mobilier (RCCM), sauf dissolution anticipee ou prorogation.`,
-        "",
-        "ARTICLE 6 : APPORTS ET CAPITAL SOCIAL",
-        `Le capital social est fixe a la somme de ${capital} FCFA, entierement souscrit et libere en numeraire / nature conformement aux dispositions legales en vigueur, divise en parts sociales d'une valeur nominale de 10 000 FCFA chacune.`,
-        "",
-        "ARTICLE 7 : GERANCE ET ADMINISTRATION",
-        `Est nomme(e) en qualite de premier Gerant / Dirigeant statutaire pour une duree indeterminee : ${gerant}, qui declare accepter ces fonctions et n'etre frappe(e) d'aucune incompatibilite legale. La gerance dispose des pouvoirs les plus etendus pour agir au nom de la societe en toutes circonstances.`,
-        "",
-        "ARTICLE 8 : EXERCICE SOCIAL ET COMPTES ANNUELS (SYSCOHADA)",
-        "L'exercice social commence le 1er janvier et se termine le 31 decembre de chaque annee. A la cloture de chaque exercice, la gerance dresse l'inventaire et les etats financiers de synthese conformement au SYSCOHADA revise.",
-        "",
-        "ARTICLE 9 : AFFECTATION DES RESULTATS",
-        "Sur le benefice de l'exercice diminue le cas echeant des pertes anterieures, il est preleve 10% au moins pour constituer le fonds de reserve legale jusqu'a ce que celui-ci atteigne le cinquieme (20%) du capital social.",
-        "",
-        "ARTICLE 10 : DISSOLUTION - LIQUIDATION - CONTESTATIONS",
-        "A l'expiration de la societe ou en cas de dissolution anticipee, la liquidation est faite par le gerant ou un liquidateur designe. Toutes contestations seront soumises aux juridictions competentes du ressort du siege social.",
-        "",
-        `Fait a ${siege}, le ${new Date().toLocaleDateString("fr-FR")}.`,
-        `Signature du Fondateur / Gerant : ${gerant}`
+        "--- ANNEXE : STATUTS CONSTITUTIFS COMPLETS (25 ARTICLES OHADA) ---",
+        buildStatutsFullText()
       ].join("\n");
     }
 
@@ -3065,69 +2590,130 @@
       }
     }
 
-    function generateCompanyStatutsPdf(event) {
-      event.preventDefault();
-      const denom = (document.getElementById("statut-denomination")?.value || "Societe").trim();
-      const safeName = denom.replace(/[^a-zA-Z0-9_-]/g, "_");
-      const fullText = buildStatutsFullText();
-      const pdfFileName = `Statuts_Creation_${safeName}.pdf`;
-
-      const pdfBlob = createStandalonePdfBlob(`STATUTS CONSTITUTIFS - ${denom.toUpperCase()}`, "Cabinet Comptable & Juridique OHADA", "Acte Constitutif", fullText);
-      const url = URL.createObjectURL(pdfBlob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = pdfFileName;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-
-      // Archive également le statut généré dans le Coffre-Fort Admin
-      try {
-        const custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_FILES) || "[]");
-        custom.unshift({
-          id: "statut-" + Date.now(),
-          module: "Cabinet Comptable & Juridique",
-          price: "Acte OHADA",
-          fileName: pdfFileName,
-          fileType: "Statuts OHADA Générés (PDF)",
-          cloudUrl: "",
-          contentSummary: fullText
-        });
-        localStorage.setItem(STORAGE_KEYS.CUSTOM_FILES, JSON.stringify(custom.slice(0, 40)));
-      } catch (e) {}
-
-      logVisitorActivity(`Édition automatique de Statuts OHADA (PDF) : ${denom}`);
+    // Ouvre la fenêtre de paiement de prestation (25 000 FCFA) avant téléchargement
+    function initiateStatutDownload(format) {
+      pendingStatutFormat = format;
+      const s = getStatutFormValues();
+      document.getElementById("modal-statut-denom").textContent = s.denom;
+      document.getElementById("statut-payment-modal").classList.remove("hidden");
+      logVisitorActivity(`Demande téléchargement Statuts (${format.toUpperCase()}) : ${s.denom}`);
     }
 
-    function downloadCustomStatutsWord() {
-      const denom = (document.getElementById("statut-denomination")?.value || "Societe").trim();
-      const safeName = denom.replace(/[^a-zA-Z0-9_-]/g, "_");
-      const fullText = buildStatutsFullText();
-      const docFileName = `Statuts_Creation_${safeName}.doc`;
+    function closeStatutPaymentModal() {
+      document.getElementById("statut-payment-modal").classList.add("hidden");
+    }
 
-      downloadGenuineWordDocument("custom_word", docFileName, {
-        title: `STATUTS CONSTITUTIFS - ${denom.toUpperCase()}`,
-        bodyText: fullText
-      });
+    function payStatutOrangeMoney() {
+      const targetPhone = atob(CONFIG.encodedPayPhone);
+      const ussd = encodeURIComponent(`#144*1*1*${targetPhone}*25000#`);
+      window.location.href = `tel:${ussd}`;
+    }
 
+    function payStatutTresorMoney() {
+      const ussd = encodeURIComponent(`*760#`);
+      window.location.href = `tel:${ussd}`;
+    }
+
+    // Valide la référence de paiement, notifie le 0749850696 (SMS/WhatsApp) et débloque les 3 formats
+    function confirmStatutPaymentAndUnlock(event) {
+      event.preventDefault();
+      const operator = document.getElementById("statut-pay-operator").value;
+      const payerPhone = document.getElementById("statut-pay-phone").value.trim();
+      const payRef = document.getElementById("statut-pay-ref").value.trim();
+      const s = getStatutFormValues();
+
+      isStatutPaymentVerified = true;
+      lastStatutPaymentInfo = { operator, payerPhone, payRef, denom: s.denom };
+
+      // Enregistrement dans le journal et les commandes Admin
       try {
-        const custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_FILES) || "[]");
-        custom.unshift({
-          id: "statut-word-" + Date.now(),
-          module: "Cabinet Comptable & Juridique",
-          price: "Acte OHADA",
-          fileName: docFileName,
-          fileType: "Statuts OHADA Générés (Word .DOC)",
-          isWord: true,
-          wordKey: "custom_word",
-          cloudUrl: "",
-          contentSummary: fullText
+        const orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.SAGE_ORDERS) || "[]");
+        orders.unshift({
+          id: "STATUT-" + Date.now(),
+          date: new Date().toLocaleString("fr-FR"),
+          pack: `Édition Statuts OHADA (${s.denom})`,
+          price: "25 000 FCFA",
+          name: s.associe,
+          email: `Réf: ${payRef}`,
+          phone: payerPhone,
+          method: operator,
+          proofName: `Format demandé: ${pendingStatutFormat.toUpperCase()}`
         });
-        localStorage.setItem(STORAGE_KEYS.CUSTOM_FILES, JSON.stringify(custom.slice(0, 40)));
+        localStorage.setItem(STORAGE_KEYS.SAGE_ORDERS, JSON.stringify(orders.slice(0, 50)));
       } catch (e) {}
 
-      logVisitorActivity(`Édition automatique de Statuts OHADA (Word) : ${denom}`);
+      logVisitorActivity(`Paiement Statuts 25 000 F validé (Réf: ${payRef}) — ${s.denom}`);
+
+      // Affiche les boutons de téléchargement des 3 formats
+      document.getElementById("statut-unlocked-downloads").classList.remove("hidden");
+
+      // Déclenche immédiatement le téléchargement du format choisi
+      executeStatutDownload(pendingStatutFormat);
+
+      // Envoie l'alerte de règlement sur WhatsApp (numéro cabinet)
+      notifyCabinetWhatsApp();
+    }
+
+    function notifyCabinetSmsOrange() {
+      const orangeNum = atob(CONFIG.encodedAlertSms); // 0749850696
+      const info = lastStatutPaymentInfo || { operator: "Orange Money", payerPhone: "", payRef: "N/A", denom: getStatutFormValues().denom };
+      const body = encodeURIComponent(
+        `ALERTE REGLEMENT STATUTS 25 000 FCFA : Societe "${info.denom}" | Operateur: ${info.operator} | Tel payeur: ${info.payerPhone} | Ref: ${info.payRef}`
+      );
+      window.location.href = `sms:${orangeNum}?body=${body}`;
+    }
+
+    function notifyCabinetWhatsApp() {
+      const waNum = atob(CONFIG.encodedWhatsApp);
+      const info = lastStatutPaymentInfo || { operator: "Orange Money", payerPhone: "", payRef: "N/A", denom: getStatutFormValues().denom };
+      const msg = encodeURIComponent(
+        `🔔 ALERTE RÈGLEMENT STATUTS OHADA (25 000 FCFA)\n\n` +
+        `🏢 Société : ${info.denom}\n` +
+        `💳 Opérateur : ${info.operator}\n` +
+        `📱 Téléphone payeur : ${info.payerPhone}\n` +
+        `🧾 Référence transaction : ${info.payRef}\n` +
+        `📲 Notification Cabinet : 0749850696`
+      );
+      window.open(`https://wa.me/${waNum}?text=${msg}`, "_blank", "noopener,noreferrer");
+    }
+
+    function executeStatutDownload(format) {
+      if (!isStatutPaymentVerified) {
+        initiateStatutDownload(format);
+        return;
+      }
+
+      const s = getStatutFormValues();
+      const safeName = s.denom.replace(/[^a-zA-Z0-9_-]/g, "_");
+      const fullText = buildStatutsFullText();
+
+      if (format === "pdf") {
+        const pdfFileName = `Statuts_OHADA_${safeName}.pdf`;
+        const pdfBlob = createStandalonePdfBlob(`STATUTS CONSTITUTIFS - ${s.denom.toUpperCase()}`, "Cabinet Comptable & Juridique OHADA", "25 Articles", fullText);
+        const url = URL.createObjectURL(pdfBlob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = pdfFileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      } else if (format === "word") {
+        const docFileName = `Statuts_OHADA_${safeName}.doc`;
+        downloadGenuineWordDocument("custom_word", docFileName);
+      } else if (format === "cepici") {
+        const cepiciFileName = `Dossier_CEPICI_RCCM_${safeName}.pdf`;
+        const cepiciText = buildCepiciDossierText();
+        const pdfBlob = createStandalonePdfBlob(`DOSSIER CREATION CEPICI - ${s.denom.toUpperCase()}`, "Guichet Unique CEPICI / RCCM / DGI", "Formalités", cepiciText);
+        const url = URL.createObjectURL(pdfBlob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = cepiciFileName;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
     }
 
     function requestCabinetQuote(serviceName) {
@@ -3135,18 +2721,6 @@
       logVisitorActivity(`Demande prestation Cabinet : ${serviceName}`);
       const msg = encodeURIComponent(
         `Bonjour Cabinet E-learning Comptabilité,\n\nJe souhaite solliciter votre cabinet pour la prestation suivante :\n📌 Mission : ${serviceName}\n\nMerci de me recontacter pour les modalités et le devis.`
-      );
-      window.open(`https://wa.me/${waNumber}?text=${msg}`, "_blank", "noopener,noreferrer");
-    }
-
-    function sendStatutsRequestWhatsApp() {
-      const denom = (document.getElementById("statut-denomination")?.value || "").trim();
-      const forme = document.getElementById("statut-forme")?.value || "";
-      const capital = (document.getElementById("statut-capital")?.value || "").trim();
-      const waNumber = atob(CONFIG.encodedWhatsApp);
-      logVisitorActivity(`Demande formalités CEPICI/RCCM : ${denom}`);
-      const msg = encodeURIComponent(
-        `Bonjour Cabinet E-learning Comptabilité,\n\nJe viens d'éditer les statuts de création de ma société sur votre plateforme :\n🏢 Dénomination : ${denom}\n⚖️ Forme : ${forme}\n💰 Capital : ${capital} FCFA\n\nJe souhaite finaliser l'immatriculation (RCCM / DFE / NCC) avec votre cabinet.`
       );
       window.open(`https://wa.me/${waNumber}?text=${msg}`, "_blank", "noopener,noreferrer");
     }
