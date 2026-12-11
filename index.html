@@ -31,6 +31,25 @@
       );
     }
 
+    /* Animation de clignotement d'alerte pour le bouton Cabinet Comptable */
+    @keyframes cabinetAlertPulse {
+      0%, 100% {
+        background-color: #fbbf24;
+        color: #09111e;
+        box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.85), 0 10px 20px -5px rgba(245, 158, 11, 0.6);
+        transform: scale(1);
+      }
+      50% {
+        background-color: #ef4444;
+        color: #ffffff;
+        box-shadow: 0 0 22px 6px rgba(239, 68, 68, 0.85), 0 0 36px 10px rgba(251, 191, 36, 0.55);
+        transform: scale(1.06);
+      }
+    }
+    .cabinet-alert-blink {
+      animation: cabinetAlertPulse 1.15s infinite ease-in-out;
+    }
+
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -49,16 +68,16 @@
     <!-- EN-TÊTE ACADÉMIQUE PLEIN ÉCRAN -->
     <header class="w-full bg-gradient-to-br from-[#09111e] via-[#0f172a] to-[#1e293b] text-white px-4 py-8 sm:px-10 lg:px-16 text-center relative overflow-hidden border-b border-amber-500/25">
       <div class="max-w-7xl mx-auto relative">
-        <!-- Boutons Espace Admin & Cabinet Comptable visibles en jaune dans le bandeau noir -->
-        <div class="flex flex-row sm:flex-col items-center sm:items-end justify-center gap-2 mb-5 sm:mb-0 sm:absolute sm:top-0 sm:right-0 z-20">
-          <button type="button" onclick="openPinModal()" class="w-44 inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-4 py-2 rounded-xl shadow-lg border border-amber-200 transition-transform active:scale-95 cursor-pointer">
+        <!-- Boutons Espace Admin & Cabinet Comptable visibles dans le bandeau noir -->
+        <div class="flex flex-col sm:items-end items-center justify-center gap-2.5 mb-5 sm:mb-0 sm:absolute sm:top-0 sm:right-0 z-20">
+          <button type="button" onclick="openPinModal()" class="w-48 inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-4 py-2 rounded-xl shadow-lg border border-amber-200 transition-transform active:scale-95 cursor-pointer">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
             </svg>
             <span>Espace Admin</span>
           </button>
-          <a href="#cabinet-comptable-section" onclick="logVisitorActivity('Navigation vers Volet Cabinet Comptable')" class="w-44 inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-4 py-2 rounded-xl shadow-lg border border-amber-200 transition-transform active:scale-95 cursor-pointer">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <a href="#cabinet-comptable-section" onclick="logVisitorActivity('Navigation vers Volet Cabinet Comptable')" class="cabinet-alert-blink w-60 sm:w-64 inline-flex items-center justify-center gap-2.5 font-black text-sm sm:text-base uppercase tracking-wide px-5 py-3 rounded-2xl border-2 border-white transition-transform active:scale-95 cursor-pointer">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
             </svg>
             <span>Cabinet Comptable</span>
@@ -1077,6 +1096,219 @@
               </div>
             </div>
           </div>
+
+          <!-- ÉDITION AUTOMATIQUE DE PROCÈS-VERBAL D'ASSEMBLÉE GÉNÉRALE (PV D'AG OHADA) -->
+          <div id="pv-ag-generator-box" class="rounded-2xl border-2 border-indigo-300 bg-indigo-50/40 p-5 sm:p-7 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-indigo-200 pb-4">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-900 bg-indigo-100 px-2.5 py-0.5 rounded-full">
+                  Secrétariat Juridique OHADA • Acte Uniforme AUSCGIE
+                </span>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">
+                  Édition Automatique de Procès-Verbal d'Assemblée Générale (PV d'AG — PDF & Word)
+                </h3>
+                <p class="text-xs text-slate-600">
+                  Renseignez les informations du client, la feuille de présence et les résolutions : le cabinet génère instantanément le PV officiel d'AGO ou d'AGE prêt pour signature et dépôt au Greffe RCCM / DGI.
+                </p>
+              </div>
+              <span class="text-xs font-extrabold bg-[#0f172a] text-amber-400 px-3.5 py-2 rounded-xl shrink-0 self-start sm:self-center">
+                Prestation : 15 000 FCFA
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div class="lg:col-span-6 space-y-3 bg-white p-4 sm:p-5 rounded-2xl border border-indigo-200">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="pv-type" class="block text-xs font-bold text-slate-700 mb-1">Nature de l'Assemblée *</label>
+                    <select id="pv-type" onchange="updatePvAgPreview()" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:border-[#0f172a] focus:outline-none">
+                      <option value="ASSEMBLEE GENERALE ORDINAIRE ANNUELLE (AGO)">Assemblée Générale Ordinaire (AGO)</option>
+                      <option value="ASSEMBLEE GENERALE EXTRAORDINAIRE (AGE)">Assemblée Générale Extraordinaire (AGE)</option>
+                      <option value="ASSEMBLEE GENERALE MIXTE (AGM)">Assemblée Générale Mixte (AGO & AGE)</option>
+                      <option value="DECISIONS ORDINAIRES DE L'ASSOCIE UNIQUE (SARLU)">Décisions de l'Associé Unique (SARLU)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="pv-denomination" class="block text-xs font-bold text-slate-700 mb-1">Dénomination & Forme Sociale *</label>
+                    <input type="text" id="pv-denomination" placeholder="Ex: IVOIRE NEGOCE SARL" oninput="updatePvAgPreview()"
+                      class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label for="pv-capital" class="block text-xs font-bold text-slate-700 mb-1">Capital Social *</label>
+                    <input type="text" id="pv-capital" placeholder="Ex: 5 000 000 FCFA" oninput="updatePvAgPreview()"
+                      class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+                  </div>
+                  <div>
+                    <label for="pv-rccm" class="block text-xs font-bold text-slate-700 mb-1">N° RCCM & NCC *</label>
+                    <input type="text" id="pv-rccm" placeholder="Ex: CI-ABJ-2026-B-1024" oninput="updatePvAgPreview()"
+                      class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+                  </div>
+                  <div>
+                    <label for="pv-date-heure" class="block text-xs font-bold text-slate-700 mb-1">Date & Heure AG *</label>
+                    <input type="text" id="pv-date-heure" placeholder="Ex: 15/06/2026 à 10h00" oninput="updatePvAgPreview()"
+                      class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="pv-siege" class="block text-xs font-bold text-slate-700 mb-1">Siège Social / Lieu de réunion *</label>
+                    <input type="text" id="pv-siege" placeholder="Ex: Abidjan Cocody Riviera 2" oninput="updatePvAgPreview()"
+                      class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+                  </div>
+                  <div>
+                    <label for="pv-president" class="block text-xs font-bold text-slate-700 mb-1">Président de Séance & Secrétaire *</label>
+                    <input type="text" id="pv-president" placeholder="Ex: M. KOUAME Paul (Gérant)" oninput="updatePvAgPreview()"
+                      class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+                  </div>
+                </div>
+
+                <div>
+                  <label for="pv-associes-parts" class="block text-xs font-bold text-slate-700 mb-1">Associés Présents / Représentés & Répartition des Parts *</label>
+                  <input type="text" id="pv-associes-parts" placeholder="Ex: M. KOUAME Paul (300 parts) et Mme DIALLO Fatou (200 parts) soit 500/500 parts (100%)" oninput="updatePvAgPreview()"
+                    class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+                </div>
+
+                <div>
+                  <label for="pv-ordre-jour" class="block text-xs font-bold text-slate-700 mb-1">Ordre du Jour & Résolutions Adoptées *</label>
+                  <textarea id="pv-ordre-jour" rows="3" placeholder="Ex: 1. Approbation des états financiers clos le 31/12/2025 ; 2. Affectation du résultat (Réserve légale + Dividendes) ; 3. Quitus à la gérance et pouvoirs pour formalités." oninput="updatePvAgPreview()"
+                    class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none"></textarea>
+                </div>
+
+                <p id="pv-validation-msg" class="hidden text-[11px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl"></p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                  <button type="button" onclick="initiateCabinetDocDownload('pv_ag', 'pdf')" class="py-3 px-4 rounded-xl font-extrabold text-xs bg-[#0f172a] hover:bg-slate-800 text-amber-400 transition cursor-pointer shadow-sm">
+                    💳 Payer (15 000 F) & Télécharger PV PDF
+                  </button>
+                  <button type="button" onclick="initiateCabinetDocDownload('pv_ag', 'word')" class="py-3 px-4 rounded-xl font-extrabold text-xs bg-indigo-700 hover:bg-indigo-800 text-white transition cursor-pointer shadow-sm">
+                    💳 Payer (15 000 F) & Télécharger PV Word
+                  </button>
+                </div>
+              </div>
+
+              <div class="lg:col-span-6 bg-white rounded-2xl border border-indigo-200 p-4 sm:p-5 space-y-2.5 shadow-inner">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-800">Aperçu Officiel du Procès-Verbal d'AG</span>
+                  <span class="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-full">Prêt Greffe / DGI</span>
+                </div>
+                <pre id="pv-ag-live-preview" class="text-[11px] text-slate-700 whitespace-pre-wrap font-sans leading-relaxed max-h-[380px] overflow-y-auto bg-slate-50 p-3.5 rounded-xl border border-slate-200"></pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- CRÉATION DE COMPTE FNE (FACTURE NORMALISÉE ÉLECTRONIQUE DGI) AVEC RENSEIGNEMENT CLIENT -->
+          <div id="fne-account-generator-box" class="rounded-2xl border-2 border-emerald-400 bg-emerald-50/40 p-5 sm:p-7 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-emerald-200 pb-4">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-900 bg-emerald-200/80 px-2.5 py-0.5 rounded-full">
+                  Conformité Fiscale DGI • Facturation Électronique Certifiée
+                </span>
+                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">
+                  Création de Compte FNE (Facture Normalisée Électronique) & Renseignement Client
+                </h3>
+                <p class="text-xs text-slate-600">
+                  Saisissez les renseignements fiscaux et techniques du client pour générer le dossier complet d'activation de compte FNE (DGI e-Impôts), le mandat d'habilitation et la fiche de paramétrage API / Portail FNE.
+                </p>
+              </div>
+              <span class="text-xs font-extrabold bg-emerald-800 text-white px-3.5 py-2 rounded-xl shrink-0 self-start sm:self-center">
+                Prestation FNE : 20 000 FCFA
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div class="lg:col-span-6 space-y-3 bg-white p-4 sm:p-5 rounded-2xl border border-emerald-200">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="fne-raison-sociale" class="block text-xs font-bold text-slate-700 mb-1">Raison Sociale / Nom Commercial Client *</label>
+                    <input type="text" id="fne-raison-sociale" placeholder="Ex: SOCIETE IVOIRIENNE DE DISTRIBUTION" oninput="updateFnePreview()"
+                      class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+                  </div>
+                  <div>
+                    <label for="fne-ncc" class="block text-xs font-bold text-slate-700 mb-1">Numéro Compte Contribuable (NCC) *</label>
+                    <input type="text" id="fne-ncc" placeholder="Ex: 2604589 K" oninput="updateFnePreview()"
+                      class="w-full px-3 py-2 text-xs font-mono font-bold uppercase rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label for="fne-regime" class="block text-xs font-bold text-slate-700 mb-1">Régime Fiscal DGI *</label>
+                    <select id="fne-regime" onchange="updateFnePreview()" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:border-[#0f172a] focus:outline-none">
+                      <option value="Régime du Réel Normal (RNI)">Réel Normal (RNI)</option>
+                      <option value="Régime du Réel Simplifié (RSI)">Réel Simplifié (RSI)</option>
+                      <option value="Régime des Microentreprises (ME)">Microentreprise (ME)</option>
+                      <option value="Taxe d'État de l'Entreprenant (TEE)">Entreprenant (TEE)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="fne-centre-impots" class="block text-xs font-bold text-slate-700 mb-1">Centre des Impôts *</label>
+                    <input type="text" id="fne-centre-impots" placeholder="Ex: CDI Cocody / DGE" oninput="updateFnePreview()"
+                      class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+                  </div>
+                  <div>
+                    <label for="fne-rccm" class="block text-xs font-bold text-slate-700 mb-1">N° RCCM *</label>
+                    <input type="text" id="fne-rccm" placeholder="Ex: CI-ABJ-03-2026-B13-00412" oninput="updateFnePreview()"
+                      class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="fne-dirigeant" class="block text-xs font-bold text-slate-700 mb-1">Représentant Légal & N° CNI *</label>
+                    <input type="text" id="fne-dirigeant" placeholder="Ex: M. YAO Koffi (CNI CI00987654)" oninput="updateFnePreview()"
+                      class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+                  </div>
+                  <div>
+                    <label for="fne-contact" class="block text-xs font-bold text-slate-700 mb-1">Téléphone & E-mail Officiel (OTP FNE) *</label>
+                    <input type="text" id="fne-contact" placeholder="Ex: 07 08 09 10 11 • contact@client.ci" oninput="updateFnePreview()"
+                      class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="fne-adresse" class="block text-xs font-bold text-slate-700 mb-1">Adresse Géographique & Points de Vente *</label>
+                    <input type="text" id="fne-adresse" placeholder="Ex: Abidjan Marcory Zone 4 • 2 Caisses" oninput="updateFnePreview()"
+                      class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+                  </div>
+                  <div>
+                    <label for="fne-mode-emission" class="block text-xs font-bold text-slate-700 mb-1">Mode d'Émission FNE Souhaité *</label>
+                    <select id="fne-mode-emission" onchange="updateFnePreview()" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:border-[#0f172a] focus:outline-none">
+                      <option value="Portail Web FNE DGI (Facturation en ligne)">Portail Web FNE DGI (Facturation en ligne)</option>
+                      <option value="Interconnexion API ERP / Sage 100 Gescom">Interconnexion API ERP / Sage 100 Gescom</option>
+                      <option value="Terminal POS / Caisse Certifiée FNE">Terminal POS / Caisse Certifiée FNE</option>
+                    </select>
+                  </div>
+                </div>
+
+                <p id="fne-validation-msg" class="hidden text-[11px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl"></p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                  <button type="button" onclick="initiateCabinetDocDownload('fne_account', 'pdf')" class="py-3 px-3 rounded-xl font-extrabold text-xs bg-[#0f172a] hover:bg-slate-800 text-amber-400 transition cursor-pointer shadow-sm">
+                    💳 Payer (20 000 F) & Dossier FNE PDF
+                  </button>
+                  <button type="button" onclick="initiateCabinetDocDownload('fne_account', 'word')" class="py-3 px-3 rounded-xl font-extrabold text-xs bg-emerald-700 hover:bg-emerald-800 text-white transition cursor-pointer shadow-sm">
+                    💳 Payer (20 000 F) & Fiche FNE Word
+                  </button>
+                  <button type="button" onclick="sendFneClientToCabinetWhatsApp()" class="py-3 px-3 rounded-xl font-extrabold text-xs bg-[#25d366] hover:bg-[#20bd5a] text-white transition cursor-pointer shadow-sm">
+                    📲 Transmettre au Cabinet
+                  </button>
+                </div>
+              </div>
+
+              <div class="lg:col-span-6 bg-white rounded-2xl border border-emerald-200 p-4 sm:p-5 space-y-2.5 shadow-inner">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800">Aperçu Dossier d'Activation Compte FNE (DGI)</span>
+                  <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">Certifié DGI</span>
+                </div>
+                <pre id="fne-live-preview" class="text-[11px] text-slate-700 whitespace-pre-wrap font-sans leading-relaxed max-h-[380px] overflow-y-auto bg-slate-50 p-3.5 rounded-xl border border-slate-200"></pre>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1522,6 +1754,8 @@
     let pendingStatutFormat = "pdf";
     let isStatutPaymentVerified = false;
     let lastStatutPaymentInfo = null;
+    let pendingCabinetDocKind = "statut"; // "statut" | "pv_ag" | "fne_account"
+    let pendingCabinetAmountRaw = "25000";
     let pendingCourseFileId = null;
     let hasLaunchedPaymentAppStatut = false;
     let hasLaunchedPaymentAppCourse = false;
@@ -4378,7 +4612,231 @@
       }
     }
 
+    // =========================================================================
+    // 4C. GÉNÉRATEUR DE PV D'ASSEMBLÉE GÉNÉRALE (PV D'AG) & DOSSIER COMPTE FNE
+    // =========================================================================
+    function getPvAgFormValues() {
+      return {
+        type: document.getElementById("pv-type")?.value || "ASSEMBLEE GENERALE ORDINAIRE ANNUELLE (AGO)",
+        denom: document.getElementById("pv-denomination")?.value.trim() || "[DENOMINATION SOCIALE]",
+        capital: document.getElementById("pv-capital")?.value.trim() || "[CAPITAL SOCIAL]",
+        rccm: document.getElementById("pv-rccm")?.value.trim() || "[NUMERO RCCM / NCC]",
+        dateHeure: document.getElementById("pv-date-heure")?.value.trim() || "[DATE ET HEURE DE L'ASSEMBLEE]",
+        siege: document.getElementById("pv-siege")?.value.trim() || "[ADRESSE DU SIEGE SOCIAL]",
+        president: document.getElementById("pv-president")?.value.trim() || "[NOM ET QUALITE DU PRESIDENT DE SEANCE]",
+        associesParts: document.getElementById("pv-associes-parts")?.value.trim() || "[LISTE DES ASSOCIES PRESENTS ET REPARTITION DES PARTS]",
+        ordreJour: document.getElementById("pv-ordre-jour")?.value.trim() || "1. Lecture et approbation du rapport de gestion et des états financiers annuels ;\n2. Affectation du résultat de l'exercice écoulé ;\n3. Quitus à la gérance et pouvoirs pour l'accomplissement des formalités légales."
+      };
+    }
+
+    function buildPvAgFullText() {
+      const p = getPvAgFormValues();
+      const todayStr = new Date().toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
+      return [
+        `${p.denom.toUpperCase()}`,
+        `Capital social : ${p.capital} — Siège social : ${p.siege}`,
+        `RCCM / NCC : ${p.rccm}`,
+        `================================================================================`,
+        `PROCES-VERBAL DE L'${p.type}`,
+        `TENUE LE ${p.dateHeure.toUpperCase()}`,
+        `================================================================================`,
+        ``,
+        `L'An Deux Mille Vingt-Six, le ${p.dateHeure},`,
+        `Les associés de la société « ${p.denom} », au capital de ${p.capital}, immatriculée sous le numéro ${p.rccm}, se sont réunis au siège social sis à ${p.siege}, en ${p.type}, sur convocation régulière de la gérance conformément aux dispositions de l'Acte Uniforme OHADA relatif au droit des Sociétés commerciales et du GIE (AUSCGIE) et aux statuts.`,
+        ``,
+        `FEUILLE DE PRESENCE ET QUORUM :`,
+        `Sont présents ou régulièrement représentés :`,
+        `${p.associesParts}.`,
+        `L'Assemblée est présidée par ${p.president}.`,
+        `Le Président constate que les associés présents ou représentés possèdent la totalité des parts sociales composant le capital social et qu'en conséquence, l'Assemblée est régulièrement constituée, peut valablement délibérer et prendre ses décisions à la majorité requise par la loi et les statuts.`,
+        ``,
+        `DOCUMENTS DEPOSES SUR LE BUREAU DE L'ASSEMBLEE :`,
+        `Le Président dépose sur le bureau et met à la disposition des membres de l'Assemblée :`,
+        `- Les copies des lettres de convocation adressées aux associés ;`,
+        `- La feuille de présence dûment émargée par les associés présents ;`,
+        `- L'inventaire et les états financiers annuels (Bilan, Compte de Résultat, TFT et Notes Annexes SYSCOHADA) ;`,
+        `- Le rapport de gestion de la gérance ;`,
+        `- Le texte des projets de résolutions soumises au vote de l'Assemblée.`,
+        ``,
+        `ORDRE DU JOUR :`,
+        `${p.ordreJour}`,
+        ``,
+        `DELIBERATIONS ET RESOLUTIONS ADOPTEES :`,
+        `Après lecture du rapport de la gérance et échange de vues entre les associés, personne ne demandant plus la parole, le Président met successivement aux voix les résolutions suivantes inscrites à l'ordre du jour :`,
+        ``,
+        `PREMIERE RESOLUTION (APPROBATION DES COMPTES ET DE LA GESTION) :`,
+        `L'Assemblée Générale, après avoir entendu la lecture du rapport de gestion de la gérance sur l'activité de la société et pris connaissance des états financiers de synthèse arrêtés conformément au référentiel SYSCOHADA révisé, approuve lesdits comptes tels qu'ils lui ont été présentés, ainsi que toutes les opérations traduites dans ces comptes ou résumées dans ce rapport.`,
+        `En conséquence, elle donne à la gérance quitus entier et sans réserve de l'exécution de son mandat pour l'exercice écoulé.`,
+        `Cette résolution, mise aux voix, est adoptée à l'unanimité des associés présents.`,
+        ``,
+        `DEUXIEME RESOLUTION (AFFECTATION DU RESULTAT / DECISIONS SPECIFIQUES) :`,
+        `L'Assemblée Générale décide d'affecter le résultat de l'exercice conformément aux dispositions légales de l'Acte Uniforme OHADA (dotation de 10% à la réserve légale dans la limite de 20% du capital social, et affectation du solde selon les propositions de la gérance inscrites à l'ordre du jour : ${p.ordreJour}).`,
+        `Cette résolution, mise aux voix, est adoptée à l'unanimité des associés présents.`,
+        ``,
+        `TROISIEME RESOLUTION (POUVOIRS POUR FORMALITES LEGALES) :`,
+        `L'Assemblée Générale confère tous pouvoirs au porteur d'un original, d'une copie ou d'un extrait certifié conforme du présent procès-verbal à l'effet d'accomplir toutes les formalités légales de dépôt, d'enregistrement et de publicité auprès de l'Administration Fiscale (DGI), du Guichet Unique CEPICI et du Greffe du Registre du Commerce et du Crédit Mobilier (RCCM).`,
+        `Cette résolution, mise aux voix, est adoptée à l'unanimité des associés présents.`,
+        ``,
+        `CLOTURE DE LA SEANCE :`,
+        `L'ordre du jour étant épuisé et personne ne demandant plus la parole, le Président déclare la séance levée.`,
+        `De tout ce que dessus, il a été dressé le présent procès-verbal qui, après lecture, a été signé par le Président de séance et les associés présents.`,
+        ``,
+        `Fait à ${p.siege}, le ${todayStr}.`,
+        ``,
+        `Le Président de Séance :                           Les Associés Présents :`,
+        `${p.president}                                      ${p.associesParts}`
+      ].join("\n");
+    }
+
+    function updatePvAgPreview() {
+      const preEl = document.getElementById("pv-ag-live-preview");
+      if (preEl) {
+        preEl.textContent = buildPvAgFullText();
+      }
+    }
+
+    function getFneFormValues() {
+      return {
+        raisonSociale: document.getElementById("fne-raison-sociale")?.value.trim() || "[RAISON SOCIALE DU CLIENT]",
+        ncc: document.getElementById("fne-ncc")?.value.trim().toUpperCase() || "[NUMERO COMPTE CONTRIBUABLE]",
+        regime: document.getElementById("fne-regime")?.value || "Régime du Réel Normal (RNI)",
+        centreImpots: document.getElementById("fne-centre-impots")?.value.trim() || "[CENTRE DES IMPOTS DE RATTACHEMENT]",
+        rccm: document.getElementById("fne-rccm")?.value.trim() || "[NUMERO RCCM]",
+        dirigeant: document.getElementById("fne-dirigeant")?.value.trim() || "[NOM DU REPRESENTANT LEGAL ET CNI]",
+        contact: document.getElementById("fne-contact")?.value.trim() || "[TELEPHONE ET E-MAIL OFFICIEL]",
+        adresse: document.getElementById("fne-adresse")?.value.trim() || "[ADRESSE DU SIEGE ET POINTS DE VENTE]",
+        modeEmission: document.getElementById("fne-mode-emission")?.value || "Portail Web FNE DGI (Facturation en ligne)"
+      };
+    }
+
+    function buildFneFullText() {
+      const f = getFneFormValues();
+      const todayStr = new Date().toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
+      return [
+        `DOSSIER D'OUVERTURE ET D'ACTIVATION DE COMPTE FNE`,
+        `(FACTURE NORMALISEE ELECTRONIQUE — DIRECTION GENERALE DES IMPOTS)`,
+        `================================================================================`,
+        `Date d'établissement du dossier : ${todayStr}`,
+        `Cabinet Accompagnateur : Cabinet E-learning Comptabilité & Expertise SYSCOHADA`,
+        ``,
+        `1. FICHE D'IDENTIFICATION FISCALE ET JURIDIQUE DU CONTRIBUABLE :`,
+        `- Raison Sociale / Nom Commercial : ${f.raisonSociale}`,
+        `- Numéro de Compte Contribuable (NCC) : ${f.ncc}`,
+        `- Régime d'Imposition : ${f.regime}`,
+        `- Centre des Impôts (CDI / CME / DGE) : ${f.centreImpots}`,
+        `- Numéro RCCM : ${f.rccm}`,
+        `- Adresse Géographique & Points de Vente : ${f.adresse}`,
+        ``,
+        `2. IDENTIFICATION DU REPRESENTANT LEGAL ET ADMINISTRATEUR FNE :`,
+        `- Nom, Prénoms & Pièce d'identité : ${f.dirigeant}`,
+        `- Téléphone Mobile (Réception code OTP DGI) & E-mail : ${f.contact}`,
+        ``,
+        `3. ARCHITECTURE TECHNIQUE ET MODE D'EMISSION DES FACTURES NORMALISEES :`,
+        `- Solution retenue : ${f.modeEmission}`,
+        `- Types de documents paramétrés : Factures de vente (FV), Factures d'avoir (FA), Bordereaux d'achat (BA), Stickers / QR Code de certification DGI.`,
+        `- Taux de TVA configurés : TVA 18% (taux normal), TVA 9% (taux réduit), Exonéré / Exportation (0%).`,
+        ``,
+        `4. MANDAT D'HABILITATION ET DE PARAMETRAGE FNE AU CABINET :`,
+        `Je soussigné(e) ${f.dirigeant}, agissant en qualité de représentant légal de l'entreprise « ${f.raisonSociale} » (NCC : ${f.ncc}), donne mandat au Cabinet Comptable pour procéder à :`,
+        `a) La vérification de la situation fiscale sur le portail e-Impôts de la DGI ;`,
+        `b) La création, la configuration et l'activation du compte Facture Normalisée Électronique (FNE) ;`,
+        `c) Le paramétrage des points de vente, utilisateurs caissiers/facturiers et tests de certification des factures avec QR Code DGI.`,
+        ``,
+        `5. PIECES JUSTIFICATIVES A JOINDRE AU DOSSIER CLIENT :`,
+        `- Copie de la Déclaration Fiscale d'Existence (DFE) ou Attestation d'Immatriculation Fiscale ;`,
+        `- Extrait du Registre du Commerce et du Crédit Mobilier (RCCM) ;`,
+        `- Copie de la CNI ou du Passeport du Représentant Légal ;`,
+        `- Relevé d'Identité Bancaire (RIB) de l'entreprise.`,
+        ``,
+        `Fait à ${f.adresse}, le ${todayStr}.`,
+        ``,
+        `Signature & Cachet du Client :                     Visa du Cabinet Comptable :`,
+        `${f.dirigeant}`
+      ].join("\n");
+    }
+
+    function updateFnePreview() {
+      const preEl = document.getElementById("fne-live-preview");
+      if (preEl) {
+        preEl.textContent = buildFneFullText();
+      }
+    }
+
+    function sendFneClientToCabinetWhatsApp() {
+      const f = getFneFormValues();
+      const waNum = atob(CONFIG.encodedWhatsApp);
+      logVisitorActivity(`Transmission dossier client FNE au cabinet : ${f.raisonSociale} (${f.ncc})`);
+      const msg = encodeURIComponent(
+        `🧾 DEMANDE DE CREATION DE COMPTE FNE (DGI)\n\n` +
+        `🏢 Client : ${f.raisonSociale}\n` +
+        `🔢 NCC : ${f.ncc}\n` +
+        `⚖️ Régime : ${f.regime} (${f.centreImpots})\n` +
+        `📋 RCCM : ${f.rccm}\n` +
+        `👤 Dirigeant : ${f.dirigeant}\n` +
+        `📱 Contact OTP : ${f.contact}\n` +
+        `📍 Adresse : ${f.adresse}\n` +
+        `💻 Mode FNE : ${f.modeEmission}`
+      );
+      window.open(`https://wa.me/${waNum}?text=${msg}`, "_blank", "noopener,noreferrer");
+    }
+
+    function initiateCabinetDocDownload(docKind, format) {
+      pendingCabinetDocKind = docKind;
+      pendingStatutFormat = format || "pdf";
+
+      if (docKind === "pv_ag") {
+        const p = getPvAgFormValues();
+        const valBox = document.getElementById("pv-validation-msg");
+        if (!document.getElementById("pv-denomination")?.value.trim() || !document.getElementById("pv-president")?.value.trim() || !document.getElementById("pv-associes-parts")?.value.trim()) {
+          if (valBox) {
+            valBox.textContent = "⚠️ Veuillez renseigner la dénomination de la société, le Président de séance et les associés présents avant de procéder au paiement et au téléchargement du PV d'AG.";
+            valBox.classList.remove("hidden");
+          }
+          return;
+        }
+        if (valBox) valBox.classList.add("hidden");
+        pendingCabinetAmountRaw = "15000";
+        openGenericCabinetPaymentModal(`PV d'AG — ${p.denom}`, "15 000 FCFA", "15000");
+        return;
+      }
+
+      if (docKind === "fne_account") {
+        const f = getFneFormValues();
+        const valBox = document.getElementById("fne-validation-msg");
+        if (!document.getElementById("fne-raison-sociale")?.value.trim() || !document.getElementById("fne-ncc")?.value.trim() || !document.getElementById("fne-dirigeant")?.value.trim()) {
+          if (valBox) {
+            valBox.textContent = "⚠️ Veuillez renseigner la Raison Sociale du client, son NCC et son Représentant Légal avant de valider le dossier de création de compte FNE.";
+            valBox.classList.remove("hidden");
+          }
+          return;
+        }
+        if (valBox) valBox.classList.add("hidden");
+        pendingCabinetAmountRaw = "20000";
+        openGenericCabinetPaymentModal(`Création Compte FNE — ${f.raisonSociale} (${f.ncc})`, "20 000 FCFA", "20000");
+      }
+    }
+
+    function openGenericCabinetPaymentModal(titleLabel, priceLabel, amountRaw) {
+      hasLaunchedPaymentAppStatut = false;
+      isStatutPaymentVerified = false;
+      const denomEl = document.getElementById("modal-statut-denom");
+      if (denomEl) denomEl.textContent = `${titleLabel} (${priceLabel})`;
+      const errEl = document.getElementById("statut-pay-error");
+      if (errEl) errEl.classList.add("hidden");
+      const unlockedEl = document.getElementById("statut-unlocked-downloads");
+      if (unlockedEl) unlockedEl.classList.add("hidden");
+      const stEl = document.getElementById("statut-app-launch-status");
+      if (stEl) {
+        stEl.className = "text-[11px] font-semibold text-amber-800 bg-amber-50/80 border border-amber-200 px-3 py-1.5 rounded-lg";
+        stEl.textContent = `⚠️ Réglez ${priceLabel} via Wave, Orange Money ou Trésor Money puis saisissez la référence officielle pour télécharger votre acte.`;
+      }
+      document.getElementById("statut-payment-modal").classList.remove("hidden");
+      logVisitorActivity(`Ouverture paiement prestation Cabinet : ${titleLabel} (${priceLabel})`);
+    }
+
     function initiateStatutDownload(format) {
+      pendingCabinetDocKind = "statut";
+      pendingCabinetAmountRaw = "25000";
       pendingStatutFormat = format || "pdf";
       const validationBox = document.getElementById("statut-form-validation-msg");
       const denomVal = document.getElementById("statut-denomination")?.value.trim();
@@ -4425,8 +4883,9 @@
 
     function payStatutOrangeMoney() {
       const targetPhone = atob(CONFIG.encodedPayPhone);
+      const amount = pendingCabinetAmountRaw || "25000";
       markPaymentAppLaunched("statut", "Orange Money");
-      const ussd = encodeURIComponent(`#144*1*1*${targetPhone}*25000#`);
+      const ussd = encodeURIComponent(`#144*1*1*${targetPhone}*${amount}#`);
       window.location.href = `tel:${ussd}`;
     }
 
@@ -4438,18 +4897,27 @@
     function confirmStatutPaymentAndUnlock(event) {
       event.preventDefault();
       const s = getStatutFormValues();
+      const p = getPvAgFormValues();
+      const f = getFneFormValues();
       const operator = document.getElementById("statut-pay-operator").value;
       const payerPhone = document.getElementById("statut-pay-phone").value.trim();
       const payRef = document.getElementById("statut-pay-ref").value.trim();
       const errorBox = document.getElementById("statut-pay-error");
+      const expectedAmt = pendingCabinetAmountRaw || "25000";
 
-      const check = validateMobileMoneyReference(operator, payRef, payerPhone, "25000", hasLaunchedPaymentAppStatut);
+      const docLabel = pendingCabinetDocKind === "pv_ag"
+        ? `PV d'AG OHADA (${p.denom})`
+        : pendingCabinetDocKind === "fne_account"
+          ? `Création Compte FNE (${f.raisonSociale} - ${f.ncc})`
+          : `Édition Statuts OHADA (${s.denom})`;
+
+      const check = validateMobileMoneyReference(operator, payRef, payerPhone, expectedAmt, hasLaunchedPaymentAppStatut);
       if (!check.valid) {
         if (errorBox) {
           errorBox.textContent = check.reason;
           errorBox.classList.remove("hidden");
         }
-        logVisitorActivity(`Paiement frauduleux ou non authentifié bloqué (${payRef}) — ${s.denom}`);
+        logVisitorActivity(`Paiement frauduleux ou non authentifié bloqué (${payRef}) — ${docLabel}`);
         return;
       }
 
@@ -4460,38 +4928,98 @@
         operator,
         payerPhone,
         payRef: check.normalizedRef,
-        denom: s.denom
+        denom: docLabel
       };
+
+      const copyFullText = pendingCabinetDocKind === "pv_ag"
+        ? buildPvAgFullText()
+        : pendingCabinetDocKind === "fne_account"
+          ? buildFneFullText()
+          : buildStatutsFullText();
 
       try {
         const orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.SAGE_ORDERS) || "[]");
         orders.unshift({
-          id: "STATUT-" + Date.now(),
+          id: (pendingCabinetDocKind === "pv_ag" ? "PVAG-" : pendingCabinetDocKind === "fne_account" ? "FNE-" : "STATUT-") + Date.now(),
           category: "STATUT_OHADA",
           date: new Date().toLocaleString("fr-FR"),
-          pack: `Édition Statuts OHADA (${s.denom})`,
-          denom: s.denom,
-          price: "25 000 FCFA",
-          amountNum: 25000,
-          name: s.associe,
+          pack: docLabel,
+          denom: docLabel,
+          price: `${Number(expectedAmt).toLocaleString("fr-FR")} FCFA`,
+          amountNum: Number(expectedAmt) || 25000,
+          name: pendingCabinetDocKind === "pv_ag" ? p.president : pendingCabinetDocKind === "fne_account" ? f.dirigeant : s.associe,
           email: `Réf: ${check.normalizedRef}`,
           phone: payerPhone,
           method: operator,
-          proofName: `Format : ${pendingStatutFormat.toUpperCase()} • Capital : ${s.capital} FCFA • Siège : ${s.siege}`,
-          copyText: buildStatutsFullText()
+          proofName: `Prestation Cabinet • Format : ${pendingStatutFormat.toUpperCase()}`,
+          copyText: copyFullText
         });
         localStorage.setItem(STORAGE_KEYS.SAGE_ORDERS, JSON.stringify(orders.slice(0, 100)));
         renderAdminSageOrders();
       } catch (e) {}
 
-      logVisitorActivity(`Paiement Statuts 25 000 F authentifié (Réf: ${check.normalizedRef}) — ${s.denom}`);
+      logVisitorActivity(`Paiement ${docLabel} authentifié (Réf: ${check.normalizedRef})`);
       document.getElementById("statut-unlocked-downloads").classList.remove("hidden");
       executeStatutDownload(pendingStatutFormat);
     }
 
     function executeStatutDownload(format) {
       if (!isStatutPaymentVerified) {
-        initiateStatutDownload(format);
+        if (pendingCabinetDocKind === "pv_ag" || pendingCabinetDocKind === "fne_account") {
+          initiateCabinetDocDownload(pendingCabinetDocKind, format);
+        } else {
+          initiateStatutDownload(format);
+        }
+        return;
+      }
+
+      if (pendingCabinetDocKind === "pv_ag") {
+        const p = getPvAgFormValues();
+        const safePv = p.denom.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 32) || "Societe_OHADA";
+        const pvText = buildPvAgFullText();
+        if (format === "word") {
+          downloadCustomWordTextDocument(pvText, `PV_AG_${safePv}.doc`);
+          return;
+        }
+        const pdfBlob = createStandalonePdfBlob(
+          `PROCES-VERBAL D'ASSEMBLEE GENERALE - ${p.denom}`,
+          `${p.type} | ${p.rccm}`,
+          "Acte Juridique OHADA",
+          pvText
+        );
+        const url = URL.createObjectURL(pdfBlob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `PV_AG_${safePv}.pdf`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        return;
+      }
+
+      if (pendingCabinetDocKind === "fne_account") {
+        const f = getFneFormValues();
+        const safeFne = f.raisonSociale.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 32) || "Client_FNE";
+        const fneText = buildFneFullText();
+        if (format === "word") {
+          downloadCustomWordTextDocument(fneText, `Dossier_Compte_FNE_${safeFne}.doc`);
+          return;
+        }
+        const pdfBlob = createStandalonePdfBlob(
+          `DOSSIER CREATION COMPTE FNE - ${f.raisonSociale}`,
+          `NCC : ${f.ncc} | Régime : ${f.regime}`,
+          "Facture Normalisée Électronique DGI",
+          fneText
+        );
+        const url = URL.createObjectURL(pdfBlob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `Dossier_Compte_FNE_${safeFne}.pdf`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
         return;
       }
 
@@ -4642,13 +5170,16 @@
       } else {
         content = buildStatutsFullText("uni");
       }
+      downloadCustomWordTextDocument(content, fileName);
+    }
 
-      const paragraphsHtml = content
+    function downloadCustomWordTextDocument(content, fileName) {
+      const paragraphsHtml = String(content || "")
         .split("\n")
         .map((line) => {
           const trimmed = line.trim();
           if (!trimmed) return `<p style="margin: 8pt 0;">&nbsp;</p>`;
-          if (trimmed.startsWith("ARTICLE ") || trimmed.startsWith("TITRE ") || trimmed.startsWith("STATUTS DE LA")) {
+          if (trimmed.startsWith("ARTICLE ") || trimmed.startsWith("TITRE ") || trimmed.startsWith("STATUTS DE LA") || trimmed.startsWith("PROCES-VERBAL") || trimmed.startsWith("DOSSIER D'OUVERTURE")) {
             return `<p style="font-weight: bold; margin-top: 14pt; margin-bottom: 6pt; text-transform: uppercase;">${trimmed}</p>`;
           }
           return `<p style="text-align: justify; line-height: 1.65; margin: 6pt 0;">${trimmed}</p>`;
@@ -4672,7 +5203,7 @@
       link.click();
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
-      showAdminFileFeedback(`Document Word "${fileName}" (8+ pages) généré et téléchargé !`);
+      showAdminFileFeedback(`Document Word "${fileName}" généré et téléchargé !`);
     }
 
     function renderAcademicLevels() {
@@ -5096,6 +5627,8 @@
       renderPublicCourseFiles();
       renderRhComVideos();
       updateStatutsPreview();
+      updatePvAgPreview();
+      updateFnePreview();
       logVisitorActivity("Arrivée d'un visiteur sur E-learning Comptabilité");
       checkUrlAdminTrigger();
     });
