@@ -159,12 +159,12 @@
             <p class="text-xs text-slate-300 mt-0.5" id="active-level-desc">Programme officiel complet : cours magistraux, travaux dirigés, annales corrigées d'examen et études de cas.</p>
           </div>
           <span class="text-xs font-bold bg-amber-400 text-slate-950 px-3.5 py-1.5 rounded-xl shrink-0 self-start sm:self-center">
-            5 Matières Disponibles
+            6 Matières Disponibles
           </span>
         </div>
 
-        <!-- Grille des 5 Grandes Disciplines -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <!-- Grille des 6 Grandes Disciplines -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 hover:border-[#0f172a] hover:shadow-md transition-all flex flex-col justify-between">
             <div>
               <div class="w-9 h-9 rounded-xl bg-[#0f172a] text-amber-400 flex items-center justify-center font-bold text-sm mb-3">01</div>
@@ -220,13 +220,29 @@
           <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 hover:border-[#0f172a] hover:shadow-md transition-all flex flex-col justify-between">
             <div>
               <div class="w-9 h-9 rounded-xl bg-[#0f172a] text-amber-400 flex items-center justify-center font-bold text-sm mb-3">05</div>
-              <h3 class="font-bold text-slate-900 text-sm mb-1.5">RH COM, Paie, CNPS, ITS & Impôts</h3>
+              <h3 class="font-bold text-slate-900 text-sm mb-1.5">RH COM, Paie, CNPS & ITS</h3>
               <p class="text-xs text-slate-600 leading-relaxed">
-                RH & Communication, bulletins de paie, cotisations CNPS, barème ITS, FDFP et fiscalité complète des régimes RSI, RNI, TEE et ME.
+                RH & Communication professionnelle, bulletins de paie, cotisations CNPS (6,3% / 7,7% / PF / AT), barème progressif ITS et taxes FDFP.
               </p>
             </div>
             <button type="button" onclick="selectModuleById('paie')" class="mt-3 text-[11px] font-bold text-amber-800 hover:underline text-left cursor-pointer">
               Ouvrir le cours complet →
+            </button>
+          </div>
+
+          <div class="rounded-2xl border-2 border-emerald-500/70 bg-emerald-50/40 p-4 hover:border-[#0f172a] hover:shadow-md transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-bold text-sm">06</div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider bg-emerald-200 text-emerald-900 px-2 py-0.5 rounded-full">CGI 2026</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-sm mb-1.5">Fiscalité des Entreprises & Particuliers</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Cours complet : TVA (18%/9%), Résultat fiscal (Réintégrations & Déductions), IS/BIC (25%), IMF, Régimes TEE, ME, RSI, RNI, AIRSI, BNC, IRVM et Patente.
+              </p>
+            </div>
+            <button type="button" onclick="selectModuleById('fiscalite')" class="mt-3 text-[11px] font-extrabold text-emerald-800 hover:underline text-left cursor-pointer">
+              Ouvrir le cours complet de Fiscalité →
             </button>
           </div>
         </div>
@@ -1749,228 +1765,82 @@
       },
       {
         id: "paie",
-        shortTitle: "RH COM, Paie & Impôts",
-        badge: "Discipline 05 • Paie, CNPS, ITS & RSI/RNI/TEE/ME",
-        title: "RH COM, Paie, CNPS, ITS & Fiscalité Complète (RSI, RNI, TEE, ME)",
-        desc: "Maîtrisez la gestion des Ressources Humaines & Communication (RH COM), le bulletin de paie (CNPS, ITS réformé, FDFP) et tous les régimes fiscaux DGI 2026 : TEE, ME, RSI et RNI.",
+        shortTitle: "RH COM & Paie",
+        badge: "Discipline 05 • RH COM, Paie, CNPS & ITS",
+        title: "RH COM, Paie, CNPS, ITS & FDFP",
+        desc: "Maîtrisez la gestion des Ressources Humaines & Communication (RH COM), le bulletin de paie complet (CNPS 6,3% / 7,7% / PF / AT, ITS réformé, FDFP) et les actes administratifs RH.",
         priceLabel: "15 000 FCFA",
         amountRaw: "15000",
         includes: [
           "Cours complet RH COM, Paie, CNPS (6,3% / 7,7% / PF / AT), ITS progressif et FDFP",
-          "Cours intégral sur la fiscalité des régimes TEE (4%/5%), ME (6%/4%), RSI et RNI (BIC/IS 25%, IMF, TVA 18%)",
+          "25 exercices d'application de cours et bulletins de paie intégralement corrigés",
           "6 Ateliers Vidéo Pratiques en RH COM (Bulletin de paie, e-CNPS, Contrats, Recrutement, Notes & PV)",
-          "Code Général des Impôts (CGI) Actualisé 2026 en PDF"
+          "Modèles de contrats de travail, notes de service, PV et calcul du solde de tout compte"
         ],
         previews: {
-          cours: `<h4 class="font-extrabold text-slate-900 text-sm">Extrait : Régimes Fiscaux (TEE, ME, RSI, RNI) & Barème ITS 2026</h4>
-                  <p class="text-xs text-slate-700 leading-relaxed">• TEE (CA ≤ 50 M) : 4% commerce / 5% services.<br>• ME (50 M &lt; CA ≤ 200 M) : 6% (ou 4% CGA).<br>• RSI (200 M &lt; CA ≤ 500 M) & RNI (CA &gt; 500 M) : TVA 18%, IS 25%, IMF 0,5%.</p>`,
-          exercices: `<h4 class="font-extrabold text-slate-900 text-sm">Cas Pratique : Établissement d'un Bulletin de Paie & Résultat Fiscal</h4>
-                      <p class="text-xs text-slate-700">Calcul du salaire brut imposable, retenue CNPS 6,3%, ITS par tranches avec Quotient Familial (RICF) et détermination du bénéfice fiscal imposable à 25%.</p>`,
+          cours: `<h4 class="font-extrabold text-slate-900 text-sm">Extrait : Bulletin de Paie, Cotisations CNPS & Barème ITS 2026</h4>
+                  <p class="text-xs text-slate-700 leading-relaxed">• Retenue salariale CNPS Retraite : 6,3% du brut plafonné.<br>• Charges patronales : Retraite 7,7%, Prestations Familiales 5,75%, AT 2% à 5%, FDFP 1,2%, Contribution Employeur 1,2%.</p>`,
+          exercices: `<h4 class="font-extrabold text-slate-900 text-sm">Cas Pratique : Établissement d'un Bulletin de Paie Complet</h4>
+                      <p class="text-xs text-slate-700">Calcul du salaire brut imposable, retenue CNPS 6,3%, ITS par tranches avec Quotient Familial (RICF) et écritures comptables (661, 664, 422, 431, 4472).</p>`,
           fichiers: `<h4 class="font-extrabold text-slate-900 text-sm">Supports & Vidéos Inclus :</h4>
-                     <p class="text-xs text-slate-700">• Cours_Complet_RH_COM_Paie_CNPS_ITS_FDFP_Tous_Niveaux.pdf<br>• Cours_Complet_Fiscalite_Regimes_RSI_RNI_TEE_ME_CGI_2026.pdf</p>`
+                     <p class="text-xs text-slate-700">• Cours_Complet_RH_COM_Paie_CNPS_ITS_FDFP_Tous_Niveaux.pdf<br>• Pack_Formation_Pratique_RH_COM_6_Ateliers_Video_Et_Supports.pdf</p>`
+        }
+      },
+      {
+        id: "fiscalite",
+        shortTitle: "Fiscalité",
+        badge: "Discipline 06 • Fiscalité Complète CGI 2026",
+        title: "Fiscalité des Entreprises & Particuliers (TVA, BIC/IS, IMF, TEE, ME, RSI, RNI)",
+        desc: "Traité complet de Fiscalité (BEP à Doctorat & Expertise Comptable) : principes du droit fiscal, TVA (18% / 9% et prorata), détermination du résultat fiscal (réintégrations et déductions), IS/BIC 25%, IMF, régimes TEE, ME, RSI, RNI, retenues à la source et impôts locaux.",
+        priceLabel: "15 000 FCFA",
+        amountRaw: "15000",
+        includes: [
+          "Cours magistral intégral de Fiscalité (10 Chapitres détaillés + tous les sous-titres)",
+          "30 exercices d'application de cours corrigés (TVA, Prorata, Réintégrations/Déductions, IS, IMF, Patente)",
+          "Grands cas pratiques complets d'examen et de cabinet (TEE, ME, RSI, RNI, Liasse fiscale)",
+          "Code Général des Impôts (CGI) Actualisé 2026 inclus"
+        ],
+        previews: {
+          cours: `<h4 class="font-extrabold text-slate-900 text-sm">Extrait du Cours : Détermination du Résultat Fiscal & Régimes DGI</h4>
+                  <p class="text-xs text-slate-700 leading-relaxed"><strong>Formule fondamentale :</strong> Résultat Fiscal = Résultat Comptable + Réintégrations fiscales (amendes, pénalités, amortissements excédentaires, cadeaux non déductibles) − Déductions fiscales (95% dividendes filiales, plus-values exonérées, déficits reportables).</p>
+                  <div class="p-3 rounded-xl bg-white border border-slate-200 text-xs font-mono text-slate-800">
+                    IS / BIC = 25% × Résultat Fiscal | IMF = 0,5% × CA TTC (Min. 500 000 F en RSI / 3 000 000 F en RNI)<br>
+                    Impôt exigible = MAX(IS ; IMF) • Régimes forfaitaires : TEE (4% ou 5%) | ME (6% ou 4% CGA)
+                  </div>`,
+          exercices: `<h4 class="font-extrabold text-slate-900 text-sm">Cas Pratique Fiscal Corrigé : Passage du Résultat Comptable au Résultat Fiscal</h4>
+                      <p class="text-xs text-slate-700 leading-relaxed"><strong>Énoncé :</strong> Une SARL au RNI (CA TTC = 1 200 000 000 F) réalise un bénéfice comptable de 48 500 000 F après déduction d'une pénalité DGI de 1 200 000 F et perception de 9 500 000 F de dividendes d'une filiale.<br><strong>Solution :</strong> RF = 48 500 000 + 1 200 000 − 9 025 000 = 40 675 000 F → IS (25%) = 10 168 750 F (&gt; IMF 6 000 000 F).</p>`,
+          fichiers: `<h4 class="font-extrabold text-slate-900 text-sm">Manuels Complets Téléchargeables :</h4>
+                     <ul class="text-xs text-slate-700 space-y-1">
+                       <li>• Cours_Complet_Fiscalite_Integrale_Chapitres_Exercices_Cas_Pratiques.pdf</li>
+                       <li>• Cours_Complet_Fiscalite_Regimes_RSI_RNI_TEE_ME_CGI_2026.pdf</li>
+                       <li>• Code_General_Des_Impots_CGI_Actualise_2026.pdf</li>
+                     </ul>`
         }
       }
     ];
 
     const DEFAULT_PHYSICAL_FILES = [
       {
-        id: "file-liasse-syscohada-normale-vierge",
-        module: "SYSCOHADA & Bilans",
+        id: "file-cours-fiscalite-integrale-complete",
+        module: "Fiscalité Complète • Tous Niveaux",
         price: "15 000 FCFA",
         amountRaw: "15000",
-        fileName: "Liasse_Fiscale_SYSCOHADA_Systeme_Normal_Vierge_Automatisee.xlsx",
-        fileType: "Classeur Excel (.XLSX) • Balance Vierge + Bilan + Résultat + TFT",
-        isExcel: true,
-        excelKey: "liasse_normale_vierge",
-        contentSummary: "Liasse Fiscale SYSCOHADA Système Normal 100 % vierge (sans aucun chiffre pré-saisi) avec Balance à 6 colonnes automatisée, Bilan Actif/Passif, Compte de Résultat et TFT liés par formules dynamiques."
-      },
-      {
-        id: "file-liasse-smt-dgi-vierge",
-        module: "SYSCOHADA & Bilans",
-        price: "15 000 FCFA",
-        amountRaw: "15000",
-        fileName: "Liasse_SMT_DGI_SYSCOHADA_Vierge_Automatisee.xlsx",
-        fileType: "Classeur Excel (.XLSX) • Liasse SMT Complète Vierge (8 Feuilles)",
-        isExcel: true,
-        excelKey: "liasse_smt_dgi_vierge",
-        contentSummary: "Liasse complète officielle du Système Minimal de Trésorerie (SMT / DGI / SYSCOHADA) 100 % vierge (Page de garde, Fiche R1, Bilan SMT, Compte de Résultat SMT, Journal de Trésorerie Recettes/Dépenses, État des Stocks, Créances & Dettes, Notes Annexes) avec en-têtes, pieds de page et formules dynamiques."
-      },
-      {
-        id: "file-cours-compta-generale-integral",
-        module: "Comptabilité Générale • Tous Niveaux",
-        price: "15 000 FCFA",
-        amountRaw: "15000",
-        fileName: "Cours_Complet_Comptabilite_Generale_SYSCOHADA_Tous_Niveaux.pdf",
-        fileType: "Cours Intégral + 40 Exercices Corrigés (BEP à Doctorat)",
+        fileName: "Cours_Complet_Fiscalite_Integrale_Chapitres_Exercices_Cas_Pratiques.pdf",
+        fileType: "Traité Complet de Fiscalité (10 Chapitres + 30 Exercices + Cas Pratiques)",
         contentSummary: [
-          "COURS COMPLET DE COMPTABILITE GENERALE (SYSCOHADA REVISE) — TOUS NIVEAUX D'ETUDES (BEP, BT, BTS, LICENCE, MASTER, DOCTORAT)",
-          "====================================================================================================================",
-          "",
-          "PARTIE I : CADRE CONCEPTUEL, PATRIMOINE ET PARTIE DOUBLE (NIVEAUX BEP / BT / BTS 1)",
-          "1. L'entité économique, les flux réels et financiers, l'équation fondamentale : Actif = Passif (Capitaux Propres + Dettes).",
-          "2. Le Plan Comptable Général SYSCOHADA (AUDCIF) : Classes 1 à 5 (Comptes de Bilan), Classes 6 et 7 (Comptes de Gestion AO), Classe 8 (Comptes HAO).",
-          "3. Fonctionnement des comptes : Débit = Emplois / Augmentation d'Actif ou de Charges ; Crédit = Ressources / Augmentation de Passif ou de Produits.",
-          "4. Organisation comptable : Pièces justificatives -> Journal Général -> Grand-Livre -> Balance Générale à 6 colonnes -> États Financiers.",
-          "",
-          "PARTIE II : OPERATIONS COURANTES D'EXPLOITATION",
-          "1. La facturation des achats et ventes : Réductions commerciales (Rabais, Remise, Ristourne -> Net Commercial) et réduction financière (Escompte de règlement -> Net Financier).",
-          "2. La Taxe sur la Valeur Ajoutée (TVA 18% et taux réduit 9%) : TVA facturée (443), TVA récupérable sur achats et immobilisations (445), TVA due ou crédit de TVA (4441 / 4449).",
-          "3. Les frais accessoires d'achat et de vente : Port payé, port facturé (7071), débours (613 / 411).",
-          "4. Les emballages commerciaux : Emballages perdus (6081), emballages récupérables identifiables (248) et non identifiables (6082), consignation (4194 / 4094), restitution et mali/boni sur emballages (6224 / 7074).",
-          "5. Les règlements : Espèces (571), Chèques et virements (521), Effets de commerce (Création 412/402, Remise à l'encaissement 512, Remise à l'escompte 415/565, Effets impayés).",
-          "",
-          "PARTIE III : TRAVAUX DE FIN D'EXERCICE ET D'INVENTAIRE (NIVEAUX BTS / LICENCE / MASTER)",
-          "1. L'état de rapprochement bancaire (Compte 521 vs Relevé bancaire) et écritures de régularisation.",
-          "2. Les amortissements des immobilisations : Amortissement linéaire (constant), amortissement dégressif fiscal, amortissement accéléré et amortissement par unités d'oeuvre (Comptes 681 / 28).",
-          "3. Les cessions d'immobilisations : Sortie du bien (Débit 812 et 28 / Crédit 24) et prix de cession (Débit 485 ou 521 / Crédit 822 et 4431).",
-          "4. Les dépréciations et provisions : Créances clients douteux (416 / 491 / 6594 / 7594), stocks (39 / 6593 / 7593), titres de placement (590) et provisions pour risques et charges (19 / 691 / 791).",
-          "5. Régularisation des charges et produits : Charges constatées d'avance (476), Produits constatés d'avance (477), Charges à payer (408 / 428 / 448), Produits à recevoir (418).",
-          "",
-          "PARTIE IV : OPERATIONS SPECIFIQUES & ETATS FINANCIERS (LICENCE / MASTER / DOCTORAT)",
-          "1. Subventions d'investissement (14 / 799), crédit-bail (location-acquisition), contrats pluri-exercices et opérations libellées en monnaies étrangères (478 / 479 Ecarts de conversion).",
-          "2. Établissement complet du Bilan, du Compte de Résultat, du Tableau des Flux de Trésorerie (TFT) et des Notes Annexes.",
-          "3. Cas pratiques corrigés d'examens BEP, BT, BTS FCGE, Licence et Master."
-        ].join("\n")
-      },
-      {
-        id: "file-cours-compta-analytique-integral",
-        module: "Comptabilité Analytique • Tous Niveaux",
-        price: "15 000 FCFA",
-        amountRaw: "15000",
-        fileName: "Cours_Complet_Comptabilite_Analytique_Gestion_Tous_Niveaux.pdf",
-        fileType: "Cours Intégral + Cas Pratiques Corrigés (BEP à Doctorat)",
-        contentSummary: [
-          "COURS COMPLET DE COMPTABILITE ANALYTIQUE DE GESTION (CAGE) — TOUS NIVEAUX D'ETUDES",
-          "====================================================================================",
-          "",
-          "CHAPITRE 1 : PASSAGE DE LA COMPTABILITE GENERALE A LA COMPTABILITE ANALYTIQUE",
-          "1. Charges incorporables = Charges de la comptabilité générale - Charges non incorporables (67/83/dotations HAO) + Charges supplétives (rémunération du travail de l'exploitant et des capitaux propres).",
-          "2. Différences d'incorporation et concordance entre le résultat analytique et le résultat de la comptabilité générale.",
-          "",
-          "CHAPITRE 2 : LA METHODE DES COUTS COMPLETS (CENTRES D'ANALYSE)",
-          "1. Affectation des charges directes et répartition des charges indirectes dans les centres auxiliaires (Administration, Entretien, Énergie) et centres principaux (Approvisionnement, Production, Distribution).",
-          "2. Répartition secondaire et résolution algébrique des prestations réciproques entre centres auxiliaires (Système d'équations linéaires).",
-          "3. Calcul du coût d'unité d'oeuvre (CUO = Total répartition secondaire / Nombre d'unités d'oeuvre).",
-          "4. Hiérarchie des coûts : Coût d'achat -> Inventaire permanent des matières (CMUP après chaque entrée, CMUP fin de période, PEPS/FIFO) -> Coût de production (avec en-cours initiaux et finals, déchets et rebuts) -> Coût de revient -> Résultat analytique.",
-          "",
-          "CHAPITRE 3 : LES COUTS PARTIELS ET L'ANALYSE COUT-VOLUME-PROFIT",
-          "1. Coût variable et Marge sur Coût Variable (MCV = Chiffre d'Affaires - Charges Variables).",
-          "2. Seuil de Rentabilité (SR = Charges Fixes / Taux de MCV), Point Mort en jours et Marge de Sécurité.",
-          "3. Direct Costing évolué (Coûts spécifiques) : Distinction entre charges fixes directes et charges fixes communes.",
-          "4. Coût marginal (Coût de la dernière unité produite) et optimum économique (Recette marginale = Coût marginal).",
-          "",
-          "CHAPITRE 4 : L'IMPUTATION RATIONNELLE DES CHARGES FIXES (IRCF) & GESTION BUDGETAIRE",
-          "1. Coefficient d'imputation rationnelle (CIR = Activité Réelle / Activité Normale).",
-          "2. Charges fixes imputées = Charges fixes réelles x CIR ; Différence d'imputation = Mali de sous-activité ou Boni de suractivité.",
-          "3. Coûts préétablis et analyse des écarts (Écart global = Écart sur quantité + Écart sur prix ; Écarts sur charges indirectes : budget, activité, rendement).",
-          "4. Méthode ABC (Activity-Based Costing) et budgets (Ventes, Production, Approvisionnements, Trésorerie).",
-          "5. Exercices et sujets d'examen BTS, Licence, Master intégralement corrigés."
-        ].join("\n")
-      },
-      {
-        id: "file-cours-gestion-financiere-integral",
-        module: "Gestion Financière • Tous Niveaux",
-        price: "15 000 FCFA",
-        amountRaw: "15000",
-        fileName: "Cours_Complet_Gestion_Financiere_Diagnostic_Investissement_Tous_Niveaux.pdf",
-        fileType: "Cours Intégral + Études de Cas Corrigées (BTS à Doctorat)",
-        contentSummary: [
-          "COURS COMPLET DE GESTION FINANCIERE & INGENIERIE FINANCIERE — TOUS NIVEAUX",
-          "==========================================================================",
-          "",
-          "TITRE 1 : ANALYSE DE L'ACTIVITE ET DE LA RENTABILITE (SIG & CAF)",
-          "1. Soldes Intermédiaires de Gestion (SIG) SYSCOHADA : Marge Commerciale, Valeur Ajoutée (VA), Excédent Brut d'Exploitation (EBE), Résultat d'Exploitation, Résultat Financier, Résultat des Activités Ordinaires (RAO), Résultat HAO et Résultat Net.",
-          "2. Capacité d'Autofinancement Globale (CAFG) : Méthode soustractive (EBE + Produits encaissables - Charges décaissables) et Méthode additive (Résultat Net + Dotations - Reprises - Produits de cession + VNC).",
-          "3. Autofinancement = CAFG - Dividendes distribués.",
-          "",
-          "TITRE 2 : ANALYSE STATIQUE ET DYNAMIQUE DE LA STRUCTURE FINANCIERE",
-          "1. Bilan Fonctionnel : Emplois Stables, Actif Circulant (Exploitation et HAO), Trésorerie-Actif / Ressources Stables, Passif Circulant, Trésorerie-Passif.",
-          "2. Équilibre financier : Fonds de Roulement Net Global (FRNG = Ressources Stables - Emplois Stables), Besoin en Fonds de Roulement (BFR = BFRE + BFRHAO), Trésorerie Nette (TN = FRNG - BFR = TA - TP).",
-          "3. Bilan Financier (Liquidité - Exigibilité) : Fonds de Roulement Financier, Ratios de liquidité générale, réduite et immédiate, Autonomie financière, Capacité de remboursement (Dettes financières / CAFG < 3 ou 4 ans).",
-          "4. Effet de levier financier : Rentabilité financière = Rentabilité économique + (Rentabilité économique - Coût de la dette) x (Dettes / Capitaux Propres).",
-          "",
-          "TITRE 3 : CHOIX DES INVESTISSEMENTS ET DES MODES DE FINANCEMENT",
-          "1. Flux Nets de Trésorerie (FNT / Cash-Flows) : Investissement initial (I0 + Variation BFR), Recettes - Dépenses - Impôt BIC + Dotations aux amortissements + Récupération du BFR + Valeur résiduelle nette.",
-          "2. Critères en avenir certain : Valeur Actuelle Nette (VAN > 0), Taux Interne de Rentabilité (TRI > Coût du capital), Indice de Profitabilité (IP > 1), Délai de Récupération du Capital Investi (DRCI).",
-          "3. Choix du financement : Autofinancement, Emprunt indivis (Tableau d'amortissement par annuités constantes ou amortissements constants), Crédit-bail (Leasing), Augmentation de capital.",
-          "4. Plan de financement pluriannuel (3 à 5 ans) et gestion de trésorerie à court terme (Escompte, Découvert, Billet de trésorerie)."
-        ].join("\n")
-      },
-      {
-        id: "file-cours-compta-societes-integral",
-        module: "Comptabilité des Sociétés • Tous Niveaux",
-        price: "15 000 FCFA",
-        amountRaw: "15000",
-        fileName: "Cours_Complet_Comptabilite_Des_Societes_OHADA_Tous_Niveaux.pdf",
-        fileType: "Cours Intégral + Cas Pratiques AUSCGIE (BTS à Doctorat)",
-        contentSummary: [
-          "COURS COMPLET DE COMPTABILITE DES SOCIETES COMMERCIALES (AUSCGIE OHADA) — TOUS NIVEAUX",
-          "======================================================================================",
-          "",
-          "CHAPITRE 1 : CONSTITUTION DES SOCIETES COMMERCIALES (SARLU, SARL, SA, SAS)",
-          "1. Règles juridiques OHADA : Capital minimum, libération intégrale des apports en nature, libération d'au moins 1/4 pour les SA et 1/2 pour les SARL en numéraire.",
-          "2. Promesse d'apport (4611 Apporteurs, apports en nature ; 4612 Apporteurs, apports en numéraire / 1011 Capital souscrit non appelé).",
-          "3. Réalisation des apports : Apports purs et simples, apports à titre onéreux (prise en charge de passif), versements anticipés (4616) et actionnaires défaillants (4617 : vente forcée des titres, intérêts de retard, frais).",
-          "",
-          "CHAPITRE 2 : AFFECTATION DES RESULTATS",
-          "1. Constitution de la Réserve Légale (111) : 10% du bénéfice net diminué des pertes antérieures (129), obligatoire jusqu'à 20% du capital social.",
-          "2. Intérêt statutaire (Premier dividende calculé sur le capital libéré et non amorti), Réserves statutaires (112), Réserves facultatives (118) et Superdividende.",
-          "3. Comptabilisation : Débit 131 Résultat net (et 121 RAN antérieur) / Crédit 111, 112, 118, 465 Associés dividendes à payer, 447 IRVM (15% ou 10%), 121 Report à nouveau.",
-          "",
-          "CHAPITRE 3 : EVALUATION DES TITRES SOCIAUX",
-          "1. Valeur Mathématique Comptable (VMC = Actif Net Comptable / Nombre de titres) et Valeur Mathématique Intrinsèque (VMI = Actif Net Comptable Corrigé ANCC / Nombre de titres, ex-coupon et coupon attaché).",
-          "2. Valeur Financière (VF = Dividende / Taux), Valeur de Rendement (VR = Bénéfice par action / Taux) et Goodwill.",
-          "",
-          "CHAPITRE 4 : MODIFICATIONS DU CAPITAL SOCIAL",
-          "1. Augmentation de capital par apports nouveaux en numéraire : Prix d'émission (E), Prime d'émission (1051), Droit Préférentiel de Souscription (DPS = V avant - V après).",
-          "2. Augmentation de capital par incorporation de réserves : Attribution d'actions gratuites et Droit d'Attribution (DA).",
-          "3. Double augmentation simultanée ou successive, réduction de capital (par pertes ou remboursement) et amortissement du capital.",
-          "",
-          "CHAPITRE 5 : FUSIONS, SCISSIONS, APPORTS PARTIELS D'ACTIF & LIQUIDATION",
-          "1. Parité d'échange des titres, fusion-renonciation, fusion-allotissement, prime de fusion et mali/boni de fusion.",
-          "2. Opérations de dissolution et liquidation amiable ou judiciaire (Compte 1384 Résultat de liquidation, partage de l'actif net)."
-        ].join("\n")
-      },
-      {
-        id: "file-cours-rh-paie-cnps-its",
-        module: "RH COM, Paie, CNPS & ITS • Tous Niveaux",
-        price: "15 000 FCFA",
-        amountRaw: "15000",
-        fileName: "Cours_Complet_RH_COM_Paie_CNPS_ITS_FDFP_Tous_Niveaux.pdf",
-        fileType: "Cours Intégral + 25 Cas Pratiques Paie & RH COM (PDF)",
-        contentSummary: [
-          "COURS COMPLET DE RESSOURCES HUMAINES, COMMUNICATION (RH COM), PAIE, CNPS, ITS & FDFP",
+          "TRAITE INTEGRAL DE FISCALITE DES ENTREPRISES ET DES PARTICULIERS (CGI ACTUALISE 2026)",
+          "TOUS LES CHAPITRES, SOUS-TITRES, EXERCICES DE COURS ET CAS PRATIQUES CORRIGES",
           "=====================================================================================",
-          "",
-          "PARTIE I : GESTION DES RESSOURCES HUMAINES & COMMUNICATION PROFESSIONNELLE (RH COM)",
-          "1. Processus de recrutement, fiche de poste, entretien d'embauche, intégration et gestion prévisionnelle des emplois et compétences (GPEC).",
-          "2. Contrats de travail (CDI, CDD, Stage, Intérim), période d'essai, suspension, modification et rupture du contrat (Démission, Licenciement économique ou pour faute, Calcul des indemnités de licenciement, préavis, congés payés et solde de tout compte).",
-          "3. Communication professionnelle écrite et orale : Rédaction de notes de service, notes d'information, comptes rendus, procès-verbaux de réunion, rapports d'activité, lettres administratives et gestion des conflits sociaux.",
-          "",
-          "PARTIE II : TECHNIQUE COMPLETE DE LA PAIE (COTE D'IVOIRE / ESPACE OHADA)",
-          "1. Éléments du Salaire Brut : Salaire de base, sursalaire, heures supplémentaires (Majorations légales : +15%, +50%, +75%, +100%), primes imposables (ancienneté, rendement, responsabilité) et primes exonérées dans les limites légales (prime de transport).",
-          "2. Avantages en nature (Logement, véhicule, domestique, eau, électricité, téléphone) évalués selon le barème fiscal officiel.",
-          "",
-          "PARTIE III : COTISATIONS SOCIALES CNPS & TAXE FDFP",
-          "1. Cotisations à la charge du salarié : Régime de Retraite CNPS = 6,3% du salaire brut plafonné (Plafond mensuel = 45 fois le SMIG horaire / plafond réglementaire CNPS).",
-          "2. Cotisations à la charge de l'employeur :",
-          "   - Régime de Retraite CNPS : 7,7% du salaire brut plafonné ;",
-          "   - Prestations Familiales : 5,75% du salaire plafonné (70 000 FCFA/mois) ;",
-          "   - Accidents du Travail et Maladies Professionnelles (AT/MP) : 2% à 5% selon le secteur d'activité (plafonné à 70 000 FCFA/mois).",
-          "3. Taxes de formation professionnelle (FDFP) à la charge de l'employeur : Taxe d'Apprentissage (TA = 0,4%) + Taxe Additionnelle à la Formation Professionnelle Continue (FPC = 0,6% ou 1,2%).",
-          "",
-          "PARTIE IV : IMPOT SUR LES TRAITEMENTS ET SALAIRES (ITS REFORME - CGI 2026)",
-          "1. Assiette de l'ITS : Salaire Brut Imposable (après déduction des éléments exonérés).",
-          "2. Calcul de l'impôt brut par tranches progressives mensuelles :",
-          "   - De 0 à 75 000 FCFA : 0%",
-          "   - De 75 001 à 240 000 FCFA : 16%",
-          "   - De 240 001 à 800 000 FCFA : 21%",
-          "   - De 800 001 à 2 400 000 FCFA : 24%",
-          "   - De 2 400 001 à 8 000 000 FCFA : 28%",
-          "   - Au-delà de 8 000 000 FCFA : 32%",
-          "3. Déduction de la Réduction d'Impôt pour Charges de Famille (RICF) selon le nombre de parts fiscales (1 part à 5 parts maximum).",
-          "4. Contribution employeur sur salaires : 1,2% pour le personnel local et 10,4% pour le personnel expatrié.",
-          "5. Comptabilisation complète de la paie (Comptes 661, 664, 421, 422, 431, 4472, 6413) et 25 bulletins de paie intégralement corrigés."
+          "Chapitre 1 : Fondements du droit fiscal, classification des impôts et sources légales.",
+          "Chapitre 2 : Taxe sur la Valeur Ajoutée (TVA 18% / 9%), fait générateur, exigibilité et prorata de déduction.",
+          "Chapitre 3 : Imposition des bénéfices industriels et commerciaux (BIC / IS) — Charges déductibles et réintégrations.",
+          "Chapitre 4 : Produits imposables, déductions fiscales, régime mère-fille et report des déficits (ARD).",
+          "Chapitre 5 : Liquidation de l'IS (25%), Impôt Minimum Forfaitaire (IMF) et acomptes provisionnels.",
+          "Chapitre 6 : Régimes synthétiques et simplifiés : Taxe d'État de l'Entreprenant (TEE) et Microentreprise (ME).",
+          "Chapitre 7 : Régime du Réel Simplifié (RSI) et Régime du Réel Normal (RNI).",
+          "Chapitre 8 : Impôt sur les Traitements et Salaires (ITS réformé) et Contribution Employeur.",
+          "Chapitre 9 : Retenues à la source (AIRSI, BNC, IRVM, Loyers) et impôts locaux (Patente, Foncier).",
+          "Chapitre 10 : Contrôle fiscal, contentieux et 30 exercices + grands cas pratiques corrigés."
         ].join("\n")
       },
       {
@@ -2608,170 +2478,183 @@
     }
 
     // =========================================================================
-    // 2B. GÉNÉRATEUR DE VÉRITABLES CLASSEURS EXCEL (.XLSX) & PDF MULTI-PAGES
+    // 2B. GÉNÉRATEUR DE MANUELS VOLUMINEUX PAR MATIÈRE & NIVEAU
     // =========================================================================
     function buildVoluminousCourseManual(file) {
-      const fName = String(file.fileName || "");
-      const modName = String(file.module || "");
+      const fName = String(file?.fileName || "");
+      const modName = String(file?.module || "Comptabilité & Fiscalité");
 
-      // 1. COMPTABILITÉ GÉNÉRALE SYSCOHADA RÉVISÉ (COURS VOLUMINEUX MULTI-CHAPITRES + EXERCICES + CAS PRATIQUES)
-      if (file.id === "file-cours-compta-generale-integral" || /Comptabilite_Generale/i.test(fName)) {
+      // 6. FISCALITÉ COMPLÈTE (TOUS CHAPITRES, SOUS-TITRES, EXERCICES DE COURS & CAS PRATIQUES)
+      if (file.id === "file-cours-fiscalite-integrale-complete" || file.id === "file-cours-impots-rsi-rni-tee-me" || /Fiscalite/i.test(fName)) {
         return [
-          "TRAITE INTEGRAL DE COMPTABILITE GENERALE (SYSCOHADA REVISE - AUDCIF)",
-          "NIVEAUX : BEP • BT • BTS FCGE • LICENCE • MASTER • EXPERTISE COMPTABLE",
+          "TRAITE INTEGRAL DE FISCALITE DES ENTREPRISES ET DES PARTICULIERS (CGI ACTUALISE 2026)",
+          "TOUS LES CHAPITRES, SOUS-TITRES, EXERCICES DE COURS ET GRANDS CAS PRATIQUES CORRIGES",
+          "NIVEAUX : BEP • BT • BTS FCGE • LICENCE • MASTER • DOCTORAT • EXPERTISE COMPTABLE",
           "==========================================================================================",
           "",
-          "TABLE DES MATIERES DU MANUEL DE FORMATION COMPLETE",
+          "TABLE DES MATIERES COMPLETE DU COURS DE FISCALITE",
           "------------------------------------------------------------------------------------------",
-          "CHAPITRE 1 : CADRE CONCEPTUEL SYSCOHADA, PATRIMOINE ET PRINCIPE DE LA PARTIE DOUBLE",
-          "CHAPITRE 2 : ORGANISATION COMPTABLE, LIVRES OBLIGATOIRES ET PLAN DES COMPTES (CLASSES 1 A 8)",
-          "CHAPITRE 3 : OPERATIONS D'ACHATS ET DE VENTES, REDUCTIONS COMMERCIALES ET FINANCIERES",
-          "CHAPITRE 4 : TAXE SUR LA VALEUR AJOUTEE (TVA 18% / 9%), FRAIS ACCESSOIRES ET EMBALLAGES",
-          "CHAPITRE 5 : REGLEMENTS AU COMPTANT, EFFETS DE COMMERCE ET ESCOMPTE BANCAIRE",
-          "CHAPITRE 6 : ETAT DE RAPPROCHEMENT BANCAIRE (COMPTE 521) ET REGULARISATIONS",
-          "CHAPITRE 7 : AMORTISSEMENTS DES IMMOBILISATIONS ET CESSIONS D'ACTIFS (681 / 28 / 812 / 822)",
-          "CHAPITRE 8 : DEPRECIATIONS DES CREANCES, STOCKS, TITRES ET PROVISIONS POUR RISQUES",
-          "CHAPITRE 9 : REGULARISATION DES CHARGES ET PRODUITS & ETATS FINANCIERS ANNUELS",
-          "CHAPITRE 10 : OPERATIONS SPECIFIQUES (CREDIT-BAIL, SUBVENTIONS, DEVISES) & CAS PRATIQUES",
+          "CHAPITRE 1 : FONDEMENTS DU DROIT FISCAL, CLASSIFICATION DES IMPOTS ET SOURCES LEGALES",
+          "CHAPITRE 2 : TAXE SUR LA VALEUR AJOUTEE (TVA 18% / 9%), EXIGIBILITE ET PRORATA DE DEDUCTION",
+          "CHAPITRE 3 : IMPOT SUR LES BENEFICES (BIC / IS) — ANALYSE DES CHARGES DEDUCTIBLES & REINTEGRATIONS",
+          "CHAPITRE 4 : PRODUITS IMPOSABLES, DEDUCTIONS FISCALES, REGIME MERE-FILLE ET REPORT DES DEFICITS",
+          "CHAPITRE 5 : LIQUIDATION DE L'IS (25%), IMPOT MINIMUM FORFAITAIRE (IMF) ET ACOMPTES",
+          "CHAPITRE 6 : REGIMES SYNTHETIQUES : TAXE D'ETAT DE L'ENTREPRENANT (TEE) ET MICROENTREPRISE (ME)",
+          "CHAPITRE 7 : REGIMES REELS D'IMPOSITION : REEL SIMPLIFIE (RSI) ET REEL NORMAL (RNI)",
+          "CHAPITRE 8 : IMPOT SUR LES TRAITEMENTS ET SALAIRES (ITS REFORME) ET CONTRIBUTION EMPLOYEUR",
+          "CHAPITRE 9 : RETENUES A LA SOURCE (AIRSI, BNC, IRVM, LOYERS) ET IMPOTS LOCAUX (PATENTE, FONCIER)",
+          "CHAPITRE 10 : CONTROLE FISCAL DGI, CONTENTIEUX ET GRANDS CAS PRATIQUES DE SYNTHESE CORRIGES",
           "",
           "==========================================================================================",
-          "CHAPITRE 1 : CADRE CONCEPTUEL SYSCOHADA, PATRIMOINE ET PRINCIPE DE LA PARTIE DOUBLE",
+          "CHAPITRE 1 : FONDEMENTS DU DROIT FISCAL ET CLASSIFICATION DES IMPOTS",
           "==========================================================================================",
-          "1.1. Definition et role de la comptabilite financiere",
-          "La comptabilite financiere est un systeme d'organisation de l'information financiere permettant de saisir, classer, enregistrer des donnees de base chiffrees et presenter des etats refletant une image fidele du patrimoine, de la situation financiere et du resultat de l'entite a la date de cloture.",
+          "1.1. Definition et caracteres de l'impot",
+          "L'impot est un prelevement pecuniaire obligatoire effectue par voie d'autorite, a titre definitif et sans contrepartie directe et immediate, en vue de couvrir les charges publiques et d'intervenir dans la vie economique et sociale.",
+          "1.2. Distinction entre Impot, Taxe fiscale, Redevance et Parafiscalite",
+          "- Impot : Sans contrepartie directe (IS, ITS, Impot foncier).",
+          "- Taxe : Liee a un service offert mais sans proportionnalite stricte avec le cout du service (Taxe d'enlevement des ordures menageres).",
+          "- Redevance : Remuneration d'un service rendu et proportionnelle a l'utilisation (Redevance audiovisuelle, peage).",
+          "1.3. Classifications fiscales fondamentales",
+          "- Impots directs (supportes et verses par le meme contribuable : IS, BIC, ITS, Patente, Foncier) vs Impots indirects (collectes par un intermediaire et supportes par le consommateur final : TVA, droits d'accises).",
+          "- Impots proportionnels (taux fixe : IS 25%, TVA 18%) vs Impots progressifs (taux croissant par tranches : ITS).",
           "",
-          "1.2. Le patrimoine et l'equation fondamentale du Bilan",
-          "Patrimoine = Ensemble des Biens (Actif) - Ensemble des Dettes (Passif exigible).",
-          "Situation Nette (Capitaux Propres) = Total Actif - Total Dettes.",
-          "Equilibre permanent : EMPLOIS (Actif + Charges) = RESSOURCES (Passif + Produits).",
+          "==========================================================================================",
+          "CHAPITRE 2 : TAXE SUR LA VALEUR AJOUTEE (TVA 18% ET TAUX REDUIT 9%)",
+          "==========================================================================================",
+          "2.1. Champ d'application et territorialite",
+          "Sont soumises a la TVA les livraisons de biens et prestations de services effectuees a titre onereux en Cote d'Ivoire par un assujetti agissant en tant que tel (entreprises relevant du RSI ou du RNI). Sont exoneres : exportations, produits alimentaires de premiere necessite non transformes, actes medicaux, enseignement.",
+          "2.2. Base d'imposition et taux applicables (CGI 2026)",
+          "- Base imposable = Prix net hors taxes + frais accessoires (transport, emballages perdus, commissions) + droits de douane et d'accises, a l'exclusion des reductions commerciales (RRR) et des emballages consignes.",
+          "- Taux normal de droit commun : 18% sur le montant HT (soit 15,254% sur le montant TTC).",
+          "- Taux reduit : 9% sur le lait, les pates alimentaires a base de ble dur, les materiels de production d'energie solaire.",
+          "2.3. Fait generateur et exigibilite de la TVA",
+          "- Pour les ventes de biens meubles corporels : Fait generateur et exigibilite = la livraison du bien (facturation).",
+          "- Pour les prestations de services et travaux immobiliers : Fait generateur = execution du service ; Exigibilite = l'encaissement du prix ou des acomptes (sauf option pour les debits).",
+          "2.4. Droit a deduction et Prorata de deduction (Assujettis partiels)",
+          "- Conditions de fond (affectation a l'exploitation, operation ouvrant droit a deduction, non-exclusion legale) et conditions de forme (mention sur facture normalisee DGI avec NCC du fournisseur).",
+          "- Exclusions du droit a deduction : Vehicules de tourisme (sauf transport public ou location), carburants pour vehicules de tourisme, frais d'hotel et de restauration, cadeaux d'une valeur unitaire excedant le seuil legal.",
+          "- Coefficient de deduction (Prorata P) = [Chiffre d'affaires annuel taxable HT + Exportations] / [Numerateur + Chiffre d'affaires exonere sans droit a deduction].",
+          "- Declaration mensuelle de TVA : TVA due = TVA collectee du mois - TVA deductible du mois - Credit de TVA reporte (depot avant le 15 du mois suivant sur e-Impots).",
           "",
-          "1.3. Les huit (08) postulats et conventions comptables du SYSCOHADA",
-          "- Postulat de l'entite ; Postulat de la comptabilite d'engagement ; Postulat de la specialisation des exercices ; Postulat de la permanence des methodes ; Postulat de la preeminence de la realite economique sur l'apparence juridique (Substance over form).",
-          "- Convention du cout historique ; Convention de prudence ; Convention de regularite et transparence ; Convention de correspondance bilan de cloture - bilan d'ouverture ; Convention de l'importance significative.",
-          "",
-          "EXERCICE DE COURS N°1 (PATRIMOINE ET BILAN D'OUVERTURE) :",
-          "Enonce : L'entreprise IVOIRE NEGOCE demarre son activite le 01/01/2026 avec : Fonds commercial 5 000 000 F, Batiment 18 000 000 F, Materiel de transport 7 500 000 F, Marchandises en stock 4 500 000 F, Clients 2 000 000 F, Banque 6 000 000 F, Caisse 1 000 000 F, Emprunt bancaire 10 000 000 F, Fournisseurs 4 000 000 F. Determiner le Capital Social et dresser le Bilan d'ouverture.",
+          "EXERCICE DE COURS N°1 (LIQUIDATION DE LA TVA ET PRORATA DE DEDUCTION) :",
+          "Enonce : La SA IVOIRE MIXTE (assujettie partielle, prorata definitif N-1 = 80%) realise en mars 2026 : Ventes taxables en Cote d'Ivoire = 50 000 000 F HT (TVA 18%) ; Exportations = 20 000 000 F ; Ventes exonerees = 30 000 000 F. Achats du mois : Marchandises destinees au secteur taxable = 25 000 000 F HT ; Acquisition d'un ordinateur affecte a l'ensemble de l'entreprise = 5 000 000 F HT ; Acquisition d'un vehicule de tourisme pour le Directeur = 18 000 000 F HT. Calculer la TVA due au titre de mars 2026.",
           "Corrige detaille :",
-          "- Total Actif = 5 000 000 + 18 000 000 + 7 500 000 + 4 500 000 + 2 000 000 + 6 000 000 + 1 000 000 = 44 000 000 FCFA.",
-          "- Total Dettes = 10 000 000 (Emprunt 162) + 4 000 000 (Fournisseurs 401) = 14 000 000 FCFA.",
-          "- Capital Social (Compte 101) = 44 000 000 - 14 000 000 = 30 000 000 FCFA.",
+          "1. TVA collectee : (50 000 000 x 18%) + (20 000 000 x 0% exportation) = 9 000 000 FCFA.",
+          "2. TVA deductible :",
+          "   - Marchandises affectees exclusivement au secteur taxable (100%) : 25 000 000 x 18% = 4 500 000 FCFA.",
+          "   - Ordinateur affecte mixte (application du prorata 80%) : (5 000 000 x 18%) x 80% = 900 000 x 0,80 = 720 000 FCFA.",
+          "   - Vehicule de tourisme : Exclusion legale du droit a deduction = 0 FCFA.",
+          "   - Total TVA deductible = 4 500 000 + 720 000 = 5 220 000 FCFA.",
+          "3. TVA nette a payer avant le 15 avril 2026 = 9 000 000 - 5 220 000 = 3 780 000 FCFA.",
           "",
           "==========================================================================================",
-          "CHAPITRE 2 : ORGANISATION COMPTABLE ET PLAN DES COMPTES (CLASSES 1 A 8)",
+          "CHAPITRE 3 & 4 : DETERMINATION DU RESULTAT FISCAL (BIC / IS)",
           "==========================================================================================",
-          "2.1. Les livres comptables obligatoires (Article 19 AUDCIF)",
-          "- Le Livre-Journal (enregistrement chronologique operation par operation) ;",
-          "- Le Grand-Livre (report par compte des ecritures du journal) ;",
-          "- La Balance Generale des comptes a 6 colonnes (Soldes d'ouverture, Mouvements de la periode, Soldes de cloture) ;",
-          "- Le Livre d'Inventaire (bilan, compte de resultat et resume de l'operation d'inventaire).",
-          "",
-          "2.2. Architecture des 8 Classes du Plan Comptable SYSCOHADA",
-          "- Classe 1 : Comptes de ressources durables (Capitaux propres 10-15, Emprunts 16, Provisions financieres 19).",
-          "- Classe 2 : Comptes d'actif immobilise (Charges immobilisees supprimees, Immo incorporelles 21, Terrains 22, Batiments 23, Materiel 24, Avances 25, Titres 26-27, Amortissements 28, Depreciations 29).",
-          "- Classe 3 : Comptes de stocks (Marchandises 31, Matieres 32, En-cours 34-35, Produits finis 36).",
-          "- Classe 4 : Comptes de tiers (Fournisseurs 40, Clients 41, Personnel 42, Organismes sociaux CNPS 43, Etat et collectivites 44, Associes 46, Debiteurs/Crediteurs divers 47).",
-          "- Classe 5 : Comptes de tresorerie (Titres de placement 50, Valeurs a encaisser 51, Banques 52, Caisse 57).",
-          "- Classe 6 : Comptes de charges des activites ordinaires (60 Achats, 61 Transports, 62-63 Services exterieurs, 64 Impots et taxes, 65 Autres charges, 66 Charges de personnel, 67 Frais financiers, 68 Dotations aux amortissements, 69 Dotations aux provisions).",
-          "- Classe 7 : Comptes de produits des activites ordinaires (70 Ventes, 71 Subventions d'exploitation, 72 Production immobilisee, 73 Variations de stocks de produits, 75 Autres produits, 77 Revenus financiers, 78 Transferts de charges, 79 Reprises de provisions).",
-          "- Classe 8 : Comptes des autres charges et autres produits HAO (81 VNC des cessions, 82 Produits des cessions, 83-84 Charges/Produits HAO, 85-86 Dotations/Reprises HAO, 87 Participation des travailleurs, 89 Impots sur le resultat).",
+          "3.1. Equation fondamentale du Resultat Fiscal",
+          "Resultat Fiscal = Resultat Comptable avant impot + Reintegrations fiscales - Deductions fiscales.",
+          "3.2. Analyse detaillee des charges deductibles et des Reintegrations fiscales",
+          "- Conditions generales de deductibilite des charges : etre exposees dans l'interet direct de l'exploitation, se rattacher a une gestion normale, correspondre a une charge effective appuyee de pieces justificatives (factures normalisees DGI), entrainer une diminution de l'actif net et etre comptabilisees au cours de l'exercice.",
+          "- Principales Reintegrations fiscales :",
+          "  1. Impots non deductibles : Impots sur les benefices (IS/BIC), IMF, amendes, penalites et majorations fiscales ou penales.",
+          "  2. Amortissements excedentaires : Fraction de l'amortissement des vehicules de tourisme correspondant a la fraction du prix d'acquisition TTC excedant le plafond fiscal.",
+          "  3. Cadeaux et liberalites : Cadeaux d'affaires non marques du sigle de l'entreprise ou excedant le plafond legal ; dons verses a des organismes non reconnus d'utilite publique (ou au-dela de la limite de 0,5% du CA).",
+          "  4. Interets des comptes courants d'associes : Non deductibles si le capital n'est pas entierement libere ; fraction excedant le taux directeur de la BCEAO majore de 2 points.",
+          "  5. Provisions non deductibles : Provisions pour propre assureur, provisions pour conges payes ou indemnites de depart a la retraite (selon regles fiscales), provisions calculees forfaitairement sans justification individuelle.",
+          "  6. Frais d'assistance technique et redevances versees a l'etranger : Plafonnes a 5% du chiffre d'affaires HT et 20% des frais generaux.",
+          "4.1. Analyse des Produits imposables et des Deductions fiscales",
+          "- Regime fiscal des societes meres et filiales (Art. 22 CGI) : Les dividendes recus d'une filiale (participation >= 10% depuis au moins 2 ans) sont exoneres a hauteur de 95% (reintegration d'une quote-part de frais et charges de 5%).",
+          "- Plus-values de cession d'elements d'actif immobilise (Art. 28 CGI) : Exoneration sous condition de remploi integral dans un delai de 3 ans.",
+          "- Report des deficits fiscaux : Les deficits ordinaires sont reportables sur les 5 exercices suivants ; les Amortissements Reputes Differes (ARD) en periode deficitaire sont reportables sans limitation de duree.",
           "",
           "==========================================================================================",
-          "CHAPITRE 3 : OPERATIONS D'ACHATS ET DE VENTES, REDUCTIONS ET FACTURATION",
+          "CHAPITRE 5 : LIQUIDATION DE L'IS (25%), IMF ET ACOMPTES PROVISIONNELS",
           "==========================================================================================",
-          "3.1. Cascade des reductions sur facture de Doit",
-          "- Reductions commerciales (Rabais, Remise, Ristourne) : Se calculent en cascade sur le Montant Brut HT pour obtenir le NET COMMERCIAL. Sur facture de Doit, les RRR ne s'enregistrent pas separement : seul le dernier Net Commercial est comptabilise en 601 (chez l'acheteur) ou 701 (chez le vendeur).",
-          "- Reduction financiere (Escompte de reglement) : Se calcule sur le dernier Net Commercial pour obtenir le NET FINANCIER. L'escompte s'enregistre toujours : Debit 673 (chez le fournisseur) et Credit 773 (chez le client).",
-          "- Base de calcul de la TVA (18%) : Net Financier + Frais accessoires factures (Port 7071, Emballages).",
+          "5.1. Calcul de l'Impot sur les Societes (IS) / BIC",
+          "- Taux normal : 25% du Benefice Fiscal arrondi au millier de francs inferieur.",
+          "- Taux particulier : 30% pour les entreprises du secteur des telecommunications et des technologies de l'information et de la communication.",
+          "5.2. Calcul de l'Impot Minimum Forfaitaire (IMF)",
+          "- Base de calcul : Chiffre d'affaires annuel toutes taxes comprises (CA TTC).",
+          "- Taux de droit commun : 0,5% du CA TTC.",
+          "- Planchers et plafonds legaux :",
+          "  * Entreprises relevant du Reel Normal (RNI) : Minimum = 3 000 000 FCFA ; Maximum = 35 000 000 FCFA.",
+          "  * Entreprises relevant du Reel Simplifie (RSI) : Minimum = 500 000 FCFA.",
+          "- L'impot exigible au titre de l'exercice est egal au montant le plus eleve entre l'IS (25%) et l'IMF.",
+          "- Paiement en trois (03) acomptes egaux : 15 avril, 15 juin et 15 septembre.",
           "",
-          "3.2. Factures d'Avoir (Retour de marchandises et RRR hors facture)",
-          "- Retour de marchandises : Contre-passation de l'ecriture d'achat/vente au prorata des marchandises retournees.",
-          "- Rabais, Remise ou Ristourne accordes hors facture : Chez le fournisseur Debit 7019 (ou 701) et 4431 / Credit 411 ; Chez le client Debit 401 / Credit 6019 (ou 601) et 4452.",
+          "==========================================================================================",
+          "CHAPITRE 6 & 7 : LES QUATRE REGIMES D'IMPOSITION (TEE, ME, RSI, RNI)",
+          "==========================================================================================",
+          "1. Taxe d'Etat de l'Entreprenant (TEE) — CA annuel TTC <= 50 000 000 FCFA :",
+          "   - Taux : 4% du CA pour le commerce / negoce ; 5% du CA pour les prestations de services et artisans.",
+          "   - Impot synthetique liberatoire de la patente, de la TVA et du BIC. Comptabilite SMT.",
+          "2. Regime des Microentreprises (ME) — 50 000 000 FCFA < CA annuel TTC <= 200 000 000 FCFA :",
+          "   - Taux : 6% du CA annuel TTC (ramene a 4% pour les adherents a un Centre de Gestion Agree - CGA).",
+          "   - Declaration mensuelle et tenue d'une comptabilite simplifiee (SMT ou Systeme Normal sur option).",
+          "3. Regime du Reel Simplifie d'Imposition (RSI) — 200 000 000 FCFA < CA annuel TTC <= 500 000 000 FCFA :",
+          "   - Assujettissement complet a la TVA (18%/9%), a l'IS/BIC (25%) avec IMF minimum de 500 000 FCFA.",
+          "4. Regime du Reel Normal d'Imposition (RNI) — CA annuel TTC > 500 000 000 FCFA :",
+          "   - Comptabilite complete SYSCOHADA Systeme Normal, TVA mensuelle, IS 25% avec IMF minimum de 3 000 000 FCFA.",
           "",
-          "EXERCICE DE COURS N°2 (FACTURE DE DOIT COMPLEXE AVEC RRR, ESCOMPTE, PORT ET EMBALLAGES) :",
-          "Enonce : Le 10/03/2026, la societe SODECI-DISTRIB vend a credit au client KOUAME : Marchandises brut HT = 10 000 000 FCFA, Remises 10% et 5%, Escompte 2%, Port forfaitaire facture 250 000 FCFA HT, TVA 18%, Emballages consignes 100 caisses a 2 000 FCFA l'unite. Presenter le decompte et passer les ecritures chez le fournisseur et chez le client.",
+          "EXERCICE DE COURS N°2 (COMPARAISON DES REGIMES TEE, ME, RSI ET RNI) :",
+          "Enonce : Determiner le regime fiscal applicable et le montant de l'impot annuel du pour quatre entreprises commerciales :",
+          "- Entreprise A (Commerce) : CA TTC = 35 000 000 FCFA.",
+          "- Entreprise B (Prestations, adherente CGA) : CA TTC = 120 000 000 FCFA.",
+          "- Entreprise C (Commerce, RSI) : CA TTC = 300 000 000 FCFA, Benefice fiscal = 4 000 000 FCFA.",
+          "- Entreprise D (Industrie, RNI) : CA TTC = 900 000 000 FCFA, Benefice fiscal = 10 000 000 FCFA.",
           "Corrige detaille :",
-          "- Montant Brut HT = 10 000 000 FCFA",
-          "- Remise 10% = 1 000 000 -> Net Commercial 1 = 9 000 000 FCFA",
-          "- Remise 5% = 450 000 -> Net Commercial 2 = 8 550 000 FCFA",
-          "- Escompte 2% sur 8 550 000 = 171 000 -> Net Financier = 8 379 000 FCFA",
-          "- Port forfaitaire facture = + 250 000 FCFA",
-          "- Total Hors Taxes imposable a la TVA = 8 379 000 + 250 000 = 8 629 000 FCFA",
-          "- TVA 18% = 8 629 000 x 0,18 = 1 553 220 FCFA",
-          "- Emballages consignes (100 x 2 000) = + 200 000 FCFA (hors TVA)",
-          "- NET A PAYER TTC = 8 629 000 + 1 553 220 + 200 000 = 10 382 220 FCFA.",
-          "Ecriture chez le fournisseur :",
-          "  Debit 411 Clients : 10 382 220 | Debit 673 Escomptes accordes : 171 000",
-          "  Credit 701 Ventes de marchandises : 8 550 000 | Credit 7071 Ports factures : 250 000 | Credit 4431 TVA facturee : 1 553 220 | Credit 4194 Clients, dettes pour emballages consignes : 200 000.",
-          "Ecriture chez le client :",
-          "  Debit 601 Achats de marchandises : 8 550 000 | Debit 611 Transports sur achats : 250 000 | Debit 4452 TVA recuperable : 1 553 220 | Debit 4094 Fournisseurs, creances pour emballages a rendre : 200 000",
-          "  Credit 401 Fournisseurs : 10 382 220 | Credit 773 Escomptes obtenus : 171 000.",
+          "- Entreprise A (CA <= 50 M) : Regime TEE -> 35 000 000 x 4% = 1 400 000 FCFA.",
+          "- Entreprise B (50 M < CA <= 200 M, CGA) : Regime ME -> 120 000 000 x 4% = 4 800 000 FCFA (au lieu de 6% = 7 200 000 F).",
+          "- Entreprise C (RSI) : IS (25% de 4 M) = 1 000 000 F ; IMF (0,5% de 300 M) = 1 500 000 F (> plancher 500 000 F). Impot du = MAX(1 000 000 ; 1 500 000) = 1 500 000 FCFA.",
+          "- Entreprise D (RNI) : IS (25% de 10 M) = 2 500 000 F ; IMF (0,5% de 900 M) = 4 500 000 F (> plancher 3 000 000 F). Impot du = MAX(2 500 000 ; 4 500 000) = 4 500 000 FCFA.",
           "",
           "==========================================================================================",
-          "CHAPITRE 4 : EFFETS DE COMMERCE ET ESCOMPTE BANCAIRE",
+          "CHAPITRE 8 & 9 : ITS REFORME, RETENUES A LA SOURCE (AIRSI, BNC, IRVM) ET PATENTE",
           "==========================================================================================",
-          "4.1. Creation de la lettre de change ou du billet a ordre",
-          "- Chez le tireur (fournisseur) : Debit 412 Clients, effets a recevoir / Credit 411 Clients.",
-          "- Chez le tire (client) : Debit 401 Fournisseurs / Credit 402 Fournisseurs, effets a payer.",
-          "4.2. Remise a l'encaissement (a l'echeance)",
-          "- Remise : Debit 512 Effets a l'encaissement / Credit 412.",
-          "- Avis de credit : Debit 521 Banque (Net) + Debit 6312 Frais sur effets / Credit 512 (Nominal).",
-          "4.3. Remise a l'escompte (avant echeance)",
-          "- Remise : Debit 415 Clients, effets escomptes non echus / Credit 412.",
-          "- Bordereau d'escompte : Debit 521 Banque (Net) + Debit 675 Escompte des effets de commerce (Interets) + Debit 6312 Commissions bancaires / Credit 565 Escompte de credits ordinaires.",
-          "- A l'echeance (bonne fin) : Debit 565 / Credit 415.",
+          "8.1. Impots sur les Traitements et Salaires (ITS reforme - CGI 2026)",
+          "- Bareme progressif mensuel : 0% (0 a 75 000 F), 16% (75 001 a 240 000 F), 21% (240 001 a 800 000 F), 24% (800 001 a 2 400 000 F), 28% (2 400 001 a 8 000 000 F), 32% (> 8 000 000 F), diminue de la Reduction d'Impot pour Charges de Famille (RICF).",
+          "- Contribution employeur : 1,2% sur salaires du personnel local ; 10,4% sur salaires du personnel expatrie.",
+          "9.1. Retenues a la source",
+          "- AIRSI (Acompte d'Impot sur le Revenu du Secteur Informel) : 5% (ou 2% taux reduit) preleve sur les ventes aux contribuables non soumis au regime reel.",
+          "- Retenue BNC (Benefices Non Commerciaux) : 7,5% sur honoraires verses aux consultants/prestataires locaux non salaries ; 20% pour les prestataires etrangers.",
+          "- IRVM (Impot sur le Revenu des Valeurs Mobilieres) : 15% sur les dividendes distribues (10% pour les societes cotees a la BRVM).",
+          "9.2. Contribution des Patentes",
+          "- Composee d'un Droit sur le Chiffre d'Affaires (0,5% du CA HT de l'annee precedente) et d'un Droit sur la Valeur Locative (18,5% de la valeur locative des locaux professionnels en commune, 16% hors commune).",
           "",
           "==========================================================================================",
-          "CHAPITRE 5 : ETAT DE RAPPROCHEMENT BANCAIRE (COMPTE 521)",
+          "CHAPITRE 10 : GRAND CAS PRATIQUE FISCAL DE SYNTHESE (NIVEAU BTS / LICENCE / MASTER / CABINET)",
           "==========================================================================================",
-          "Methodologie rigoureuse en 4 etapes :",
-          "1. Verification des soldes de depart (identiques ou explication de l'ecart par les operations anterieures non pointees).",
-          "2. Pointage croise entre le Debit du compte 521 et le Credit du releve bancaire, puis entre le Credit du 521 et le Debit du releve.",
-          "3. Construction du tableau de rapprochement : inscriptions au 521 des operations connues uniquement de la banque (virements recus, prelevements, agios, interets) et inscriptions sur le releve des operations connues uniquement de l'entreprise (cheques emis non encaisses, remises non creditees).",
-          "4. Comptabilisation obligatoire au journal des operations inscrites dans la colonne du compte 521 afin d'aligner le solde comptable sur le solde rapproche.",
-          "",
-          "==========================================================================================",
-          "CHAPITRE 6 : AMORTISSEMENTS DES IMMOBILISATIONS ET CESSIONS D'ACTIFS",
-          "==========================================================================================",
-          "6.1. Formules fondamentales",
-          "- Annuite lineaire = Valeur d'Origine (VO) x Taux lineaire x (n / 12) ou (j / 360).",
-          "- Taux degressif = Taux lineaire x Coefficient fiscal (1,5 pour 3-4 ans ; 2 pour 5-6 ans ; 2,5 au-dela de 6 ans).",
-          "- Amortissement accelere (materiel industriel neuf > 5 ans) : 1ere annuite doublee (24 mois).",
-          "6.2. Schema comptable complet d'une cession d'immobilisation (SYSCOHADA Revise)",
-          "Etape 1 : Dotation complementaire de la date d'ouverture jusqu'a la date de cession : Debit 681 / Credit 28.",
-          "Etape 2 : Sortie du bien du patrimoine : Debit 812 (VNC = VO - Cumul amortissements) + Debit 28 (Cumul amortissements) / Credit 24 (VO).",
-          "Etape 3 : Facturation du prix de cession : Debit 485 (ou 521) Prix TTC / Credit 822 Produits des cessions (Prix HT) + Credit 4431 TVA facturee.",
-          "",
-          "==========================================================================================",
-          "CHAPITRE 7 : DEPRECIATIONS ET PROVISIONS & REGULARISATIONS DE FIN D'EXERCICE",
-          "==========================================================================================",
-          "- Creances douteuses : Reclassement TTC (Debit 416 / Credit 411), puis calcul de la depreciation sur la creance HORS TAXES (Debit 6594 / Credit 491 ; Reprise : Debit 491 / Credit 7594). Creance irrecouvrable : Debit 6511 (HT) + Debit 4431 (TVA regularisee) / Credit 416 (TTC).",
-          "- Regularisation des charges et produits : CCA (Debit 476 / Credit 60-62), PCA (Debit 70 / Credit 477), Factures non parvenues (Debit 60 + 4455 / Credit 408), Factures a etablir (Debit 418 / Credit 70 + 4435).",
-          "",
-          "==========================================================================================",
-          "GRAND CAS PRATIQUE DE SYNTHESE N°3 (NIVEAU BTS FCGE / LICENCE / EXPERTISE COMPTABLE)",
-          "==========================================================================================",
-          "Enonce complet : Au 31/12/2026, avant inventaire, vous disposez des renseignements suivants pour la SA IVOIRE INDUSTRIE :",
-          "1. Materiel industriel acquis le 01/04/2024 pour 24 000 000 FCFA HT, amortissable en lineaire sur 5 ans. Il est cede le 30/09/2026 pour 11 000 000 FCFA HT (TVA 18%) par cheque bancaire.",
-          "2. Client DOUMBIA : Creance TTC = 2 360 000 FCFA (TVA 18%), depreciation anterieure au 31/12/2025 = 400 000 FCFA. Au 31/12/2026, il est totalement insolvable.",
-          "3. Client TRAORE : Creance TTC = 3 540 000 FCFA (TVA 18%), depreciation anterieure = 900 000 FCFA. On estime la perte probable a 50% de la creance.",
-          "4. Loyer trimestriel paye d'avance le 01/11/2026 pour 1 800 000 FCFA couvrant novembre, decembre 2026 et janvier 2027.",
-          "5. Marchandises recues le 28/12/2026 pour 3 000 000 FCFA HT (TVA 18%), facture non encore parvenue.",
+          "Enonce complet : La SA IVOIRE AGRO-INDUSTRIE (soumise au Regime du Reel Normal RNI) a realise au cours de l'exercice clos le 31/12/2026 un chiffre d'affaires HT de 1 500 000 000 FCFA (TVA 18%) et un benefice comptable avant impot de 82 000 000 FCFA.",
+          "L'examen fiscal des comptes fait apparaitre les elements suivants :",
+          "1. Amortissement d'un vehicule de tourisme acquis neuf le 01/01/2026 pour 35 000 000 FCFA TTC (plafond fiscal amortissable = 20 000 000 FCFA TTC), amorti sur 5 ans (dotation comptabilisee = 7 000 000 FCFA).",
+          "2. Amendes et penalites pour retard de declaration TVA = 1 850 000 FCFA.",
+          "3. Don verse a une association sportive de quartier non reconnue d'utilite publique = 2 500 000 FCFA.",
+          "4. Interets verses aux associes sur leurs comptes courants creditrices de 60 000 000 FCFA remuneres a 11% l'an (taux BCEAO = 5,5% ; capital entierement libere).",
+          "5. Provision pour propre assureur = 4 200 000 FCFA.",
+          "6. Dividendes nets encaisses d'une filiale ivoirienne (detenue a 35% depuis 4 ans) = 19 000 000 FCFA.",
+          "7. Deficit fiscal ordinaire reportable de l'exercice 2024 = 12 000 000 FCFA.",
+          "Travail a faire : Determiner le Resultat Fiscal definitif de 2026, calculer l'IS (25%), l'IMF (0,5% du CA TTC), l'impot exigible et le montant de chaque acompte provisionnel.",
           "",
           "CORRIGE INTEGRAL ET DETAILLE :",
-          "1. Cession du materiel industriel :",
-          "   - Taux lineaire = 100% / 5 = 20%.",
-          "   - Amortissements anterieurs (du 01/04/2024 au 31/12/2025 = 21 mois) = 24 000 000 x 20% x 21/12 = 8 400 000 FCFA.",
-          "   - Dotation complementaire 2026 (du 01/01/2026 au 30/09/2026 = 9 mois) = 24 000 000 x 20% x 9/12 = 3 600 000 FCFA.",
-          "   - Cumul total amortissements = 8 400 000 + 3 600 000 = 12 000 000 FCFA -> VNC = 24 000 000 - 12 000 000 = 12 000 000 FCFA.",
-          "   - Prix de cession TTC = 11 000 000 x 1,18 = 12 980 000 FCFA (TVA = 1 980 000 FCFA). Plus-value = 11 000 000 - 12 000 000 = - 1 000 000 FCFA (Moins-value).",
-          "   - Ecritures : (a) Debit 681 / Credit 2841 : 3 600 000 ; (b) Debit 812 : 12 000 000 + Debit 2841 : 12 000 000 / Credit 241 : 24 000 000 ; (c) Debit 521 : 12 980 000 / Credit 822 : 11 000 000 + Credit 4431 : 1 980 000.",
-          "2. Client DOUMBIA (insolvable) : Creance HT = 2 360 000 / 1,18 = 2 000 000 FCFA ; TVA = 360 000 FCFA.",
-          "   - Perte definitive : Debit 6511 : 2 000 000 + Debit 4431 : 360 000 / Credit 416 : 2 360 000.",
-          "   - Annulation depreciation anterieure : Debit 491 : 400 000 / Credit 7594 : 400 000.",
-          "3. Client TRAORE : Creance HT = 3 540 000 / 1,18 = 3 000 000 FCFA. Depreciation necessaire 2026 = 3 000 000 x 50% = 1 500 000 FCFA.",
-          "   - Dotation supplementaire = 1 500 000 - 900 000 = 600 000 FCFA -> Debit 6594 / Credit 491 : 600 000.",
-          "4. Loyer paye d'avance : 1 mois concerne 2027 (1 800 000 / 3 = 600 000 FCFA) -> Debit 476 / Credit 6222 : 600 000.",
-          "5. Facture non parvenue : Debit 601 : 3 000 000 + Debit 4455 : 540 000 / Credit 4081 : 3 540 000."
+          "1. Base de depart : Benefice comptable avant impot = 82 000 000 FCFA.",
+          "2. Tableau des Reintegrations fiscales :",
+          "   - Amortissement excedentaire vehicule de tourisme : (35 000 000 - 20 000 000) x 20% = 15 000 000 x 20% = + 3 000 000 FCFA.",
+          "   - Amendes et penalites fiscales (non deductibles par nature) = + 1 850 000 FCFA.",
+          "   - Don a un organisme non reconnu d'utilite publique = + 2 500 000 FCFA.",
+          "   - Interets excedentaires des comptes courants : Taux maximum deductible = 5,5% + 2% = 7,5%. Fraction excedentaire = 11% - 7,5% = 3,5% -> 60 000 000 x 3,5% = + 2 100 000 FCFA.",
+          "   - Provision pour propre assureur (risque eventuel non deductible) = + 4 200 000 FCFA.",
+          "   - Total des Reintegrations = 3 000 000 + 1 850 000 + 2 500 000 + 2 100 000 + 4 200 000 = + 13 650 000 FCFA.",
+          "3. Tableau des Deductions fiscales :",
+          "   - Dividendes filiale (regime mere-fille : exoneration a 95%) = 19 000 000 x 95% = - 18 050 000 FCFA.",
+          "   - Imputation du deficit fiscal reportable 2024 = - 12 000 000 FCFA.",
+          "   - Total des Deductions = - 30 050 000 FCFA.",
+          "4. Resultat Fiscal Net Imposable 2026 :",
+          "   RF = 82 000 000 + 13 650 000 - 30 050 000 = 65 600 000 FCFA.",
+          "5. Liquidation de l'impot sur les benefices :",
+          "   - Impot sur les Societes (IS = 25% de 65 600 000) = 16 400 000 FCFA.",
+          "   - Chiffre d'affaires TTC = 1 500 000 000 x 1,18 = 1 770 000 000 FCFA.",
+          "   - Impot Minimum Forfaitaire (IMF = 0,5% de 1 770 000 000) = 8 850 000 FCFA (compris entre 3 000 000 F et 35 000 000 F).",
+          "   - Impot definitif exigible = MAX(16 400 000 ; 8 850 000) = 16 400 000 FCFA.",
+          "   - Montant de chacun des 3 acomptes provisionnels (avril, juin, septembre) = 16 400 000 / 3 = 5 466 667 FCFA."
         ].join("\n");
       }
 
@@ -2989,7 +2872,7 @@
           "CHAPITRE 5 : AUGMENTATIONS DE CAPITAL (APPORTS NOUVEAUX, INCORPORATION DE RESERVES, DPS, DA)",
           "CHAPITRE 6 : REDUCTION ET AMORTISSEMENT DU CAPITAL SOCIAL",
           "CHAPITRE 7 : FUSIONS, SCISSIONS, APPORTS PARTIELS D'ACTIF ET LIQUIDATION DES SOCIETES",
-          "CHAPITRE 8 : GRANDS CAS PRATIQUES CORRIGES D'EXAMEN ET DE CABINET",
+          "CHAPITRE 8 : GRANDS CAS PRATIQUES CORRIGES D'EXAMEN ET D'EXPERTISE",
           "",
           "==========================================================================================",
           "CHAPITRE 1 & 2 : CONSTITUTION DES SOCIETES, ANTICIPATIONS ET DEFAILLANCES",
