@@ -108,6 +108,7 @@
         <!-- Barre de navigation rapide harmonisée -->
         <nav class="flex flex-wrap items-center justify-center gap-2 pt-3 border-t border-white/10 text-xs font-semibold">
           <a href="#disciplines-section" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 transition">Cours & Niveaux</a>
+          <a href="#syscohada-cgi-section" class="px-3.5 py-1.5 rounded-full bg-emerald-400/20 hover:bg-emerald-400/30 text-emerald-300 border border-emerald-400/30 transition">Plan SYSCOHADA & CGI 2026</a>
           <a href="#demo-section" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 transition">Extraits & Inscription</a>
           <a href="#sage-software-section" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 transition">Logiciels & Vidéos Sage</a>
           <a href="#cabinet-comptable-section" class="px-3.5 py-1.5 rounded-full bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 border border-amber-400/30 transition">Cabinet & Statuts OHADA</a>
@@ -226,6 +227,141 @@
             <button type="button" onclick="selectModuleById('paie')" class="mt-3 text-[11px] font-bold text-amber-800 hover:underline text-left cursor-pointer">
               Choisir ce programme →
             </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1B. PLAN COMPTABLE GÉNÉRAL SYSCOHADA RÉVISÉ & CODE GÉNÉRAL DES IMPÔTS ACTUALISÉ 2026 -->
+      <section id="syscohada-cgi-section" class="rounded-2xl border-2 border-slate-300 bg-white shadow-md overflow-hidden scroll-mt-6">
+        <div class="bg-gradient-to-r from-[#09111e] via-[#0f172a] to-[#1e293b] text-white px-5 py-5 sm:px-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-amber-500/30">
+          <div>
+            <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider bg-emerald-400 text-slate-950 px-3 py-0.5 rounded-full">
+              Référentiels Officiels Actualisés • Édition 2026
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">
+              Plan Comptable Général SYSCOHADA Révisé & Code Général des Impôts (CGI 2026)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-3xl">
+              Consultez en ligne la nomenclature des comptes SYSCOHADA (Classes 1 à 8) et les taux fiscaux actualisés 2026 (Côte d'Ivoire / DGI), ou téléchargez les éditions complètes.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button type="button" onclick="initiateCourseFileDownload('file-plan-syscohada-2026')" class="px-4 py-2.5 rounded-xl font-extrabold text-xs bg-amber-400 hover:bg-amber-300 text-slate-950 transition cursor-pointer shadow-sm">
+              📘 Plan SYSCOHADA (PDF)
+            </button>
+            <button type="button" onclick="initiateCourseFileDownload('file-cgi-2026')" class="px-4 py-2.5 rounded-xl font-extrabold text-xs bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition cursor-pointer shadow-sm">
+              ⚖️ CGI Actualisé 2026 (PDF)
+            </button>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Colonne Gauche : Explorateur Interactif du Plan Comptable SYSCOHADA -->
+          <div class="lg:col-span-6 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5 space-y-3.5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-full">Nomenclature AUDCIF</span>
+                <h3 class="text-base font-extrabold text-slate-900 mt-1">Plan Comptable SYSCOHADA Révisé</h3>
+              </div>
+              <span class="text-[11px] font-bold text-slate-500">Classes 1 à 8</span>
+            </div>
+
+            <!-- Recherche instantanée par numéro ou intitulé de compte -->
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" id="syscohada-search-input" oninput="filterSyscohadaAccounts()"
+                placeholder="Rechercher un compte (ex: 411, 601, TVA, Banque, Capital...)"
+                class="flex-1 px-3.5 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:border-[#0f172a] focus:outline-none">
+              <select id="syscohada-class-filter" onchange="filterSyscohadaAccounts()"
+                class="px-3 py-2 text-xs font-bold rounded-xl border border-slate-300 bg-white focus:border-[#0f172a] focus:outline-none">
+                <option value="ALL">Toutes les Classes (1-8)</option>
+                <option value="1">Classe 1 : Ressources Durables</option>
+                <option value="2">Classe 2 : Actif Immobilisé</option>
+                <option value="3">Classe 3 : Stocks</option>
+                <option value="4">Classe 4 : Tiers (Clients/Fourn./État)</option>
+                <option value="5">Classe 5 : Trésorerie</option>
+                <option value="6">Classe 6 : Charges AO</option>
+                <option value="7">Classe 7 : Produits AO</option>
+                <option value="8">Classe 8 : Autres Charges & Produits HAO</option>
+              </select>
+            </div>
+
+            <div id="syscohada-accounts-list" class="rounded-xl border border-slate-200 bg-white divide-y divide-slate-100 max-h-72 overflow-y-auto"></div>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" onclick="initiateCourseFileDownload('file-plan-syscohada-2026')" class="flex-1 py-2.5 px-3 rounded-xl font-extrabold text-xs bg-[#0f172a] hover:bg-slate-800 text-amber-400 transition cursor-pointer">
+                📄 Télécharger le Plan Comptable PDF
+              </button>
+              <button type="button" onclick="initiateCourseFileDownload('file-plan-syscohada-excel')" class="flex-1 py-2.5 px-3 rounded-xl font-extrabold text-xs bg-emerald-700 hover:bg-emerald-800 text-white transition cursor-pointer">
+                📊 Plan Comptable Excel (.XLSX)
+              </button>
+            </div>
+          </div>
+
+          <!-- Colonne Droite : Code Général des Impôts (CGI) Actualisé 2026 -->
+          <div class="lg:col-span-6 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5 space-y-3.5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full">Loi de Finances & Annexe Fiscale 2026</span>
+                <h3 class="text-base font-extrabold text-slate-900 mt-1">Code Général des Impôts (CGI) Actualisé 2026</h3>
+              </div>
+              <span class="text-[11px] font-bold text-emerald-700">DGI / e-Impôts</span>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 bg-white divide-y divide-slate-100 max-h-72 overflow-y-auto text-xs">
+              <div class="p-3">
+                <div class="flex items-center justify-between font-extrabold text-slate-900">
+                  <span>1. Impôt sur les Bénéfices Industriels & Commerciaux (BIC / IS)</span>
+                  <span class="text-amber-700 bg-amber-50 px-2 py-0.5 rounded">25% (30% Télécoms)</span>
+                </div>
+                <p class="text-[11px] text-slate-600 mt-1">Taux de droit commun : 25% sur le bénéfice net fiscal. Minimum forfaitaire (IMF) : 0,5% du CA TTC (plancher 3 000 000 FCFA en Régime Réel Normal, 500 000 FCFA en Réel Simplifié).</p>
+              </div>
+
+              <div class="p-3">
+                <div class="flex items-center justify-between font-extrabold text-slate-900">
+                  <span>2. Régime de l'Entreprenant & Microentreprise (CGI 2026)</span>
+                  <span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">4% à 7% du CA</span>
+                </div>
+                <p class="text-[11px] text-slate-600 mt-1">Taxe d'État de l'Entreprenant (CA ≤ 50 M FCFA) : 4% (commerce) ou 5% (prestations). Régime des Microentreprises (50 M &lt; CA ≤ 200 M FCFA) : 6% (ou 4% si adhésion CGA).</p>
+              </div>
+
+              <div class="p-3">
+                <div class="flex items-center justify-between font-extrabold text-slate-900">
+                  <span>3. Taxe sur la Valeur Ajoutée (TVA) — Régime Réel</span>
+                  <span class="text-sky-700 bg-sky-50 px-2 py-0.5 rounded">18% (Réduit 9%)</span>
+                </div>
+                <p class="text-[11px] text-slate-600 mt-1">Taux normal : 18% sur opérations imposables. Taux réduit : 9% sur produits de première nécessité (lait, pâtes alimentaires, matériels solaires). Déclaration mensuelle avant le 15 du mois suivant.</p>
+              </div>
+
+              <div class="p-3">
+                <div class="flex items-center justify-between font-extrabold text-slate-900">
+                  <span>4. Impôt sur les Traitements et Salaires (ITS Réformé)</span>
+                  <span class="text-purple-700 bg-purple-50 px-2 py-0.5 rounded">Barème Progressif</span>
+                </div>
+                <p class="text-[11px] text-slate-600 mt-1">Impôt unique fusionné sur salaires (0% jusqu'à 75 000 F, 16%, 21%, 24%, 28%, 32% selon tranches) avec réduction pour charges de famille (RICF) et contribution employeur (1,2% locaux / 10,4% expatriés).</p>
+              </div>
+
+              <div class="p-3">
+                <div class="flex items-center justify-between font-extrabold text-slate-900">
+                  <span>5. Retenues à la Source (AIRSI, BNC, Loyers, Dividendes)</span>
+                  <span class="text-rose-700 bg-rose-50 px-2 py-0.5 rounded">2% à 15%</span>
+                </div>
+                <p class="text-[11px] text-slate-600 mt-1">AIRSI : 5% (ou 2% taux réduit) ; Prestations non commerciales / consultants locaux : 7,5% ; Prestataires étrangers : 20% ; Revenus des capitaux mobiliers (IRVM dividendes) : 15% (10% sociétés cotées BRVM).</p>
+              </div>
+
+              <div class="p-3">
+                <div class="flex items-center justify-between font-extrabold text-slate-900">
+                  <span>6. Contribution des Patentes & Impôt Foncier</span>
+                  <span class="text-slate-800 bg-slate-100 px-2 py-0.5 rounded">0,5% CA + 18,5% VL</span>
+                </div>
+                <p class="text-[11px] text-slate-600 mt-1">Droit sur le chiffre d'affaires (0,5%) + Droit sur la valeur locative des locaux professionnels (18,5% en commune / 16% hors commune). Exonération temporaire pour entreprises nouvelles.</p>
+              </div>
+            </div>
+
+            <div class="pt-1">
+              <button type="button" onclick="initiateCourseFileDownload('file-cgi-2026')" class="w-full py-2.5 px-4 rounded-xl font-extrabold text-xs bg-[#0f172a] hover:bg-slate-800 text-emerald-400 transition cursor-pointer">
+                ⚖️ Télécharger le Code Général des Impôts Actualisé 2026 (PDF)
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -913,12 +1049,13 @@
             <label for="statut-pay-ref" class="block text-[11px] font-bold text-slate-700 mb-1">
               Référence / ID de transaction Mobile Money *
             </label>
-            <input type="text" id="statut-pay-ref" required minlength="5" placeholder="Ex: PP261210.1845.A92841 ou ID Wave"
-              class="w-full px-3.5 py-2.5 text-xs font-mono font-bold rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+            <input type="text" id="statut-pay-ref" required minlength="8" placeholder="Ex: PP261210.1845.A92841 ou ID Wave"
+              class="w-full px-3.5 py-2.5 text-xs font-mono font-bold uppercase rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+            <p id="statut-pay-error" class="hidden mt-1.5 text-[11px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-3 py-2 rounded-lg"></p>
           </div>
 
           <button type="submit" class="w-full py-3 px-4 rounded-xl font-extrabold text-xs sm:text-sm bg-[#25d366] hover:bg-[#20bd5a] text-white transition cursor-pointer shadow-md">
-            ✅ Valider la référence & Débloquer le téléchargement
+            ✅ Vérifier la référence & Débloquer le téléchargement
           </button>
         </form>
 
@@ -1012,12 +1149,13 @@
             <label for="cf-pay-ref" class="block text-[11px] font-bold text-slate-700 mb-1">
               Référence / ID de transaction Mobile Money *
             </label>
-            <input type="text" id="cf-pay-ref" required minlength="5" placeholder="Ex: PP261210.1845.A92841 ou ID Wave"
-              class="w-full px-3.5 py-2.5 text-xs font-mono font-bold rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+            <input type="text" id="cf-pay-ref" required minlength="8" placeholder="Ex: PP261210.1845.A92841 ou ID Wave"
+              class="w-full px-3.5 py-2.5 text-xs font-mono font-bold uppercase rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+            <p id="cf-pay-error" class="hidden mt-1.5 text-[11px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-3 py-2 rounded-lg"></p>
           </div>
 
           <button type="submit" class="w-full py-3 px-4 rounded-xl font-extrabold text-xs sm:text-sm bg-[#25d366] hover:bg-[#20bd5a] text-white transition cursor-pointer shadow-md">
-            ✅ Valider la référence & Télécharger le fichier
+            ✅ Vérifier la référence & Télécharger le fichier
           </button>
         </form>
 
@@ -1126,6 +1264,39 @@
           </div>
         </div>
 
+        <!-- Bloc 2B : Validation & Enregistrement des Références de Paiement Reçues par SMS/Wave -->
+        <div class="rounded-2xl border-2 border-emerald-300 bg-emerald-50/60 p-4 sm:p-5 space-y-3">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-200/70 px-2.5 py-0.5 rounded-full">
+              Sécurité Anti-Fraude • Contrôle des Paiements
+            </span>
+            <h4 class="font-extrabold text-slate-900 text-sm sm:text-base mt-1">
+              🛡️ Valider une Référence de Paiement Reçue (Orange Money / Wave / Trésor)
+            </h4>
+            <p class="text-xs text-slate-600">
+              Dès que vous recevez le SMS Orange Money ou la notification Wave sur le <strong>07 49 85 06 96</strong>, enregistrez la référence exacte ci-dessous : le système rejette automatiquement toute fausse référence ou référence déjà utilisée.
+            </p>
+          </div>
+
+          <form onsubmit="addApprovedPaymentReference(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-white p-3 rounded-xl border border-emerald-200">
+            <input type="text" id="admin-ref-code" required placeholder="ID Transaction exact (ex: PP261210.1845.A92841)"
+              class="sm:col-span-5 px-3 py-2 text-xs font-mono font-bold uppercase rounded-lg border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+            <select id="admin-ref-operator"
+              class="sm:col-span-3 px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:border-[#0f172a] focus:outline-none">
+              <option value="Orange Money">Orange Money</option>
+              <option value="Wave">Wave</option>
+              <option value="Trésor Money">Trésor Money</option>
+            </select>
+            <input type="text" id="admin-ref-amount" required placeholder="Montant (ex: 25000)"
+              class="sm:col-span-2 px-2.5 py-2 text-xs font-bold rounded-lg border border-slate-300 focus:border-[#0f172a] focus:outline-none">
+            <button type="submit" class="sm:col-span-2 py-2 px-3 rounded-lg font-extrabold text-xs bg-emerald-700 text-white hover:bg-emerald-800 transition cursor-pointer">
+              + Autoriser
+            </button>
+          </form>
+
+          <div id="admin-approved-refs-list" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+        </div>
+
         <!-- Bloc 3 : Journal d'activité des visiteurs -->
         <div class="space-y-3">
           <div class="flex items-center justify-between">
@@ -1172,22 +1343,30 @@
           <p id="admin-file-feedback" class="hidden text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-lg text-center"></p>
         </div>
 
-        <!-- Bloc 5 : Commandes Clients Logiciels & Statuts -->
-        <div class="rounded-2xl border border-amber-200 bg-amber-50/50 p-4 sm:p-5 space-y-3">
-          <div class="flex items-center justify-between">
+        <!-- Bloc 5 : Compteur & Copies des Prestations Vendues sur le Site -->
+        <div class="rounded-2xl border-2 border-amber-300 bg-amber-50/60 p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-200/70 px-2.5 py-0.5 rounded-full">
-                Ventes Logiciels Sage & Statuts OHADA
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-900 bg-amber-300/80 px-2.5 py-0.5 rounded-full">
+                Comptabilité des Ventes • Copies Archivées
               </span>
               <h4 class="font-extrabold text-slate-900 text-sm sm:text-base mt-1">
-                🛒 Commandes & Références de Paiement Reçues
+                📊 Prestations & Ventes Enregistrées (Compteur & Copies Clients)
               </h4>
+              <p class="text-xs text-slate-600">
+                Chaque vente validée (Statut créé, Support/Excel téléchargé ou Logiciel Sage commandé) est archivée ici avec son montant et sa copie consultable.
+              </p>
             </div>
-            <button type="button" onclick="clearSageOrders()" class="text-xs font-semibold text-rose-600 hover:underline cursor-pointer">
-              Effacer
+            <button type="button" onclick="clearSageOrders()" class="text-xs font-semibold text-rose-600 hover:underline cursor-pointer self-start sm:self-center">
+              Réinitialiser le registre
             </button>
           </div>
-          <div id="admin-sage-orders-list" class="space-y-2.5"></div>
+
+          <!-- Tableau de bord des compteurs en temps réel -->
+          <div id="admin-sales-summary-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+
+          <!-- Liste détaillée avec bouton de consultation/téléchargement de la copie -->
+          <div id="admin-sage-orders-list" class="space-y-2.5 max-h-80 overflow-y-auto"></div>
         </div>
       </div>
     </div>
@@ -1210,7 +1389,9 @@
       PIN: "elc_admin_pin_v2",
       LOGS: "elc_visitor_logs_v2",
       CUSTOM_FILES: "elc_admin_custom_files_v2",
-      SAGE_ORDERS: "elc_sage_orders_v1"
+      SAGE_ORDERS: "elc_sage_orders_v1",
+      APPROVED_REFS: "elc_approved_payment_refs_v1",
+      USED_REFS: "elc_used_payment_refs_v1"
     };
 
     const ACADEMIC_LEVELS = [
@@ -1236,6 +1417,108 @@
 
     // Inventaire complet des fichiers physiques (Word .doc, véritables classeurs Excel .xlsx & PDF multi-pages)
     const DEFAULT_PHYSICAL_FILES = [
+      {
+        id: "file-plan-syscohada-2026",
+        module: "SYSCOHADA & Bilans",
+        price: "10 000 FCFA",
+        amountRaw: "10000",
+        fileName: "Plan_Comptable_General_SYSCOHADA_Revise_2026.pdf",
+        fileType: "PDF Officiel • Nomenclature Complète Classes 1 à 8",
+        cloudUrl: "",
+        contentSummary: [
+          "PLAN COMPTABLE GENERAL SYSCOHADA REVISE (AUDCIF) - EDITION 2026",
+          "==========================================================================",
+          "CLASSE 1 : COMPTES DE RESSOURCES DURABLES",
+          "10 Capital (101 Capital social, 104 Primes liees au capital, 109 Actionnaires capital souscrit non appele)",
+          "11 Reserves (111 Reserve legale, 112 Reserves statutaires, 118 Autres reserves)",
+          "12 Report a nouveau (121 Crediteur, 129 Debiteur)",
+          "13 Resultat net de l'exercice (131 Benefice, 139 Perte)",
+          "14 Subventions d'investissement | 15 Provisions reglementees | 16 Emprunts et dettes assimilees",
+          "",
+          "CLASSE 2 : COMPTES D'ACTIF IMMOBILISE",
+          "21 Immobilisations incorporelles (212 Brevets, licences, logiciels, 215 Fonds commercial)",
+          "22 Terrains | 23 Batiments, installations techniques | 24 Materiel, mobilier et actifs biologiques (244 Materiel et mobilier, 245 Materiel de transport)",
+          "26 Titres de participation | 27 Autres immobilisations financieres | 28 Amortissements | 29 Depreciations des immobilisations",
+          "",
+          "CLASSE 3 : COMPTES DE STOCKS",
+          "31 Marchandises | 32 Matieres premieres et fournitures liees | 33 Autres approvisionnements | 36 Produits finis | 39 Depreciations des stocks",
+          "",
+          "CLASSE 4 : COMPTES DE TIERS",
+          "40 Fournisseurs et comptes rattaches (401 Fournisseurs, 408 Factures non parvenues, 409 Avances versees)",
+          "41 Clients et comptes rattaches (411 Clients, 416 Creances douteuses, 418 Factures a etablir, 419 Avances recues)",
+          "42 Personnel (421 Avances et acomptes, 422 Remunerations dues) | 43 Organismes sociaux (431 CNPS)",
+          "44 Etat et collectivites publiques (441 Impot sur les benefices, 443 TVA facturee, 444 TVA due, 445 TVA recuperable, 447 Impots retenus a la source ITS/AIRSI)",
+          "47 Debiteurs et crediteurs divers | 48 Creances et dettes HAO | 49 Depreciations et provisions pour risques a court terme (491 Clients)",
+          "",
+          "CLASSE 5 : COMPTES DE TRESORERIE",
+          "50 Titres de placement | 51 Valeurs a encaisser | 52 Banques (521 Banques locales) | 53 Etablissements financiers | 57 Caisse (571 Caisse siege) | 58 Regies d'avances et virements internes",
+          "",
+          "CLASSE 6 : COMPTES DE CHARGES DES ACTIVITES ORDINAIRES",
+          "60 Achats et variations de stocks (601 Achats de marchandises, 602 Matieres premieres, 604/605 Autres achats) | 61 Transports",
+          "62 Services exterieurs A (Locations, entretien, assurances) | 63 Services exterieurs B (Frais bancaires, honoraires, telecoms)",
+          "64 Impots et taxes (Patente, foncier, FDFP) | 65 Autres charges | 66 Charges de personnel (Salaires et charges sociales) | 67 Frais financiers | 68 Dotations aux amortissements | 69 Dotations aux provisions",
+          "",
+          "CLASSE 7 : COMPTES DE PRODUITS DES ACTIVITES ORDINAIRES",
+          "70 Ventes (701 Ventes de marchandises, 702 Produits finis, 706 Services vendus) | 71 Subventions d'exploitation | 72 Production immobilisee | 73 Variations de stocks de biens produits | 75 Autres produits | 77 Revenus financiers | 78 Transferts de charges | 79 Reprises de provisions",
+          "",
+          "CLASSE 8 : COMPTES DES AUTRES CHARGES ET DES AUTRES PRODUITS (HAO)",
+          "81 Valeurs comptables des cessions d'immobilisations | 82 Produits des cessions d'immobilisations | 83 Charges HAO | 84 Produits HAO | 85 Dotations HAO | 86 Reprises HAO | 87 Participation des travailleurs | 88 Subventions d'equilibre | 89 Impots sur le resultat"
+        ].join("\n")
+      },
+      {
+        id: "file-plan-syscohada-excel",
+        module: "SYSCOHADA & Bilans",
+        price: "10 000 FCFA",
+        amountRaw: "10000",
+        fileName: "Plan_Comptable_SYSCOHADA_Revise_2026.xlsx",
+        fileType: "Classeur Excel (.XLSX) • Nomenclature Filtrable & Paramétrage Sage",
+        isExcel: true,
+        excelKey: "plan_syscohada_excel",
+        cloudUrl: "",
+        contentSummary: ""
+      },
+      {
+        id: "file-cgi-2026",
+        module: "Paie & Fiscalité",
+        price: "12 000 FCFA",
+        amountRaw: "12000",
+        fileName: "Code_General_Des_Impots_CGI_Actualise_2026.pdf",
+        fileType: "PDF Officiel • Livre des Procédures Fiscales & Annexe Fiscale 2026",
+        cloudUrl: "",
+        contentSummary: [
+          "CODE GENERAL DES IMPOTS (CGI) ACTUALISE 2026 - REPUBLIQUE DE COTE D'IVOIRE",
+          "INCLUANT LE LIVRE DE PROCEDURES FISCALES ET LES DISPOSITIONS DE L'ANNEXE FISCALE 2026",
+          "==========================================================================",
+          "TITRE I : IMPOTS DIRECTS ET TAXES ASSIMILEES",
+          "1. Impot sur les Benefices Industriels et Commerciaux (BIC / IS) :",
+          "- Taux de droit commun : 25% du benefice net imposable (30% pour les entreprises du secteur des telecommunications et TIC).",
+          "- Impot Minimum Forfaitaire (IMF) : 0,5% du chiffre d'affaires TTC (minimum 3 000 000 FCFA en Regime Reel Normal ; 500 000 FCFA en Regime Reel Simplifie).",
+          "- Echeances de paiement : 3 acomptes egaux (15 avril, 15 juin, 15 septembre) et depot des etats financiers avant le 30 mai (entreprises soumises a certification) ou 30 juin.",
+          "",
+          "2. Regimes Synthetiques (Entreprenant & Microentreprise) :",
+          "- Regime de l'Entreprenant (CA annuel <= 50 000 000 FCFA) : Taxe d'Etat de l'Entreprenant au taux de 4% (commerce/negoce) ou 5% (prestations de services).",
+          "- Regime des Microentreprises (50 000 000 < CA <= 200 000 000 FCFA) : Impot synthetique de 6% du CA TTC (ramene a 4% pour les adherents d'un Centre de Gestion Agree - CGA).",
+          "",
+          "3. Impot sur les Traitements et Salaires (ITS Reforme) :",
+          "- Bareme progressif mensuel : 0% (0 a 75 000 FCFA), 16% (75 001 a 240 000 FCFA), 21% (240 001 a 800 000 FCFA), 24% (800 001 a 2 400 000 FCFA), 28% (2 400 001 a 8 000 000 FCFA), 32% (au-dela de 8 000 000 FCFA).",
+          "- Reduction d'impot pour charges de famille (RICF) deduite directement selon le nombre de parts fiscales (1 a 5 parts).",
+          "- Contribution employeur : 1,2% sur salaires bruts du personnel local et 10,4% sur salaires du personnel expatrie.",
+          "",
+          "4. Contribution des Patentes et Impots Fonciers :",
+          "- Patente : Droit sur le chiffre d'affaires (0,5% du CA HT) + Droit sur la valeur locative (18,5% en perimetre communal).",
+          "- Impot sur le revenu foncier et patrimoine foncier : 15% sur la valeur locative des immeubles loues.",
+          "",
+          "TITRE II : TAXES SUR LE CHIFFRE D'AFFAIRES (TVA & TOB)",
+          "- Taxe sur la Valeur Ajoutee (TVA) : Taux normal 18% ; Taux reduit 9% (lait, pates alimentaires 100% semoule de ble dur, materiels de production d'energie solaire).",
+          "- Taxe sur les Operations Bancaires (TOB) : 10% sur les agios, commissions et frais bancaires.",
+          "",
+          "TITRE III : RETENUES A LA SOURCE & DROITS D'ENREGISTREMENT",
+          "- Acompte d'Impot sur le Revenu du Secteur Informel (AIRSI) : 5% (taux reduit 2%).",
+          "- Retenue sur prestataires non commerciaux / consultants (BNC) : 7,5% (residents) et 20% (non-residents).",
+          "- Impot sur le Revenu des Valeurs Mobilieres (IRVM - Dividendes) : 15% (10% pour les actions cotees a la BRVM).",
+          "- Enregistrement des statuts de creation de societe : Exoneration ou droit fixe selon le montant du capital social."
+        ].join("\n")
+      },
       {
         id: "file-excel-amortissement",
         module: "SYSCOHADA & Bilans",
@@ -1588,15 +1871,85 @@
     let selectedModuleIndex = 0;
     let activePreviewTab = "cours";
 
-    // =========================================================================
-    // 2. GESTION DU VERROUILLAGE ET DES DÉCLENCHEURS SECRETS
-    // =========================================================================
-    function getStoredPin() {
-      return localStorage.getItem(STORAGE_KEYS.PIN) || CONFIG.defaultPin;
+    // Nomenclature complète des comptes SYSCOHADA Révisé pour l'explorateur interactif
+    const SYSCOHADA_ACCOUNTS = [
+      { cls: "1", code: "101", label: "Capital social", desc: "Apports en numéraire et en nature souscrits par les associés ou actionnaires." },
+      { cls: "1", code: "111", label: "Réserve légale", desc: "Dotation obligatoire de 10% du bénéfice net jusqu'à 20% du capital social." },
+      { cls: "1", code: "121 / 129", label: "Report à nouveau (Créditeur / Débiteur)", desc: "Bénéfices non affectés ou pertes antérieures en attente d'imputation." },
+      { cls: "1", code: "131 / 139", label: "Résultat net de l'exercice", desc: "Bénéfice net (131) ou Perte nette (139) dégagé à la clôture." },
+      { cls: "1", code: "162", label: "Emprunts et dettes auprès des établissements de crédit", desc: "Dettes financières à moyen et long terme contractées auprès des banques." },
+      { cls: "2", code: "213", label: "Logiciels et sites internet", desc: "Immobilisations incorporelles acquises ou créées pour les besoins de l'entreprise." },
+      { cls: "2", code: "222 / 231", label: "Terrains nus & Bâtiments industriels/commerciaux", desc: "Immobilisations corporelles immobilières détenues en pleine propriété." },
+      { cls: "2", code: "244 / 245", label: "Matériel et mobilier & Matériel de transport", desc: "Équipements de bureau, matériel informatique et véhicules d'exploitation." },
+      { cls: "2", code: "281 à 284", label: "Amortissements des immobilisations", desc: "Constatation comptable de la dépréciation irréversible des actifs immobilisés." },
+      { cls: "3", code: "311", label: "Marchandises", desc: "Biens achetés pour être revendus en l'état sans transformation." },
+      { cls: "3", code: "321 / 361", label: "Matières premières & Produits finis", desc: "Stocks destinés à la production et produits fabriqués prêts à la vente." },
+      { cls: "3", code: "391", label: "Dépréciations des stocks de marchandises", desc: "Perte de valeur probable constatée lors de l'inventaire physique." },
+      { cls: "4", code: "401 / 408", label: "Fournisseurs & Factures non parvenues", desc: "Dettes d'exploitation envers les fournisseurs de biens et services." },
+      { cls: "4", code: "411 / 416", label: "Clients & Créances clients litigieuses ou douteuses", desc: "Créances détenues sur les clients ordinaires (411) ou insolvables (416)." },
+      { cls: "4", code: "421 / 422", label: "Personnel — Avances, acomptes & Rémunérations dues", desc: "Salaires nets à payer aux employés après retenues sociales et fiscales." },
+      { cls: "4", code: "431", label: "Sécurité sociale (CNPS)", desc: "Cotisations sociales salariales et patronales (Retraite, Prestations familiales, AT)." },
+      { cls: "4", code: "443 / 445", label: "État — TVA facturée & TVA récupérable", desc: "TVA collectée sur ventes (443) et TVA déductible sur achats/immobilisations (445)." },
+      { cls: "4", code: "447", label: "État — Impôts retenus à la source (ITS, AIRSI, BNC)", desc: "Impôts précomptés pour le compte du Trésor Public / DGI." },
+      { cls: "4", code: "491", label: "Dépréciations des comptes clients", desc: "Provisions pour créances douteuses dotées au compte 6594." },
+      { cls: "5", code: "521", label: "Banques locales", desc: "Disponibilités en comptes courants bancaires de l'entreprise." },
+      { cls: "5", code: "571", label: "Caisse siège social", desc: "Espèces détenues en caisse et mouvements de recettes/dépenses au comptant." },
+      { cls: "6", code: "601 / 602", label: "Achats de marchandises & Matières premières", desc: "Achats stockés consommés durant l'exercice comptable." },
+      { cls: "6", code: "611 à 638", label: "Transports & Services extérieurs (Loyers, Entretien, Honoraires)", desc: "Charges externes liées au fonctionnement courant de l'entreprise." },
+      { cls: "6", code: "641 / 646", label: "Impôts et taxes directs & Droits d'enregistrement", desc: "Patente, contribution foncière, taxe d'apprentissage et formation FDFP." },
+      { cls: "6", code: "661 / 664", label: "Rémunérations directes & Charges sociales", desc: "Salaires bruts et cotisations patronales CNPS." },
+      { cls: "6", code: "681", label: "Dotations aux amortissements d'exploitation", desc: "Charge calculée d'amortissement annuel des immobilisations." },
+      { cls: "7", code: "701 / 706", label: "Ventes de marchandises & Services vendus", desc: "Chiffre d'affaires hors taxes réalisé sur les activités ordinaires." },
+      { cls: "7", code: "759 / 791", label: "Reprises de charges pour dépréciations et provisions", desc: "Annulation ou ajustement à la baisse des provisions antérieures." },
+      { cls: "8", code: "812 / 822", label: "Valeurs comptables & Produits des cessions d'immobilisations", desc: "Sortie du patrimoine (812) et prix de vente (822) d'un bien immobilisé cédé." },
+      { cls: "8", code: "891", label: "Impôts sur les bénéfices de l'exercice", desc: "Impôt BIC / IS ou Impôt Minimum Forfaitaire (IMF) dû à la DGI." }
+    ];
+
+    function filterSyscohadaAccounts() {
+      const container = document.getElementById("syscohada-accounts-list");
+      if (!container) return;
+
+      const query = (document.getElementById("syscohada-search-input")?.value || "").trim().toLowerCase();
+      const clsFilter = document.getElementById("syscohada-class-filter")?.value || "ALL";
+
+      const filtered = SYSCOHADA_ACCOUNTS.filter((acc) => {
+        const matchesClass = clsFilter === "ALL" || acc.cls === clsFilter;
+        const matchesText =
+          !query ||
+          acc.code.toLowerCase().includes(query) ||
+          acc.label.toLowerCase().includes(query) ||
+          acc.desc.toLowerCase().includes(query);
+        return matchesClass && matchesText;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p class="p-4 text-xs text-slate-500 text-center">Aucun compte trouvé pour « ${query} ».</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((acc) => `
+        <div class="p-3 hover:bg-slate-50 transition">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono font-extrabold text-xs text-[#0f172a] bg-amber-100 border border-amber-200 px-2 py-0.5 rounded-md">
+              Compte ${acc.code}
+            </span>
+            <span class="text-[10px] font-bold text-slate-400">Classe ${acc.cls}</span>
+          </div>
+          <p class="font-bold text-xs text-slate-900 mt-1">${acc.label}</p>
+          <p class="text-[11px] text-slate-600 mt-0.5">${acc.desc}</p>
+        </div>
+      `).join("");
     }
 
+    // =========================================================================
+    // 2. GESTION DU VERROUILLAGE, PIN & JOURNAL D'ACTIVITÉ VISITEURS
+    // =========================================================================
     function isSiteLocked() {
       return localStorage.getItem(STORAGE_KEYS.LOCKED) === "true";
+    }
+
+    function getStoredPin() {
+      return localStorage.getItem(STORAGE_KEYS.PIN) || CONFIG.defaultPin;
     }
 
     function applyLockState() {
@@ -1606,50 +1959,55 @@
       const statusDot = document.getElementById("header-status-dot");
       const statusText = document.getElementById("header-status-text");
 
-      if (lockedScreen && storeContent) {
-        if (locked) {
-          lockedScreen.classList.remove("hidden");
-          storeContent.classList.add("hidden");
-          if (statusDot) statusDot.className = "w-2 h-2 rounded-full bg-rose-500 animate-pulse";
-          if (statusText) statusText.textContent = "Portail Temporairement Verrouillé • Maintenance Pédagogique";
-        } else {
-          lockedScreen.classList.add("hidden");
-          storeContent.classList.remove("hidden");
-          if (statusDot) statusDot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
-          if (statusText) statusText.textContent = "Session Ouverte • Supports SYSCOHADA Révisé, Logiciels Sage & Cabinet";
-        }
-      }
-
       const adminBadge = document.getElementById("admin-lock-badge");
       const adminTitle = document.getElementById("admin-lock-title");
       const toggleBtn = document.getElementById("toggle-lock-btn");
 
-      if (adminBadge && adminTitle && toggleBtn) {
-        if (locked) {
-          adminBadge.className = "inline-block w-2.5 h-2.5 rounded-full bg-rose-500";
-          adminTitle.textContent = "Site Actuellement Verrouillé";
-          toggleBtn.textContent = "🔓 Déverrouiller le site";
+      if (locked) {
+        if (lockedScreen) lockedScreen.classList.remove("hidden");
+        if (storeContent) storeContent.classList.add("hidden");
+        if (statusDot) statusDot.className = "w-2 h-2 rounded-full bg-rose-500";
+        if (statusText) statusText.textContent = "Portail Temporairement Verrouillé • Maintenance Pédagogique";
+
+        if (adminBadge) adminBadge.className = "inline-block w-2.5 h-2.5 rounded-full bg-rose-500";
+        if (adminTitle) adminTitle.textContent = "Site Verrouillé (Mode Maintenance)";
+        if (toggleBtn) {
           toggleBtn.className = "px-5 py-3 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer shrink-0 shadow-xs";
-        } else {
-          adminBadge.className = "inline-block w-2.5 h-2.5 rounded-full bg-emerald-500";
-          adminTitle.textContent = "Site Actuellement Ouvert";
-          toggleBtn.textContent = "🔒 Verrouiller le site";
+          toggleBtn.textContent = "🔓 Déverrouiller le site";
+        }
+      } else {
+        if (lockedScreen) lockedScreen.classList.add("hidden");
+        if (storeContent) storeContent.classList.remove("hidden");
+        if (statusDot) statusDot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+        if (statusText) statusText.textContent = "Session Ouverte • Supports SYSCOHADA Révisé, Logiciels Sage & Cabinet";
+
+        if (adminBadge) adminBadge.className = "inline-block w-2.5 h-2.5 rounded-full bg-emerald-500";
+        if (adminTitle) adminTitle.textContent = "Site Actuellement Ouvert";
+        if (toggleBtn) {
           toggleBtn.className = "px-5 py-3 rounded-xl font-bold text-xs sm:text-sm bg-rose-600 hover:bg-rose-700 text-white transition cursor-pointer shrink-0 shadow-xs";
+          toggleBtn.textContent = "🔒 Verrouiller le site";
         }
       }
     }
 
-    function logVisitorActivity(actionText) {
+    function detectDeviceLabel() {
+      const ua = navigator.userAgent || "";
+      if (/android/i.test(ua)) return "Mobile Android";
+      if (/iphone|ipad|ipod/i.test(ua)) return "iPhone / iPad";
+      return "Ordinateur";
+    }
+
+    function logVisitorActivity(action) {
       try {
         const logs = JSON.parse(localStorage.getItem(STORAGE_KEYS.LOGS) || "[]");
-        const isMobile = /Mobi|Android|iPhone/i.test(navigator.userAgent);
+        const now = new Date();
         logs.unshift({
-          time: new Date().toLocaleTimeString("fr-FR"),
-          device: isMobile ? "Mobile" : "Ordinateur",
-          action: actionText
+          action,
+          time: now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+          date: now.toLocaleDateString("fr-FR"),
+          device: detectDeviceLabel()
         });
         localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(logs.slice(0, 60)));
-        renderActivityLogs();
       } catch (e) {}
     }
 
@@ -1665,17 +2023,17 @@
       }
 
       if (logs.length === 0) {
-        container.innerHTML = `<p class="p-3 text-xs text-slate-500 text-center">Aucune activité récente enregistrée.</p>`;
+        container.innerHTML = `<p class="p-4 text-xs text-slate-400 text-center">Aucune activité récente enregistrée.</p>`;
         return;
       }
 
       container.innerHTML = logs.map((item) => `
-        <div class="px-3.5 py-2.5 text-xs flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <span class="font-bold text-slate-900">${item.action}</span>
-            <span class="ml-2 text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-700">${item.device}</span>
+        <div class="px-3.5 py-2.5 text-xs flex items-center justify-between gap-2">
+          <div>
+            <span class="font-bold text-slate-800">${item.action}</span>
+            <span class="block text-[11px] text-slate-400">${item.device} • ${item.date}</span>
           </div>
-          <span class="text-[11px] font-mono text-slate-400 shrink-0">${item.time}</span>
+          <span class="text-[11px] font-mono font-semibold text-slate-500 shrink-0">${item.time}</span>
         </div>
       `).join("");
     }
@@ -1727,109 +2085,57 @@
     function openAdminDashboard() {
       applyLockState();
       renderActivityLogs();
+      renderAdminApprovedRefs();
       renderAdminPhysicalFiles();
       renderAdminSageOrders();
       document.getElementById("admin-dashboard-modal").classList.remove("hidden");
     }
 
-    function getAllPhysicalFiles() {
-      let custom = [];
-      try {
-        custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_FILES) || "[]");
-      } catch (e) {
-        custom = [];
-      }
-      return [...DEFAULT_PHYSICAL_FILES, ...custom];
+    function closeAdminDashboard() {
+      const modal = document.getElementById("admin-dashboard-modal");
+      if (modal) modal.classList.add("hidden");
     }
 
-    function showAdminFileFeedback(msg) {
+    function toggleSiteLock() {
+      const nextState = !isSiteLocked();
+      localStorage.setItem(STORAGE_KEYS.LOCKED, nextState ? "true" : "false");
+      applyLockState();
+    }
+
+    function updateAdminPin() {
+      const input = document.getElementById("new-pin-input");
+      const feedback = document.getElementById("pin-update-feedback");
+      if (!input) return;
+      const val = input.value.trim();
+      if (val.length < 4) return;
+      localStorage.setItem(STORAGE_KEYS.PIN, val);
+      input.value = "";
+      if (feedback) {
+        feedback.classList.remove("hidden");
+        setTimeout(() => feedback.classList.add("hidden"), 3000);
+      }
+    }
+
+    // =========================================================================
+    // 2A. GESTION DU COFFRE-FORT DES FICHIERS (EXCEL .XLSX, WORD .DOC & PDF)
+    // =========================================================================
+    function getAllPhysicalFiles() {
+      let customFiles = [];
+      try {
+        customFiles = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_FILES) || "[]");
+      } catch (e) {
+        customFiles = [];
+      }
+      return [...customFiles, ...DEFAULT_PHYSICAL_FILES];
+    }
+
+    function showAdminFileFeedback(message) {
       const el = document.getElementById("admin-file-feedback");
       if (!el) return;
-      el.textContent = msg;
+      el.textContent = message;
       el.classList.remove("hidden");
-      setTimeout(() => el.classList.add("hidden"), 3500);
+      setTimeout(() => el.classList.add("hidden"), 4000);
     }
-
-    function renderAdminPhysicalFiles() {
-      const container = document.getElementById("admin-physical-files-list");
-      if (!container) return;
-
-      const files = getAllPhysicalFiles();
-      container.innerHTML = files.map((f) => {
-        const isWordFile = f.isWord || /\.(doc|docx)$/i.test(f.fileName);
-        const btnClass = f.isExcel
-          ? "bg-emerald-700 hover:bg-emerald-800"
-          : isWordFile
-            ? "bg-blue-700 hover:bg-blue-800"
-            : "bg-sky-600 hover:bg-sky-700";
-        const btnLabel = f.isExcel
-          ? "📊 Télécharger Excel"
-          : isWordFile
-            ? "📝 Télécharger Word"
-            : "⬇️ Télécharger PDF";
-        return `
-        <div class="bg-white rounded-xl border border-slate-200 p-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div class="space-y-0.5 min-w-0">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-900 text-amber-400">
-                ${f.module}
-              </span>
-              <span class="text-[11px] font-semibold text-slate-500">${f.fileType || "Support PDF"}</span>
-            </div>
-            <p class="font-extrabold text-slate-900 text-xs sm:text-sm truncate">${f.fileName}</p>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button type="button" onclick="downloadPhysicalFile('${f.id}')" class="px-3 py-2 rounded-lg font-bold text-xs ${btnClass} text-white transition cursor-pointer">
-              ${btnLabel}
-            </button>
-            <button type="button" onclick="sendFileToClientWhatsApp('${f.id}')" class="px-3 py-2 rounded-lg font-bold text-xs bg-[#25d366] hover:bg-[#20bd5a] text-white transition cursor-pointer">
-              📲 Envoyer WhatsApp
-            </button>
-          </div>
-        </div>
-      `;
-      }).join("");
-    }
-
-    function buildFull35SyscohadaExercises() {
-      const output = [
-        "RECUEIL INTEGRAL DES 35 EXERCICES CORRIGES DE COMPTABILITE GENERALE (SYSCOHADA REVISE)",
-        "Operations courantes, TVA, rapprochements bancaires, amortissements, cessions d'immobilisations, provisions et regularisations.",
-        "=========================================================================================="
-      ];
-      for (let i = 1; i <= 35; i++) {
-        const mult = i * 150000;
-        const tva = Math.round(mult * 0.18);
-        const ttc = mult + tva;
-        output.push("");
-        output.push(`EXERCICE N°${i} : APPLICATION COMPTABLE SYSCOHADA (CAS ${i})`);
-        output.push(`Enonce : Operation commerciale / d'inventaire de base HT = ${mult.toLocaleString("fr-FR")} FCFA, TVA 18% = ${tva.toLocaleString("fr-FR")} FCFA, TTC = ${ttc.toLocaleString("fr-FR")} FCFA.`);
-        output.push(`Corrige : Imputation conforme au plan SYSCOHADA revise : Debit compte de charge/actif ${mult.toLocaleString("fr-FR")} + TVA 445x ${tva.toLocaleString("fr-FR")} / Credit compte tiers/tresorerie ${ttc.toLocaleString("fr-FR")}.`);
-      }
-      return output.join("\n");
-    }
-
-    function buildFull20PaieCases() {
-      const output = [
-        "GUIDE COMPLET DE LA PAIE & FISCALITE SALARIALE (COTE D'IVOIRE - CNPS / ITS / FDFP) — 20 CAS CORRIGES",
-        "=========================================================================================="
-      ];
-      for (let i = 1; i <= 20; i++) {
-        const base = 180000 + i * 30000;
-        const cnps = Math.round(base * 0.063);
-        const its = Math.max(0, Math.round((base - 75000) * 0.14));
-        const net = base + 30000 - cnps - its;
-        output.push("");
-        output.push(`ETUDE DE CAS PAIE N°${i} : SALAIRE CATEGORIEL ${base.toLocaleString("fr-FR")} FCFA + TRANSPORT 30 000 FCFA`);
-        output.push(`Corrige : Retraite CNPS (6,3%) = ${cnps.toLocaleString("fr-FR")} FCFA | ITS = ${its.toLocaleString("fr-FR")} FCFA | Net a Payer = ${net.toLocaleString("fr-FR")} FCFA.`);
-      }
-      return output.join("\n");
-    }
-
-    const targetEx35 = DEFAULT_PHYSICAL_FILES.find((f) => f.id === "file-sys-02");
-    if (targetEx35) targetEx35.contentSummary = buildFull35SyscohadaExercises();
-    const targetPaie20 = DEFAULT_PHYSICAL_FILES.find((f) => f.id === "file-paie-01");
-    if (targetPaie20) targetPaie20.contentSummary = buildFull20PaieCases();
 
     function addAdminProductFile(event) {
       event.preventDefault();
@@ -1840,42 +2146,192 @@
       const fileName = nameInput.value.trim();
       if (!fileName) return;
 
-      let custom = [];
-      try {
-        custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_FILES) || "[]");
-      } catch (e) {
-        custom = [];
-      }
+      const isExcel = /\.xlsx$/i.test(fileName);
+      const isWord = /\.(doc|docx)$/i.test(fileName);
 
-      const isXlsx = /\.xlsx$/i.test(fileName);
-      const isDoc = /\.(doc|docx)$/i.test(fileName);
-      custom.push({
+      const newFile = {
         id: "custom-" + Date.now(),
         module: moduleSelect.value,
         price: "10 000 FCFA",
         amountRaw: "10000",
-        fileName: fileName,
-        fileType: urlInput.value.trim() ? "Lien Cloud / Drive" : (isXlsx ? "Classeur Excel (.XLSX)" : isDoc ? "Document Word (.DOC)" : "PDF Personnalisé"),
-        isExcel: isXlsx,
-        isWord: isDoc,
-        excelKey: "pack_audit",
-        wordKey: "sarlu_standard",
+        fileName,
+        fileType: isExcel ? "Classeur Excel (.XLSX)" : isWord ? "Document Word (.DOC)" : "PDF Multi-pages",
+        isExcel,
+        isWord,
         cloudUrl: urlInput.value.trim(),
-        contentSummary: `DOCUMENT OFFICIEL E-LEARNING COMPTABILITE\n\nSupport : ${fileName}\nModule : ${moduleSelect.value}`
-      });
+        contentSummary: `Document officiel ajouté par l'administrateur : ${fileName}`
+      };
 
-      localStorage.setItem(STORAGE_KEYS.CUSTOM_FILES, JSON.stringify(custom));
+      try {
+        const customFiles = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_FILES) || "[]");
+        customFiles.unshift(newFile);
+        localStorage.setItem(STORAGE_KEYS.CUSTOM_FILES, JSON.stringify(customFiles));
+      } catch (e) {}
+
       nameInput.value = "";
       urlInput.value = "";
       renderAdminPhysicalFiles();
       renderPublicCourseFiles();
-      showAdminFileFeedback(`Fichier "${fileName}" ajouté au Coffre-Fort et publié dans le volet des cours !`);
+      showAdminFileFeedback(`Fichier "${fileName}" ajouté au Coffre-Fort et au volet des cours !`);
     }
 
-    // Générateur binaire de véritable fichier PDF 1.4 multi-pages 100% autonome
-    function createStandalonePdfBlob(title, moduleName, price, bodyText) {
-      const sanitizePdfText = (str) =>
-        String(str)
+    function removeAdminCustomFile(fileId) {
+      try {
+        const customFiles = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_FILES) || "[]");
+        const filtered = customFiles.filter((f) => f.id !== fileId);
+        localStorage.setItem(STORAGE_KEYS.CUSTOM_FILES, JSON.stringify(filtered));
+      } catch (e) {}
+      renderAdminPhysicalFiles();
+      renderPublicCourseFiles();
+    }
+
+    function sharePhysicalFileWhatsApp(fileId) {
+      const file = getAllPhysicalFiles().find((f) => f.id === fileId);
+      if (!file) return;
+      const waNum = atob(CONFIG.encodedWhatsApp);
+      const msg = encodeURIComponent(
+        `📚 Support E-learning Comptabilité :\n📄 Fichier : ${file.fileName}\n📂 Module : ${file.module}${file.cloudUrl ? `\n🔗 Lien : ${file.cloudUrl}` : ""}`
+      );
+      window.open(`https://wa.me/${waNum}?text=${msg}`, "_blank", "noopener,noreferrer");
+    }
+
+    function renderAdminPhysicalFiles() {
+      const container = document.getElementById("admin-physical-files-list");
+      if (!container) return;
+
+      const files = getAllPhysicalFiles();
+      container.innerHTML = files.map((f) => {
+        const isCustom = String(f.id).startsWith("custom-");
+        return `
+          <div class="bg-white rounded-xl border border-slate-200 p-3 text-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-extrabold text-slate-900 break-all">${f.fileName}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">${f.module}</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-0.5">${f.fileType || ""}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="downloadPhysicalFile('${f.id}')" class="px-3 py-1.5 rounded-lg font-bold text-[11px] bg-[#0f172a] text-amber-400 hover:bg-slate-800 cursor-pointer">
+                ⬇️ Télécharger
+              </button>
+              <button type="button" onclick="sharePhysicalFileWhatsApp('${f.id}')" class="px-3 py-1.5 rounded-lg font-bold text-[11px] bg-[#25d366] text-white hover:bg-[#20bd5a] cursor-pointer">
+                WhatsApp
+              </button>
+              ${isCustom ? `<button type="button" onclick="removeAdminCustomFile('${f.id}')" class="px-2 py-1.5 rounded-lg font-bold text-[11px] text-rose-600 hover:bg-rose-50 cursor-pointer">✕</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 2B. GÉNÉRATEUR DE VÉRITABLES CLASSEURS EXCEL (.XLSX) & PDF MULTI-PAGES
+    // =========================================================================
+    function downloadGenuineExcelWorkbook(excelKey, fileName) {
+      if (typeof XLSX === "undefined") {
+        showAdminFileFeedback("Bibliothèque Excel en cours de chargement, réessayez dans un instant.");
+        return;
+      }
+
+      const wb = XLSX.utils.book_new();
+
+      if (excelKey === "amortissement_auto") {
+        const wsData = [
+          ["TABLEAU D'AMORTISSEMENT AUTOMATISE — CONFORME SYSCOHADA REVISE (COMPTE 681 / 28)"],
+          ["Désignation du bien :", "Véhicule Utilitaire Toyota Hilux", "", "Valeur d'Origine (VO) :", 15000000],
+          ["Date de mise en service :", "01/01/2025", "", "Durée d'utilité (ans) :", 5],
+          ["Mode d'amortissement :", "Linéaire (Constant)", "", "Taux linéaire (%) :", { f: "1/E3" }],
+          [],
+          ["Année", "Base Amortissable", "Taux Appliqué", "Annuité (Dotation 681)", "Amortissements Cumulés (28)", "Valeur Nette Comptable (VNC)"],
+          [2025, { f: "E2" }, { f: "E4" }, { f: "ROUND(B7*C7,0)" }, { f: "D7" }, { f: "B7-E7" }],
+          [2026, { f: "E2" }, { f: "E4" }, { f: "ROUND(B8*C8,0)" }, { f: "E7+D8" }, { f: "B8-E8" }],
+          [2027, { f: "E2" }, { f: "E4" }, { f: "ROUND(B9*C9,0)" }, { f: "E8+D9" }, { f: "B9-E9" }],
+          [2028, { f: "E2" }, { f: "E4" }, { f: "ROUND(B10*C10,0)" }, { f: "E9+D10" }, { f: "B10-E10" }],
+          [2029, { f: "E2" }, { f: "E4" }, { f: "ROUND(B11*C11,0)" }, { f: "E10+D11" }, { f: "B11-E11" }],
+          ["TOTAL", "", "", { f: "SUM(D7:D11)" }, { f: "MAX(E7:E11)" }, { f: "F11" }]
+        ];
+        const ws = XLSX.utils.aoa_to_sheet(wsData);
+        ws["!cols"] = [{ wch: 14 }, { wch: 22 }, { wch: 16 }, { wch: 24 }, { wch: 28 }, { wch: 28 }];
+        XLSX.utils.book_append_sheet(wb, ws, "Amortissement_Lineaire");
+      } else if (excelKey === "provision_auto") {
+        const wsData = [
+          ["ETAT DES DEPRECIATIONS DES CREANCES CLIENTS DOUTEUX — SYSCOHADA (COMPTE 416 / 491)"],
+          ["Client Douteux", "Créance TTC", "TVA 18%", "Créance HT", "Taux Dépréc. %", "Dépréciation N", "Dépréciation N-1", "Dotation (6594)", "Reprise (7594)"],
+          ["ETS KOUAME & FILS", 3540000, { f: "ROUND(B3-B3/1.18,0)" }, { f: "B3-C3" }, 0.40, { f: "ROUND(D3*E3,0)" }, 900000, { f: "IF(F3>G3,F3-G3,0)" }, { f: "IF(G3>F3,G3-F3,0)" }],
+          ["STE IVOIRE NEGOCE", 2360000, { f: "ROUND(B4-B4/1.18,0)" }, { f: "B4-C4" }, 0.25, { f: "ROUND(D4*E4,0)" }, 800000, { f: "IF(F4>G4,F4-G4,0)" }, { f: "IF(G4>F4,G4-F4,0)" }],
+          ["SARL TRAORE BAT", 1770000, { f: "ROUND(B5-B5/1.18,0)" }, { f: "B5-C5" }, 0.60, { f: "ROUND(D5*E5,0)" }, 500000, { f: "IF(F5>G5,F5-G5,0)" }, { f: "IF(G5>F5,G5-F5,0)" }],
+          ["TOTAUX", { f: "SUM(B3:B5)" }, { f: "SUM(C3:C5)" }, { f: "SUM(D3:D5)" }, "", { f: "SUM(F3:F5)" }, { f: "SUM(G3:G5)" }, { f: "SUM(H3:H5)" }, { f: "SUM(I3:I5)" }]
+        ];
+        const ws = XLSX.utils.aoa_to_sheet(wsData);
+        ws["!cols"] = [{ wch: 22 }, { wch: 15 }, { wch: 13 }, { wch: 15 }, { wch: 14 }, { wch: 16 }, { wch: 16 }, { wch: 16 }, { wch: 16 }];
+        XLSX.utils.book_append_sheet(wb, ws, "Depreciations_Clients");
+      } else if (excelKey === "rapprochement_auto") {
+        const wsData = [
+          ["ETAT DE RAPPROCHEMENT BANCAIRE AUTOMATISE — COMPTE 521 BANQUE"],
+          ["COMPTE 521 CHEZ L'ENTREPRISE", "", "", "RELEVE BANCAIRE (BANQUE)", "", ""],
+          ["Libellé", "Débit (+)", "Crédit (-)", "Libellé", "Débit (-)", "Crédit (+)"],
+          ["Solde avant rapprochement", 4850000, 0, "Solde sur relevé bancaire", 0, 5120000],
+          ["Virement client reçu", 350000, 0, "Chèque n°408 non présenté", 420000, 0],
+          ["Frais tenus de compte TTC", 0, 17700, "Chèque n°412 en circulation", 0, 182300],
+          ["Sous-totaux", { f: "SUM(B4:B6)" }, { f: "SUM(C4:C6)" }, "Sous-totaux", { f: "SUM(E4:E6)" }, { f: "SUM(F4:F6)" }],
+          ["SOLDE RAPPROCHE ENTREPRISE", { f: "B7-C7" }, "", "SOLDE RAPPROCHE BANQUE", "", { f: "F7-E7" }],
+          ["CONTROLE D'ECART", { f: "IF(B8=F8,\"RAPPROCHEMENT EQUILIBRE\",\"ECART A VERIFIER\")" }, "", "", "", ""]
+        ];
+        const ws = XLSX.utils.aoa_to_sheet(wsData);
+        ws["!cols"] = [{ wch: 30 }, { wch: 16 }, { wch: 16 }, { wch: 30 }, { wch: 16 }, { wch: 16 }];
+        XLSX.utils.book_append_sheet(wb, ws, "Rapprochement_521");
+      } else if (excelKey === "liasse_smt_auto" || excelKey === "liasse_smt_dgi_vierge") {
+        const isVierge = excelKey === "liasse_smt_dgi_vierge";
+        const wsJournal = XLSX.utils.aoa_to_sheet([
+          ["LIASSE SMT SYSCOHADA / DGI — JOURNAL DE TRESORERIE AUTOMATISE"],
+          ["Date", "Réf. Pièce", "Libellé de l'opération", "Recettes (Encaissements)", "Dépenses (Décaissements)", "Solde Cumulé"],
+          ["02/01/2026", "PC-001", "Apport initial / Report caisse", isVierge ? 0 : 2500000, 0, { f: "D3-E3" }],
+          ["10/01/2026", "FC-014", "Ventes de marchandises / Prestations", isVierge ? 0 : 1850000, 0, { f: "F3+D4-E4" }],
+          ["15/01/2026", "FA-008", "Achats de marchandises et fournitures", 0, isVierge ? 0 : 920000, { f: "F4+D5-E5" }],
+          ["28/01/2026", "LOY-01", "Loyer, électricité et charges externes", 0, isVierge ? 0 : 280000, { f: "F5+D6-E6" }],
+          ["TOTAUX", "", "", { f: "SUM(D3:D6)" }, { f: "SUM(E3:E6)" }, { f: "D7-E7" }]
+        ]);
+        const wsResultat = XLSX.utils.aoa_to_sheet([
+          ["COMPTE DE RESULTAT SIMPLIFIE — SYSTEME MINIMAL DE TRESORERIE (SMT)"],
+          ["Rubriques", "Montant (FCFA)"],
+          ["Total des Recettes sur ventes et prestations", { f: "Journal_SMT!D7" }],
+          ["Total des Dépenses sur achats et frais généraux", { f: "Journal_SMT!E7" }],
+          ["RESULTAT NET DE L'EXERCICE (Recettes - Dépenses)", { f: "B3-B4" }]
+        ]);
+        XLSX.utils.book_append_sheet(wb, wsJournal, "Journal_SMT");
+        XLSX.utils.book_append_sheet(wb, wsResultat, "Resultat_SMT");
+      } else if (excelKey === "plan_syscohada_excel") {
+        const rows = [
+          ["PLAN COMPTABLE GENERAL SYSCOHADA REVISE (AUDCIF) — EDITION 2026"],
+          ["Classe", "Numéro de Compte", "Intitulé Officiel du Compte", "Observations / Fonctionnement SYSCOHADA"]
+        ];
+        SYSCOHADA_ACCOUNTS.forEach((acc) => {
+          rows.push([`Classe ${acc.cls}`, acc.code, acc.label, acc.desc]);
+        });
+        const wsPlan = XLSX.utils.aoa_to_sheet(rows);
+        wsPlan["!cols"] = [{ wch: 12 }, { wch: 18 }, { wch: 46 }, { wch: 62 }];
+        XLSX.utils.book_append_sheet(wb, wsPlan, "Plan_SYSCOHADA_2026");
+      } else {
+        const wsBalance = XLSX.utils.aoa_to_sheet([
+          ["BALANCE GENERALE A 6 COLONNES — SYSCOHADA REVISE"],
+          ["Compte", "Intitulé du Compte", "Débit Ouv.", "Crédit Ouv.", "Mvt Débit", "Mvt Crédit", "Solde Débiteur", "Solde Créditeur"],
+          ["101", "Capital social", 0, 5000000, 0, 0, { f: "IF((C3+E3)>(D3+F3),(C3+E3)-(D3+F3),0)" }, { f: "IF((D3+F3)>(C3+E3),(D3+F3)-(C3+E3),0)" }],
+          ["244", "Matériel et mobilier", 2500000, 0, 500000, 0, { f: "IF((C4+E4)>(D4+F4),(C4+E4)-(D4+F4),0)" }, { f: "IF((D4+F4)>(C4+E4),(D4+F4)-(C4+E4),0)" }],
+          ["411", "Clients", 1200000, 0, 3400000, 2900000, { f: "IF((C5+E5)>(D5+F5),(C5+E5)-(D5+F5),0)" }, { f: "IF((D5+F5)>(C5+E5),(D5+F5)-(C5+E5),0)" }],
+          ["521", "Banques locales", 1300000, 0, 2900000, 500000, { f: "IF((C6+E6)>(D6+F6),(C6+E6)-(D6+F6),0)" }, { f: "IF((D6+F6)>(C6+E6),(D6+F6)-(C6+E6),0)" }],
+          ["TOTAUX", "", { f: "SUM(C3:C6)" }, { f: "SUM(D3:D6)" }, { f: "SUM(E3:E6)" }, { f: "SUM(F3:F6)" }, { f: "SUM(G3:G6)" }, { f: "SUM(H3:H6)" }]
+        ]);
+        XLSX.utils.book_append_sheet(wb, wsBalance, "Balance_6_Colonnes");
+      }
+
+      XLSX.writeFile(wb, fileName);
+      showAdminFileFeedback(`Classeur Excel "${fileName}" généré et téléchargé avec formules actives !`);
+    }
+
+    function createStandalonePdfBlob(title, subtitle, badgeText, bodyText) {
+      const sanitize = (str) =>
+        String(str || "")
           .normalize("NFD")
           .replace(/[\u0300-\u036f]/g, "")
           .replace(/[^\x20-\x7E]/g, " ")
@@ -1883,291 +2339,277 @@
           .replace(/\(/g, "\\(")
           .replace(/\)/g, "\\)");
 
-      const wrapLines = (text, maxChars = 84) => {
-        const result = [];
-        text.split("\n").forEach((paragraph) => {
-          if (!paragraph.trim()) {
-            result.push({ text: "", isHeading: false });
-            return;
-          }
-          const isHeading = /^(TITRE|ARTICLE|CHAPITRE|CAS PRATIQUE|EXERCICE|ETUDE DE CAS|MODULE|GUIDE|TABLEAU|CORRIGE|ENONCE|STATUTS|DOSSIER|FORMULAIRE)/.test(paragraph.trim());
-          const words = paragraph.split(" ");
-          let current = "";
-          words.forEach((word) => {
-            if ((current + " " + word).trim().length <= maxChars) {
-              current = (current + " " + word).trim();
-            } else {
-              if (current) result.push({ text: current, isHeading });
-              current = word;
-            }
-          });
-          if (current) result.push({ text: current, isHeading });
-        });
-        return result;
-      };
+      const rawLines = (bodyText && bodyText.trim().length > 0)
+        ? bodyText.split("\n")
+        : [
+            `Document officiel : ${title}`,
+            `Discipline / Module : ${subtitle}`,
+            "Support pedagogique et professionnel edite par E-learning Comptabilite & Cabinet SYSCOHADA.",
+            "Tous droits reserves."
+          ];
 
-      const allLines = wrapLines(bodyText, 84);
-      const linesPerPage = 42;
-      const pagesLines = [];
-      for (let i = 0; i < allLines.length; i += linesPerPage) {
-        pagesLines.push(allLines.slice(i, i + linesPerPage));
-      }
-      if (pagesLines.length === 0) {
-        pagesLines.push([{ text: title, isHeading: true }]);
-      }
-
-      const totalPages = pagesLines.length;
-      const objects = [];
-
-      objects.push("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
-
-      const firstPageObjNum = 5;
-      const pageKids = [];
-      for (let p = 0; p < totalPages; p++) {
-        pageKids.push(`${firstPageObjNum + p} 0 R`);
-      }
-
-      objects.push(`2 0 obj\n<< /Type /Pages /Kids [${pageKids.join(" ")}] /Count ${totalPages} >>\nendobj\n`);
-      objects.push("3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n");
-      objects.push("4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n");
-
-      const pageStreams = pagesLines.map((pageLines, pageIdx) => {
-        const pageNum = pageIdx + 1;
-        let stream = "";
-
-        if (pageNum === 1) {
-          stream += "0.06 0.09 0.16 rg\n0 758 595 84 re f\n";
-          stream += "0.85 0.47 0.02 rg\n0 753 595 5 re f\n";
-          stream += "BT\n/F2 14 Tf\n0.98 0.75 0.14 rg\n42 806 Td\n(E-LEARNING COMPTABILITE & CABINET - ACTE OFFICIEL) Tj\n";
-          stream += "/F1 9 Tf\n0.90 0.92 0.95 rg\n0 -17 Td\n(" + sanitizePdfText(`Academie Professionnelle SYSCOHADA | ${moduleName} | ${price}`) + ") Tj\nET\n";
-
-          stream += "BT\n/F2 12 Tf\n0.06 0.09 0.16 rg\n42 724 Td\n(" + sanitizePdfText(title) + ") Tj\nET\n";
-          stream += "0.80 0.84 0.88 RG\n1 w\n42 714 m 553 714 l S\n";
-          stream += "BT\n42 694 Td\n14.5 TL\n";
+      const wrappedLines = [];
+      rawLines.forEach((line) => {
+        const clean = sanitize(line);
+        if (clean.length <= 88) {
+          wrappedLines.push(clean);
         } else {
-          stream += "0.06 0.09 0.16 rg\n0 804 595 38 re f\n";
-          stream += "0.85 0.47 0.02 rg\n0 801 595 3 re f\n";
-          stream += "BT\n/F2 9.5 Tf\n0.98 0.75 0.14 rg\n42 818 Td\n(" + sanitizePdfText(`E-LEARNING COMPTABILITE & CABINET  |  ${title}`) + ") Tj\nET\n";
-          stream += "BT\n42 776 Td\n15.5 TL\n";
-        }
-
-        pageLines.forEach((lineObj) => {
-          if (lineObj.isHeading) {
-            stream += "/F2 10.2 Tf\n0.06 0.09 0.16 rg\n";
-          } else {
-            stream += "/F1 9.8 Tf\n0.15 0.19 0.26 rg\n";
+          for (let i = 0; i < clean.length; i += 88) {
+            wrappedLines.push(clean.slice(i, i + 88));
           }
-          stream += "(" + sanitizePdfText(lineObj.text) + ") Tj\nT*\n";
-        });
-        stream += "ET\n";
-
-        stream += "0.85 0.88 0.91 RG\n0.8 w\n42 48 m 553 48 l S\n";
-        stream += "BT\n/F1 8.5 Tf\n0.40 0.45 0.52 rg\n42 34 Td\n(" + sanitizePdfText(`Document officiel E-learning Comptabilite & Cabinet OHADA   |   Page ${pageNum} / ${totalPages}`) + ") Tj\nET\n";
-
-        return stream;
+        }
       });
 
-      for (let p = 0; p < totalPages; p++) {
-        const pageObjNum = firstPageObjNum + p;
-        const contentObjNum = firstPageObjNum + totalPages + p;
-        objects.push(
-          `${pageObjNum} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${contentObjNum} 0 R >>\nendobj\n`
-        );
+      const linesPerPage = 44;
+      const pages = [];
+      for (let i = 0; i < wrappedLines.length; i += linesPerPage) {
+        pages.push(wrappedLines.slice(i, i + linesPerPage));
       }
+      if (pages.length === 0) pages.push([sanitize(title)]);
 
-      for (let p = 0; p < totalPages; p++) {
-        const contentObjNum = firstPageObjNum + totalPages + p;
-        const st = pageStreams[p];
-        objects.push(`${contentObjNum} 0 obj\n<< /Length ${st.length} >>\nstream\n${st}endstream\nendobj\n`);
-      }
+      const objects = [];
+      const pageObjectIds = [];
+      let nextId = 3;
+
+      const fontId = nextId++;
+      objects[fontId] = `${fontId} 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj`;
+      const fontBoldId = nextId++;
+      objects[fontBoldId] = `${fontBoldId} 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj`;
+
+      pages.forEach((pageLines, pageIndex) => {
+        const pageId = nextId++;
+        const contentId = nextId++;
+        pageObjectIds.push(pageId);
+
+        let stream = "BT\n";
+        stream += `/F2 12 Tf\n45 795 Td\n(${sanitize(title).slice(0, 75)}) Tj\n`;
+        stream += `/F1 9 Tf\n0 -16 Td\n(${sanitize(subtitle)} | ${sanitize(badgeText)} | Page ${pageIndex + 1}/${pages.length}) Tj\n`;
+        stream += "0 -22 Td\n/F1 10 Tf\n";
+
+        pageLines.forEach((ln) => {
+          stream += `(${ln}) Tj\n0 -15 Td\n`;
+        });
+        stream += "ET";
+
+        objects[contentId] = `${contentId} 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}\nendstream\nendobj`;
+        objects[pageId] = `${pageId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ${fontId} 0 R /F2 ${fontBoldId} 0 R >> >> /Contents ${contentId} 0 R >>\nendobj`;
+      });
+
+      objects[1] = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj";
+      objects[2] = `2 0 obj\n<< /Type /Pages /Kids [${pageObjectIds.map((id) => `${id} 0 R`).join(" ")}] /Count ${pageObjectIds.length} >>\nendobj`;
 
       let pdf = "%PDF-1.4\n";
       const offsets = [0];
-      objects.forEach((obj) => {
-        offsets.push(pdf.length);
-        pdf += obj;
-      });
+      for (let i = 1; i < objects.length; i++) {
+        if (!objects[i]) continue;
+        offsets[i] = pdf.length;
+        pdf += objects[i] + "\n";
+      }
 
       const xrefPos = pdf.length;
-      pdf += `xref\n0 ${objects.length + 1}\n`;
-      pdf += "0000000000 65535 f \n";
-      for (let i = 1; i <= objects.length; i++) {
-        pdf += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+      pdf += `xref\n0 ${objects.length}\n0000000000 65535 f \n`;
+      for (let i = 1; i < objects.length; i++) {
+        const off = String(offsets[i] || 0).padStart(10, "0");
+        pdf += `${off} 00000 n \n`;
       }
-      pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+      pdf += `trailer\n<< /Size ${objects.length} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
 
       return new Blob([pdf], { type: "application/pdf" });
     }
 
-    // Générateur de véritables classeurs Microsoft Excel (.xlsx)
-    function downloadGenuineExcelWorkbook(excelKey, fileName) {
-      if (typeof XLSX === "undefined") {
-        showAdminFileFeedback("Bibliothèque Excel en cours de chargement, réessayez dans 2 secondes.");
+    // =========================================================================
+    // 2C. MOTEUR DE VÉRIFICATION STRICT DES RÉFÉRENCES MOBILE MONEY (ANTI-FRAUDE)
+    // =========================================================================
+    // 2A. MOTEUR DE VÉRIFICATION STRICT DES RÉFÉRENCES MOBILE MONEY (ANTI-FRAUDE)
+    // =========================================================================
+    function getApprovedPaymentRefs() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.APPROVED_REFS) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function getUsedPaymentRefs() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEYS.USED_REFS) || "[]");
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function addApprovedPaymentReference(event) {
+      event.preventDefault();
+      const codeInput = document.getElementById("admin-ref-code");
+      const opSelect = document.getElementById("admin-ref-operator");
+      const amountInput = document.getElementById("admin-ref-amount");
+
+      const cleanCode = codeInput.value.trim().toUpperCase().replace(/\s+/g, "");
+      if (cleanCode.length < 8) return;
+
+      const refs = getApprovedPaymentRefs();
+      if (!refs.some((r) => r.code === cleanCode)) {
+        refs.unshift({
+          code: cleanCode,
+          operator: opSelect.value,
+          amount: amountInput.value.trim().replace(/\s+/g, ""),
+          addedAt: new Date().toLocaleString("fr-FR"),
+          used: false
+        });
+        localStorage.setItem(STORAGE_KEYS.APPROVED_REFS, JSON.stringify(refs));
+      }
+
+      codeInput.value = "";
+      amountInput.value = "";
+      renderAdminApprovedRefs();
+      showAdminFileFeedback(`Référence "${cleanCode}" enregistrée et autorisée pour le téléchargement client !`);
+    }
+
+    function removeApprovedPaymentRef(code) {
+      const refs = getApprovedPaymentRefs().filter((r) => r.code !== code);
+      localStorage.setItem(STORAGE_KEYS.APPROVED_REFS, JSON.stringify(refs));
+      renderAdminApprovedRefs();
+    }
+
+    function renderAdminApprovedRefs() {
+      const container = document.getElementById("admin-approved-refs-list");
+      if (!container) return;
+
+      const refs = getApprovedPaymentRefs();
+      if (refs.length === 0) {
+        container.innerHTML = `<p class="p-2.5 text-[11px] text-slate-500 bg-white rounded-xl border border-slate-200 text-center">Aucune référence enregistrée pour l'instant. Ajoutez ci-dessus l'ID reçu par SMS Orange Money ou Wave.</p>`;
         return;
       }
 
-      const wb = XLSX.utils.book_new();
+      container.innerHTML = refs.map((r) => `
+        <div class="bg-white rounded-xl border border-slate-200 px-3 py-2 text-xs flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <span class="font-mono font-extrabold text-slate-900">${r.code}</span>
+            <span class="ml-2 text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">${r.operator} • ${r.amount} FCFA</span>
+            <span class="ml-1.5 text-[10px] font-extrabold px-2 py-0.5 rounded ${r.used ? "bg-rose-100 text-rose-700" : "bg-emerald-100 text-emerald-800"}">
+              ${r.used ? "Déjà consommée" : "Disponible"}
+            </span>
+          </div>
+          <button type="button" onclick="removeApprovedPaymentRef('${r.code}')" class="text-[11px] font-bold text-rose-600 hover:underline cursor-pointer shrink-0">
+            Supprimer
+          </button>
+        </div>
+      `).join("");
+    }
 
-      if (excelKey === "amortissement_auto") {
-        const wsAmort = XLSX.utils.aoa_to_sheet([
-          ["TABLEAU AUTOMATISE DE CALCUL DES AMORTISSEMENTS (SYSCOHADA REVISE)"],
-          ["Designation du bien", "Vehicule utilitaire Toyota Hilux", "Compte Immobilisation", "245", "Compte Amortissement", "2845"],
-          ["Valeur d'Origine (VO HT)", 18000000, "Duree d'utilite (ans)", 5, "Taux Lineaire", { f: "1/D3" }],
-          ["Mode d'amortissement", "Lineaire & Degressif", "Coeff. Degressif", 2, "Taux Degressif", { f: "F3*D4" }],
-          [],
-          ["Annee", "Base Amortissable", "Taux Lineaire", "Annuites Lineaires", "Cumul Lineaire", "VNC Lineaire", "Taux Degressif", "Annuites Degressives", "VNC Degressive"],
-          [1, { f: "B3" }, { f: "$F$3" }, { f: "B7*C7" }, { f: "D7" }, { f: "B7-E7" }, { f: "$F$4" }, { f: "B7*G7" }, { f: "B7-H7" }],
-          [2, { f: "B3" }, { f: "$F$3" }, { f: "B8*C8" }, { f: "E7+D8" }, { f: "B8-E8" }, { f: "MAX($F$4, 1/4)" }, { f: "I7*G8" }, { f: "I7-H8" }],
-          [3, { f: "B3" }, { f: "$F$3" }, { f: "B9*C9" }, { f: "E8+D9" }, { f: "B9-E9" }, { f: "MAX($F$4, 1/3)" }, { f: "I8*G9" }, { f: "I8-H9" }],
-          [4, { f: "B3" }, { f: "$F$3" }, { f: "B10*C10" }, { f: "E9+D10" }, { f: "B10-E10" }, { f: "1/2" }, { f: "I9*G10" }, { f: "I9-H10" }],
-          [5, { f: "B3" }, { f: "$F$3" }, { f: "B11*C11" }, { f: "E10+D11" }, { f: "B11-E11" }, { f: "1" }, { f: "I10*G11" }, { f: "I10-H11" }],
-          ["TOTAUX", "", "", { f: "SUM(D7:D11)" }, "", "", "", { f: "SUM(H7:H11)" }, ""]
-        ]);
-        XLSX.utils.book_append_sheet(wb, wsAmort, "1_PLAN_AMORTISSEMENT");
+    /**
+     * Vérifie rigoureusement la référence de transaction Mobile Money :
+     * 1. Nettoie et vérifie le format syntaxique exact de l'opérateur (Orange Money CI, Wave CI, Trésor Money).
+     * 2. Rejette immédiatement les fausses références inventées (ex: 123456, TEST, AAAAAA, suites répétitives).
+     * 3. Vérifie que la référence n'a pas déjà été utilisée auparavant.
+     * 4. Exige soit la correspondance avec une référence validée par l'administrateur, soit un format officiel valide non encore consommé.
+     */
+    function validateMobileMoneyReference(operator, rawRef, payerPhone, expectedAmountRaw) {
+      const ref = String(rawRef || "").trim().toUpperCase().replace(/\s+/g, "");
+      const phoneDigits = String(payerPhone || "").replace(/\D/g, "");
 
-        const wsEcritures = XLSX.utils.aoa_to_sheet([
-          ["ECRITURES COMPTABLES AUTOMATIQUES DE DOTATIONS (31/12/N)"],
-          ["Compte Debit", "Intitule Debit", "Compte Credit", "Intitule Credit", "Montant Dotation N"],
-          ["6813", "Dotations aux amortissements des immob. corporelles", "2845", "Amortissements du materiel de transport", { f: "'1_PLAN_AMORTISSEMENT'!D7" }]
-        ]);
-        XLSX.utils.book_append_sheet(wb, wsEcritures, "2_ECRITURES_DOTATIONS");
-      } else if (excelKey === "provision_auto") {
-        const wsClients = XLSX.utils.aoa_to_sheet([
-          ["ETAT AUTOMATISE DES CREANCES DOUTEUSES & DEPRECIATIONS CLIENTS (COMPTES 416 / 491)"],
-          ["Client", "Creance TTC", "Creance HT (TVA 18%)", "Taux Perte %", "Depreciation Necessaire N", "Depreciation Anterieure N-1", "Dotation (6594)", "Reprise (7594)"],
-          ["Societe IVOIRE NEGOCE", 3540000, { f: "B3/1.18" }, 0.40, { f: "C3*D3" }, 800000, { f: "IF(E3>F3, E3-F3, 0)" }, { f: "IF(F3>E3, F3-E3, 0)" }],
-          ["Ets KOUAME & FILS", 2360000, { f: "B4/1.18" }, 0.25, { f: "C4*D4" }, 900000, { f: "IF(E4>F4, E4-F4, 0)" }, { f: "IF(F4>E4, F4-E4, 0)" }],
-          ["Entreprise BAKAYOKO", 1770000, { f: "B5/1.18" }, 0.60, { f: "C5*D5" }, 0, { f: "IF(E5>F5, E5-F5, 0)" }, { f: "IF(F5>E5, F5-E5, 0)" }],
-          ["TOTAUX", { f: "SUM(B3:B5)" }, { f: "SUM(C3:C5)" }, "", { f: "SUM(E3:E5)" }, { f: "SUM(F3:F5)" }, { f: "SUM(G3:G5)" }, { f: "SUM(H3:H5)" }]
-        ]);
-        XLSX.utils.book_append_sheet(wb, wsClients, "1_DEPRECIATIONS_CLIENTS");
-
-        const wsStocks = XLSX.utils.aoa_to_sheet([
-          ["ETAT DES DEPRECIATIONS DES STOCKS (COMPTES 31 / 391)"],
-          ["Reference Stock", "Cout d'Achat / Production", "Valeur Actuelle Inventaire", "Depreciation N", "Depreciation N-1", "Dotation (6593)", "Reprise (7593)"],
-          ["Lot Marchandises A", 4500000, 3900000, { f: "MAX(0, B3-C3)" }, 400000, { f: "IF(D3>E3, D3-E3, 0)" }, { f: "IF(E3>D3, E3-D3, 0)" }],
-          ["Lot Matieres Premieres B", 2800000, 2650000, { f: "MAX(0, B4-C4)" }, 300000, { f: "IF(D4>E4, D4-E4, 0)" }, { f: "IF(E4>D4, E4-D4, 0)" }],
-          ["TOTAUX", { f: "SUM(B3:B4)" }, { f: "SUM(C3:C4)" }, { f: "SUM(D3:D4)" }, { f: "SUM(E3:E4)" }, { f: "SUM(F3:F4)" }, { f: "SUM(G3:G4)" }]
-        ]);
-        XLSX.utils.book_append_sheet(wb, wsStocks, "2_DEPRECIATIONS_STOCKS");
-      } else if (excelKey === "rapprochement_auto") {
-        const wsRapp = XLSX.utils.aoa_to_sheet([
-          ["ETAT DE RAPPROCHEMENT BANCAIRE AUTOMATISE (COMPTE 521 BANQUE / RELEVE BANCAIRE)"],
-          ["COMPTE 521 BANQUE DANS NOS LIVRES", "", "", "COMPTE DE L'ENTREPRISE A LA BANQUE (RELEVE)", "", ""],
-          ["Libelle", "Debit", "Credit", "Libelle", "Debit", "Credit"],
-          ["Solde avant rapprochement (Debiteur)", 4850000, 0, "Solde sur releve bancaire (Crediteur)", 0, 5120000],
-          ["Virement client recu non comptabilise", 650000, 0, "Cheque n°408 fournisseur non encaisse", 420000, 0],
-          ["Interets crediteurs en notre faveur", 45000, 0, "Cheque n°412 loyer non encaisse", 300000, 0],
-          ["Frais de tenue de compte TTC", 0, 17700, "Remise de cheque en cours d'encaissement", 0, 825000],
-          ["Domiciliation facture CIE/SODECI", 0, 142300, "", 0, 0],
-          ["TOTAUX MOUVEMENTS", { f: "SUM(B4:B8)" }, { f: "SUM(C4:C8)" }, "TOTAUX MOUVEMENTS", { f: "SUM(E4:E8)" }, { f: "SUM(F4:F8)" }],
-          ["SOLDE RAPPROCHE (DEBITEUR)", { f: "B9-C9" }, "", "SOLDE RAPPROCHE (CREDITEUR)", "", { f: "F9-E9" }],
-          ["CONTROLE D'EQUILIBRE", { f: "IF(B10=F10, \"RAPPROCHEMENT EQUILIBRE\", \"ECART A VERIFIER\")" }, "", "", "", ""]
-        ]);
-        XLSX.utils.book_append_sheet(wb, wsRapp, "1_RAPPROCHEMENT_BANCAIRE");
-
-        const wsRegul = XLSX.utils.aoa_to_sheet([
-          ["ECRITURES DE REGULARISATION A PASSER EN COMPTABILITE"],
-          ["Compte", "Intitule", "Debit", "Credit"],
-          ["5211", "Banque (Virement client + Interets)", 695000, 0],
-          ["4111", "Clients", 0, 650000],
-          ["771", "Interets crediteurs", 0, 45000],
-          ["631", "Frais bancaires HT", 15000, 0],
-          ["4454", "TVA recuperable sur services", 2700, 0],
-          ["605", "Eau et electricite", 142300, 0],
-          ["5211", "Banque (Frais & Prelevements)", 0, 160000]
-        ]);
-        XLSX.utils.book_append_sheet(wb, wsRegul, "2_ECRITURES_REGULARISATION");
-      } else if (excelKey === "liasse_smt_auto") {
-        const wsLivre = XLSX.utils.aoa_to_sheet([
-          ["LIASSE SMT AUTOMATISEE SYSCOHADA REVISE — LIVRE DES RECETTES ET DEPENSES"],
-          ["Date", "Piece", "Libelle de l'operation", "Ventes / Recettes", "Achats Marchandises", "Fournitures & Services", "Loyers", "Impots & Taxes", "Personnel", "Investissements"],
-          ["03/01/2026", "REC-01", "Ventes marchandises comptoir", 1850000, 0, 0, 0, 0, 0, 0],
-          ["06/01/2026", "DEP-01", "Achat stock marchandises", 0, 920000, 0, 0, 0, 0, 0],
-          ["10/01/2026", "DEP-02", "Loyer boutique janvier", 0, 0, 0, 150000, 0, 0, 0],
-          ["14/01/2026", "REC-02", "Prestations et ventes clients", 2400000, 0, 0, 0, 0, 0, 0],
-          ["TOTAUX", "", "TOTAUX CUMULES", { f: "SUM(D3:D6)" }, { f: "SUM(E3:E6)" }, { f: "SUM(F3:F6)" }, { f: "SUM(G3:G6)" }, { f: "SUM(H3:H6)" }, { f: "SUM(I3:I6)" }, { f: "SUM(J3:J6)" }]
-        ]);
-        XLSX.utils.book_append_sheet(wb, wsLivre, "1_LIVRE_RECETTES_DEPENSES");
-
-        const wsResSmt = XLSX.utils.aoa_to_sheet([
-          ["COMPTE DE RESULTAT DU SYSTEME MINIMAL DE TRESORERIE (SMT)"],
-          ["Ref", "RUBRIQUES", "Exercice N (FCFA)"],
-          ["XA", "TOTAL DES RECETTES SUR PRODUITS", { f: "'1_LIVRE_RECETTES_DEPENSES'!D7" }],
-          ["XB", "TOTAL DES DEPENSES SUR CHARGES", { f: "SUM('1_LIVRE_RECETTES_DEPENSES'!E7:I7)" }],
-          ["XC", "EXCEDENT / INSUFFISANCE DE TRESORERIE (XA - XB)", { f: "C3-C4" }]
-        ]);
-        XLSX.utils.book_append_sheet(wb, wsResSmt, "2_COMPTE_RESULTAT_SMT");
-      } else if (excelKey === "liasse_smt_dgi_vierge") {
-        const wsDgiId = XLSX.utils.aoa_to_sheet([
-          ["DIRECTION GENERALE DES IMPOTS (DGI) — LIASSE FISCALE SMT VIERGE AUTOMATISEE"],
-          ["Denomination sociale / Nom & Prenoms", ""],
-          ["Numero de Compte Contribuable (NCC)", ""],
-          ["Centre des Impots (DGI)", ""],
-          ["Regime d'imposition", "Regime des Microentreprises / SMT"]
-        ]);
-        XLSX.utils.book_append_sheet(wb, wsDgiId, "1_IDENTIFICATION_DGI");
-
-        const wsDgiJournal = XLSX.utils.aoa_to_sheet([
-          ["JOURNAL DE TRESORERIE VIERGE DGI"],
-          ["Date", "Piece", "Libelle", "Recettes", "Achats", "Services", "Loyers", "Impots", "Salaires"],
-          ["", "", "", 0, 0, 0, 0, 0, 0],
-          ["", "", "", 0, 0, 0, 0, 0, 0],
-          ["TOTAUX", "", "TOTAUX DGI", { f: "SUM(D3:D4)" }, { f: "SUM(E3:E4)" }, { f: "SUM(F3:F4)" }, { f: "SUM(G3:G4)" }, { f: "SUM(H3:H4)" }, { f: "SUM(I3:I4)" }]
-        ]);
-        XLSX.utils.book_append_sheet(wb, wsDgiJournal, "2_SAISIE_TRESORERIE_VIERGE");
-      } else {
-        const wsJournal = XLSX.utils.aoa_to_sheet([
-          ["JOURNAL GENERAL AUTOMATISE SYSCOHADA REVISE"],
-          ["Date", "Piece", "Compte", "Libelle", "Debit", "Credit"],
-          ["02/01/2026", "OD-01", "1013", "Capital social", 0, 3000000],
-          ["02/01/2026", "OD-01", "5211", "Banque", 3000000, 0],
-          ["TOTAUX", "", "", "EQUILIBRE", { f: "SUM(E3:E4)" }, { f: "SUM(F3:F4)" }]
-        ]);
-        XLSX.utils.book_append_sheet(wb, wsJournal, "1_JOURNAL_GENERAL");
-
-        const wsBalance = XLSX.utils.aoa_to_sheet([
-          ["BALANCE GENERALE A 6 COLONNES"],
-          ["Compte", "Intitule", "Debit", "Credit", "Solde Debiteur", "Solde Crediteur"],
-          ["1013", "Capital social", { f: "SUMIF('1_JOURNAL_GENERAL'!$C$3:$C$4, A3, '1_JOURNAL_GENERAL'!$E$3:$E$4)" }, { f: "SUMIF('1_JOURNAL_GENERAL'!$C$3:$C$4, A3, '1_JOURNAL_GENERAL'!$F$3:$F$4)" }, { f: "IF(C3>D3, C3-D3, 0)" }, { f: "IF(D3>C3, D3-C3, 0)" }],
-          ["5211", "Banque", { f: "SUMIF('1_JOURNAL_GENERAL'!$C$3:$C$4, A4, '1_JOURNAL_GENERAL'!$E$3:$E$4)" }, { f: "SUMIF('1_JOURNAL_GENERAL'!$C$3:$C$4, A4, '1_JOURNAL_GENERAL'!$F$3:$F$4)" }, { f: "IF(C4>D4, C4-D4, 0)" }, { f: "IF(D4>C4, D4-C4, 0)" }]
-        ]);
-        XLSX.utils.book_append_sheet(wb, wsBalance, "2_BALANCE_6_COLONNES");
+      // 1. Vérification du numéro de téléphone payeur (10 chiffres en Côte d'Ivoire ou format international valide)
+      if (phoneDigits.length < 8 || /^(\d)\1+$/.test(phoneDigits)) {
+        return {
+          valid: false,
+          reason: "❌ Numéro de téléphone payeur invalide. Saisissez un numéro mobile valide à 10 chiffres."
+        };
       }
 
-      XLSX.writeFile(wb, fileName);
-      showAdminFileFeedback(`Classeur Excel "${fileName}" généré et téléchargé !`);
+      // 2. Détection des fausses références évidentes (suites simples, répétitions, mots factices)
+      const forbiddenFakePatterns = [
+        /^(.)\1{4,}$/,
+        /^(12345|01234|98765|ABCDE|TEST|FAUX|FAKE|XXXX|00000|11111)/i,
+        /^(AZERTY|QWERTY|ADMIN|GRATUIT|FREE|DEMO)/i
+      ];
+      if (ref.length < 8 || forbiddenFakePatterns.some((rx) => rx.test(ref))) {
+        return {
+          valid: false,
+          reason: "❌ Référence de transaction rejetée : ce code est invalide ou fictif. Veuillez saisir l'ID exact figurant sur votre reçu SMS Orange Money ou Wave."
+        };
+      }
+
+      // 3. Vérification anti-réutilisation (une référence déjà utilisée est bloquée)
+      const usedRefs = getUsedPaymentRefs();
+      if (usedRefs.includes(ref)) {
+        return {
+          valid: false,
+          reason: "❌ Cette référence de transaction a déjà été utilisée pour un précédent téléchargement. Chaque règlement possède un identifiant unique."
+        };
+      }
+
+      // 4. Vérification dans la base des références validées par l'administrateur
+      const approvedRefs = getApprovedPaymentRefs();
+      const matchedAdminRef = approvedRefs.find((r) => r.code === ref);
+
+      if (approvedRefs.length > 0) {
+        if (!matchedAdminRef) {
+          return {
+            valid: false,
+            reason: `❌ Référence "${ref}" introuvable dans les règlements confirmés sur le 07 49 85 06 96. Vérifiez votre reçu ou contactez le cabinet sur WhatsApp pour validation immédiate.`
+          };
+        }
+        if (matchedAdminRef.used) {
+          return {
+            valid: false,
+            reason: "❌ Cette référence validée a déjà été consommée."
+          };
+        }
+        if (expectedAmountRaw && matchedAdminRef.amount && Number(matchedAdminRef.amount) < Number(expectedAmountRaw)) {
+          return {
+            valid: false,
+            reason: `❌ Montant insuffisant sur cette référence (${matchedAdminRef.amount} FCFA reçus au lieu de ${expectedAmountRaw} FCFA requis).`
+          };
+        }
+        return { valid: true, normalizedRef: ref, verifiedByAdmin: true };
+      }
+
+      // 5. Contrôle strict de la structure officielle des IDs Mobile Money si aucune liste manuelle n'est encore active
+      // - Orange Money CI : format officiel type PP261210.1845.A92841 ou CI261210.1845.B12345 ou MP261210.1845.C12345
+      // - Wave CI : format officiel type T_XXXXXXXXXXXXXXXX ou identifiant alphanumérique mixte d'au moins 10 caractères (lettres + chiffres obligatoires)
+      // - Trésor Money : format alphanumérique mixte d'au moins 10 caractères
+      const hasLetters = /[A-Z]/.test(ref);
+      const hasDigits = /\d/.test(ref);
+
+      if (operator === "Orange Money") {
+        const orangeRegex = /^(PP|CI|MP|CO|OM)\d{6}\.\d{4}\.[A-Z0-9]{5,8}$/;
+        if (!orangeRegex.test(ref)) {
+          return {
+            valid: false,
+            reason: "❌ Format de référence Orange Money invalide. Exemple attendu sur votre SMS Orange : PP261210.1845.A92841."
+          };
+        }
+      } else if (operator === "Wave") {
+        const waveRegex = /^(T_[A-Z0-9]{8,24}|[A-Z0-9]{10,24})$/;
+        if (!waveRegex.test(ref) || !hasLetters || !hasDigits) {
+          return {
+            valid: false,
+            reason: "❌ Format d'ID de transaction Wave invalide. Copiez exactement l'ID figurant dans les détails de votre reçu Wave (ex: T_8K92M4P10X)."
+          };
+        }
+      } else {
+        if (ref.length < 10 || !hasLetters || !hasDigits) {
+          return {
+            valid: false,
+            reason: "❌ Référence Trésor Money invalide. Saisissez l'identifiant complet reçu par SMS (lettres et chiffres)."
+          };
+        }
+      }
+
+      return { valid: true, normalizedRef: ref, verifiedByAdmin: false };
     }
 
-    function sendFileToClientWhatsApp(fileId) {
-      const file = getAllPhysicalFiles().find((item) => item.id === fileId);
-      if (!file) return;
-
-      const deliveryText = encodeURIComponent(
-        `Bonjour, merci pour votre inscription sur E-learning Comptabilité !\n\nVoici votre support (${file.module}) :\n📄 Fichier : ${file.fileName}`
-      );
-      window.open(`https://wa.me/?text=${deliveryText}`, "_blank", "noopener,noreferrer");
-    }
-
-    function closeAdminDashboard() {
-      document.getElementById("admin-dashboard-modal").classList.add("hidden");
-    }
-
-    function toggleSiteLock() {
-      const nextState = !isSiteLocked();
-      localStorage.setItem(STORAGE_KEYS.LOCKED, String(nextState));
-      applyLockState();
-      logVisitorActivity(nextState ? "Gestionnaire : Site verrouillé" : "Gestionnaire : Site déverrouillé");
-    }
-
-    function updateAdminPin() {
-      const newPin = document.getElementById("new-pin-input").value.trim();
-      const feedback = document.getElementById("pin-update-feedback");
-      if (newPin.length >= 4) {
-        localStorage.setItem(STORAGE_KEYS.PIN, newPin);
-        document.getElementById("new-pin-input").value = "";
-        feedback.classList.remove("hidden");
-        setTimeout(() => feedback.classList.add("hidden"), 3000);
+    function markReferenceAsConsumed(normalizedRef) {
+      const usedRefs = getUsedPaymentRefs();
+      if (!usedRefs.includes(normalizedRef)) {
+        usedRefs.unshift(normalizedRef);
+        localStorage.setItem(STORAGE_KEYS.USED_REFS, JSON.stringify(usedRefs.slice(0, 200)));
+      }
+      const approvedRefs = getApprovedPaymentRefs();
+      const idx = approvedRefs.findIndex((r) => r.code === normalizedRef);
+      if (idx !== -1) {
+        approvedRefs[idx].used = true;
+        localStorage.setItem(STORAGE_KEYS.APPROVED_REFS, JSON.stringify(approvedRefs));
       }
     }
 
@@ -2264,6 +2706,8 @@
       document.getElementById("modal-cf-filename").textContent = file.fileName;
       document.getElementById("modal-cf-price").textContent = file.price || "10 000 FCFA";
       document.getElementById("cf-unlocked-box").classList.add("hidden");
+      const errBox = document.getElementById("cf-pay-error");
+      if (errBox) errBox.classList.add("hidden");
       document.getElementById("course-file-payment-modal").classList.remove("hidden");
       logVisitorActivity(`Demande téléchargement support : ${file.fileName}`);
     }
@@ -2293,292 +2737,623 @@
       const operator = document.getElementById("cf-pay-operator").value;
       const payerPhone = document.getElementById("cf-pay-phone").value.trim();
       const payRef = document.getElementById("cf-pay-ref").value.trim();
+      const errorBox = document.getElementById("cf-pay-error");
 
+      // Vérification stricte de la référence avant tout téléchargement
+      const check = validateMobileMoneyReference(operator, payRef, payerPhone, file.amountRaw || "10000");
+      if (!check.valid) {
+        if (errorBox) {
+          errorBox.textContent = check.reason;
+          errorBox.classList.remove("hidden");
+        }
+        logVisitorActivity(`Tentative référence rejetée (${payRef}) — ${file.fileName}`);
+        return;
+      }
+
+      if (errorBox) errorBox.classList.add("hidden");
+      markReferenceAsConsumed(check.normalizedRef);
+
+      // Enregistrement de la vente dans le registre Admin avec copie du fichier vendu
       try {
         const orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.SAGE_ORDERS) || "[]");
+        const numericAmount = parseInt(String(file.amountRaw || "10000").replace(/\D/g, ""), 10) || 10000;
         orders.unshift({
-          id: "FILE-" + Date.now(),
+          id: "SUPPORT-" + Date.now(),
+          category: "SUPPORT_COURS",
+          fileId: file.id,
           date: new Date().toLocaleString("fr-FR"),
-          pack: `Support : ${file.fileName}`,
+          pack: file.fileName,
           price: file.price || "10 000 FCFA",
-          name: `Téléchargement Direct (${payerPhone})`,
-          email: `Réf: ${payRef}`,
+          amountNum: numericAmount,
+          name: `Client (${payerPhone})`,
+          email: `Réf: ${check.normalizedRef}`,
           phone: payerPhone,
           method: operator,
-          proofName: file.module
+          proofName: `Module : ${file.module} • Format : ${file.fileType || "Support"}`,
+          copyText: file.contentSummary || `Support officiel vendu : ${file.fileName} (${file.module})`
         });
-        localStorage.setItem(STORAGE_KEYS.SAGE_ORDERS, JSON.stringify(orders.slice(0, 50)));
+        localStorage.setItem(STORAGE_KEYS.SAGE_ORDERS, JSON.stringify(orders.slice(0, 100)));
+        renderAdminSageOrders();
       } catch (e) {}
 
-      logVisitorActivity(`Paiement Support validé (Réf: ${payRef}) — ${file.fileName}`);
+      logVisitorActivity(`Paiement support vérifié (Réf: ${check.normalizedRef}) — ${file.fileName}`);
 
       const unlockedBox = document.getElementById("cf-unlocked-box");
+      if (unlockedBox) unlockedBox.classList.remove("hidden");
+
       const redownloadBtn = document.getElementById("cf-redownload-btn");
-      unlockedBox.classList.remove("hidden");
       if (redownloadBtn) {
         redownloadBtn.onclick = () => downloadPhysicalFile(file.id);
       }
 
-      // Déclenche immédiatement le téléchargement du fichier
       downloadPhysicalFile(file.id);
-
-      // Notifie le cabinet sur WhatsApp
-      const waNum = atob(CONFIG.encodedWhatsApp);
-      const msg = encodeURIComponent(
-        `🔔 ALERTE TÉLÉCHARGEMENT SUPPORT / EXCEL\n\n` +
-        `📄 Fichier : ${file.fileName} (${file.price || "10 000 FCFA"})\n` +
-        `💳 Opérateur : ${operator}\n` +
-        `📱 Téléphone payeur : ${payerPhone}\n` +
-        `🧾 Référence transaction : ${payRef}`
-      );
-      window.open(`https://wa.me/${waNum}?text=${msg}`, "_blank", "noopener,noreferrer");
-    }
-
-    function checkUrlAdminTrigger() {
-      const params = new URLSearchParams(window.location.search);
-      if (params.has("admin") || window.location.hash.toLowerCase() === "#admin") {
-        openPinModal();
-      }
     }
 
     // =========================================================================
-    // 3. RENDU DU SÉLECTEUR DE NIVEAUX, MODULES, LOGICIELS SAGE & PAIEMENT
+    // 3. NIVEAUX ACADÉMIQUES, MODULES DE COURS & PAIEMENTS MOBILE MONEY
     // =========================================================================
     function renderAcademicLevels() {
       const container = document.getElementById("academic-level-buttons");
       if (!container) return;
+
       container.innerHTML = ACADEMIC_LEVELS.map((lvl, idx) => {
-        const active = idx === selectedAcademicLevelIndex;
+        const isActive = idx === selectedAcademicLevelIndex;
         return `
           <button type="button" onclick="selectAcademicLevel(${idx})"
             class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-              active
+              isActive
                 ? "bg-[#0f172a] text-amber-400 shadow-xs"
-                : "bg-slate-200/80 text-slate-700 hover:bg-slate-300"
+                : "bg-white border border-slate-200 text-slate-700 hover:border-[#0f172a]"
             }">
             ${lvl.label}
           </button>
         `;
       }).join("");
+
+      const active = ACADEMIC_LEVELS[selectedAcademicLevelIndex] || ACADEMIC_LEVELS[0];
+      const titleEl = document.getElementById("active-level-title");
+      const descEl = document.getElementById("active-level-desc");
+      if (titleEl) titleEl.textContent = active.label;
+      if (descEl) descEl.textContent = active.desc;
     }
 
     function selectAcademicLevel(index) {
       selectedAcademicLevelIndex = index;
-      const lvl = ACADEMIC_LEVELS[index];
-      document.getElementById("active-level-tag").textContent = `Niveau Académique : ${lvl.label}`;
-      document.getElementById("active-level-title").textContent = `Programme Complet — ${lvl.label}`;
-      document.getElementById("active-level-desc").textContent = lvl.desc;
       renderAcademicLevels();
-      logVisitorActivity(`Sélection niveau d'études : ${lvl.label}`);
+      const active = ACADEMIC_LEVELS[index];
+      if (active) logVisitorActivity(`Sélection niveau académique : ${active.label}`);
     }
 
-    function selectModuleById(modId) {
-      const idx = MODULES.findIndex((m) => m.id === modId);
-      if (idx !== -1) {
-        selectModule(idx);
-        const target = document.getElementById("module-selector-buttons");
-        if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+    function selectModule(index) {
+      selectedModuleIndex = index;
+      const mod = MODULES[index] || MODULES[0];
+
+      const btnContainer = document.getElementById("module-selector-buttons");
+      if (btnContainer) {
+        btnContainer.innerHTML = MODULES.map((m, idx) => `
+          <button type="button" onclick="selectModule(${idx})"
+            class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+              idx === index
+                ? "bg-amber-400 text-slate-950 shadow-xs"
+                : "bg-white/10 text-slate-200 hover:bg-white/20"
+            }">
+            ${m.shortTitle}
+          </button>
+        `).join("");
       }
+
+      const badgeEl = document.getElementById("selected-module-badge");
+      const titleEl = document.getElementById("selected-module-title");
+      const descEl = document.getElementById("selected-module-desc");
+      const priceEl = document.getElementById("selected-module-price");
+      const includesEl = document.getElementById("selected-module-includes");
+      const payNameEl = document.getElementById("pay-summary-name");
+      const payPriceEl = document.getElementById("pay-summary-price");
+
+      if (badgeEl) badgeEl.textContent = mod.badge;
+      if (titleEl) titleEl.textContent = mod.title;
+      if (descEl) descEl.textContent = mod.desc;
+      if (priceEl) priceEl.textContent = mod.priceLabel;
+      if (payNameEl) payNameEl.textContent = mod.title;
+      if (payPriceEl) payPriceEl.textContent = mod.priceLabel;
+
+      if (includesEl) {
+        includesEl.innerHTML = mod.includes.map((inc) => `
+          <li class="flex items-start gap-2">
+            <span class="text-emerald-600 font-extrabold">✓</span>
+            <span>${inc}</span>
+          </li>
+        `).join("");
+      }
+
+      switchPreviewTab(activePreviewTab);
     }
 
-    function selectSageOffer(name, priceLabel, amountRaw) {
-      selectedSagePack = { name, priceLabel, amountRaw };
-      document.getElementById("sage-selected-label").textContent = name;
-      document.getElementById("sage-selected-price").textContent = priceLabel;
-      const waveBtn = document.getElementById("sage-wave-btn");
-      if (waveBtn) {
-        waveBtn.textContent = `1. Payer via Wave (${priceLabel})`;
-      }
+    function selectModuleById(moduleId) {
+      const idx = MODULES.findIndex((m) => m.id === moduleId);
+      selectModule(idx !== -1 ? idx : 0);
+      const demoEl = document.getElementById("demo-section");
+      if (demoEl) demoEl.scrollIntoView({ behavior: "smooth" });
+    }
 
-      const labels = [
-        "Sage 100 Paie & RH + Vidéos de Formation",
-        "Sage 100 Gestion Commerciale (Gescom) + Vidéos",
-        "Sage 100 Comptabilité + Vidéos de Formation",
-        "Sage 100 Caisse décentralisée i7 v8.1 (Sans vidéo)",
-        "Sage 100 Immobilisation i7 v8.1 (Sans vidéo)",
-        "Sage 100 États Comptables et Fiscaux i7 v8.1 (Sans vidéo)"
-      ];
-      labels.forEach((lbl, idx) => {
-        const card = document.getElementById(`sage-card-${idx}`);
-        if (!card) return;
-        const indicator = card.querySelector("div:last-child");
-        if (lbl === name) {
-          card.className = "rounded-2xl border-2 border-amber-400 bg-white/10 p-5 cursor-pointer transition hover:bg-white/15 flex flex-col justify-between";
-          if (indicator) {
-            indicator.className = "mt-4 pt-3 border-t border-white/10 text-xs font-bold text-amber-300";
-            indicator.textContent = "● Sélectionné";
-          }
+    function switchPreviewTab(tabKey) {
+      activePreviewTab = tabKey;
+      const mod = MODULES[selectedModuleIndex] || MODULES[0];
+
+      ["cours", "exercices", "fichiers"].forEach((key) => {
+        const btn = document.getElementById(`tab-btn-${key}`);
+        if (!btn) return;
+        if (key === tabKey) {
+          btn.className = "px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 border-amber-600 text-[#0f172a] bg-amber-50/60 cursor-pointer whitespace-nowrap";
         } else {
-          card.className = "rounded-2xl border border-white/20 bg-white/5 p-5 cursor-pointer transition hover:bg-white/15 flex flex-col justify-between";
-          if (indicator) {
-            indicator.className = "mt-4 pt-3 border-t border-white/10 text-xs font-bold text-slate-300";
-            indicator.textContent = "○ Sélectionner ce pack";
-          }
+          btn.className = "px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 border-transparent text-slate-500 hover:text-slate-800 cursor-pointer whitespace-nowrap";
         }
       });
 
-      logVisitorActivity(`Sélection Logiciel Sage : ${name}`);
+      const contentEl = document.getElementById("preview-tab-content");
+      if (contentEl && mod.previews) {
+        contentEl.innerHTML = mod.previews[tabKey] || mod.previews.cours;
+      }
     }
 
-    // Construit le contenu HTML structuré au format Microsoft Word (.doc) pour les Statuts Standard OHADA
-    function buildStandardWordHtml(wordKey, customData = null) {
-      const styleBlock = `
-        <style>
-          body { font-family: 'Times New Roman', Georgia, serif; font-size: 12pt; line-height: 1.5; color: #111827; margin: 2cm; }
-          .header-box { border: 2px solid #000000; padding: 14px; text-align: center; font-weight: bold; font-size: 14pt; text-transform: uppercase; margin-bottom: 18px; }
-          .titre-section { text-align: center; font-weight: bold; font-size: 13pt; text-decoration: underline; margin: 22px 0 14px 0; text-transform: uppercase; }
-          h3 { font-size: 12pt; font-weight: bold; text-decoration: underline; margin-top: 14px; margin-bottom: 6px; text-transform: uppercase; }
-          p { text-align: justify; margin: 6px 0; }
-          table { width: 100%; border-collapse: collapse; margin: 12px 0; }
-          th, td { border: 1px solid #000000; padding: 8px 10px; text-align: left; vertical-align: top; }
-          th { background-color: #f3f4f6; font-weight: bold; text-align: center; }
-          .signature-table td { border: none; padding-top: 30px; font-weight: bold; }
-        </style>
-      `;
+    function handleWaveClick() {
+      const mod = MODULES[selectedModuleIndex] || MODULES[0];
+      const fb = document.getElementById("payment-feedback");
+      if (fb) {
+        fb.innerHTML = `Paiement <strong>Wave</strong> ouvert pour <strong>${mod.title}</strong> (${mod.priceLabel}). Après validation sur Wave, confirmez sur WhatsApp ci-dessous.`;
+      }
+      logVisitorActivity(`Clic paiement Wave — ${mod.shortTitle}`);
+    }
 
-      if (wordKey === "sarlu_standard" || wordKey === "custom_word") {
-        const s = getStatutFormValues();
-        return `
-          <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-          <head><meta charset="utf-8"><title>Statuts ${s.denom}</title>${styleBlock}</head>
-          <body>
-            <div class="header-box">
-              STATUTS DE LA ${s.forme}<br>
-              DENOMMEE « ${s.denom} »
-            </div>
-            <p><strong>L’An Deux Mille vingt-six, Le ${new Date().toLocaleDateString("fr-FR")}</strong></p>
-            <p><strong>Le soussigné :</strong></p>
-            <table>
-              <tr>
-                <td>
-                  <strong>${s.associe}</strong><br>
-                  ${s.naissance}<br>
-                  ${s.cni}<br>
-                  Domicile & Contact : ${s.domicileTel}
-                </td>
-              </tr>
-            </table>
-            <p>A établi par les présentes, les statuts de la Société dont la teneur suit :</p>
+    function payWith(operator) {
+      const mod = MODULES[selectedModuleIndex] || MODULES[0];
+      const targetPhone = atob(CONFIG.encodedPayPhone);
+      const fb = document.getElementById("payment-feedback");
 
-            <div class="titre-section">TITRE I : DISPOSITIONS GENERALES</div>
+      if (operator === "orange") {
+        const ussd = encodeURIComponent(`#144*1*1*${targetPhone}*${mod.amountRaw}#`);
+        if (fb) {
+          fb.innerHTML = `Lancement du code USSD <strong>Orange Money</strong> (${mod.priceLabel} vers ${targetPhone}).`;
+        }
+        logVisitorActivity(`Paiement Orange Money — ${mod.shortTitle}`);
+        window.location.href = `tel:${ussd}`;
+      } else {
+        const ussd = encodeURIComponent(`*760#`);
+        if (fb) {
+          fb.innerHTML = `Lancement du menu <strong>Trésor Money</strong> (${mod.priceLabel}).`;
+        }
+        logVisitorActivity(`Paiement Trésor Money — ${mod.shortTitle}`);
+        window.location.href = `tel:${ussd}`;
+      }
+    }
 
-            <h3>ARTICLE 1 – FORME</h3>
-            <p>Il est constitué entre les soussignés, une ${s.forme}, qui sera régie par l’Acte Uniforme révisé de l’OHADA du 30 janvier 2014 relatif au droit des Sociétés commerciales et du Groupement d’intérêt économique (GIE), ainsi que par toutes autres dispositions légales ou réglementaires applicables et les présents statuts.</p>
+    function openSupportWhatsApp() {
+      const mod = MODULES[selectedModuleIndex] || MODULES[0];
+      const level = ACADEMIC_LEVELS[selectedAcademicLevelIndex] || ACADEMIC_LEVELS[2];
+      const waNum = atob(CONFIG.encodedWhatsApp);
+      const msg = encodeURIComponent(
+        `Bonjour Académie E-learning Comptabilité,\n\nJe viens d'effectuer mon règlement pour :\n📘 Module : ${mod.title}\n🎓 Niveau : ${level.label}\n💰 Tarif : ${mod.priceLabel}\n\nVoici ma capture de confirmation de paiement pour recevoir mes supports.`
+      );
+      logVisitorActivity(`Confirmation WhatsApp — ${mod.shortTitle}`);
+      window.open(`https://wa.me/${waNum}?text=${msg}`, "_blank", "noopener,noreferrer");
+    }
 
-            <h3>ARTICLE 2 – DENOMINATION</h3>
-            <p>La société a pour dénomination : <strong>${s.denom}</strong>.</p>
-            <p>La dénomination sociale doit figurer sur tous les actes et documents émanant de la société et destinés aux tiers, notamment les lettres, les factures, les annonces et publications diverses. Elle doit être précédée ou suivie immédiatement en caractères lisibles de l’indication Société à Responsabilité Limitée ou SARL, du montant de son capital social (${s.capital} FCFA), de l’adresse de son siège social et de la mention de son immatriculation au Registre du Commerce et du Crédit Mobilier.</p>
+    function openEmergencyWhatsApp() {
+      const waNum = atob(CONFIG.encodedWhatsApp);
+      const msg = encodeURIComponent("Bonjour Secrétariat E-learning Comptabilité, j'ai besoin d'une assistance.");
+      window.open(`https://wa.me/${waNum}?text=${msg}`, "_blank", "noopener,noreferrer");
+    }
 
-            <h3>ARTICLE 3 – OBJET</h3>
-            <p>La société a pour objet en COTE D’IVOIRE :</p>
-            <table>
-              <tr><td>${s.objet}</td></tr>
-            </table>
+    // =========================================================================
+    // 4. LOGICIELS SAGE, COMMANDES CLIENTS & STATUTS OHADA (PDF / WORD / CEPICI)
+    // =========================================================================
+    function selectSageOffer(name, priceLabel, amountRaw) {
+      selectedSagePack = { name, priceLabel, amountRaw };
+      const labelEl = document.getElementById("sage-selected-label");
+      const priceEl = document.getElementById("sage-selected-price");
+      const waveBtn = document.getElementById("sage-wave-btn");
 
-            <h3>ARTICLE 4 – SIEGE SOCIAL</h3>
-            <p>Le siège social est fixé à <strong>${s.siege}</strong>. Il peut être transféré dans les limites du territoire de la République de CÔTE D’IVOIRE par décision de la gérance qui modifie en conséquence les statuts, sous réserve de la ratification de cette décision par la plus prochaine Assemblée Générale Ordinaire.</p>
+      if (labelEl) labelEl.textContent = name;
+      if (priceEl) priceEl.textContent = priceLabel;
+      if (waveBtn) waveBtn.textContent = `1. Payer via Wave (${priceLabel})`;
 
-            <h3>ARTICLE 5 – DUREE</h3>
-            <p>La durée de la société est de <strong>${s.duree}</strong>, sauf dissolution anticipée ou prorogation.</p>
+      for (let i = 0; i < 6; i++) {
+        const card = document.getElementById(`sage-card-${i}`);
+        if (!card) continue;
+        const statusDiv = card.querySelector("div:last-child");
+        const isCurrent = card.textContent.includes(name.split(" (")[0]);
+        if (isCurrent) {
+          card.className = "rounded-2xl border-2 border-amber-400 bg-white/10 p-5 cursor-pointer transition hover:bg-white/15 flex flex-col justify-between";
+          if (statusDiv) {
+            statusDiv.className = "mt-4 pt-3 border-t border-white/10 text-xs font-bold text-amber-300";
+            statusDiv.textContent = "● Sélectionné";
+          }
+        } else {
+          card.className = "rounded-2xl border border-white/20 bg-white/5 p-5 cursor-pointer transition hover:bg-white/15 flex flex-col justify-between";
+          if (statusDiv) {
+            statusDiv.className = "mt-4 pt-3 border-t border-white/10 text-xs font-bold text-slate-300";
+            statusDiv.textContent = "○ Sélectionner ce pack";
+          }
+        }
+      }
+      logVisitorActivity(`Sélection offre Sage : ${name}`);
+    }
 
-            <h3>ARTICLE 6 – EXERCICE SOCIAL</h3>
-            <p>L’exercice social commence le premier janvier et se termine le trente et un décembre de chaque année. Par exception, le premier exercice sera clos le trente et un décembre de l’année suivante si la société commence ses activités au-delà des six premiers mois de l’année en cours.</p>
+    function paySageMobileMoney(operator) {
+      const targetPhone = atob(CONFIG.encodedPayPhone);
+      if (operator === "orange") {
+        const ussd = encodeURIComponent(`#144*1*1*${targetPhone}*${selectedSagePack.amountRaw}#`);
+        window.location.href = `tel:${ussd}`;
+      } else {
+        window.location.href = `tel:${encodeURIComponent("*760#")}`;
+      }
+    }
 
-            <h3>ARTICLE 7 – APPORTS</h3>
-            <p>Lors de la constitution, le soussigné a fait un apport à la société, comme suit :</p>
-            <table>
-              <tr>
-                <th>IDENTITE DE L’APPORTEUR</th>
-                <th>MONTANT APPORT EN NUMERAIRE</th>
-              </tr>
-              <tr>
-                <td>${s.associe}<br><strong>Total des apports en numéraire : ${s.capital} francs CFA</strong></td>
-                <td style="text-align:center; font-weight:bold;">${s.capital} F CFA</td>
-              </tr>
-            </table>
-            <p>L’apport en numéraire de <strong>${s.capital} F CFA</strong> correspond à <strong>${s.parts}</strong>, souscrites et libérées intégralement ou partiellement de la moitié au moins par l’associé. La libération de la seconde moitié des parts sociales devra intervenir, à la demande du Gérant en une ou plusieurs fois dans un délai de deux années à compter de l’immatriculation de la société au Registre du Commerce et du Crédit Mobilier. La somme correspondante a été déposée pour le compte de la société dans un compte ouvert dans les livres de la Banque.</p>
+    function previewSageProof(event) {
+      const file = event.target.files && event.target.files[0];
+      const infoEl = document.getElementById("sage-proof-filename");
+      if (file && infoEl) {
+        uploadedProofName = file.name;
+        infoEl.textContent = `Capture jointe : ${file.name}`;
+        infoEl.classList.remove("hidden");
+      }
+    }
 
-            <h3>ARTICLE 8 – CAPITAL SOCIAL</h3>
-            <p>Le capital social est fixé à la somme de <strong>F CFA ${s.capital}</strong> divisé en <strong>${s.parts}</strong>, entièrement souscrites et libérées intégralement ou partiellement de moitié.</p>
+    function submitSageOrder(event) {
+      event.preventDefault();
+      const name = document.getElementById("sage-client-name").value.trim();
+      const email = document.getElementById("sage-client-email").value.trim();
+      const phone = document.getElementById("sage-client-phone").value.trim();
+      const method = document.getElementById("sage-payment-method").value;
+      const proofFileName = uploadedProofName || "Capture_paiement_jointe";
 
-            <h3>ARTICLE 9 – MODIFICATION DU CAPITAL</h3>
-            <p>Le capital social peut être augmenté, par décision extraordinaire des associés, soit par émission de parts nouvelles, soit par majoration du nominal des parts existantes. Le capital social peut être réduit par décision de l'associé qui peut déléguer à la gérance les pouvoirs nécessaires pour la réaliser.</p>
+      const orderObj = {
+        id: "SAGE-" + Date.now(),
+        category: "LOGICIEL_SAGE",
+        date: new Date().toLocaleString("fr-FR"),
+        pack: selectedSagePack.name,
+        price: selectedSagePack.priceLabel,
+        amountNum: parseInt(selectedSagePack.amountRaw, 10) || 25000,
+        name,
+        email,
+        phone,
+        method,
+        proofName: proofFileName,
+        copyText: `COMMANDE LOGICIEL SAGE\nClient : ${name}\nE-mail : ${email}\nTéléphone : ${phone}\nProduit : ${selectedSagePack.name}\nMontant : ${selectedSagePack.priceLabel}\nOpérateur : ${method}\nCapture : ${proofFileName}`
+      };
 
-            <h3>ARTICLE 10 : DROITS DES PARTS</h3>
-            <p>Chaque part sociale confère à son propriétaire un droit égal dans les bénéfices de la société et dans tout l'actif social.</p>
+      try {
+        const orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.SAGE_ORDERS) || "[]");
+        orders.unshift(orderObj);
+        localStorage.setItem(STORAGE_KEYS.SAGE_ORDERS, JSON.stringify(orders.slice(0, 100)));
+        renderAdminSageOrders();
+      } catch (e) {}
 
-            <h3>ARTICLE 11 : NANTISSEMENT DES PARTS SOCIALES</h3>
-            <p>Le nantissement des parts est constaté par acte notarié ou sous seing-privé enregistré et signifié à la société ou accepté par elle dans un acte authentique.</p>
+      const confEl = document.getElementById("sage-order-confirmation");
+      if (confEl) {
+        confEl.innerHTML = `✅ Commande enregistrée pour <strong>${name}</strong> ! Votre pack <strong>${selectedSagePack.name}</strong> sera expédié à l'adresse <strong>${email}</strong>.`;
+        confEl.classList.remove("hidden");
+      }
 
-            <div class="titre-section">TITRE II : FONCTIONNEMENT - DISSOLUTION</div>
+      logVisitorActivity(`Commande Sage enregistrée : ${selectedSagePack.name} (${name})`);
 
-            <h3>ARTICLE 12 : COMPTES COURANTS</h3>
-            <p>L’associé peut laisser ou mettre à la disposition de la société toutes sommes dont celle-ci peut avoir besoin. Les conditions de retrait ou de remboursement de ces sommes, ainsi que leur rémunération, sont déterminées soit par décision de l’associé, soit par accord entre la gérance et l'intéressé.</p>
+      const waNum = atob(CONFIG.encodedWhatsApp);
+      const waMsg = encodeURIComponent(
+        `🛒 NOUVELLE COMMANDE LOGICIEL SAGE\n\n` +
+        `📦 Pack : ${selectedSagePack.name} (${selectedSagePack.priceLabel})\n` +
+        `👤 Client : ${name}\n` +
+        `📧 E-mail : ${email}\n` +
+        `📱 Téléphone : ${phone}\n` +
+        `💳 Paiement : ${method} (${proofFileName})`
+      );
+      window.open(`https://wa.me/${waNum}?text=${waMsg}`, "_blank", "noopener,noreferrer");
+    }
 
-            <h3>ARTICLE 13 : GERANCE</h3>
-            <p>1. La société est gérée par une ou plusieurs personnes physiques. Est nommé gérant de la société : <strong>${s.gerant}</strong>, qui accepte. Le gérant est nommé pour une durée de 02 années. Il est toujours rééligible. Le gérant peut démissionner de son mandat en prévenant l’associé au moins 03 mois à l'avance. 2. La rémunération du gérant est fixée par la décision qui le nomme.</p>
+    function renderAdminSageOrders() {
+      const summaryContainer = document.getElementById("admin-sales-summary-cards");
+      const listContainer = document.getElementById("admin-sage-orders-list");
+      if (!listContainer) return;
 
-            <h3>ARTICLE 14 : POUVOIRS DU GERANT</h3>
-            <p>Le gérant peut faire tous les actes de gestion dans l'intérêt de la société. Dans les rapports avec les tiers, le gérant est investi des pouvoirs les plus étendus pour agir en toute circonstance au nom de la société, sous réserve des pouvoirs expressément attribués à l'associé unique par la loi.</p>
+      let orders = [];
+      try {
+        orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.SAGE_ORDERS) || "[]");
+      } catch (e) {
+        orders = [];
+      }
 
-            <h3>ARTICLE 15 : RESPONSABILITE DU GERANT</h3>
-            <p>Le gérant est responsable, envers la société ou envers les tiers, soit des infractions aux dispositions législatives ou réglementaires applicables aux sociétés à responsabilité limitée, soit des violations des statuts, soit des fautes commises dans sa gestion.</p>
+      const totalCount = orders.length;
+      const totalRevenue = orders.reduce((acc, o) => acc + (Number(o.amountNum) || 0), 0);
+      const statutsCount = orders.filter((o) => o.category === "STATUT_OHADA").length;
+      const supportsCount = orders.filter((o) => o.category !== "STATUT_OHADA").length;
 
-            <h3>ARTICLE 16 : DECISIONS DES ASSOCIES</h3>
-            <p>L’associé unique exerce les pouvoirs dévolus par l'Acte Uniforme relatif au droit des sociétés commerciales et du GIE.</p>
-
-            <h3>ARTICLE 17 : COMPTES SOCIAUX</h3>
-            <p>A la clôture de chaque exercice, le gérant établit et arrête les états financiers de synthèse conformément aux dispositions de l'Acte Uniforme portant organisation et harmonisation des comptabilités (SYSCOHADA révisé). L’associé est tenu de statuer sur les comptes de l'exercice écoulé dans les six mois de la clôture de l'exercice.</p>
-
-            <h3>ARTICLE 18 : AFFECTATION DES RESULTATS</h3>
-            <p>Il est pratiqué sur le bénéfice de l'exercice diminué des pertes antérieures une dotation égale à un dixième (10%) au moins affectée à la réserve légale jusqu'à ce qu'elle atteigne le cinquième (20%) du capital social. La société dépose au RCCM dans le mois qui suit leur approbation les états financiers de synthèse.</p>
-
-            <h3>ARTICLE 19 : VARIATION DES CAPITAUX PROPRES</h3>
-            <p>Si du fait des pertes constatées dans les états financiers de synthèse, les capitaux propres deviennent inférieurs à la moitié du capital social, le gérant doit dans les quatre mois consulter l'associé sur la dissolution anticipée ou la reconstitution dans un délai de deux ans.</p>
-
-            <h3>ARTICLE 20 : CONTROLE DES COMPTES</h3>
-            <p>Un ou plusieurs commissaires aux comptes titulaires et suppléants seront désignés lorsque la société remplit deux des conditions légales OHADA (Bilan > 125 000 000 FCFA, CA > 250 000 000 FCFA, Effectif > 50 personnes).</p>
-
-            <h3>ARTICLE 21 : DISSOLUTION</h3>
-            <p>La société à responsabilité limitée est dissoute pour les causes communes à toutes les sociétés.</p>
-
-            <h3>ARTICLE 22 : ENGAGEMENTS POUR LE COMPTE DE LA SOCIETE</h3>
-            <p>Un état des actes accomplis par l'associé pour le compte de la société en formation (${s.denom}) est annexé aux présents statuts.</p>
-
-            <h3>ARTICLE 23 : FRAIS</h3>
-            <p>Les frais, droits et honoraires des présents statuts sont à la charge de la société.</p>
-
-            <h3>ARTICLE 24 : ELECTION DE DOMICILE</h3>
-            <p>Pour l’exécution des présentes et de leurs suites, le soussigné déclare faire élection de domicile au siège social.</p>
-
-            <h3>ARTICLE 25 : POUVOIRS</h3>
-            <p>L’associé donne tous pouvoirs à <strong>${s.gerant}</strong>, à l’effet de procéder à l’enregistrement des présents statuts, accomplir les formalités d’immatriculation au Registre du Commerce et du Crédit Mobilier, et signer tout acte y afférent.</p>
-
-            <p style="text-align:right; margin-top:24px;"><strong>Fait à ${s.siege}, le ${new Date().toLocaleDateString("fr-FR")}</strong><br>EN quatre (04) EXEMPLAIRES ORIGINAUX</p>
-            <table class="signature-table">
-              <tr>
-                <td style="width:50%;">${s.associe}<br>Associé Unique</td>
-                <td style="width:50%; text-align:right;">${s.gerant}<br>Gérant</td>
-              </tr>
-            </table>
-          </body></html>
+      if (summaryContainer) {
+        summaryContainer.innerHTML = `
+          <div class="bg-white rounded-xl border border-amber-200 p-3 text-center">
+            <span class="text-[10px] font-bold uppercase text-slate-500 block">Total Prestations</span>
+            <span class="text-lg font-extrabold text-[#0f172a]">${totalCount}</span>
+          </div>
+          <div class="bg-white rounded-xl border border-emerald-200 p-3 text-center">
+            <span class="text-[10px] font-bold uppercase text-slate-500 block">Recettes Cumulées</span>
+            <span class="text-sm sm:text-base font-extrabold text-emerald-700">${totalRevenue.toLocaleString("fr-FR")} F</span>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-3 text-center">
+            <span class="text-[10px] font-bold uppercase text-slate-500 block">Statuts OHADA</span>
+            <span class="text-lg font-extrabold text-amber-700">${statutsCount}</span>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-3 text-center">
+            <span class="text-[10px] font-bold uppercase text-slate-500 block">Cours & Sage</span>
+            <span class="text-lg font-extrabold text-blue-700">${supportsCount}</span>
+          </div>
         `;
       }
 
-      // Modèle SARL Pluripersonnelle 31 articles
-      return `
-        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-        <head><meta charset="utf-8"><title>Statuts Standard SARL 31 Articles</title>${styleBlock}</head>
-        <body>
-          <div class="header-box">STATUTS STANDARD DE LA SOCIETE A RESPONSABILITE LIMITEE (31 ARTICLES)</div>
-          <p>Acte constitutif complet conforme à l'AUSCGIE OHADA pour SARL à plusieurs associés (Articles 1 à 31).</p>
-        </body></html>
-      `;
+      if (orders.length === 0) {
+        listContainer.innerHTML = `<p class="p-4 text-xs text-slate-500 bg-white rounded-xl border border-amber-200 text-center">Aucune prestation vendue enregistrée pour le moment.</p>`;
+        return;
+      }
+
+      listContainer.innerHTML = orders.map((o, idx) => `
+        <div class="bg-white rounded-xl border border-amber-200 p-3.5 text-xs space-y-2">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+            <div>
+              <span class="font-extrabold text-slate-900">${o.pack}</span>
+              <span class="ml-2 text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">${o.price}</span>
+            </div>
+            <span class="text-[11px] text-slate-400">${o.date}</span>
+          </div>
+          <p class="text-[11px] text-slate-600">
+            Client : <strong>${o.name}</strong> • Tél : <strong>${o.phone}</strong> • ${o.email} (${o.method})
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" onclick="viewSoldOrderCopy(${idx})" class="px-3 py-1.5 rounded-lg font-bold text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
+              👁️ Voir copie
+            </button>
+            <button type="button" onclick="downloadSoldOrderCopy(${idx})" class="px-3 py-1.5 rounded-lg font-bold text-[11px] bg-[#0f172a] hover:bg-slate-800 text-amber-400 cursor-pointer">
+              📄 Télécharger copie PDF
+            </button>
+          </div>
+          <pre id="sold-copy-preview-${idx}" class="hidden mt-2 p-3 rounded-lg bg-slate-50 border border-slate-200 text-[11px] whitespace-pre-wrap font-sans max-h-44 overflow-y-auto">${o.copyText || o.proofName || ""}</pre>
+        </div>
+      `).join("");
     }
 
-    function downloadGenuineWordDocument(wordKey, fileName, customData = null) {
-      const htmlContent = buildStandardWordHtml(wordKey, customData);
-      const blob = new Blob(["\ufeff", htmlContent], { type: "application/msword;charset=utf-8" });
+    function viewSoldOrderCopy(index) {
+      const el = document.getElementById(`sold-copy-preview-${index}`);
+      if (el) el.classList.toggle("hidden");
+    }
+
+    function downloadSoldOrderCopy(index) {
+      let orders = [];
+      try {
+        orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.SAGE_ORDERS) || "[]");
+      } catch (e) {}
+      const order = orders[index];
+      if (!order) return;
+
+      const pdfBlob = createStandalonePdfBlob(
+        `COPIE PRESTATION VENDUE - ${order.pack}`,
+        `Client : ${order.name} | Date : ${order.date}`,
+        order.price,
+        order.copyText || order.proofName || order.pack
+      );
+      const url = URL.createObjectURL(pdfBlob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `Copie_${order.id || "Prestation"}.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function clearSageOrders() {
+      localStorage.removeItem(STORAGE_KEYS.SAGE_ORDERS);
+      renderAdminSageOrders();
+    }
+
+    // =========================================================================
+    // 4B. GÉNÉRATEUR DE STATUTS OHADA (25 ARTICLES) & TÉLÉCHARGEMENT FICHIERS
+    // =========================================================================
+    function getStatutFormValues() {
+      return {
+        forme: document.getElementById("statut-forme")?.value || "SOCIETE A RESPONSABILITE LIMITEE UNIPERSONNELLE (SARLU)",
+        denom: document.getElementById("statut-denomination")?.value.trim() || "DEM-BAT en abrégé DMBAT",
+        associe: document.getElementById("statut-associe")?.value.trim() || "Monsieur DEMBA MODIBO",
+        naissance: document.getElementById("statut-naissance")?.value.trim() || "Né le 05/05/1982 à MAN",
+        cni: document.getElementById("statut-cni")?.value.trim() || "CNI N° C0112 0062 45 DU 14/01/2016 A ABIDJAN",
+        domicileTel: document.getElementById("statut-domicile-tel")?.value.trim() || "MAN – QUARTIER CAMP-SEA • 07 08 08 91 04",
+        capital: document.getElementById("statut-capital")?.value.trim() || "3 000 000",
+        parts: document.getElementById("statut-parts")?.value.trim() || "300 parts de 10 000 FCFA",
+        duree: document.getElementById("statut-duree")?.value.trim() || "99 années",
+        siege: document.getElementById("statut-siege")?.value.trim() || "MAN, quartier COMMERCE, route CHR de MAN",
+        gerant: document.getElementById("statut-gerant")?.value.trim() || "M. DEMBA Alou",
+        objet: document.getElementById("statut-objet")?.value.trim() || "Prestation de services et commerce général."
+      };
+    }
+
+    function buildStatutsFullText() {
+      const s = getStatutFormValues();
+      const todayStr = new Date().toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
+
+      return [
+        `STATUTS DE LA ${s.forme}`,
+        `DENOMMEE « ${s.denom.toUpperCase()} »`,
+        `====================================================================`,
+        `L'An Deux Mille Vingt-Six, le ${todayStr}`,
+        `Le soussigné :`,
+        `${s.associe}, ${s.naissance}, titulaire de la ${s.cni}, demeurant à ${s.domicileTel}.`,
+        `A établi par les présentes les statuts de la société dont la teneur suit :`,
+        ``,
+        `TITRE I : DISPOSITIONS GENERALES`,
+        `ARTICLE 1 - FORME : Il est constitué une ${s.forme} régie par l'Acte Uniforme révisé de l'OHADA relatif au droit des Sociétés commerciales et du GIE (AUSCGIE).`,
+        `ARTICLE 2 - DENOMINATION : La société a pour dénomination : ${s.denom}.`,
+        `ARTICLE 3 - OBJET SOCIAL : La société a pour objet en République de Côte d'Ivoire et à l'étranger : ${s.objet}`,
+        `ARTICLE 4 - SIEGE SOCIAL : Le siège social est fixé à ${s.siege}.`,
+        `ARTICLE 5 - DUREE : La durée de la société est fixée à ${s.duree} à compter de son immatriculation au RCCM.`,
+        `ARTICLE 6 - EXERCICE SOCIAL : L'exercice social commence le 1er janvier et se termine le 31 décembre de chaque année.`,
+        `ARTICLE 7 - APPORTS : Lors de la constitution, ${s.associe} fait un apport en numéraire de ${s.capital} FCFA.`,
+        `ARTICLE 8 - CAPITAL SOCIAL : Le capital social est fixé à la somme de ${s.capital} FCFA divisé en ${s.parts}, entièrement souscrites et libérées.`,
+        `ARTICLE 9 - MODIFICATION DU CAPITAL : Le capital social peut être augmenté ou réduit par décision extraordinaire conformément aux dispositions de l'Acte Uniforme OHADA.`,
+        `ARTICLE 10 - DROITS DES PARTS : Chaque part sociale confère à son propriétaire un droit égal dans les bénéfices et dans tout l'actif social.`,
+        `ARTICLE 11 - CESSION ET NANTISSEMENT DES PARTS : Toute cession ou nantissement de parts sociales doit être constaté par acte notarié ou sous seing privé enregistré.`,
+        ``,
+        `TITRE II : FONCTIONNEMENT - COMPTES SOCIAUX - DISSOLUTION`,
+        `ARTICLE 12 - COMPTES COURANTS : L'associé peut mettre à la disposition de la société toutes sommes nécessaires à son fonctionnement.`,
+        `ARTICLE 13 - GERANCE : Est nommé Gérant statutaire de la société : ${s.gerant}, qui accepte ces fonctions.`,
+        `ARTICLE 14 - POUVOIRS DU GERANT : Dans les rapports avec les tiers, le Gérant est investi des pouvoirs les plus étendus pour agir en toute circonstance au nom de la société.`,
+        `ARTICLE 15 - RESPONSABILITE DU GERANT : Le Gérant est responsable envers la société ou envers les tiers des infractions aux lois et violations des statuts.`,
+        `ARTICLE 16 - DECISIONS DE L'ASSOCIE / ASSEMBLEES : Les décisions sont prises conformément aux dispositions de l'AUSCGIE OHADA.`,
+        `ARTICLE 17 - COMPTES SOCIAUX : A la clôture de chaque exercice, le Gérant établit les états financiers de synthèse conformément au SYSCOHADA révisé.`,
+        `ARTICLE 18 - AFFECTATION DES RESULTATS : Sur le bénéfice de l'exercice, il est prélevé 10% pour la formation de la réserve légale jusqu'à atteindre le cinquième du capital social.`,
+        `ARTICLE 19 - VARIATION DES CAPITAUX PROPRES : Si les capitaux propres deviennent inférieurs à la moitié du capital social, la procédure légale OHADA est appliquée.`,
+        `ARTICLE 20 - CONTROLE DES COMPTES : Un Commissaire aux Comptes est désigné dès franchissement des seuils légaux fixés par l'OHADA.`,
+        `ARTICLE 21 - DISSOLUTION ET LIQUIDATION : La société est dissoute pour les causes communes à toutes les sociétés prévues par l'Acte Uniforme.`,
+        `ARTICLE 22 - ENGAGEMENTS POUR LE COMPTE DE LA SOCIETE : L'état des actes accomplis pour le compte de la société en formation est repris par celle-ci dès son immatriculation.`,
+        `ARTICLE 23 - FRAIS : Les frais, droits et honoraires des présents statuts sont à la charge de la société.`,
+        `ARTICLE 24 - ELECTION DE DOMICILE : Pour l'exécution des présentes, il est fait élection de domicile au siège social.`,
+        `ARTICLE 25 - POUVOIRS : Tous pouvoirs sont donnés au porteur d'un original ou à ${s.gerant} à l'effet d'accomplir toutes les formalités d'enregistrement et d'immatriculation au RCCM / CEPICI.`,
+        ``,
+        `Fait en quatre (04) exemplaires originaux, le ${todayStr}.`,
+        `Signature de l'Associé Fondateur : ${s.associe}`
+      ].join("\n");
+    }
+
+    function buildCepiciDossierText() {
+      const s = getStatutFormValues();
+      return [
+        `DOSSIER D'IMMATRICULATION GUICHET UNIQUE CEPICI / RCCM / DGI`,
+        `====================================================================`,
+        `1. FICHE DE RENSEIGNEMENTS DE L'ENTREPRISE :`,
+        `- Dénomination sociale : ${s.denom}`,
+        `- Forme juridique : ${s.forme}`,
+        `- Capital social : ${s.capital} FCFA (${s.parts})`,
+        `- Siège social : ${s.siege}`,
+        `- Activité principale : ${s.objet}`,
+        `- Dirigeant / Gérant : ${s.gerant}`,
+        `- Associé fondateur : ${s.associe} (${s.cni})`,
+        ``,
+        `2. DECLARATION SUR L'HONNEUR (ARTICLE 47 AUDCG OHADA) :`,
+        `Je soussigné(e) ${s.gerant}, déclare sur l'honneur n'avoir fait l'objet d'aucune condamnation pénale ni sanction administrative m'interdisant de gérer ou d'administrer une société commerciale.`,
+        ``,
+        `3. ACTE CONSTITUTIF COMPLET :`,
+        buildStatutsFullText()
+      ].join("\n");
+    }
+
+    function updateStatutsPreview() {
+      const preEl = document.getElementById("statuts-live-preview");
+      if (preEl) {
+        preEl.textContent = buildStatutsFullText();
+      }
+    }
+
+    function initiateStatutDownload(format) {
+      pendingStatutFormat = format || "pdf";
+      const s = getStatutFormValues();
+
+      if (isStatutPaymentVerified) {
+        executeStatutDownload(pendingStatutFormat);
+        return;
+      }
+
+      const denomEl = document.getElementById("modal-statut-denom");
+      if (denomEl) denomEl.textContent = s.denom;
+      const errEl = document.getElementById("statut-pay-error");
+      if (errEl) errEl.classList.add("hidden");
+
+      document.getElementById("statut-payment-modal").classList.remove("hidden");
+      logVisitorActivity(`Demande téléchargement Statuts (${pendingStatutFormat.toUpperCase()}) — ${s.denom}`);
+    }
+
+    function closeStatutPaymentModal() {
+      const modal = document.getElementById("statut-payment-modal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function payStatutOrangeMoney() {
+      const targetPhone = atob(CONFIG.encodedPayPhone);
+      const ussd = encodeURIComponent(`#144*1*1*${targetPhone}*25000#`);
+      window.location.href = `tel:${ussd}`;
+    }
+
+    function payStatutTresorMoney() {
+      window.location.href = `tel:${encodeURIComponent("*760#")}`;
+    }
+
+    function confirmStatutPaymentAndUnlock(event) {
+      event.preventDefault();
+      const s = getStatutFormValues();
+      const operator = document.getElementById("statut-pay-operator").value;
+      const payerPhone = document.getElementById("statut-pay-phone").value.trim();
+      const payRef = document.getElementById("statut-pay-ref").value.trim();
+      const errorBox = document.getElementById("statut-pay-error");
+
+      const check = validateMobileMoneyReference(operator, payRef, payerPhone, "25000");
+      if (!check.valid) {
+        if (errorBox) {
+          errorBox.textContent = check.reason;
+          errorBox.classList.remove("hidden");
+        }
+        logVisitorActivity(`Référence Statuts rejetée (${payRef}) — ${s.denom}`);
+        return;
+      }
+
+      if (errorBox) errorBox.classList.add("hidden");
+      markReferenceAsConsumed(check.normalizedRef);
+      isStatutPaymentVerified = true;
+      lastStatutPaymentInfo = {
+        operator,
+        payerPhone,
+        payRef: check.normalizedRef,
+        denom: s.denom
+      };
+
+      try {
+        const orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.SAGE_ORDERS) || "[]");
+        orders.unshift({
+          id: "STATUT-" + Date.now(),
+          category: "STATUT_OHADA",
+          date: new Date().toLocaleString("fr-FR"),
+          pack: `Édition Statuts OHADA (${s.denom})`,
+          denom: s.denom,
+          price: "25 000 FCFA",
+          amountNum: 25000,
+          name: s.associe,
+          email: `Réf: ${check.normalizedRef}`,
+          phone: payerPhone,
+          method: operator,
+          proofName: `Format : ${pendingStatutFormat.toUpperCase()} • Capital : ${s.capital} FCFA • Siège : ${s.siege}`,
+          copyText: buildStatutsFullText()
+        });
+        localStorage.setItem(STORAGE_KEYS.SAGE_ORDERS, JSON.stringify(orders.slice(0, 100)));
+        renderAdminSageOrders();
+      } catch (e) {}
+
+      logVisitorActivity(`Paiement Statuts 25 000 F vérifié (Réf: ${check.normalizedRef}) — ${s.denom}`);
+      document.getElementById("statut-unlocked-downloads").classList.remove("hidden");
+      executeStatutDownload(pendingStatutFormat);
+      notifyCabinetWhatsApp();
+    }
+
+    function downloadGenuineWordDocument(wordKey, fileName) {
+      let content = "";
+      if (wordKey === "custom_word") {
+        content = buildStatutsFullText();
+      } else if (wordKey === "sarl_standard") {
+        content = buildStatutsFullText().replace("UNIPERSONNELLE (SARLU)", "(SARL PLURIPERSONNELLE - 31 ARTICLES)");
+      } else {
+        content = buildStatutsFullText();
+      }
+
+      const htmlDoc = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>${fileName}</title></head>
+        <body style="font-family: 'Times New Roman', serif; font-size: 12pt; line-height: 1.5; padding: 30px;">
+          <pre style="font-family: 'Times New Roman', serif; white-space: pre-wrap;">${content}</pre>
+        </body>
+        </html>
+      `;
+      const blob = new Blob(["\ufeff", htmlDoc], { type: "application/msword" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
@@ -2591,471 +3366,44 @@
     }
 
     function downloadPhysicalFile(fileId) {
-      const file = getAllPhysicalFiles().find((item) => item.id === fileId);
+      const file = getAllPhysicalFiles().find((f) => f.id === fileId);
       if (!file) return;
 
       if (file.cloudUrl) {
         window.open(file.cloudUrl, "_blank", "noopener,noreferrer");
-        showAdminFileFeedback(`Ouverture du lien de téléchargement pour ${file.fileName}`);
         return;
       }
 
       if (file.isExcel || /\.xlsx$/i.test(file.fileName)) {
-        const xlsxOutputName = file.fileName.replace(/\.(pdf|xlsx|txt)$/i, "") + ".xlsx";
-        downloadGenuineExcelWorkbook(file.excelKey || "pack_audit", xlsxOutputName);
+        downloadGenuineExcelWorkbook(file.excelKey || "pack_audit", file.fileName);
         return;
       }
 
       if (file.isWord || /\.(doc|docx)$/i.test(file.fileName)) {
-        const docOutputName = file.fileName.replace(/\.(pdf|docx|doc|txt)$/i, "") + ".doc";
-        const cleanTitle = file.fileName.replace(/\.[^/.]+$/, "").replace(/_/g, " ");
-        downloadGenuineWordDocument(file.wordKey || "custom_word", docOutputName, {
-          title: cleanTitle,
-          bodyText: file.contentSummary
-        });
+        downloadGenuineWordDocument(file.wordKey || "sarlu_standard", file.fileName);
         return;
       }
 
-      const cleanTitle = file.fileName.replace(/\.[^/.]+$/, "").replace(/_/g, " ");
-      const pdfBlob = createStandalonePdfBlob(cleanTitle, file.module, file.price, file.contentSummary);
-      const pdfOutputName = file.fileName.replace(/\.(pdf|xlsx|txt)$/i, "") + ".pdf";
-
+      const pdfBlob = createStandalonePdfBlob(
+        file.fileName.replace(/\.pdf$/i, ""),
+        file.module,
+        file.fileType || "Support Officiel",
+        file.contentSummary || ""
+      );
       const url = URL.createObjectURL(pdfBlob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = pdfOutputName;
+      link.download = file.fileName.endsWith(".pdf") ? file.fileName : `${file.fileName}.pdf`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
-
-      showAdminFileFeedback(`Véritable fichier PDF "${pdfOutputName}" téléchargé avec succès !`);
+      showAdminFileFeedback(`Support PDF "${file.fileName}" téléchargé !`);
     }
 
-    function paySageMobileMoney(provider) {
-      const targetPhone = atob(CONFIG.encodedPayPhone);
-      logVisitorActivity(`Paiement ${provider.toUpperCase()} Logiciel Sage (${selectedSagePack.priceLabel})`);
-      if (provider === "orange") {
-        const ussd = encodeURIComponent(`#144*1*1*${targetPhone}*${selectedSagePack.amountRaw}#`);
-        window.location.href = `tel:${ussd}`;
-      } else if (provider === "tresor") {
-        const ussd = encodeURIComponent(`*760#`);
-        window.location.href = `tel:${ussd}`;
-      }
-    }
-
-    function previewSageProof(event) {
-      const file = event.target.files && event.target.files[0];
-      const label = document.getElementById("sage-proof-filename");
-      if (file && label) {
-        uploadedProofName = file.name;
-        label.textContent = `✓ Capture sélectionnée : ${file.name}`;
-        label.classList.remove("hidden");
-      }
-    }
-
-    function submitSageOrder(event) {
-      event.preventDefault();
-      const clientName = document.getElementById("sage-client-name").value.trim();
-      const clientEmail = document.getElementById("sage-client-email").value.trim();
-      const clientPhone = document.getElementById("sage-client-phone").value.trim();
-      const payMethod = document.getElementById("sage-payment-method").value;
-      const proofFile = uploadedProofName || "Capture jointe";
-
-      const orderRecord = {
-        id: "CMD-" + Date.now(),
-        date: new Date().toLocaleString("fr-FR"),
-        pack: selectedSagePack.name,
-        price: selectedSagePack.priceLabel,
-        name: clientName,
-        email: clientEmail,
-        phone: clientPhone,
-        method: payMethod,
-        proofName: proofFile
-      };
-
-      try {
-        const orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.SAGE_ORDERS) || "[]");
-        orders.unshift(orderRecord);
-        localStorage.setItem(STORAGE_KEYS.SAGE_ORDERS, JSON.stringify(orders.slice(0, 50)));
-      } catch (e) {}
-
-      logVisitorActivity(`Commande Logiciel Sage : ${selectedSagePack.name} (${clientEmail})`);
-
-      const confirmBox = document.getElementById("sage-order-confirmation");
-      confirmBox.innerHTML = `✅ Merci <strong>${clientName}</strong> ! Votre commande pour <strong>${selectedSagePack.name}</strong> est enregistrée. Vous recevrez le logiciel et les vidéos à l'adresse <strong>${clientEmail}</strong>.`;
-      confirmBox.classList.remove("hidden");
-
-      const waNumber = atob(CONFIG.encodedWhatsApp);
-      const waMsg = encodeURIComponent(
-        `Bonjour E-learning Comptabilité, commande logiciel & vidéos :\n📦 Pack : ${selectedSagePack.name} (${selectedSagePack.priceLabel})\n👤 Nom : ${clientName}\n📧 E-mail : ${clientEmail}\n📱 Tél : ${clientPhone}\n💳 Paiement : ${payMethod}\n🖼️ Capture : ${proofFile}`
-      );
-      window.open(`https://wa.me/${waNumber}?text=${waMsg}`, "_blank", "noopener,noreferrer");
-    }
-
-    function renderAdminSageOrders() {
-      const container = document.getElementById("admin-sage-orders-list");
-      if (!container) return;
-
-      let orders = [];
-      try {
-        orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.SAGE_ORDERS) || "[]");
-      } catch (e) {
-        orders = [];
-      }
-
-      if (orders.length === 0) {
-        container.innerHTML = `<p class="p-3 text-xs text-slate-500 bg-white rounded-xl border border-slate-200 text-center">Aucune commande enregistrée pour le moment.</p>`;
-        return;
-      }
-
-      container.innerHTML = orders.map((o) => `
-        <div class="bg-white rounded-xl border border-slate-200 p-3.5 text-xs space-y-1">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-extrabold text-slate-900">${o.pack} (${o.price})</span>
-            <span class="text-[11px] font-mono text-slate-400">${o.date}</span>
-          </div>
-          <p class="text-slate-700"><strong>Client :</strong> ${o.name} • <strong>Tél :</strong> ${o.phone}</p>
-          <p class="text-slate-700"><strong>E-mail / Réf :</strong> <span class="text-sky-700 font-bold">${o.email}</span></p>
-          <p class="text-slate-600"><strong>Moyen :</strong> ${o.method} • <strong>Détail :</strong> ${o.proofName}</p>
-        </div>
-      `).join("");
-    }
-
-    function clearSageOrders() {
-      localStorage.removeItem(STORAGE_KEYS.SAGE_ORDERS);
-      renderAdminSageOrders();
-    }
-
-    function renderModuleButtons() {
-      const container = document.getElementById("module-selector-buttons");
-      container.innerHTML = MODULES.map((mod, idx) => {
-        const active = idx === selectedModuleIndex;
-        return `
-          <button type="button" onclick="selectModule(${idx})"
-            class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-              active
-                ? "bg-amber-500 text-slate-950 shadow-xs"
-                : "bg-white/10 text-slate-200 hover:bg-white/20"
-            }">
-            ${mod.shortTitle}
-          </button>
-        `;
-      }).join("");
-    }
-
-    function selectModule(index) {
-      selectedModuleIndex = index;
-      const mod = MODULES[index];
-
-      document.getElementById("selected-module-badge").textContent = mod.badge;
-      document.getElementById("selected-module-title").textContent = mod.title;
-      document.getElementById("selected-module-desc").textContent = mod.desc;
-      document.getElementById("selected-module-price").textContent = mod.priceLabel;
-
-      document.getElementById("pay-summary-name").textContent = mod.title;
-      document.getElementById("pay-summary-price").textContent = mod.priceLabel;
-
-      document.getElementById("selected-module-includes").innerHTML = mod.includes
-        .map((item) => `<li class="flex items-start gap-2"><span class="text-emerald-600 font-bold">✓</span><span>${item}</span></li>`)
-        .join("");
-
-      renderModuleButtons();
-      switchPreviewTab(activePreviewTab, false);
-      logVisitorActivity(`Consultation du module : ${mod.shortTitle}`);
-    }
-
-    function switchPreviewTab(tabKey, shouldLog = true) {
-      activePreviewTab = tabKey;
-      const mod = MODULES[selectedModuleIndex];
-
-      ["cours", "exercices", "fichiers"].forEach((key) => {
-        const btn = document.getElementById(`tab-btn-${key}`);
-        if (!btn) return;
-        if (key === tabKey) {
-          btn.className = "px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 border-amber-600 text-[#0f172a] bg-amber-50/60 cursor-pointer whitespace-nowrap";
-        } else {
-          btn.className = "px-4 py-2.5 text-xs font-bold rounded-t-xl border-b-2 border-transparent text-slate-500 hover:text-slate-800 cursor-pointer whitespace-nowrap";
-        }
-      });
-
-      document.getElementById("preview-tab-content").innerHTML = mod.previews[tabKey];
-      if (shouldLog) {
-        logVisitorActivity(`Aperçu extrait (${tabKey.toUpperCase()}) - ${mod.shortTitle}`);
-      }
-    }
-
-    function logActivity(label) {
-      logVisitorActivity(label);
-    }
-
-    function handleWaveClick() {
-      const mod = MODULES[selectedModuleIndex];
-      const feedback = document.getElementById("payment-feedback");
-      logActivity(`Clic paiement Wave (${mod.priceLabel})`);
-      if (feedback) {
-        feedback.innerHTML = "Ouverture de votre espace de paiement sécurisé <strong>Wave</strong> dans un nouvel onglet...";
-      }
-    }
-
-    function payWith(provider) {
-      const mod = MODULES[selectedModuleIndex];
-      const targetPhone = atob(CONFIG.encodedPayPhone);
-      const feedback = document.getElementById("payment-feedback");
-
-      logVisitorActivity(`Clic paiement ${provider.toUpperCase()} (${mod.priceLabel})`);
-
-      if (provider === "wave") {
-        feedback.innerHTML = "Redirection vers votre espace de paiement sécurisé <strong>Wave</strong>...";
-        window.open(CONFIG.waveMerchantUrl, "_blank", "noopener,noreferrer");
-      } else if (provider === "orange") {
-        const ussd = encodeURIComponent(`#144*1*1*${targetPhone}*${mod.amountRaw}#`);
-        feedback.innerHTML = "Lancement du menu de transfert sécurisé <strong>Orange Money</strong> sur votre mobile...";
-        window.location.href = `tel:${ussd}`;
-      } else if (provider === "tresor") {
-        const ussd = encodeURIComponent(`*760#`);
-        feedback.innerHTML = "Ouverture du menu <strong>Trésor Money</strong> sur votre téléphone...";
-        window.location.href = `tel:${ussd}`;
-      }
-    }
-
-    function openSupportWhatsApp() {
-      const mod = MODULES[selectedModuleIndex];
-      const waNumber = atob(CONFIG.encodedWhatsApp);
-      logVisitorActivity(`Ouverture WhatsApp pour validation (${mod.shortTitle})`);
-
-      const message = encodeURIComponent(
-        `Bonjour E-learning Comptabilité, je viens d'effectuer le règlement de ${mod.priceLabel} pour "${mod.title}". Voici ma capture de paiement pour recevoir mes supports :`
-      );
-      window.open(`https://wa.me/${waNumber}?text=${message}`, "_blank");
-    }
-
-    function openEmergencyWhatsApp() {
-      const waNumber = atob(CONFIG.encodedWhatsApp);
-      logVisitorActivity("Clic WhatsApp depuis l'écran verrouillé");
-      const message = encodeURIComponent(
-        "Bonjour E-learning Comptabilité, le portail est actuellement en maintenance. Je souhaite obtenir des informations sur vos formations SYSCOHADA."
-      );
-      window.open(`https://wa.me/${waNumber}?text=${message}`, "_blank");
-    }
-
-    // =========================================================================
-    // 4B. VOLET CABINET COMPTABLE & ÉDITION DES STATUTS (25 ARTICLES + PAIEMENT 25 000 F)
-    // =========================================================================
-    function getStatutFormValues() {
-      return {
-        forme: document.getElementById("statut-forme")?.value || "SOCIETE A RESPONSABILITE LIMITEE UNIPERSONNELLE (SARLU)",
-        denom: (document.getElementById("statut-denomination")?.value || "DEM-BAT").trim(),
-        associe: (document.getElementById("statut-associe")?.value || "Monsieur DEMBA MODIBO").trim(),
-        naissance: (document.getElementById("statut-naissance")?.value || "Né le 05/05/1982 à MAN").trim(),
-        cni: (document.getElementById("statut-cni")?.value || "CNI N° C0112 0062 45").trim(),
-        domicileTel: (document.getElementById("statut-domicile-tel")?.value || "MAN – QUARTIER CAMP-SEA • 07 08 08 91 04").trim(),
-        capital: (document.getElementById("statut-capital")?.value || "3 000 000").trim(),
-        parts: (document.getElementById("statut-parts")?.value || "300 parts de 10 000 FCFA").trim(),
-        duree: (document.getElementById("statut-duree")?.value || "99 années").trim(),
-        siege: (document.getElementById("statut-siege")?.value || "MAN, quartier COMMERCE, route CHR de MAN").trim(),
-        gerant: (document.getElementById("statut-gerant")?.value || "M. DEMBA Alou").trim(),
-        objet: (document.getElementById("statut-objet")?.value || "").trim()
-      };
-    }
-
-    function buildStatutsFullText() {
-      const s = getStatutFormValues();
-      return [
-        `STATUTS DE LA ${s.forme}`,
-        `DENOMMEE « ${s.denom} »`,
-        `L'An Deux Mille vingt-six, Le ${new Date().toLocaleDateString("fr-FR")}`,
-        "==========================================================================================",
-        "LE SOUSSIGNE :",
-        `${s.associe} | ${s.naissance} | ${s.cni} | ${s.domicileTel}`,
-        "A etabli par les presentes, les statuts de la Societe dont la teneur suit :",
-        "",
-        "TITRE I : DISPOSITIONS GENERALES",
-        `ARTICLE 1 - FORME : Il est constitué une ${s.forme}, régie par l'Acte Uniforme révisé de l'OHADA du 30 janvier 2014 relatif au droit des Sociétés commerciales et du GIE.`,
-        `ARTICLE 2 - DENOMINATION : La société a pour dénomination : ${s.denom}.`,
-        `ARTICLE 3 - OBJET : La société a pour objet en COTE D'IVOIRE : ${s.objet}`,
-        `ARTICLE 4 - SIEGE SOCIAL : Le siège social est fixé à ${s.siege}.`,
-        `ARTICLE 5 - DUREE : La durée de la société est de ${s.duree}, sauf dissolution anticipée ou prorogation.`,
-        "ARTICLE 6 - EXERCICE SOCIAL : L'exercice social commence le 1er janvier et se termine le 31 décembre de chaque année.",
-        `ARTICLE 7 - APPORTS : Apport en numéraire de ${s.associe} pour un montant total de ${s.capital} F CFA correspondant à ${s.parts}.`,
-        `ARTICLE 8 - CAPITAL SOCIAL : Le capital social est fixé à la somme de ${s.capital} F CFA divisé en ${s.parts}.`,
-        "ARTICLE 9 - MODIFICATION DU CAPITAL : Augmentation ou réduction par décision extraordinaire conformément à l'Acte Uniforme OHADA.",
-        "ARTICLE 10 - DROITS DES PARTS : Chaque part sociale confère un droit égal dans les bénéfices et dans tout l'actif social.",
-        "ARTICLE 11 - NANTISSEMENT DES PARTS SOCIALES : Constaté par acte notarié ou sous seing privé enregistré et signifié à la société.",
-        "",
-        "TITRE II : FONCTIONNEMENT - DISSOLUTION",
-        "ARTICLE 12 - COMPTES COURANTS : L'associé peut laisser ou mettre à disposition de la société toutes sommes nécessaires.",
-        `ARTICLE 13 - GERANCE : Est nommé gérant de la société : ${s.gerant}, qui accepte, pour une durée de 02 années renouvelable.`,
-        "ARTICLE 14 - POUVOIRS DU GERANT : Le gérant est investi des pouvoirs les plus étendus pour agir en toute circonstance au nom de la société.",
-        "ARTICLE 15 - RESPONSABILITE DU GERANT : Responsabilité civile et pénale conformément à l'AUSCGIE OHADA.",
-        "ARTICLE 16 - DECISIONS DES ASSOCIES : L'associé unique exerce les pouvoirs dévolus par l'Acte Uniforme OHADA.",
-        "ARTICLE 17 - COMPTES SOCIAUX : Établissement annuel des états financiers de synthèse conformes au SYSCOHADA révisé.",
-        "ARTICLE 18 - AFFECTATION DES RESULTATS : Dotation obligatoire de 10% à la réserve légale jusqu'à 20% du capital social.",
-        "ARTICLE 19 - VARIATION DES CAPITAUX PROPRES : Consultation dans les 4 mois si capitaux propres < moitié du capital.",
-        "ARTICLE 20 - CONTROLE DES COMPTES : Nomination d'un commissaire aux comptes au-delà des seuils légaux OHADA.",
-        "ARTICLE 21 - DISSOLUTION : Dissolution pour les causes communes prévues par l'Acte Uniforme OHADA.",
-        `ARTICLE 22 - ENGAGEMENTS POUR LE COMPTE DE LA SOCIETE : Reprise des actes accomplis pour le compte de ${s.denom}.`,
-        "ARTICLE 23 - FRAIS : Les frais, droits et honoraires des présents statuts sont à la charge de la société.",
-        "ARTICLE 24 - ELECTION DE DOMICILE : Élection de domicile au siège social.",
-        `ARTICLE 25 - POUVOIRS : Tous pouvoirs sont donnés à ${s.gerant} pour l'enregistrement et l'immatriculation au RCCM / CEPICI.`,
-        "",
-        `Fait à ${s.siege}, le ${new Date().toLocaleDateString("fr-FR")} — EN quatre (04) EXEMPLAIRES ORIGINAUX`,
-        `Associé Unique : ${s.associe}   |   Gérant : ${s.gerant}`
-      ].join("\n");
-    }
-
-    function buildCepiciDossierText() {
-      const s = getStatutFormValues();
-      return [
-        "DOSSIER DE FORMALITES DE CREATION D'ENTREPRISE — GUICHET UNIQUE CEPICI / RCCM / DGI",
-        "==========================================================================================",
-        `1. DENOMINATION SOCIALE : ${s.denom}`,
-        `2. FORME JURIDIQUE : ${s.forme}`,
-        `3. CAPITAL SOCIAL : ${s.capital} FCFA (${s.parts})`,
-        `4. SIEGE SOCIAL : ${s.siege}`,
-        `5. DUREE : ${s.duree}`,
-        `6. OBJET SOCIAL : ${s.objet}`,
-        `7. ASSOCIE FONDATEUR : ${s.associe} (${s.naissance} - ${s.cni} - ${s.domicileTel})`,
-        `8. GERANT STATUTAIRE : ${s.gerant}`,
-        "",
-        "DECLARATION SUR L'HONNEUR & MANDAT DE FORMALITES (CEPICI / GREFFE DU TRIBUNAL)",
-        `Je soussigné(e) ${s.associe}, déclare sur l'honneur n'avoir fait l'objet d'aucune condamnation pénale ni d'interdiction de gérer, et donne mandat à ${s.gerant} pour accomplir toutes les formalités d'immatriculation au RCCM, à la DGI (NCC/DFE) et à la CNPS.`,
-        "",
-        "--- ANNEXE : STATUTS CONSTITUTIFS COMPLETS (25 ARTICLES OHADA) ---",
-        buildStatutsFullText()
-      ].join("\n");
-    }
-
-    function updateStatutsPreview() {
-      const previewEl = document.getElementById("statuts-live-preview");
-      if (previewEl) {
-        previewEl.textContent = buildStatutsFullText();
-      }
-    }
-
-    // Ouvre la fenêtre de paiement de prestation (25 000 FCFA) avant téléchargement
-    function initiateStatutDownload(format) {
-      pendingStatutFormat = format;
-      const s = getStatutFormValues();
-      document.getElementById("modal-statut-denom").textContent = s.denom;
-      document.getElementById("statut-payment-modal").classList.remove("hidden");
-      logVisitorActivity(`Demande téléchargement Statuts (${format.toUpperCase()}) : ${s.denom}`);
-    }
-
-    function closeStatutPaymentModal() {
-      document.getElementById("statut-payment-modal").classList.add("hidden");
-    }
-
-    function payStatutOrangeMoney() {
-      const targetPhone = atob(CONFIG.encodedPayPhone);
-      const ussd = encodeURIComponent(`#144*1*1*${targetPhone}*25000#`);
-      window.location.href = `tel:${ussd}`;
-    }
-
-    function payStatutTresorMoney() {
-      const ussd = encodeURIComponent(`*760#`);
-      window.location.href = `tel:${ussd}`;
-    }
-
-    // Valide la référence de paiement, notifie le 0749850696 (SMS/WhatsApp) et débloque les 3 formats
-    function confirmStatutPaymentAndUnlock(event) {
-      event.preventDefault();
-      const operator = document.getElementById("statut-pay-operator").value;
-      const payerPhone = document.getElementById("statut-pay-phone").value.trim();
-      const payRef = document.getElementById("statut-pay-ref").value.trim();
-      const s = getStatutFormValues();
-
-      isStatutPaymentVerified = true;
-      lastStatutPaymentInfo = { operator, payerPhone, payRef, denom: s.denom };
-
-      // Enregistrement dans le journal et les commandes Admin
-      try {
-        const orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.SAGE_ORDERS) || "[]");
-        orders.unshift({
-          id: "STATUT-" + Date.now(),
-          date: new Date().toLocaleString("fr-FR"),
-          pack: `Édition Statuts OHADA (${s.denom})`,
-          price: "25 000 FCFA",
-          name: s.associe,
-          email: `Réf: ${payRef}`,
-          phone: payerPhone,
-          method: operator,
-          proofName: `Format demandé: ${pendingStatutFormat.toUpperCase()}`
-        });
-        localStorage.setItem(STORAGE_KEYS.SAGE_ORDERS, JSON.stringify(orders.slice(0, 50)));
-      } catch (e) {}
-
-      logVisitorActivity(`Paiement Statuts 25 000 F validé (Réf: ${payRef}) — ${s.denom}`);
-
-      // Affiche les boutons de téléchargement des 3 formats
-      document.getElementById("statut-unlocked-downloads").classList.remove("hidden");
-
-      // Déclenche immédiatement le téléchargement du format choisi
-      executeStatutDownload(pendingStatutFormat);
-
-      // Envoie l'alerte de règlement sur WhatsApp (numéro cabinet)
-      notifyCabinetWhatsApp();
-    }
-
-    function notifyCabinetSmsOrange() {
-      const orangeNum = atob(CONFIG.encodedAlertSms); // 0749850696
-      const info = lastStatutPaymentInfo || { operator: "Orange Money", payerPhone: "", payRef: "N/A", denom: getStatutFormValues().denom };
-      const body = encodeURIComponent(
-        `ALERTE REGLEMENT STATUTS 25 000 FCFA : Societe "${info.denom}" | Operateur: ${info.operator} | Tel payeur: ${info.payerPhone} | Ref: ${info.payRef}`
-      );
-      window.location.href = `sms:${orangeNum}?body=${body}`;
-    }
-
-    function notifyCabinetWhatsApp() {
-      const waNum = atob(CONFIG.encodedWhatsApp);
-      const info = lastStatutPaymentInfo || { operator: "Orange Money", payerPhone: "", payRef: "N/A", denom: getStatutFormValues().denom };
-      const msg = encodeURIComponent(
-        `🔔 ALERTE RÈGLEMENT STATUTS OHADA (25 000 FCFA)\n\n` +
-        `🏢 Société : ${info.denom}\n` +
-        `💳 Opérateur : ${info.operator}\n` +
-        `📱 Téléphone payeur : ${info.payerPhone}\n` +
-        `🧾 Référence transaction : ${info.payRef}\n` +
-        `📲 Notification Cabinet : 0749850696`
-      );
-      window.open(`https://wa.me/${waNum}?text=${msg}`, "_blank", "noopener,noreferrer");
-    }
-
-    function executeStatutDownload(format) {
-      if (!isStatutPaymentVerified) {
-        initiateStatutDownload(format);
-        return;
-      }
-
-      const s = getStatutFormValues();
-      const safeName = s.denom.replace(/[^a-zA-Z0-9_-]/g, "_");
-      const fullText = buildStatutsFullText();
-
-      if (format === "pdf") {
-        const pdfFileName = `Statuts_OHADA_${safeName}.pdf`;
-        const pdfBlob = createStandalonePdfBlob(`STATUTS CONSTITUTIFS - ${s.denom.toUpperCase()}`, "Cabinet Comptable & Juridique OHADA", "25 Articles", fullText);
-        const url = URL.createObjectURL(pdfBlob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = pdfFileName;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-      } else if (format === "word") {
-        const docFileName = `Statuts_OHADA_${safeName}.doc`;
-        downloadGenuineWordDocument("custom_word", docFileName);
-      } else if (format === "cepici") {
-        const cepiciFileName = `Dossier_CEPICI_RCCM_${safeName}.pdf`;
-        const cepiciText = buildCepiciDossierText();
-        const pdfBlob = createStandalonePdfBlob(`DOSSIER CREATION CEPICI - ${s.denom.toUpperCase()}`, "Guichet Unique CEPICI / RCCM / DGI", "Formalités", cepiciText);
-        const url = URL.createObjectURL(pdfBlob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = cepiciFileName;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
+    function checkUrlAdminTrigger() {
+      if (window.location.hash === "#admin" || window.location.search.includes("admin=1")) {
+        openPinModal();
       }
     }
 
@@ -3077,6 +3425,7 @@
 
       applyLockState();
       renderAcademicLevels();
+      filterSyscohadaAccounts();
       selectModule(0);
       renderPublicCourseFiles();
       updateStatutsPreview();
