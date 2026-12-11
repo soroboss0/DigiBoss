@@ -1443,10 +1443,10 @@
         price: "15 000 FCFA",
         amountRaw: "15000",
         fileName: "Liasse_SMT_DGI_SYSCOHADA_Vierge_Automatisee.xlsx",
-        fileType: "Classeur Excel (.XLSX) • Liasse SMT Vierge Sans Chiffre",
+        fileType: "Classeur Excel (.XLSX) • Liasse SMT Complète Vierge (8 Feuilles)",
         isExcel: true,
         excelKey: "liasse_smt_dgi_vierge",
-        contentSummary: "Liasse complète du Système Minimal de Trésorerie (SMT / DGI) 100 % vierge sans aucun chiffre saisi, avec formules automatiques de totalisation et calcul du résultat."
+        contentSummary: "Liasse complète officielle du Système Minimal de Trésorerie (SMT / DGI / SYSCOHADA) 100 % vierge (Page de garde, Fiche R1, Bilan SMT, Compte de Résultat SMT, Journal de Trésorerie Recettes/Dépenses, État des Stocks, Créances & Dettes, Notes Annexes) avec en-têtes, pieds de page et formules dynamiques."
       },
       {
         id: "file-cours-compta-bep",
@@ -2223,28 +2223,306 @@
         ws["!cols"] = [{ wch: 30 }, { wch: 16 }, { wch: 16 }, { wch: 30 }, { wch: 16 }, { wch: 16 }];
         XLSX.utils.book_append_sheet(wb, ws, "Rapprochement_521_Vierge");
       } else if (excelKey === "liasse_smt_auto" || excelKey === "liasse_smt_dgi_vierge") {
-        const wsJournal = XLSX.utils.aoa_to_sheet([
-          ["LIASSE SMT SYSCOHADA / DGI VIERGE — JOURNAL DE TRESORERIE AUTOMATISE"],
-          ["Date", "Réf. Pièce", "Libellé de l'opération", "Recettes (Encaissements)", "Dépenses (Décaissements)", "Solde Cumulé"],
-          ["", "", "", 0, 0, { f: "D3-E3" }],
-          ["", "", "", 0, 0, { f: "F3+D4-E4" }],
-          ["", "", "", 0, 0, { f: "F4+D5-E5" }],
-          ["", "", "", 0, 0, { f: "F5+D6-E6" }],
-          ["", "", "", 0, 0, { f: "F6+D7-E7" }],
-          ["", "", "", 0, 0, { f: "F7+D8-E8" }],
-          ["TOTAUX", "", "", { f: "SUM(D3:D8)" }, { f: "SUM(E3:E8)" }, { f: "D9-E9" }]
+        // =====================================================================
+        // LIASSE SMT AUTOMATISÉE VIERGE (ARCHITECTURE COMPLÈTE OHADA / DGI)
+        // Toutes les feuilles, en-têtes, pieds de page, couleurs et formules
+        // =====================================================================
+        const headerColor = "1F4E78";
+        const subHeaderColor = "D9E1F2";
+        const accentColor = "FFF2CC";
+        const totalColor = "E2EFDA";
+
+        function applySheetStylesAndPrintSetup(ws, colWidths, styledCells, headerTitle) {
+          ws["!cols"] = colWidths.map((w) => ({ wch: w }));
+          ws["!pageSetup"] = { orientation: "portrait", paperSize: 9, fitToWidth: 1, fitToHeight: 0 };
+          ws["!headerFooter"] = {
+            oddHeader: `&C&B&10${headerTitle} — SYSTEME MINIMAL DE TRESORERIE (SYSCOHADA / DGI)`,
+            oddFooter: "&L&8LIASSE FISCALE SMT AUTOMATISEE VIERGE&C&8Page &P sur &N&R&8Conforme AUDCIF / DGI"
+          };
+          if (styledCells && Array.isArray(styledCells)) {
+            styledCells.forEach(({ ref, fill, fontBold, fontColor, align }) => {
+              if (!ws[ref]) ws[ref] = { t: "s", v: "" };
+              ws[ref].s = {
+                fill: fill ? { fgColor: { rgb: fill } } : undefined,
+                font: { name: "Calibri", sz: 10, bold: !!fontBold, color: { rgb: fontColor || "000000" } },
+                alignment: { horizontal: align || "left", vertical: "center", wrapText: true },
+                border: {
+                  top: { style: "thin", color: { rgb: "BFBFBF" } },
+                  bottom: { style: "thin", color: { rgb: "BFBFBF" } },
+                  left: { style: "thin", color: { rgb: "BFBFBF" } },
+                  right: { style: "thin", color: { rgb: "BFBFBF" } }
+                }
+              };
+            });
+          }
+        }
+
+        // 1. FEUILLE : PAGE DE GARDE SMT
+        const wsGarde = XLSX.utils.aoa_to_sheet([
+          ["REPUBLIQUE DE COTE D'IVOIRE", "", "", ""],
+          ["MINISTERE DES FINANCES ET DU BUDGET — DIRECTION GENERALE DES IMPOTS (DGI)", "", "", ""],
+          ["SYSTEME COMPTABLE OHADA (SYSCOHADA REVISE)", "", "", ""],
+          [],
+          ["LIASSE FISCALE ET ETATS FINANCIERS ANNUELS", "", "", ""],
+          ["SYSTEME MINIMAL DE TRESORERIE (S.M.T)", "", "", ""],
+          [],
+          ["DENOMINATION SOCIALE / NOM COMMERCIAL :", "", "", ""],
+          ["SIGLE USUEL :", "", "", ""],
+          ["ADRESSE DU SIEGE SOCIAL / ETABLISSEMENT :", "", "", ""],
+          ["NUMERO DE COMPTE CONTRIBUABLE (NCC) :", "", "", ""],
+          ["NUMERO RCCM :", "", "", ""],
+          ["REGIME D'IMPOSITION :", "REGIME DE L'ENTREPRENANT / MICROENTREPRISE (SMT)", "", ""],
+          ["EXERCICE CLOS LE :", "31 / 12 / 2026", "DUREE (EN MOIS) :", 12],
+          [],
+          ["SOMMAIRE DES ETATS DE LA LIASSE SMT", "CODE", "STATUT", "OBSERVATIONS"],
+          ["Page de Garde & Identification de l'Entité", "GARDE / R1", "A Renseigner", ""],
+          ["Bilan du Système Minimal de Trésorerie (Actif / Passif)", "BILAN_SMT", "Automatisé", "Lié au Journal & Annexes"],
+          ["Compte de Résultat du Système Minimal de Trésorerie", "RESULTAT_SMT", "Automatisé", "Calcul automatique"],
+          ["Journal de Trésorerie (Recettes & Dépenses)", "JOURNAL_SMT", "Saisie", "Source des écritures"],
+          ["État des Stocks à la Clôture", "STOCKS_SMT", "Saisie / Auto", "Lié au Bilan & Résultat"],
+          ["État des Créances et des Dettes non réglées", "TIERS_SMT", "Saisie / Auto", "Lié au Bilan SMT"],
+          ["Notes Annexes & Fiche de Synthèse Fiscale", "NOTES_SMT", "Automatisé", "Contrôle de cohérence"],
+          [],
+          ["Cachet et Signature du Dirigeant / Exploitant :", "", "Visa du Cabinet Comptable / CGA :", ""]
         ]);
-        wsJournal["!cols"] = [{ wch: 14 }, { wch: 16 }, { wch: 36 }, { wch: 24 }, { wch: 24 }, { wch: 20 }];
-        const wsResultat = XLSX.utils.aoa_to_sheet([
-          ["COMPTE DE RESULTAT SIMPLIFIE VIERGE — SYSTEME MINIMAL DE TRESORERIE (SMT / DGI)"],
-          ["Rubriques", "Montant (FCFA)"],
-          ["Total des Recettes sur ventes et prestations", { f: "Journal_SMT!D9" }],
-          ["Total des Dépenses sur achats et frais généraux", { f: "Journal_SMT!E9" }],
-          ["RESULTAT NET DE L'EXERCICE (Recettes - Dépenses)", { f: "B3-B4" }]
+        applySheetStylesAndPrintSetup(wsGarde, [46, 22, 22, 30], [
+          { ref: "A1", fill: headerColor, fontBold: true, fontColor: "FFFFFF", align: "center" },
+          { ref: "A2", fill: headerColor, fontBold: true, fontColor: "FFFFFF", align: "center" },
+          { ref: "A5", fill: subHeaderColor, fontBold: true, align: "center" },
+          { ref: "A6", fill: accentColor, fontBold: true, align: "center" },
+          { ref: "A16", fill: headerColor, fontBold: true, fontColor: "FFFFFF" },
+          { ref: "B16", fill: headerColor, fontBold: true, fontColor: "FFFFFF", align: "center" },
+          { ref: "C16", fill: headerColor, fontBold: true, fontColor: "FFFFFF", align: "center" },
+          { ref: "D16", fill: headerColor, fontBold: true, fontColor: "FFFFFF", align: "center" }
+        ], "PAGE DE GARDE");
+        XLSX.utils.book_append_sheet(wb, wsGarde, "Page_de_Garde");
+
+        // 2. FEUILLE : FICHE R1 - IDENTIFICATION
+        const wsR1 = XLSX.utils.aoa_to_sheet([
+          ["FICHE R1 : IDENTIFICATION ET RENSEIGNEMENTS DIVERS DE L'ENTITE (SMT)", "", "", ""],
+          ["Désignation de l'entreprise :", "", "Sigle :", ""],
+          ["Numéro de Compte Contribuable (NCC) :", "", "Centre des Impôts :", ""],
+          ["Numéro RCCM :", "", "Code Activité :", ""],
+          ["Adresse géographique (Ville, Commune, Quartier, Lot) :", "", "", ""],
+          ["Boîte Postale :", "", "Téléphone / E-mail :", ""],
+          ["Forme juridique :", "", "Date de création :", ""],
+          ["Activité principale exercée :", "", "", ""],
+          ["Nom & Prénoms du Dirigeant / Exploitant :", "", "Qualité :", ""],
+          ["Nom & Adresse du Comptable / Cabinet / CGA :", "", "N° Agrément :", ""],
+          [],
+          ["EFFECTIF ET MASSE SALARIALE DE L'EXERCICE", "Effectif", "Masse Salariale (FCFA)", "Observations"],
+          ["Personnel permanent national", 0, 0, ""],
+          ["Personnel permanent étranger", 0, 0, ""],
+          ["Personnel occasionnel / journalier", 0, 0, ""],
+          ["TOTAL PERSONNEL", { f: "SUM(B13:B15)" }, { f: "SUM(C13:C15)" }, ""]
         ]);
-        wsResultat["!cols"] = [{ wch: 48 }, { wch: 22 }];
-        XLSX.utils.book_append_sheet(wb, wsJournal, "Journal_SMT");
-        XLSX.utils.book_append_sheet(wb, wsResultat, "Resultat_SMT");
+        applySheetStylesAndPrintSetup(wsR1, [48, 22, 24, 24], [
+          { ref: "A1", fill: headerColor, fontBold: true, fontColor: "FFFFFF" },
+          { ref: "A12", fill: headerColor, fontBold: true, fontColor: "FFFFFF" },
+          { ref: "B12", fill: headerColor, fontBold: true, fontColor: "FFFFFF", align: "center" },
+          { ref: "C12", fill: headerColor, fontBold: true, fontColor: "FFFFFF", align: "center" },
+          { ref: "D12", fill: headerColor, fontBold: true, fontColor: "FFFFFF", align: "center" },
+          { ref: "A16", fill: totalColor, fontBold: true },
+          { ref: "B16", fill: totalColor, fontBold: true },
+          { ref: "C16", fill: totalColor, fontBold: true }
+        ], "FICHE R1 IDENTIFICATION");
+        XLSX.utils.book_append_sheet(wb, wsR1, "Fiche_R1_Identification");
+
+        // 3. FEUILLE : BILAN SMT (ACTIF & PASSIF)
+        const wsBilanSmt = XLSX.utils.aoa_to_sheet([
+          ["ETAT 1 : BILAN DU SYSTEME MINIMAL DE TRESORERIE (S.M.T) — EXERCICE CLOS LE 31/12/2026", "", "", "", "", ""],
+          ["REF", "ACTIF", "Exercice N (Net)", "Exercice N-1", "REF", "PASSIF", "Exercice N", "Exercice N-1"],
+          ["AA", "Immobilisations incorporelles et corporelles (Net)", 0, 0, "CA", "Capital / Compte de l'exploitant", 0, 0],
+          ["AB", "Stocks de marchandises, matières et produits", { f: "Stocks_SMT!E12" }, 0, "CB", "Résultat net de l'exercice (+ ou -)", { f: "Resultat_SMT!C15" }, 0],
+          ["AC", "Clients et débiteurs divers (Créances à recevoir)", { f: "Tiers_SMT!C11" }, 0, "CC", "Emprunts et dettes financières", 0, 0],
+          ["AD", "Banques, établissements financiers et CCP", { f: "Journal_SMT!H35" }, 0, "CD", "Fournisseurs et créditeurs divers (Dettes)", { f: "Tiers_SMT!G11" }, 0],
+          ["AE", "Caisse et avoirs en espèces", { f: "Journal_SMT!I35" }, 0, "CE", "Autres dettes fiscales et sociales", 0, 0],
+          ["AZ", "TOTAL GENERAL ACTIF (AA à AE)", { f: "SUM(C3:C7)" }, { f: "SUM(D3:D7)" }, "CZ", "TOTAL GENERAL PASSIF (CA à CE)", { f: "SUM(G3:G7)" }, { f: "SUM(H3:H7)" }],
+          [],
+          ["", "CONTROLE D'EQUILIBRE DU BILAN SMT (ECART ACTIF - PASSIF) :", { f: "C8-G8" }, { f: "IF(C8=G8,\"BILAN EQUILIBRE\",\"ECART A VERIFIER\")" }, "", "", "", ""]
+        ]);
+        applySheetStylesAndPrintSetup(wsBilanSmt, [8, 42, 18, 16, 8, 42, 18, 16], [
+          { ref: "A1", fill: headerColor, fontBold: true, fontColor: "FFFFFF" },
+          { ref: "A2", fill: subHeaderColor, fontBold: true, align: "center" },
+          { ref: "B2", fill: subHeaderColor, fontBold: true },
+          { ref: "C2", fill: subHeaderColor, fontBold: true, align: "right" },
+          { ref: "D2", fill: subHeaderColor, fontBold: true, align: "right" },
+          { ref: "E2", fill: subHeaderColor, fontBold: true, align: "center" },
+          { ref: "F2", fill: subHeaderColor, fontBold: true },
+          { ref: "G2", fill: subHeaderColor, fontBold: true, align: "right" },
+          { ref: "H2", fill: subHeaderColor, fontBold: true, align: "right" },
+          { ref: "A8", fill: totalColor, fontBold: true, align: "center" },
+          { ref: "B8", fill: totalColor, fontBold: true },
+          { ref: "C8", fill: totalColor, fontBold: true },
+          { ref: "D8", fill: totalColor, fontBold: true },
+          { ref: "E8", fill: totalColor, fontBold: true, align: "center" },
+          { ref: "F8", fill: totalColor, fontBold: true },
+          { ref: "G8", fill: totalColor, fontBold: true },
+          { ref: "H8", fill: totalColor, fontBold: true }
+        ], "BILAN SMT");
+        XLSX.utils.book_append_sheet(wb, wsBilanSmt, "Bilan_SMT");
+
+        // 4. FEUILLE : COMPTE DE RÉSULTAT SMT
+        const wsResultatSmt = XLSX.utils.aoa_to_sheet([
+          ["ETAT 2 : COMPTE DE RESULTAT DU SYSTEME MINIMAL DE TRESORERIE (S.M.T)", "", "", ""],
+          ["REF", "RUBRIQUES DES RECETTES ET DEPENSES", "Exercice N (FCFA)", "Exercice N-1 (FCFA)"],
+          ["RA", "Recettes sur ventes de marchandises et produits fabriqués", { f: "Journal_SMT!E35" }, 0],
+          ["RB", "Recettes sur prestations de services et travaux", { f: "Journal_SMT!F35" }, 0],
+          ["RC", "Autres recettes d'exploitation et subventions", 0, 0],
+          ["RD", "TOTAL DES RECETTES ENCAISSEES (RA + RB + RC)", { f: "SUM(C3:C5)" }, { f: "SUM(D3:D5)" }],
+          ["DA", "Dépenses sur achats de marchandises et matières premières", { f: "Journal_SMT!G35" }, 0],
+          ["DB", "Dépenses sur loyers, eau, électricité, téléphone et transport", 0, 0],
+          ["DC", "Dépenses de personnel (Salaires et charges sociales)", 0, 0],
+          ["DD", "Impôts, taxes et versements assimilés", 0, 0],
+          ["DE", "Autres dépenses courantes d'exploitation", 0, 0],
+          ["DF", "TOTAL DES DEPENSES PAYEES (DA à DE)", { f: "SUM(C7:C11)" }, { f: "SUM(D7:D11)" }],
+          ["XA", "SOLDE D'EXPLOITATION DE TRESORERIE (RD - DF)", { f: "C6-C12" }, { f: "D6-D12" }],
+          ["XB", "Variation des stocks (Stock final - Stock initial) + Variation Créances/Dettes", { f: "(Stocks_SMT!E12-Stocks_SMT!D12)+(Tiers_SMT!C11-Tiers_SMT!G11)" }, 0],
+          ["XC", "RESULTAT NET COMPTABLE DE L'EXERCICE (XA + XB)", { f: "C13+C14" }, { f: "D13+D14" }]
+        ]);
+        applySheetStylesAndPrintSetup(wsResultatSmt, [10, 56, 22, 22], [
+          { ref: "A1", fill: headerColor, fontBold: true, fontColor: "FFFFFF" },
+          { ref: "A2", fill: subHeaderColor, fontBold: true, align: "center" },
+          { ref: "B2", fill: subHeaderColor, fontBold: true },
+          { ref: "C2", fill: subHeaderColor, fontBold: true, align: "right" },
+          { ref: "D2", fill: subHeaderColor, fontBold: true, align: "right" },
+          { ref: "A6", fill: totalColor, fontBold: true, align: "center" },
+          { ref: "B6", fill: totalColor, fontBold: true },
+          { ref: "C6", fill: totalColor, fontBold: true },
+          { ref: "A12", fill: totalColor, fontBold: true, align: "center" },
+          { ref: "B12", fill: totalColor, fontBold: true },
+          { ref: "C12", fill: totalColor, fontBold: true },
+          { ref: "A15", fill: accentColor, fontBold: true, align: "center" },
+          { ref: "B15", fill: accentColor, fontBold: true },
+          { ref: "C15", fill: accentColor, fontBold: true }
+        ], "COMPTE DE RESULTAT SMT");
+        XLSX.utils.book_append_sheet(wb, wsResultatSmt, "Resultat_SMT");
+
+        // 5. FEUILLE : JOURNAL DE TRÉSORERIE SMT (30 LIGNES VIERGES PRÊTES À SAISIR)
+        const journalRows = [
+          ["JOURNAL UNIQUE DE TRESORERIE (RECETTES & DEPENSES) — SYSTEME MINIMAL DE TRESORERIE", "", "", "", "", "", "", "", ""],
+          ["Date", "N° Pièce", "Libellé de l'opération", "Mode (Banque/Caisse)", "Recettes Ventes", "Recettes Services", "Dépenses Achats/Frais", "Solde Banque (521)", "Solde Caisse (571)"],
+          ["", "", "Solde initial d'ouverture (Report à nouveau)", "", 0, 0, 0, 0, 0]
+        ];
+        for (let i = 1; i <= 31; i++) {
+          const r = i + 3;
+          const prev = r - 1;
+          journalRows.push([
+            "",
+            "",
+            "",
+            "",
+            0,
+            0,
+            0,
+            { f: `IF(D${r}="Banque",H${prev}+E${r}+F${r}-G${r},H${prev})` },
+            { f: `IF(D${r}="Caisse",I${prev}+E${r}+F${r}-G${r},I${prev})` }
+          ]);
+        }
+        journalRows.push([
+          "TOTAUX",
+          "",
+          "CUMUL ANNUEL DES MOUVEMENTS DE TRESORERIE",
+          "",
+          { f: "SUM(E4:E34)" },
+          { f: "SUM(F4:F34)" },
+          { f: "SUM(G4:G34)" },
+          { f: "H34" },
+          { f: "I34" }
+        ]);
+        const wsJournalSmt = XLSX.utils.aoa_to_sheet(journalRows);
+        applySheetStylesAndPrintSetup(wsJournalSmt, [14, 14, 38, 18, 18, 18, 20, 18, 18], [
+          { ref: "A1", fill: headerColor, fontBold: true, fontColor: "FFFFFF" },
+          { ref: "A2", fill: subHeaderColor, fontBold: true },
+          { ref: "B2", fill: subHeaderColor, fontBold: true },
+          { ref: "C2", fill: subHeaderColor, fontBold: true },
+          { ref: "D2", fill: subHeaderColor, fontBold: true },
+          { ref: "E2", fill: subHeaderColor, fontBold: true },
+          { ref: "F2", fill: subHeaderColor, fontBold: true },
+          { ref: "G2", fill: subHeaderColor, fontBold: true },
+          { ref: "H2", fill: subHeaderColor, fontBold: true },
+          { ref: "I2", fill: subHeaderColor, fontBold: true },
+          { ref: "A35", fill: totalColor, fontBold: true },
+          { ref: "C35", fill: totalColor, fontBold: true },
+          { ref: "E35", fill: totalColor, fontBold: true },
+          { ref: "F35", fill: totalColor, fontBold: true },
+          { ref: "G35", fill: totalColor, fontBold: true },
+          { ref: "H35", fill: totalColor, fontBold: true },
+          { ref: "I35", fill: totalColor, fontBold: true }
+        ], "JOURNAL DE TRESORERIE SMT");
+        XLSX.utils.book_append_sheet(wb, wsJournalSmt, "Journal_SMT");
+
+        // 6. FEUILLE : ÉTAT DES STOCKS SMT
+        const stockRows = [
+          ["ETAT DETAILLE DES STOCKS A L'OUVERTURE ET A LA CLOTURE DE L'EXERCICE (SMT)", "", "", "", ""],
+          ["Réf.", "Désignation des articles / marchandises en stock", "Quantité Clôture", "Stock Initial (N-1)", "Stock Final (N)"]
+        ];
+        for (let i = 1; i <= 9; i++) {
+          stockRows.push([i, "", 0, 0, 0]);
+        }
+        stockRows.push(["", "TOTAL GENERAL DES STOCKS", { f: "SUM(C3:C11)" }, { f: "SUM(D3:D11)" }, { f: "SUM(E3:E11)" }]);
+        const wsStocksSmt = XLSX.utils.aoa_to_sheet(stockRows);
+        applySheetStylesAndPrintSetup(wsStocksSmt, [10, 48, 18, 22, 22], [
+          { ref: "A1", fill: headerColor, fontBold: true, fontColor: "FFFFFF" },
+          { ref: "A2", fill: subHeaderColor, fontBold: true },
+          { ref: "B2", fill: subHeaderColor, fontBold: true },
+          { ref: "C2", fill: subHeaderColor, fontBold: true },
+          { ref: "D2", fill: subHeaderColor, fontBold: true },
+          { ref: "E2", fill: subHeaderColor, fontBold: true },
+          { ref: "B12", fill: totalColor, fontBold: true },
+          { ref: "C12", fill: totalColor, fontBold: true },
+          { ref: "D12", fill: totalColor, fontBold: true },
+          { ref: "E12", fill: totalColor, fontBold: true }
+        ], "ETAT DES STOCKS SMT");
+        XLSX.utils.book_append_sheet(wb, wsStocksSmt, "Stocks_SMT");
+
+        // 7. FEUILLE : ÉTAT DES CRÉANCES ET DETTES SMT
+        const tiersRows = [
+          ["ETAT DES CREANCES CLIENTS ET DES DETTES FOURNISSEURS NON REGLEES A LA CLOTURE", "", "", "", "", "", ""],
+          ["N°", "Nom du Client (Créance à recevoir)", "Montant Créance (FCFA)", "Échéance", "N°", "Nom du Fournisseur (Dette à payer)", "Montant Dette (FCFA)"]
+        ];
+        for (let i = 1; i <= 8; i++) {
+          tiersRows.push([i, "", 0, "", i, "", 0]);
+        }
+        tiersRows.push(["", "TOTAL CREANCES CLIENTS", { f: "SUM(C3:C10)" }, "", "", "TOTAL DETTES FOURNISSEURS", { f: "SUM(G3:G10)" }]);
+        const wsTiersSmt = XLSX.utils.aoa_to_sheet(tiersRows);
+        applySheetStylesAndPrintSetup(wsTiersSmt, [8, 34, 22, 16, 8, 34, 22], [
+          { ref: "A1", fill: headerColor, fontBold: true, fontColor: "FFFFFF" },
+          { ref: "A2", fill: subHeaderColor, fontBold: true },
+          { ref: "B2", fill: subHeaderColor, fontBold: true },
+          { ref: "C2", fill: subHeaderColor, fontBold: true },
+          { ref: "D2", fill: subHeaderColor, fontBold: true },
+          { ref: "E2", fill: subHeaderColor, fontBold: true },
+          { ref: "F2", fill: subHeaderColor, fontBold: true },
+          { ref: "G2", fill: subHeaderColor, fontBold: true },
+          { ref: "B11", fill: totalColor, fontBold: true },
+          { ref: "C11", fill: totalColor, fontBold: true },
+          { ref: "F11", fill: totalColor, fontBold: true },
+          { ref: "G11", fill: totalColor, fontBold: true }
+        ], "ETAT CREANCES ET DETTES SMT");
+        XLSX.utils.book_append_sheet(wb, wsTiersSmt, "Tiers_SMT");
+
+        // 8. FEUILLE : NOTES ANNEXES & SYNTHÈSE FISCALE DGI
+        const wsNotesSmt = XLSX.utils.aoa_to_sheet([
+          ["NOTES ANNEXES OBLIGATOIRES & SYNTHESE FISCALE DGI (SMT)", "", ""],
+          ["Note 1 : Référentiel Comptable", "Les états financiers ci-dessus sont établis conformément aux dispositions de l'Acte Uniforme OHADA (AUDCIF) applicables au Système Minimal de Trésorerie (SMT).", ""],
+          ["Note 2 : Chiffre d'Affaires Annuel Encaissé", { f: "Resultat_SMT!C6" }, "FCFA"],
+          ["Note 3 : Total des Dépenses Décaissées", { f: "Resultat_SMT!C12" }, "FCFA"],
+          ["Note 4 : Résultat Net de l'Exercice", { f: "Resultat_SMT!C15" }, "FCFA"],
+          ["Note 5 : Trésorerie Nette à la Clôture (Banque + Caisse)", { f: "Bilan_SMT!C6+Bilan_SMT!C7" }, "FCFA"],
+          ["Note 6 : Contrôle d'Équilibre Bilan (Actif - Passif)", { f: "Bilan_SMT!C10" }, "FCFA"]
+        ]);
+        applySheetStylesAndPrintSetup(wsNotesSmt, [44, 56, 16], [
+          { ref: "A1", fill: headerColor, fontBold: true, fontColor: "FFFFFF" },
+          { ref: "A2", fill: subHeaderColor, fontBold: true },
+          { ref: "A3", fill: subHeaderColor, fontBold: true },
+          { ref: "A4", fill: subHeaderColor, fontBold: true },
+          { ref: "A5", fill: accentColor, fontBold: true },
+          { ref: "B5", fill: accentColor, fontBold: true },
+          { ref: "A6", fill: totalColor, fontBold: true },
+          { ref: "B6", fill: totalColor, fontBold: true }
+        ], "NOTES ANNEXES SMT");
+        XLSX.utils.book_append_sheet(wb, wsNotesSmt, "Notes_Annexes_SMT");
       } else if (excelKey === "liasse_normale_vierge") {
         const balanceRows = [
           ["BALANCE GENERALE A 6 COLONNES VIERGE — LIASSE SYSCOHADA SYSTEME NORMAL"],
