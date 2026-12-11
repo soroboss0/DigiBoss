@@ -874,41 +874,41 @@
                   <div>
                     <label for="statut-forme" class="block text-xs font-bold text-slate-700 mb-1">Forme Juridique *</label>
                     <select id="statut-forme" onchange="updateStatutsPreview()" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:border-[#0f172a] focus:outline-none">
-                      <option value="SOCIETE A RESPONSABILITE LIMITEE UNIPERSONNELLE (SARLU)">SARLU (Associé Unique)</option>
-                      <option value="SOCIETE A RESPONSABILITE LIMITEE (SARL)">SARL (Plusieurs Associés)</option>
-                      <option value="SOCIETE PAR ACTIONS SIMPLIFIEE (SAS)">SAS</option>
-                      <option value="SOCIETE ANONYME (SA)">SA</option>
+                      <option value="SOCIETE A RESPONSABILITE LIMITEE UNIPERSONNELLE (SARLU)">SARLU (Associé Unique - 25 Articles)</option>
+                      <option value="SOCIETE A RESPONSABILITE LIMITEE (SARL)">SARL Pluripersonnelle (Plusieurs Associés - 31 Articles)</option>
+                      <option value="SOCIETE PAR ACTIONS SIMPLIFIEE (SAS)">SAS (Société par Actions Simplifiée)</option>
+                      <option value="SOCIETE ANONYME (SA)">SA (Société Anonyme)</option>
                     </select>
                   </div>
                   <div>
-                    <label for="statut-denomination" class="block text-xs font-bold text-slate-700 mb-1">Dénomination & Sigle *</label>
-                    <input type="text" id="statut-denomination" required value="DEM-BAT en abrégé DMBAT" oninput="updateStatutsPreview()"
+                    <label for="statut-denomination" class="block text-xs font-bold text-slate-700 mb-1">Dénomination Sociale & Sigle *</label>
+                    <input type="text" id="statut-denomination" required placeholder="Ex: IVOIRE SERVICES SARL en abrégé IS" oninput="updateStatutsPreview()"
                       class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
                   </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label for="statut-associe" class="block text-xs font-bold text-slate-700 mb-1">Associé Fondateur (Nom & Prénoms) *</label>
-                    <input type="text" id="statut-associe" required value="Monsieur DEMBA MODIBO" oninput="updateStatutsPreview()"
+                    <label for="statut-associe" class="block text-xs font-bold text-slate-700 mb-1">Associé(s) Fondateur(s) (Noms & Prénoms) *</label>
+                    <input type="text" id="statut-associe" required placeholder="Ex: M. KOUASSI Jean / Mme TRAORE Aminata" oninput="updateStatutsPreview()"
                       class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
                   </div>
                   <div>
-                    <label for="statut-naissance" class="block text-xs font-bold text-slate-700 mb-1">Date & Lieu de naissance *</label>
-                    <input type="text" id="statut-naissance" required value="Né le 05/05/1982 à MAN" oninput="updateStatutsPreview()"
+                    <label for="statut-naissance" class="block text-xs font-bold text-slate-700 mb-1">Date(s) & Lieu(x) de naissance *</label>
+                    <input type="text" id="statut-naissance" required placeholder="Ex: Né(e) le 12/04/1988 à Abidjan" oninput="updateStatutsPreview()"
                       class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
                   </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label for="statut-cni" class="block text-xs font-bold text-slate-700 mb-1">N° CNI / Passeport & Date *</label>
-                    <input type="text" id="statut-cni" required value="CNI N° C0112 0062 45 DU 14/01/2016 A ABIDJAN" oninput="updateStatutsPreview()"
+                    <label for="statut-cni" class="block text-xs font-bold text-slate-700 mb-1">N° CNI / Passeport & Date de délivrance *</label>
+                    <input type="text" id="statut-cni" required placeholder="Ex: CNI N° CI001234567 du 10/02/2023" oninput="updateStatutsPreview()"
                       class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
                   </div>
                   <div>
-                    <label for="statut-domicile-tel" class="block text-xs font-bold text-slate-700 mb-1">Domicile & Téléphone Associé *</label>
-                    <input type="text" id="statut-domicile-tel" required value="MAN – QUARTIER CAMP-SEA • 07 08 08 91 04" oninput="updateStatutsPreview()"
+                    <label for="statut-domicile-tel" class="block text-xs font-bold text-slate-700 mb-1">Domicile & Téléphone Associé(s) *</label>
+                    <input type="text" id="statut-domicile-tel" required placeholder="Ex: Abidjan Cocody • 07 00 00 00 00" oninput="updateStatutsPreview()"
                       class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
                   </div>
                 </div>
@@ -916,12 +916,12 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
                     <label for="statut-capital" class="block text-xs font-bold text-slate-700 mb-1">Capital Social (FCFA) *</label>
-                    <input type="text" id="statut-capital" required value="3 000 000" oninput="updateStatutsPreview()"
+                    <input type="text" id="statut-capital" required placeholder="Ex: 1 000 000" oninput="updateStatutsPreview()"
                       class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
                   </div>
                   <div>
-                    <label for="statut-parts" class="block text-xs font-bold text-slate-700 mb-1">Nombre de Parts *</label>
-                    <input type="text" id="statut-parts" required value="300 parts de 10 000 FCFA" oninput="updateStatutsPreview()"
+                    <label for="statut-parts" class="block text-xs font-bold text-slate-700 mb-1">Répartition des Parts *</label>
+                    <input type="text" id="statut-parts" required placeholder="Ex: 100 parts de 10 000 FCFA" oninput="updateStatutsPreview()"
                       class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
                   </div>
                   <div>
@@ -933,33 +933,35 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label for="statut-siege" class="block text-xs font-bold text-slate-700 mb-1">Siège Social (Ville / Quartier) *</label>
-                    <input type="text" id="statut-siege" required value="MAN, quartier COMMERCE, route CHR de MAN" oninput="updateStatutsPreview()"
+                    <label for="statut-siege" class="block text-xs font-bold text-slate-700 mb-1">Siège Social (Ville / Quartier / Lot) *</label>
+                    <input type="text" id="statut-siege" required placeholder="Ex: Abidjan, Plateau, Avenue Chardy" oninput="updateStatutsPreview()"
                       class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
                   </div>
                   <div>
-                    <label for="statut-gerant" class="block text-xs font-bold text-slate-700 mb-1">Gérant Statutaire & CNI *</label>
-                    <input type="text" id="statut-gerant" required value="M. DEMBA Alou, domicilié à Man (CNI CI006641030 du 21/03/2024)" oninput="updateStatutsPreview()"
+                    <label for="statut-gerant" class="block text-xs font-bold text-slate-700 mb-1">Gérant Statutaire & N° CNI *</label>
+                    <input type="text" id="statut-gerant" required placeholder="Ex: M. KOUASSI Jean (CNI N° ...)" oninput="updateStatutsPreview()"
                       class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
                   </div>
                 </div>
 
                 <div>
                   <label for="statut-objet" class="block text-xs font-bold text-slate-700 mb-1">Objet Social Principal *</label>
-                  <textarea id="statut-objet" rows="2" required oninput="updateStatutsPreview()"
-                    class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">Construction ; Réhabilitation de bâtiments ; Voirie ; Achat et vente de vivriers ; Achat et vente de matériels informatiques et accessoires ; Achat et vente de fournitures de bureau ; Achat et vente de divers matériels électro-ménagers ; Prestation de services.</textarea>
+                  <textarea id="statut-objet" rows="2" required placeholder="Décrivez les activités de la société (BTP, Commerce général, Prestations de services, Import-Export...)" oninput="updateStatutsPreview()"
+                    class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none"></textarea>
                 </div>
 
-                <!-- Boutons de téléchargement sous les 3 formats (Déclenchent la fenêtre de paiement 25 000 FCFA) -->
+                <p id="statut-form-validation-msg" class="hidden text-[11px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl"></p>
+
+                <!-- Boutons combinés Paiement Obligatoire -> Téléchargement Automatique sous les 3 formats -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
                   <button type="button" onclick="initiateStatutDownload('pdf')" class="py-3 px-3 rounded-xl font-extrabold text-xs bg-[#0f172a] hover:bg-slate-800 text-amber-400 transition cursor-pointer shadow-sm">
-                    📄 Télécharger PDF
+                    💳 Payer & Télécharger PDF
                   </button>
                   <button type="button" onclick="initiateStatutDownload('word')" class="py-3 px-3 rounded-xl font-extrabold text-xs bg-blue-700 hover:bg-blue-800 text-white transition cursor-pointer shadow-sm">
-                    📝 Télécharger Word
+                    💳 Payer & Télécharger Word
                   </button>
                   <button type="button" onclick="initiateStatutDownload('cepici')" class="py-3 px-3 rounded-xl font-extrabold text-xs bg-emerald-700 hover:bg-emerald-800 text-white transition cursor-pointer shadow-sm">
-                    🏛️ Format CEPICI
+                    💳 Payer & Dossier CEPICI
                   </button>
                 </div>
               </div>
@@ -991,8 +993,8 @@
     <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border-2 border-amber-400 overflow-hidden my-auto">
       <div class="bg-[#0f172a] text-white px-5 py-4 flex items-center justify-between">
         <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">Règlement Prestation Cabinet</span>
-          <h3 class="text-base font-extrabold">Édition & Téléchargement des Statuts OHADA</h3>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">Étape Obligatoire • Paiement Avant Téléchargement</span>
+          <h3 class="text-base font-extrabold">Payer (25 000 F) & Télécharger les Statuts (Min. 8 Pages)</h3>
         </div>
         <button type="button" onclick="closeStatutPaymentModal()" class="text-slate-300 hover:text-white p-1.5 rounded-lg cursor-pointer">✕</button>
       </div>
@@ -1000,76 +1002,79 @@
       <div class="p-5 sm:p-6 space-y-4">
         <div class="rounded-xl bg-amber-50 border border-amber-200 p-3.5 flex items-center justify-between">
           <div>
-            <p class="text-xs font-bold text-amber-900">Frais d'édition d'acte constitutif (PDF / Word / CEPICI)</p>
-            <p class="text-[11px] text-amber-800 mt-0.5">Société : <strong id="modal-statut-denom">DEM-BAT</strong></p>
+            <p class="text-xs font-bold text-amber-900">Acte constitutif intégral (PDF / Word / CEPICI • 8+ pages)</p>
+            <p class="text-[11px] text-amber-800 mt-0.5">Société : <strong id="modal-statut-denom">NOUVELLE SOCIÉTÉ</strong></p>
           </div>
           <span class="text-lg font-extrabold text-[#0f172a] bg-amber-300 px-3 py-1 rounded-xl shrink-0">25 000 FCFA</span>
         </div>
 
-        <!-- Étape 1 : Boutons de paiement rapide -->
+        <!-- Étape 1 : Redirection directe vers l'application de paiement -->
         <div class="space-y-2">
-          <p class="text-xs font-extrabold text-slate-800">1. Effectuez le règlement de 25 000 FCFA :</p>
+          <p class="text-xs font-extrabold text-slate-800">1. Cliquez sur votre application de paiement pour régler 25 000 FCFA :</p>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <a href="https://pay.wave.com/m/M_ci_oZNewQIzpnmb/c/ci/" target="_blank" rel="noopener noreferrer"
-              class="py-2.5 px-3 rounded-xl font-bold text-xs bg-[#1dc4ff] hover:bg-[#14b4ed] text-slate-950 text-center transition">
-              Wave (25 000 F)
+            <a href="https://pay.wave.com/m/M_ci_oZNewQIzpnmb/c/ci/" target="_blank" rel="noopener noreferrer" onclick="markPaymentAppLaunched('statut', 'Wave')"
+              class="py-2.5 px-3 rounded-xl font-bold text-xs bg-[#1dc4ff] hover:bg-[#14b4ed] text-slate-950 text-center transition shadow-xs">
+              Ouvrir Wave (25 000 F)
             </a>
             <button type="button" onclick="payStatutOrangeMoney()"
-              class="py-2.5 px-3 rounded-xl font-bold text-xs bg-[#ff7900] hover:bg-[#e56d00] text-white transition cursor-pointer">
+              class="py-2.5 px-3 rounded-xl font-bold text-xs bg-[#ff7900] hover:bg-[#e56d00] text-white transition cursor-pointer shadow-xs">
               Orange Money
             </button>
             <button type="button" onclick="payStatutTresorMoney()"
-              class="py-2.5 px-3 rounded-xl font-bold text-xs bg-[#008751] hover:bg-[#007344] text-white transition cursor-pointer">
+              class="py-2.5 px-3 rounded-xl font-bold text-xs bg-[#008751] hover:bg-[#007344] text-white transition cursor-pointer shadow-xs">
               Trésor Money
             </button>
           </div>
+          <p id="statut-app-launch-status" class="text-[11px] font-semibold text-amber-800 bg-amber-50/80 border border-amber-200 px-3 py-1.5 rounded-lg">
+            ⚠️ Le téléchargement est bloqué tant que vous n'avez pas ouvert l'application de paiement et saisi votre référence authentifiée.
+          </p>
         </div>
 
-        <!-- Étape 2 : Saisie de la référence de paiement -->
+        <!-- Étape 2 : Saisie de la référence officielle confirmée -->
         <form onsubmit="confirmStatutPaymentAndUnlock(event)" class="space-y-3 border-t border-slate-200 pt-3.5">
-          <p class="text-xs font-extrabold text-slate-800">2. Renseignez la référence du paiement pour débloquer l'accès :</p>
+          <p class="text-xs font-extrabold text-slate-800">2. Saisissez la référence officielle du reçu pour lancer le téléchargement automatique :</p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label for="statut-pay-operator" class="block text-[11px] font-bold text-slate-700 mb-1">Opérateur utilisé *</label>
               <select id="statut-pay-operator" required class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:border-[#0f172a] focus:outline-none">
-                <option value="Orange Money">Orange Money</option>
                 <option value="Wave">Wave</option>
+                <option value="Orange Money">Orange Money</option>
                 <option value="Trésor Money">Trésor Money</option>
               </select>
             </div>
             <div>
               <label for="statut-pay-phone" class="block text-[11px] font-bold text-slate-700 mb-1">Votre numéro payeur *</label>
-              <input type="tel" id="statut-pay-phone" required placeholder="Ex: 07 08 08 91 04"
+              <input type="tel" id="statut-pay-phone" required placeholder="Ex: 07 00 00 00 00"
                 class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
             </div>
           </div>
 
           <div>
             <label for="statut-pay-ref" class="block text-[11px] font-bold text-slate-700 mb-1">
-              Référence / ID de transaction Mobile Money *
+              Référence officielle de paiement (ID Transaction confirmé) *
             </label>
-            <input type="text" id="statut-pay-ref" required minlength="8" placeholder="Ex: PP261210.1845.A92841 ou ID Wave"
+            <input type="text" id="statut-pay-ref" required minlength="6" placeholder="Saisissez l'ID exact du reçu validé par le cabinet"
               class="w-full px-3.5 py-2.5 text-xs font-mono font-bold uppercase rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
             <p id="statut-pay-error" class="hidden mt-1.5 text-[11px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-3 py-2 rounded-lg"></p>
           </div>
 
           <button type="submit" class="w-full py-3 px-4 rounded-xl font-extrabold text-xs sm:text-sm bg-[#25d366] hover:bg-[#20bd5a] text-white transition cursor-pointer shadow-md">
-            ✅ Vérifier la référence & Débloquer le téléchargement
+            🔒 Authentifier le paiement & Lancer le téléchargement automatique
           </button>
         </form>
 
-        <!-- Zone débloquée : Téléchargement immédiat sous les 3 formats + Notification -->
+        <!-- Zone débloquée : Téléchargement automatique lancé + accès aux 3 formats -->
         <div id="statut-unlocked-downloads" class="hidden rounded-xl bg-emerald-50 border border-emerald-300 p-4 space-y-3">
           <p class="text-xs font-extrabold text-emerald-900">
-            🎉 Règlement enregistré ! Notification transmise au cabinet (07 49 85 06 96). Téléchargez vos statuts sous les 3 formats :
+            🎉 Paiement authentifié ! Votre fichier a été téléchargé automatiquement. Vous pouvez aussi récupérer les 3 formats ci-dessous :
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <button type="button" onclick="executeStatutDownload('pdf')" class="py-2.5 px-3 rounded-xl font-extrabold text-xs bg-[#0f172a] text-amber-400 hover:bg-slate-800 cursor-pointer">
-              📄 Statuts PDF
+              📄 Statuts PDF (8+ p.)
             </button>
             <button type="button" onclick="executeStatutDownload('word')" class="py-2.5 px-3 rounded-xl font-extrabold text-xs bg-blue-700 text-white hover:bg-blue-800 cursor-pointer">
-              📝 Statuts Word
+              📝 Statuts Word (.DOC)
             </button>
             <button type="button" onclick="executeStatutDownload('cepici')" class="py-2.5 px-3 rounded-xl font-extrabold text-xs bg-emerald-700 text-white hover:bg-emerald-800 cursor-pointer">
               🏛️ Dossier CEPICI
@@ -1077,10 +1082,10 @@
           </div>
           <div class="flex flex-wrap gap-2 pt-1">
             <button type="button" onclick="notifyCabinetSmsOrange()" class="flex-1 py-2 px-3 rounded-lg font-bold text-[11px] bg-orange-600 hover:bg-orange-700 text-white cursor-pointer">
-              📲 Envoyer SMS Orange (0749850696)
+              📲 Alerte SMS Orange (0749850696)
             </button>
             <button type="button" onclick="notifyCabinetWhatsApp()" class="flex-1 py-2 px-3 rounded-lg font-bold text-[11px] bg-[#25d366] hover:bg-[#20bd5a] text-white cursor-pointer">
-              💬 Envoyer Alerte WhatsApp
+              💬 Confirmation WhatsApp
             </button>
           </div>
         </div>
@@ -1093,8 +1098,8 @@
     <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border-2 border-amber-400 overflow-hidden my-auto">
       <div class="bg-[#0f172a] text-white px-5 py-4 flex items-center justify-between">
         <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">Téléchargement Sécurisé • Support & Outil Excel</span>
-          <h3 class="text-base font-extrabold">Débloquer votre Support Pédagogique</h3>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">Étape Obligatoire • Paiement Avant Téléchargement</span>
+          <h3 class="text-base font-extrabold">Payer & Télécharger le Support Automatiquement</h3>
         </div>
         <button type="button" onclick="closeCourseFilePaymentModal()" class="text-slate-300 hover:text-white p-1.5 rounded-lg cursor-pointer">✕</button>
       </div>
@@ -1109,11 +1114,11 @@
         </div>
 
         <div class="space-y-2">
-          <p class="text-xs font-extrabold text-slate-800">1. Effectuez le règlement Mobile Money :</p>
+          <p class="text-xs font-extrabold text-slate-800">1. Ouvrez votre application Mobile Money pour régler le montant :</p>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <a href="https://pay.wave.com/m/M_ci_oZNewQIzpnmb/c/ci/" target="_blank" rel="noopener noreferrer"
+            <a href="https://pay.wave.com/m/M_ci_oZNewQIzpnmb/c/ci/" target="_blank" rel="noopener noreferrer" onclick="markPaymentAppLaunched('course', 'Wave')"
               class="py-2.5 px-3 rounded-xl font-bold text-xs bg-[#1dc4ff] hover:bg-[#14b4ed] text-slate-950 text-center transition">
-              Payer via Wave
+              Ouvrir Wave
             </a>
             <button type="button" onclick="payCourseFileOrangeMoney()"
               class="py-2.5 px-3 rounded-xl font-bold text-xs bg-[#ff7900] hover:bg-[#e56d00] text-white transition cursor-pointer">
@@ -1124,44 +1129,47 @@
               Trésor Money
             </button>
           </div>
+          <p id="cf-app-launch-status" class="text-[11px] font-semibold text-amber-800 bg-amber-50/80 border border-amber-200 px-3 py-1.5 rounded-lg">
+            ⚠️ Le téléchargement est bloqué jusqu'à ouverture de l'application de paiement et vérification de l'ID de transaction.
+          </p>
         </div>
 
         <form onsubmit="confirmCourseFilePaymentAndDownload(event)" class="space-y-3 border-t border-slate-200 pt-3.5">
-          <p class="text-xs font-extrabold text-slate-800">2. Renseignez la référence de transaction pour lancer le téléchargement :</p>
+          <p class="text-xs font-extrabold text-slate-800">2. Saisissez la référence officielle du paiement pour déclencher le téléchargement :</p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label for="cf-pay-operator" class="block text-[11px] font-bold text-slate-700 mb-1">Opérateur utilisé *</label>
               <select id="cf-pay-operator" required class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 bg-white focus:border-[#0f172a] focus:outline-none">
-                <option value="Orange Money">Orange Money</option>
                 <option value="Wave">Wave</option>
+                <option value="Orange Money">Orange Money</option>
                 <option value="Trésor Money">Trésor Money</option>
               </select>
             </div>
             <div>
               <label for="cf-pay-phone" class="block text-[11px] font-bold text-slate-700 mb-1">Votre numéro payeur *</label>
-              <input type="tel" id="cf-pay-phone" required placeholder="Ex: 07 08 08 91 04"
+              <input type="tel" id="cf-pay-phone" required placeholder="Ex: 07 00 00 00 00"
                 class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
             </div>
           </div>
 
           <div>
             <label for="cf-pay-ref" class="block text-[11px] font-bold text-slate-700 mb-1">
-              Référence / ID de transaction Mobile Money *
+              Référence officielle de paiement (ID Transaction confirmé) *
             </label>
-            <input type="text" id="cf-pay-ref" required minlength="8" placeholder="Ex: PP261210.1845.A92841 ou ID Wave"
+            <input type="text" id="cf-pay-ref" required minlength="6" placeholder="Saisissez l'ID exact du reçu validé"
               class="w-full px-3.5 py-2.5 text-xs font-mono font-bold uppercase rounded-xl border border-slate-300 focus:border-[#0f172a] focus:outline-none">
             <p id="cf-pay-error" class="hidden mt-1.5 text-[11px] font-bold text-rose-700 bg-rose-50 border border-rose-200 px-3 py-2 rounded-lg"></p>
           </div>
 
           <button type="submit" class="w-full py-3 px-4 rounded-xl font-extrabold text-xs sm:text-sm bg-[#25d366] hover:bg-[#20bd5a] text-white transition cursor-pointer shadow-md">
-            ✅ Vérifier la référence & Télécharger le fichier
+            🔒 Authentifier le paiement & Télécharger automatiquement
           </button>
         </form>
 
         <div id="cf-unlocked-box" class="hidden rounded-xl bg-emerald-50 border border-emerald-300 p-4 space-y-2.5">
           <p class="text-xs font-extrabold text-emerald-900">
-            🎉 Référence validée ! Téléchargement lancé automatiquement. Notification transmise au cabinet (07 49 85 06 96).
+            🎉 Paiement authentifié ! Téléchargement automatique effectué.
           </p>
           <button type="button" id="cf-redownload-btn" class="w-full py-2.5 px-4 rounded-xl font-extrabold text-xs bg-[#0f172a] text-amber-400 hover:bg-slate-800 cursor-pointer">
             ⬇️ Relancer le téléchargement du fichier
@@ -1414,56 +1422,40 @@
     let isStatutPaymentVerified = false;
     let lastStatutPaymentInfo = null;
     let pendingCourseFileId = null;
+    let hasLaunchedPaymentAppStatut = false;
+    let hasLaunchedPaymentAppCourse = false;
 
-    // Inventaire complet des fichiers physiques (Word .doc, véritables classeurs Excel .xlsx & PDF multi-pages)
     const DEFAULT_PHYSICAL_FILES = [
+      {
+        id: "file-statuts-sarlu-word",
+        module: "Cabinet Comptable & Juridique",
+        price: "25 000 FCFA",
+        amountRaw: "25000",
+        fileName: "Statuts_Standard_SARLU_OHADA_8_Pages.doc",
+        fileType: "Document Word (.DOC) • 25 Articles (Min. 8 pages)",
+        isWord: true,
+        wordKey: "sarlu_standard",
+        contentSummary: "Modèle standard complet de Statuts SARLU Unipersonnelle conforme à l'Acte Uniforme OHADA (25 Articles, minimum 8 pages)."
+      },
+      {
+        id: "file-statuts-sarl-word",
+        module: "Cabinet Comptable & Juridique",
+        price: "25 000 FCFA",
+        amountRaw: "25000",
+        fileName: "Statuts_Standard_SARL_Pluripersonnelle_8_Pages.doc",
+        fileType: "Document Word (.DOC) • 31 Articles (Min. 8 pages)",
+        isWord: true,
+        wordKey: "sarl_standard",
+        contentSummary: "Modèle standard complet de Statuts SARL Pluripersonnelle conforme à l'Acte Uniforme OHADA (31 Articles, minimum 8 pages)."
+      },
       {
         id: "file-plan-syscohada-2026",
         module: "SYSCOHADA & Bilans",
         price: "10 000 FCFA",
         amountRaw: "10000",
         fileName: "Plan_Comptable_General_SYSCOHADA_Revise_2026.pdf",
-        fileType: "PDF Officiel • Nomenclature Complète Classes 1 à 8",
-        cloudUrl: "",
-        contentSummary: [
-          "PLAN COMPTABLE GENERAL SYSCOHADA REVISE (AUDCIF) - EDITION 2026",
-          "==========================================================================",
-          "CLASSE 1 : COMPTES DE RESSOURCES DURABLES",
-          "10 Capital (101 Capital social, 104 Primes liees au capital, 109 Actionnaires capital souscrit non appele)",
-          "11 Reserves (111 Reserve legale, 112 Reserves statutaires, 118 Autres reserves)",
-          "12 Report a nouveau (121 Crediteur, 129 Debiteur)",
-          "13 Resultat net de l'exercice (131 Benefice, 139 Perte)",
-          "14 Subventions d'investissement | 15 Provisions reglementees | 16 Emprunts et dettes assimilees",
-          "",
-          "CLASSE 2 : COMPTES D'ACTIF IMMOBILISE",
-          "21 Immobilisations incorporelles (212 Brevets, licences, logiciels, 215 Fonds commercial)",
-          "22 Terrains | 23 Batiments, installations techniques | 24 Materiel, mobilier et actifs biologiques (244 Materiel et mobilier, 245 Materiel de transport)",
-          "26 Titres de participation | 27 Autres immobilisations financieres | 28 Amortissements | 29 Depreciations des immobilisations",
-          "",
-          "CLASSE 3 : COMPTES DE STOCKS",
-          "31 Marchandises | 32 Matieres premieres et fournitures liees | 33 Autres approvisionnements | 36 Produits finis | 39 Depreciations des stocks",
-          "",
-          "CLASSE 4 : COMPTES DE TIERS",
-          "40 Fournisseurs et comptes rattaches (401 Fournisseurs, 408 Factures non parvenues, 409 Avances versees)",
-          "41 Clients et comptes rattaches (411 Clients, 416 Creances douteuses, 418 Factures a etablir, 419 Avances recues)",
-          "42 Personnel (421 Avances et acomptes, 422 Remunerations dues) | 43 Organismes sociaux (431 CNPS)",
-          "44 Etat et collectivites publiques (441 Impot sur les benefices, 443 TVA facturee, 444 TVA due, 445 TVA recuperable, 447 Impots retenus a la source ITS/AIRSI)",
-          "47 Debiteurs et crediteurs divers | 48 Creances et dettes HAO | 49 Depreciations et provisions pour risques a court terme (491 Clients)",
-          "",
-          "CLASSE 5 : COMPTES DE TRESORERIE",
-          "50 Titres de placement | 51 Valeurs a encaisser | 52 Banques (521 Banques locales) | 53 Etablissements financiers | 57 Caisse (571 Caisse siege) | 58 Regies d'avances et virements internes",
-          "",
-          "CLASSE 6 : COMPTES DE CHARGES DES ACTIVITES ORDINAIRES",
-          "60 Achats et variations de stocks (601 Achats de marchandises, 602 Matieres premieres, 604/605 Autres achats) | 61 Transports",
-          "62 Services exterieurs A (Locations, entretien, assurances) | 63 Services exterieurs B (Frais bancaires, honoraires, telecoms)",
-          "64 Impots et taxes (Patente, foncier, FDFP) | 65 Autres charges | 66 Charges de personnel (Salaires et charges sociales) | 67 Frais financiers | 68 Dotations aux amortissements | 69 Dotations aux provisions",
-          "",
-          "CLASSE 7 : COMPTES DE PRODUITS DES ACTIVITES ORDINAIRES",
-          "70 Ventes (701 Ventes de marchandises, 702 Produits finis, 706 Services vendus) | 71 Subventions d'exploitation | 72 Production immobilisee | 73 Variations de stocks de biens produits | 75 Autres produits | 77 Revenus financiers | 78 Transferts de charges | 79 Reprises de provisions",
-          "",
-          "CLASSE 8 : COMPTES DES AUTRES CHARGES ET DES AUTRES PRODUITS (HAO)",
-          "81 Valeurs comptables des cessions d'immobilisations | 82 Produits des cessions d'immobilisations | 83 Charges HAO | 84 Produits HAO | 85 Dotations HAO | 86 Reprises HAO | 87 Participation des travailleurs | 88 Subventions d'equilibre | 89 Impots sur le resultat"
-        ].join("\n")
+        fileType: "PDF Officiel • Classes 1 à 8",
+        contentSummary: "Plan Comptable Général SYSCOHADA Révisé (AUDCIF) — Nomenclature intégrale des comptes des classes 1 à 8 avec règles de fonctionnement."
       },
       {
         id: "file-plan-syscohada-excel",
@@ -1471,242 +1463,99 @@
         price: "10 000 FCFA",
         amountRaw: "10000",
         fileName: "Plan_Comptable_SYSCOHADA_Revise_2026.xlsx",
-        fileType: "Classeur Excel (.XLSX) • Nomenclature Filtrable & Paramétrage Sage",
+        fileType: "Classeur Excel (.XLSX) • Recherche & Comptes",
         isExcel: true,
         excelKey: "plan_syscohada_excel",
-        cloudUrl: "",
-        contentSummary: ""
+        contentSummary: "Nomenclature complète des comptes SYSCOHADA révisé au format Excel exploitable."
       },
       {
         id: "file-cgi-2026",
         module: "Paie & Fiscalité",
-        price: "12 000 FCFA",
-        amountRaw: "12000",
+        price: "15 000 FCFA",
+        amountRaw: "15000",
         fileName: "Code_General_Des_Impots_CGI_Actualise_2026.pdf",
-        fileType: "PDF Officiel • Livre des Procédures Fiscales & Annexe Fiscale 2026",
-        cloudUrl: "",
-        contentSummary: [
-          "CODE GENERAL DES IMPOTS (CGI) ACTUALISE 2026 - REPUBLIQUE DE COTE D'IVOIRE",
-          "INCLUANT LE LIVRE DE PROCEDURES FISCALES ET LES DISPOSITIONS DE L'ANNEXE FISCALE 2026",
-          "==========================================================================",
-          "TITRE I : IMPOTS DIRECTS ET TAXES ASSIMILEES",
-          "1. Impot sur les Benefices Industriels et Commerciaux (BIC / IS) :",
-          "- Taux de droit commun : 25% du benefice net imposable (30% pour les entreprises du secteur des telecommunications et TIC).",
-          "- Impot Minimum Forfaitaire (IMF) : 0,5% du chiffre d'affaires TTC (minimum 3 000 000 FCFA en Regime Reel Normal ; 500 000 FCFA en Regime Reel Simplifie).",
-          "- Echeances de paiement : 3 acomptes egaux (15 avril, 15 juin, 15 septembre) et depot des etats financiers avant le 30 mai (entreprises soumises a certification) ou 30 juin.",
-          "",
-          "2. Regimes Synthetiques (Entreprenant & Microentreprise) :",
-          "- Regime de l'Entreprenant (CA annuel <= 50 000 000 FCFA) : Taxe d'Etat de l'Entreprenant au taux de 4% (commerce/negoce) ou 5% (prestations de services).",
-          "- Regime des Microentreprises (50 000 000 < CA <= 200 000 000 FCFA) : Impot synthetique de 6% du CA TTC (ramene a 4% pour les adherents d'un Centre de Gestion Agree - CGA).",
-          "",
-          "3. Impot sur les Traitements et Salaires (ITS Reforme) :",
-          "- Bareme progressif mensuel : 0% (0 a 75 000 FCFA), 16% (75 001 a 240 000 FCFA), 21% (240 001 a 800 000 FCFA), 24% (800 001 a 2 400 000 FCFA), 28% (2 400 001 a 8 000 000 FCFA), 32% (au-dela de 8 000 000 FCFA).",
-          "- Reduction d'impot pour charges de famille (RICF) deduite directement selon le nombre de parts fiscales (1 a 5 parts).",
-          "- Contribution employeur : 1,2% sur salaires bruts du personnel local et 10,4% sur salaires du personnel expatrie.",
-          "",
-          "4. Contribution des Patentes et Impots Fonciers :",
-          "- Patente : Droit sur le chiffre d'affaires (0,5% du CA HT) + Droit sur la valeur locative (18,5% en perimetre communal).",
-          "- Impot sur le revenu foncier et patrimoine foncier : 15% sur la valeur locative des immeubles loues.",
-          "",
-          "TITRE II : TAXES SUR LE CHIFFRE D'AFFAIRES (TVA & TOB)",
-          "- Taxe sur la Valeur Ajoutee (TVA) : Taux normal 18% ; Taux reduit 9% (lait, pates alimentaires 100% semoule de ble dur, materiels de production d'energie solaire).",
-          "- Taxe sur les Operations Bancaires (TOB) : 10% sur les agios, commissions et frais bancaires.",
-          "",
-          "TITRE III : RETENUES A LA SOURCE & DROITS D'ENREGISTREMENT",
-          "- Acompte d'Impot sur le Revenu du Secteur Informel (AIRSI) : 5% (taux reduit 2%).",
-          "- Retenue sur prestataires non commerciaux / consultants (BNC) : 7,5% (residents) et 20% (non-residents).",
-          "- Impot sur le Revenu des Valeurs Mobilieres (IRVM - Dividendes) : 15% (10% pour les actions cotees a la BRVM).",
-          "- Enregistrement des statuts de creation de societe : Exoneration ou droit fixe selon le montant du capital social."
-        ].join("\n")
+        fileType: "PDF Officiel • Annexe Fiscale 2026 DGI",
+        contentSummary: "Code Général des Impôts Actualisé 2026 (Côte d'Ivoire) : BIC/IS 25%, IMF, Régime de l'Entreprenant, Microentreprise, TVA 18%/9%, ITS réformé, AIRSI, BNC et Patente."
       },
       {
-        id: "file-excel-amortissement",
-        module: "SYSCOHADA & Bilans",
+        id: "file-amortissement-excel",
+        module: "Excel Comptable",
         price: "10 000 FCFA",
         amountRaw: "10000",
-        fileName: "Calcul_Amortissements_Lineaire_Degressif_SYSCOHADA.xlsx",
-        fileType: "Classeur Excel (.XLSX) • Plan d'Amortissement & Dotations 681",
+        fileName: "Calcul_Amortissements_Automatise_SYSCOHADA.xlsx",
+        fileType: "Classeur Excel (.XLSX) • Formules Actives",
         isExcel: true,
         excelKey: "amortissement_auto",
-        cloudUrl: "",
-        contentSummary: ""
+        contentSummary: "Tableau d'amortissement linéaire automatisé avec calcul des dotations (compte 681), amortissements cumulés (28) et VNC."
       },
       {
-        id: "file-excel-provision",
-        module: "SYSCOHADA & Bilans",
+        id: "file-provision-excel",
+        module: "Excel Comptable",
         price: "10 000 FCFA",
         amountRaw: "10000",
-        fileName: "Calcul_Provisions_Depreciations_Clients_Stocks_SYSCOHADA.xlsx",
-        fileType: "Classeur Excel (.XLSX) • Dépréciations Créances 491 & Stocks 39",
+        fileName: "Calcul_Provisions_Depreciations_Clients.xlsx",
+        fileType: "Classeur Excel (.XLSX) • Formules Actives",
         isExcel: true,
         excelKey: "provision_auto",
-        cloudUrl: "",
-        contentSummary: ""
+        contentSummary: "État automatisé des dépréciations des créances clients douteux (416/491) avec calcul automatique des dotations (6594) et reprises (7594)."
       },
       {
-        id: "file-excel-rapprochement",
-        module: "SYSCOHADA & Bilans",
+        id: "file-rapprochement-excel",
+        module: "Excel Comptable",
         price: "10 000 FCFA",
         amountRaw: "10000",
-        fileName: "Etat_Rapprochement_Bancaire_Automatise_SYSCOHADA.xlsx",
-        fileType: "Classeur Excel (.XLSX) • Rapprochement Compte 521 & Relevé",
+        fileName: "Etat_Rapprochement_Bancaire_Automatise.xlsx",
+        fileType: "Classeur Excel (.XLSX) • Contrôle Écart",
         isExcel: true,
         excelKey: "rapprochement_auto",
-        cloudUrl: "",
-        contentSummary: ""
+        contentSummary: "État de rapprochement bancaire automatisé comparant le compte 521 Banque et le relevé bancaire avec contrôle d'équilibre."
       },
       {
-        id: "file-statut-sarlu-word",
-        module: "Cabinet Comptable & Juridique",
-        price: "25 000 FCFA",
-        amountRaw: "25000",
-        fileName: "Statuts_Standard_SARLU_OHADA_25_Articles.doc",
-        fileType: "Document Word (.DOC) • Modèle Complet SARLU (25 Articles)",
-        isWord: true,
-        wordKey: "sarlu_standard",
-        cloudUrl: "",
-        contentSummary: ""
-      },
-      {
-        id: "file-statut-sarl-word",
-        module: "Cabinet Comptable & Juridique",
-        price: "25 000 FCFA",
-        amountRaw: "25000",
-        fileName: "Statuts_Standard_SARL_Pluripersonnelle_OHADA_31_Articles.doc",
-        fileType: "Document Word (.DOC) • Modèle Complet SARL (31 Articles)",
-        isWord: true,
-        wordKey: "sarl_standard",
-        cloudUrl: "",
-        contentSummary: ""
-      },
-      {
-        id: "file-sys-01",
-        module: "SYSCOHADA & Bilans",
-        price: "15 000 FCFA",
-        amountRaw: "15000",
-        fileName: "Cours_Complet_SYSCOHADA_Revise_240p.pdf",
-        fileType: "PDF Multi-pages • Cours Complet",
-        cloudUrl: "",
-        contentSummary: [
-          "SUPPORT DE COURS OFFICIEL - COMPTABILITE GENERALE SYSCOHADA REVISE (AUDCIF)",
-          "CHAPITRE 1 : CADRE CONCEPTUEL ET LES 8 PRINCIPES COMPTABLES FONDAMENTAUX",
-          "1. Prudence : appreciation raisonnable des faits afin d'eviter le risque de transfert sur l'avenir d'incertitudes presentes susceptibles de grever le patrimoine et le resultat.",
-          "2. Permanence des methodes : coherence et comparabilite des informations comptables au cours des periodes successives.",
-          "3. Correspondance bilan de cloture - bilan d'ouverture : intangibilite du bilan d'ouverture qui doit correspondre au bilan de cloture de l'exercice precedent.",
-          "4. Specialisation des exercices : rattachement a chaque exercice des produits et des charges qui le concernent et ceux-la seulement.",
-          "5. Cout historique : enregistrement des biens a leur cout d'acquisition ou de production en unites monetaires courantes.",
-          "6. Continuite de l'exploitation : l'entreprise est presumee poursuivre ses activites dans un avenir previsible.",
-          "7. Transparence (Clarte et Regularite) : conformite aux regles et procedures du SYSCOHADA revise.",
-          "8. Importance significative : toute information susceptible d'influencer le jugement des destinataires des etats financiers doit etre publiee.",
-          "",
-          "CHAPITRE 2 : ARCHITECTURE DU PLAN COMPTABLE GENERAL SYSCOHADA (CLASSES 1 A 8)",
-          "- Classe 1 : Comptes de ressources durables (Capital 10, Reserves 11, Report a nouveau 12, Resultat net 13, Emprunts 16).",
-          "- Classe 2 : Comptes d'actif immobilise (Immobilisations incorporelles 21, Terrains 22, Batiments 23, Materiel 24, Titres 26, Amortissements 28, Depreciations 29).",
-          "- Classe 3 : Comptes de stocks (Marchandises 31, Matieres premieres 32, Produits finis 36, Depreciations des stocks 39).",
-          "- Classe 4 : Comptes de tiers (Fournisseurs 401, Clients 411, Personnel 42, Organismes sociaux CNPS 43, Etat et TVA 44).",
-          "- Classe 5 : Comptes de tresorerie (Titres de placement 50, Banques 521, Caisse 571).",
-          "- Classe 6 : Comptes de charges des activites ordinaires (Achats 60, Transports 61, Services exterieurs 62/63, Impots 64, Autres charges 65, Charges de personnel 66, Frais financiers 67, Dotations 68).",
-          "- Classe 7 : Comptes de produits des activites ordinaires (Ventes 70, Production stockee 73, Subventions 71, Produits financiers 77, Reprises 79).",
-          "- Classe 8 : Comptes des autres charges et des autres produits (Valeurs comptables des cessions 81, Produits des cessions 82, Charges HAO 83, Produits HAO 84, Participation 87, Impots sur le resultat 89)."
-        ].join("\n")
-      },
-      {
-        id: "file-sys-02",
-        module: "SYSCOHADA & Bilans",
-        price: "15 000 FCFA",
-        amountRaw: "15000",
-        fileName: "Recueil_35_Exercices_Corriges_SYSCOHADA.pdf",
-        fileType: "PDF Multi-pages • 35 Exercices Corrigés",
-        cloudUrl: "",
-        contentSummary: ""
-      },
-      {
-        id: "file-smt-01",
+        id: "file-liasse-smt-excel",
         module: "SYSCOHADA & Bilans",
         price: "15 000 FCFA",
         amountRaw: "15000",
         fileName: "Liasse_SMT_Automatisee_SYSCOHADA.xlsx",
-        fileType: "Classeur Excel (.XLSX) • Liasse SMT Automatisée",
+        fileType: "Classeur Excel (.XLSX) • Journal + Résultat SMT",
         isExcel: true,
         excelKey: "liasse_smt_auto",
-        cloudUrl: "",
-        contentSummary: ""
+        contentSummary: "Liasse complète du Système Minimal de Trésorerie (SMT) automatisée avec formules dynamiques."
       },
       {
-        id: "file-smt-02",
+        id: "file-liasse-smt-dgi-vierge",
         module: "SYSCOHADA & Bilans",
         price: "15 000 FCFA",
         amountRaw: "15000",
         fileName: "Liasse_SMT_DGI_Automatisee_Vierge.xlsx",
-        fileType: "Classeur Excel (.XLSX) • Modèle Vierge DGI SMT",
+        fileType: "Classeur Excel (.XLSX) • Modèle Vierge DGI",
         isExcel: true,
         excelKey: "liasse_smt_dgi_vierge",
-        cloudUrl: "",
-        contentSummary: ""
-      },
-      {
-        id: "file-paie-01",
-        module: "Paie & Fiscalité",
-        price: "10 000 FCFA",
-        amountRaw: "10000",
-        fileName: "Guide_Pratique_Paie_CNPS_ITS_FDFP_20Cas.pdf",
-        fileType: "PDF Multi-pages • Cours + 20 Études de Cas",
-        cloudUrl: "",
-        contentSummary: ""
-      },
-      {
-        id: "file-excel-01",
-        module: "Excel Comptable",
-        price: "10 000 FCFA",
-        amountRaw: "10000",
-        fileName: "Pack_5_Modeles_Excel_Comptables_Audit.xlsx",
-        fileType: "Classeur Excel (.XLSX) • 5 Onglets Automatisés",
-        isExcel: true,
-        excelKey: "pack_audit",
-        cloudUrl: "",
-        contentSummary: ""
-      },
-      {
-        id: "file-gest-01",
-        module: "Comptabilité de Gestion",
-        price: "12 000 FCFA",
-        amountRaw: "12000",
-        fileName: "Cours_Complet_Comptabilite_Gestion_Analytique.pdf",
-        fileType: "PDF Multi-pages • BEP/BT/BTS à Doctorat",
-        cloudUrl: "",
-        contentSummary: "COURS COMPLET DE COMPTABILITE DE GESTION ET CONTROLE BUDGETAIRE\n1. Charges incorporables = Charges Classe 6 - Charges non incorporables + Charges suppletives.\n2. Marge sur Cout Variable (MCV) = CA - Charges Variables | Seuil de Rentabilite = Charges Fixes / Taux de MCV."
-      },
-      {
-        id: "file-fin-01",
-        module: "Gestion Financière",
-        price: "12 000 FCFA",
-        amountRaw: "12000",
-        fileName: "Cours_Complet_Gestion_Financiere_Analyse_Investissement.pdf",
-        fileType: "PDF Multi-pages • Analyse & Choix d'Investissement",
-        cloudUrl: "",
-        contentSummary: "COURS COMPLET DE GESTION FINANCIERE\n1. FRNG = Ressources Stables - Emplois Stables | BFR = Actif Circulant - Passif Circulant | TN = FRNG - BFR.\n2. VAN = Somme des Cash-Flows actualises - Capital Investi."
-      },
-      {
-        id: "file-soc-01",
-        module: "Comptabilité des Sociétés",
-        price: "15 000 FCFA",
-        amountRaw: "15000",
-        fileName: "Cours_Complet_Comptabilite_Societes_OHADA.pdf",
-        fileType: "PDF Multi-pages • Constitution, Résultat, Capital & Fusion",
-        cloudUrl: "",
-        contentSummary: "COURS COMPLET DE COMPTABILITE DES SOCIETES (AUSCGIE OHADA)\nConstitution SARL/SA, Liberation du capital, Affectation du resultat, Reserve legale 10%, Augmentation de capital et Fusions."
-      },
-      {
-        id: "file-rh-01",
-        module: "RH & Communication",
-        price: "10 000 FCFA",
-        amountRaw: "10000",
-        fileName: "Cours_Complet_GRH_Communication_Professionnelle.pdf",
-        fileType: "PDF Multi-pages • GRH, Droit Social & Communication",
-        cloudUrl: "",
-        contentSummary: "COURS COMPLET DE RESSOURCES HUMAINES ET COMMUNICATION PROFESSIONNELLE\nRecrutement, GPEC, Contrats de travail, Redaction administrative et Communication manageriale."
+        contentSummary: "Modèle vierge officiel DGI de Liasse SMT automatisée prêt à remplir."
       }
     ];
+
+    function markPaymentAppLaunched(context, operatorName) {
+      if (context === "statut") {
+        hasLaunchedPaymentAppStatut = true;
+        const stEl = document.getElementById("statut-app-launch-status");
+        if (stEl) {
+          stEl.className = "text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg";
+          stEl.textContent = `✅ Application ${operatorName} ouverte. Une fois le transfert validé, saisissez la référence officielle reçue ci-dessous.`;
+        }
+        const opSel = document.getElementById("statut-pay-operator");
+        if (opSel) opSel.value = operatorName;
+      } else {
+        hasLaunchedPaymentAppCourse = true;
+        const cfEl = document.getElementById("cf-app-launch-status");
+        if (cfEl) {
+          cfEl.className = "text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg";
+          cfEl.textContent = `✅ Application ${operatorName} ouverte. Une fois le transfert validé, saisissez la référence officielle reçue ci-dessous.`;
+        }
+        const opSel = document.getElementById("cf-pay-operator");
+        if (opSel) opSel.value = operatorName;
+      }
+      logVisitorActivity(`Ouverture appli de paiement (${operatorName}) — ${context}`);
+    }
 
     const MODULES = [
       {
@@ -2498,17 +2347,24 @@
     }
 
     /**
-     * Vérifie rigoureusement la référence de transaction Mobile Money :
-     * 1. Nettoie et vérifie le format syntaxique exact de l'opérateur (Orange Money CI, Wave CI, Trésor Money).
-     * 2. Rejette immédiatement les fausses références inventées (ex: 123456, TEST, AAAAAA, suites répétitives).
-     * 3. Vérifie que la référence n'a pas déjà été utilisée auparavant.
-     * 4. Exige soit la correspondance avec une référence validée par l'administrateur, soit un format officiel valide non encore consommé.
+     * Vérifie rigoureusement la référence de transaction Mobile Money (ZÉRO FRAUDE) :
+     * 1. Exige que le client ait préalablement lancé l'application de paiement (Wave / Orange Money / Trésor Money).
+     * 2. Rejette toute fausse référence inventée : la référence saisie DOIT obligatoirement correspondre
+     *    à une référence authentifiée et enregistrée par l'administrateur dans l'Espace Admin (après réception
+     *    du SMS Orange Money ou de la notification Wave sur le 07 49 85 06 96).
+     * 3. Vérifie le montant exact payé et bloque toute réutilisation d'une référence déjà consommée.
      */
-    function validateMobileMoneyReference(operator, rawRef, payerPhone, expectedAmountRaw) {
+    function validateMobileMoneyReference(operator, rawRef, payerPhone, expectedAmountRaw, appLaunchedFlag) {
       const ref = String(rawRef || "").trim().toUpperCase().replace(/\s+/g, "");
       const phoneDigits = String(payerPhone || "").replace(/\D/g, "");
 
-      // 1. Vérification du numéro de téléphone payeur (10 chiffres en Côte d'Ivoire ou format international valide)
+      if (!appLaunchedFlag) {
+        return {
+          valid: false,
+          reason: "❌ Paiement requis en priorité : cliquez d'abord sur Wave, Orange Money ou Trésor Money à l'étape 1 pour effectuer votre règlement avant de saisir la référence."
+        };
+      }
+
       if (phoneDigits.length < 8 || /^(\d)\1+$/.test(phoneDigits)) {
         return {
           valid: false,
@@ -2516,87 +2372,48 @@
         };
       }
 
-      // 2. Détection des fausses références évidentes (suites simples, répétitions, mots factices)
-      const forbiddenFakePatterns = [
-        /^(.)\1{4,}$/,
-        /^(12345|01234|98765|ABCDE|TEST|FAUX|FAKE|XXXX|00000|11111)/i,
-        /^(AZERTY|QWERTY|ADMIN|GRATUIT|FREE|DEMO)/i
-      ];
-      if (ref.length < 8 || forbiddenFakePatterns.some((rx) => rx.test(ref))) {
+      if (ref.length < 6) {
         return {
           valid: false,
-          reason: "❌ Référence de transaction rejetée : ce code est invalide ou fictif. Veuillez saisir l'ID exact figurant sur votre reçu SMS Orange Money ou Wave."
+          reason: "❌ Référence invalide. Saisissez l'identifiant exact de votre transaction Mobile Money."
         };
       }
 
-      // 3. Vérification anti-réutilisation (une référence déjà utilisée est bloquée)
+      // Blocage anti-réutilisation
       const usedRefs = getUsedPaymentRefs();
       if (usedRefs.includes(ref)) {
         return {
           valid: false,
-          reason: "❌ Cette référence de transaction a déjà été utilisée pour un précédent téléchargement. Chaque règlement possède un identifiant unique."
+          reason: "❌ Cette référence a déjà été utilisée pour un précédent téléchargement. Toute tentative de réutilisation est bloquée."
         };
       }
 
-      // 4. Vérification dans la base des références validées par l'administrateur
+      // Contrôle strict contre la base des paiements réellement reçus et validés par l'administrateur
       const approvedRefs = getApprovedPaymentRefs();
       const matchedAdminRef = approvedRefs.find((r) => r.code === ref);
 
-      if (approvedRefs.length > 0) {
-        if (!matchedAdminRef) {
-          return {
-            valid: false,
-            reason: `❌ Référence "${ref}" introuvable dans les règlements confirmés sur le 07 49 85 06 96. Vérifiez votre reçu ou contactez le cabinet sur WhatsApp pour validation immédiate.`
-          };
-        }
-        if (matchedAdminRef.used) {
-          return {
-            valid: false,
-            reason: "❌ Cette référence validée a déjà été consommée."
-          };
-        }
-        if (expectedAmountRaw && matchedAdminRef.amount && Number(matchedAdminRef.amount) < Number(expectedAmountRaw)) {
-          return {
-            valid: false,
-            reason: `❌ Montant insuffisant sur cette référence (${matchedAdminRef.amount} FCFA reçus au lieu de ${expectedAmountRaw} FCFA requis).`
-          };
-        }
-        return { valid: true, normalizedRef: ref, verifiedByAdmin: true };
+      if (!matchedAdminRef) {
+        return {
+          valid: false,
+          reason: `⛔ Paiement non encore authentifié : la référence "${ref}" ne figure pas parmi les règlements confirmés sur le 07 49 85 06 96. Aucune référence inventée n'est acceptée. Si vous venez de payer, transmettez votre capture au cabinet sur WhatsApp pour validation immédiate.`
+        };
       }
 
-      // 5. Contrôle strict de la structure officielle des IDs Mobile Money si aucune liste manuelle n'est encore active
-      // - Orange Money CI : format officiel type PP261210.1845.A92841 ou CI261210.1845.B12345 ou MP261210.1845.C12345
-      // - Wave CI : format officiel type T_XXXXXXXXXXXXXXXX ou identifiant alphanumérique mixte d'au moins 10 caractères (lettres + chiffres obligatoires)
-      // - Trésor Money : format alphanumérique mixte d'au moins 10 caractères
-      const hasLetters = /[A-Z]/.test(ref);
-      const hasDigits = /\d/.test(ref);
-
-      if (operator === "Orange Money") {
-        const orangeRegex = /^(PP|CI|MP|CO|OM)\d{6}\.\d{4}\.[A-Z0-9]{5,8}$/;
-        if (!orangeRegex.test(ref)) {
-          return {
-            valid: false,
-            reason: "❌ Format de référence Orange Money invalide. Exemple attendu sur votre SMS Orange : PP261210.1845.A92841."
-          };
-        }
-      } else if (operator === "Wave") {
-        const waveRegex = /^(T_[A-Z0-9]{8,24}|[A-Z0-9]{10,24})$/;
-        if (!waveRegex.test(ref) || !hasLetters || !hasDigits) {
-          return {
-            valid: false,
-            reason: "❌ Format d'ID de transaction Wave invalide. Copiez exactement l'ID figurant dans les détails de votre reçu Wave (ex: T_8K92M4P10X)."
-          };
-        }
-      } else {
-        if (ref.length < 10 || !hasLetters || !hasDigits) {
-          return {
-            valid: false,
-            reason: "❌ Référence Trésor Money invalide. Saisissez l'identifiant complet reçu par SMS (lettres et chiffres)."
-          };
-        }
+      if (matchedAdminRef.used) {
+        return {
+          valid: false,
+          reason: "❌ Cette référence validée a déjà été consommée."
+        };
       }
 
-      return { valid: true, normalizedRef: ref, verifiedByAdmin: false };
+      if (expectedAmountRaw && matchedAdminRef.amount && Number(matchedAdminRef.amount) < Number(expectedAmountRaw)) {
+        return {
+          valid: false,
+          reason: `❌ Montant insuffisant sur cette référence (${matchedAdminRef.amount} FCFA reçus au lieu de ${expectedAmountRaw} FCFA requis).`
+        };
+      }
+
+      return { valid: true, normalizedRef: ref, verifiedByAdmin: true };
     }
 
     function markReferenceAsConsumed(normalizedRef) {
@@ -2690,7 +2507,7 @@
             </div>
             <button type="button" onclick="initiateCourseFileDownload('${f.id}')"
               class="mt-3.5 w-full py-2.5 px-3 rounded-xl font-extrabold text-xs bg-[#0f172a] hover:bg-slate-800 text-amber-400 transition cursor-pointer shadow-xs flex items-center justify-center gap-1.5">
-              <span>⬇️ Télécharger ce fichier</span>
+              <span>💳 Payer (${f.price || "10 000 FCFA"}) & Télécharger</span>
             </button>
           </div>
         `;
@@ -2702,14 +2519,20 @@
       if (!file) return;
 
       pendingCourseFileId = fileId;
+      hasLaunchedPaymentAppCourse = false;
       document.getElementById("modal-cf-module").textContent = file.module;
       document.getElementById("modal-cf-filename").textContent = file.fileName;
       document.getElementById("modal-cf-price").textContent = file.price || "10 000 FCFA";
       document.getElementById("cf-unlocked-box").classList.add("hidden");
+      const cfStatus = document.getElementById("cf-app-launch-status");
+      if (cfStatus) {
+        cfStatus.className = "text-[11px] font-semibold text-amber-800 bg-amber-50/80 border border-amber-200 px-3 py-1.5 rounded-lg";
+        cfStatus.textContent = "⚠️ Le téléchargement est bloqué jusqu'à ouverture de l'application de paiement et vérification de l'ID de transaction.";
+      }
       const errBox = document.getElementById("cf-pay-error");
       if (errBox) errBox.classList.add("hidden");
       document.getElementById("course-file-payment-modal").classList.remove("hidden");
-      logVisitorActivity(`Demande téléchargement support : ${file.fileName}`);
+      logVisitorActivity(`Demande paiement & téléchargement : ${file.fileName}`);
     }
 
     function closeCourseFilePaymentModal() {
@@ -2720,11 +2543,13 @@
       const file = getAllPhysicalFiles().find((item) => item.id === pendingCourseFileId);
       const amount = (file && file.amountRaw) ? file.amountRaw : "10000";
       const targetPhone = atob(CONFIG.encodedPayPhone);
+      markPaymentAppLaunched("course", "Orange Money");
       const ussd = encodeURIComponent(`#144*1*1*${targetPhone}*${amount}#`);
       window.location.href = `tel:${ussd}`;
     }
 
     function payCourseFileTresorMoney() {
+      markPaymentAppLaunched("course", "Trésor Money");
       const ussd = encodeURIComponent(`*760#`);
       window.location.href = `tel:${ussd}`;
     }
@@ -2740,7 +2565,7 @@
       const errorBox = document.getElementById("cf-pay-error");
 
       // Vérification stricte de la référence avant tout téléchargement
-      const check = validateMobileMoneyReference(operator, payRef, payerPhone, file.amountRaw || "10000");
+      const check = validateMobileMoneyReference(operator, payRef, payerPhone, file.amountRaw || "10000", hasLaunchedPaymentAppCourse);
       if (!check.valid) {
         if (errorBox) {
           errorBox.textContent = check.reason;
@@ -2790,27 +2615,626 @@
     }
 
     // =========================================================================
-    // 3. NIVEAUX ACADÉMIQUES, MODULES DE COURS & PAIEMENTS MOBILE MONEY
+    // 4B. GÉNÉRATEUR DE STATUTS OHADA (UNIPERSONNEL 25 ART. & PLURIPERSONNEL 31 ART. — MIN. 8 PAGES)
     // =========================================================================
+    function getStatutFormValues() {
+      return {
+        forme: document.getElementById("statut-forme")?.value || "SOCIETE A RESPONSABILITE LIMITEE UNIPERSONNELLE (SARLU)",
+        denom: document.getElementById("statut-denomination")?.value.trim() || "[DENOMINATION SOCIALE]",
+        associe: document.getElementById("statut-associe")?.value.trim() || "[NOM ET PRENOMS DU OU DES ASSOCIES FONDATEURS]",
+        naissance: document.getElementById("statut-naissance")?.value.trim() || "[DATE ET LIEU DE NAISSANCE]",
+        cni: document.getElementById("statut-cni")?.value.trim() || "[NUMERO DE CNI / PASSEPORT ET DATE DE DELIVRANCE]",
+        domicileTel: document.getElementById("statut-domicile-tel")?.value.trim() || "[ADRESSE DOMICILE ET TELEPHONE]",
+        capital: document.getElementById("statut-capital")?.value.trim() || "[MONTANT DU CAPITAL EN FCFA]",
+        parts: document.getElementById("statut-parts")?.value.trim() || "[NOMBRE ET VALEUR NOMINALE DES PARTS SOCIALES]",
+        duree: document.getElementById("statut-duree")?.value.trim() || "99 années",
+        siege: document.getElementById("statut-siege")?.value.trim() || "[ADRESSE COMPLETE DU SIEGE SOCIAL]",
+        gerant: document.getElementById("statut-gerant")?.value.trim() || "[NOM, PRENOMS, DOMICILE ET CNI DU GERANT STATUTAIRE]",
+        objet: document.getElementById("statut-objet")?.value.trim() || "[DESCRIPTION DETAILLEE DE L'OBJET SOCIAL]"
+      };
+    }
+
+    function isPluripersonnelForme(formeStr) {
+      const f = String(formeStr || "").toUpperCase();
+      return !f.includes("UNIPERSONNELLE") && !f.includes("SARLU");
+    }
+
+    function buildStatutsFullText(forceMode) {
+      const s = getStatutFormValues();
+      const isPluri = forceMode === "pluri" ? true : forceMode === "uni" ? false : isPluripersonnelForme(s.forme);
+      const todayStr = new Date().toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
+
+      if (isPluri) {
+        return [
+          `STATUTS DE LA SOCIETE A RESPONSABILITE LIMITEE (SARL PLURIPERSONNELLE)`,
+          `DENOMMEE « ${s.denom.toUpperCase()} »`,
+          `================================================================================`,
+          `L'An Deux Mille Vingt-Six, le ${todayStr}`,
+          ``,
+          `ENTRE LES SOUSSIGNES :`,
+          `1. ${s.associe}`,
+          `   ${s.naissance}`,
+          `   Titulaire de : ${s.cni}`,
+          `   Domicile & Contact : ${s.domicileTel}`,
+          `2. Tous autres associés souscripteurs des parts sociales ci-après créées et de celles qui pourraient l'être ultérieurement.`,
+          ``,
+          `IL A ETE ETABLI PAR LES PRESENTES, LES STATUTS DE LA SOCIETE A RESPONSABILITE LIMITEE DONT LA TENEUR SUIT :`,
+          ``,
+          `TITRE I : DISPOSITIONS GENERALES — FORME — DENOMINATION — OBJET — SIEGE — DUREE`,
+          ``,
+          `ARTICLE 1 – FORME`,
+          `Il est constitué par les soussignés, une Société à Responsabilité Limitée (SARL) devant exister entre eux et tous propriétaires de parts sociales ultérieures, qui sera régie par l'Acte Uniforme révisé de l'OHADA du 30 janvier 2014 relatif au droit des Sociétés commerciales et du Groupement d'Intérêt Economique (AUSCGIE), ainsi que par toutes autres dispositions légales ou réglementaires applicables en République de Côte d'Ivoire et par les présents statuts.`,
+          ``,
+          `ARTICLE 2 – DENOMINATION`,
+          `La société a pour dénomination sociale : ${s.denom}.`,
+          `La dénomination sociale doit figurer sur tous les actes et documents émanant de la société et destinés aux tiers, notamment les lettres, les factures, les annonces et publications diverses. Elle doit être précédée ou suivie immédiatement en caractères lisibles de l'indication « Société à Responsabilité Limitée » ou « SARL », du montant de son capital social, de l'adresse de son siège social et de la mention de son immatriculation au Registre du Commerce et du Crédit Mobilier (RCCM).`,
+          ``,
+          `ARTICLE 3 – OBJET SOCIAL`,
+          `La société a pour objet en République de Côte d'Ivoire et à l'étranger :`,
+          `${s.objet}`,
+          `Et pour la réalisation de l'objet social :`,
+          `- l'acquisition, la location et la vente de tous biens meubles et immeubles ;`,
+          `- l'emprunt de toutes sommes auprès de tous établissements financiers avec possibilité de donner en garantie tout ou partie des biens sociaux ;`,
+          `- la prise en location-gérance de tous fonds de commerce ;`,
+          `- la prise de participation dans toute société existante ou devant être créée ;`,
+          `- et généralement, toutes opérations financières, commerciales, industrielles, mobilières et immobilières, se rapportant directement ou indirectement à l'objet social ou pouvant en faciliter l'extension ou le développement.`,
+          ``,
+          `ARTICLE 4 – SIEGE SOCIAL`,
+          `Le siège social est fixé à : ${s.siege}.`,
+          `Il peut être transféré dans les limites du territoire de la République de Côte d'Ivoire par décision de la gérance qui modifie en conséquence les statuts, sous réserve de la ratification de cette décision par la plus prochaine Assemblée Générale Ordinaire. Le transfert du siège social hors du territoire national exige une décision unanime des associés.`,
+          ``,
+          `ARTICLE 5 – DUREE`,
+          `La durée de la société est fixée à ${s.duree} à compter de la date de son immatriculation au Registre du Commerce et du Crédit Mobilier, sauf les cas de dissolution anticipée ou de prorogation prévus aux présents statuts.`,
+          ``,
+          `ARTICLE 6 – EXERCICE SOCIAL`,
+          `L'exercice social commence le premier (1er) janvier et se termine le trente et un (31) décembre de chaque année. Par exception, le premier exercice social comprendra le temps écoulé depuis l'immatriculation de la société au Registre du Commerce et du Crédit Mobilier jusqu'au trente et un décembre de l'année en cours ou de l'année suivante conformément aux dispositions de l'Acte Uniforme OHADA.`,
+          ``,
+          `TITRE II : APPORTS — CAPITAL SOCIAL — PARTS SOCIALES`,
+          ``,
+          `ARTICLE 7 – APPORTS`,
+          `Lors de la constitution de la société, les associés fondateurs ont effectué des apports en numéraire s'élevant au montant total de ${s.capital} FCFA, répartis entre eux proportionnellement à leurs souscriptions respectives.`,
+          `Ces apports correspondent à ${s.parts}, intégralement souscrites et libérées conformément aux prescriptions légales de l'Acte Uniforme OHADA. La somme correspondante a été déposée pour le compte de la société en formation auprès d'un établissement bancaire agréé ou chez un Notaire contre attestation de dépôt de fonds.`,
+          ``,
+          `ARTICLE 8 – CAPITAL SOCIAL`,
+          `Le capital social est fixé à la somme de ${s.capital} FCFA, divisé en ${s.parts}, entièrement souscrites, libérées et attribuées aux associés en proportion de leurs apports respectifs.`,
+          ``,
+          `ARTICLE 9 – MODIFICATION DU CAPITAL SOCIAL`,
+          `9-1. Le capital social peut être augmenté, par décision extraordinaire des associés représentant au moins les trois quarts (3/4) des parts sociales, soit par émission de parts nouvelles, soit par majoration du montant nominal des parts existantes. Les parts nouvelles sont libérées soit en espèces, soit par compensation avec des créances certaines, liquides et exigibles sur la société, soit par incorporation de réserves, bénéfices ou primes d'émission, soit par apport en nature.`,
+          `9-2. En cas d'augmentation de capital par voie d'apports en numéraire, chacun des associés a, proportionnellement au nombre de parts qu'il possède, un droit préférentiel de souscription des parts nouvelles représentatives de l'augmentation de capital.`,
+          `9-3. Le capital social peut être réduit, soit par diminution de la valeur nominale des parts, soit par diminution du nombre de parts, par décision de l'Assemblée Générale Extraordinaire sans jamais porter atteinte à l'égalité des associés.`,
+          ``,
+          `ARTICLE 10 – DROITS ET INDIVISIBILITE DES PARTS SOCIALES`,
+          `Chaque part sociale confère à son propriétaire un droit égal dans les bénéfices de la société et dans tout l'actif social. Les parts sociales sont indivisibles à l'égard de la société qui ne reconnaît qu'un seul propriétaire pour chacune d'elles.`,
+          ``,
+          `ARTICLE 11 – CESSION DE PARTS ENTRE VIFS`,
+          `11-1. Forme : Toute cession de parts sociales doit être constatée par écrit (acte notarié ou sous seing privé). Elle n'est opposable à la société qu'après signification par exploit d'huissier, acceptation dans un acte authentique ou dépôt d'un original de l'acte de cession au siège social contre remise par le Gérant d'une attestation de ce dépôt.`,
+          `11-2. Cessions entre associés, conjoints, ascendants et descendants : Les parts sociales sont librement cessibles entre associés ainsi qu'entre conjoints, ascendants et descendants.`,
+          `11-3. Cessions à des tiers : Les parts sociales ne peuvent être cédées à des tiers étrangers à la société qu'avec le consentement de la majorité des associés non cédants représentant au moins les trois quarts (3/4) des parts sociales, déduction faite des parts de l'associé cédant.`,
+          ``,
+          `ARTICLE 12 – TRANSMISSION DE PARTS PAR DECES OU LIQUIDATION DE COMMUNAUTE`,
+          `En cas de décès ou d'incapacité d'un associé, la société continue de plein droit entre les associés survivants et les héritiers ou ayants droit de l'associé décédé, lesquels doivent justifier de leur qualité héréditaire auprès de la gérance.`,
+          ``,
+          `ARTICLE 13 – NANTISSEMENT DES PARTS SOCIALES`,
+          `Le nantissement des parts sociales est constaté par acte notarié ou sous seing privé enregistré, signifié à la société et publié au Registre du Commerce et du Crédit Mobilier.`,
+          ``,
+          `TITRE III : ADMINISTRATION — GERANCE — DECISIONS COLLECTIVES`,
+          ``,
+          `ARTICLE 14 – COMPTES COURANTS D'ASSOCIES`,
+          `Les associés peuvent laisser ou mettre à la disposition de la société toutes sommes dont celle-ci peut avoir besoin. Les conditions de retrait, de remboursement et de rémunération de ces sommes sont fixées par décision collective ordinaire des associés.`,
+          ``,
+          `ARTICLE 15 – GERANCE`,
+          `La société est gérée et administrée par une ou plusieurs personnes physiques, associées ou non, nommées par les associés dans les statuts ou par décision collective ordinaire représentant plus de la moitié des parts sociales.`,
+          `Est nommé Gérant statutaire de la société : ${s.gerant}, qui déclare accepter ces fonctions et n'être frappé d'aucune interdiction ou déchéance.`,
+          `La durée du mandat du Gérant est fixée à quatre (04) années renouvelables. Sa rémunération est déterminée par décision collective ordinaire des associés. Le Gérant est révocable par décision des associés représentant plus de la moitié des parts sociales.`,
+          ``,
+          `ARTICLE 16 – POUVOIRS DU GERANT`,
+          `Dans les rapports entre associés, le Gérant peut faire tous les actes de gestion dans l'intérêt de la société. Dans les rapports avec les tiers, le Gérant est investi des pouvoirs les plus étendus pour agir en toute circonstance au nom de la société, sous réserve des pouvoirs que la loi attribue expressément aux associés.`,
+          ``,
+          `ARTICLE 17 – RESPONSABILITE, ASSIDUITE ET NON-CONCURRENCE DU GERANT`,
+          `Le Gérant est responsable individuellement ou solidairement envers la société ou envers les tiers des infractions aux dispositions législatives ou réglementaires applicables aux SARL, des violations des présents statuts et des fautes commises dans sa gestion. Il est tenu de consacrer tout le temps et les soins nécessaires aux affaires sociales et s'interdit toute activité directement concurrente sans l'accord préalable des associés.`,
+          ``,
+          `ARTICLE 18 – DECISIONS COLLECTIVES (MODE DE CONSULTATION)`,
+          `La volonté des associés s'exprime par des décisions collectives qui obligent tous les associés. Les décisions collectives sont prises, au choix de la gérance, soit en Assemblée Générale, soit par consultation écrite des associés, sauf pour l'approbation annuelle des comptes sociaux qui exige obligatoirement la réunion d'une Assemblée Générale Ordinaire dans les six (06) mois de la clôture de l'exercice. Les associés sont convoqués quinze (15) jours au moins avant la réunion par lettre au porteur contre récépissé ou lettre recommandée.`,
+          ``,
+          `ARTICLE 19 – DECISIONS COLLECTIVES ORDINAIRES`,
+          `Sont qualifiées d'ordinaires les décisions des associés ayant pour but de statuer sur les états financiers de synthèse, d'autoriser la gérance à effectuer certaines opérations, de nommer ou remplacer les gérants et commissaires aux comptes, et d'approuver les conventions réglementées. Elles sont valablement adoptées par un ou plusieurs associés représentant plus de la moitié des parts sociales.`,
+          ``,
+          `ARTICLE 20 – DECISIONS COLLECTIVES EXTRAORDINAIRES`,
+          `Sont qualifiées d'extraordinaires les décisions des associés portant modification des statuts ou agrément de nouveaux associés. Elles sont adoptées par les associés représentant au moins les trois quarts (3/4) des parts sociales. Toutefois, l'unanimité est requise pour l'augmentation des engagements des associés, la transformation en société en nom collectif ou le transfert du siège social dans un Etat étranger.`,
+          ``,
+          `ARTICLE 21 – DROIT DE COMMUNICATION DES ASSOCIES`,
+          `Lors de toute consultation des associés, chacun d'eux a le droit d'obtenir communication des états financiers, du rapport de gestion, du texte des résolutions proposées et des rapports du commissaire aux comptes au moins quinze (15) jours avant la date de l'Assemblée.`,
+          ``,
+          `TITRE IV : COMPTES SOCIAUX — CONTROLE — DISSOLUTION — DISPOSITIONS FINALES`,
+          ``,
+          `ARTICLE 22 – COMPTES SOCIAUX`,
+          `A la clôture de chaque exercice, le Gérant dresse l'inventaire et arrête les états financiers de synthèse (Bilan, Compte de Résultat, Tableau des Flux de Trésorerie et Notes Annexes) conformément aux dispositions de l'Acte Uniforme OHADA relatif au Droit Comptable et à l'Information Financière (SYSCOHADA révisé), ainsi qu'un rapport de gestion écrit.`,
+          ``,
+          `ARTICLE 23 – AFFECTATION ET REPARTITION DES RESULTATS`,
+          `Sur le bénéfice de l'exercice diminué, le cas échéant, des pertes antérieures, il est prélevé un dixième (10%) au moins affecté à la formation d'un fonds de réserve dit « Réserve Légale ». Ce prélèvement cesse d'être obligatoire lorsque la réserve légale atteint le cinquième (20%) du montant du capital social. Le solde distribuable est réparti entre les associés sous forme de dividendes proportionnellement au nombre de leurs parts, ou affecté à tous postes de réserves facultatives ou de report à nouveau.`,
+          ``,
+          `ARTICLE 24 – VARIATION DES CAPITAUX PROPRES`,
+          `Si, du fait des pertes constatées dans les états financiers de synthèse, les capitaux propres de la société deviennent inférieurs à la moitié du capital social, le Gérant doit, dans les quatre (04) mois suivant l'approbation des comptes, consulter les associés sur l'opportunité de prononcer la dissolution anticipée ou de reconstituer les capitaux propres dans un délai de deux (02) ans conformément à l'Acte Uniforme OHADA.`,
+          ``,
+          `ARTICLE 25 – CONTROLE DES COMPTES (COMMISSAIRE AUX COMPTES)`,
+          `Un ou plusieurs Commissaires aux Comptes titulaires et suppléants seront désignés lorsque, à la clôture d'un exercice social, la société remplit deux des trois seuils fixés par l'Acte Uniforme OHADA (total bilan supérieur à 125 000 000 FCFA, chiffre d'affaires annuel supérieur à 250 000 000 FCFA, ou effectif permanent supérieur à 50 salariés).`,
+          ``,
+          `ARTICLE 26 – DISSOLUTION ET LIQUIDATION`,
+          `La société est dissoute pour les causes communes à toutes les sociétés prévues par l'Acte Uniforme OHADA. Sa dissolution entraîne sa mise en liquidation effectuée par un ou plusieurs liquidateurs nommés par la collectivité des associés. Le boni de liquidation est partagé entre les associés proportionnellement à leurs parts sociales.`,
+          ``,
+          `ARTICLE 27 – CONTESTATIONS`,
+          `Toutes contestations relatives aux affaires sociales survenant pendant la durée de la société ou au cours de sa liquidation, entre les associés ou entre un associé et la société, seront soumises à la juridiction compétente du lieu du siège social ou réglées par voie d'arbitrage conformément à l'Acte Uniforme OHADA.`,
+          ``,
+          `ARTICLE 28 – ENGAGEMENTS POUR LE COMPTE DE LA SOCIETE EN FORMATION`,
+          `Un état des actes accomplis par les fondateurs pour le compte de la société en formation, avec indication de l'engagement qui en résulterait pour la société, est annexé aux présents statuts et repris de plein droit par la société dès son immatriculation au RCCM.`,
+          ``,
+          `ARTICLE 29 – FRAIS`,
+          `Tous les frais, droits et honoraires des présents statuts et de leurs suites sont à la charge exclusive de la société qui devra les amortir avant toute distribution de bénéfices.`,
+          ``,
+          `ARTICLE 30 – ELECTION DE DOMICILE`,
+          `Pour l'exécution des présentes et de leurs suites, les parties déclarent faire élection de domicile au siège social de la société.`,
+          ``,
+          `ARTICLE 31 – POUVOIRS POUR FORMALITES`,
+          `Tous pouvoirs sont donnés au Gérant statutaire (${s.gerant}) ou au porteur d'un original des présentes à l'effet de procéder à l'enregistrement des présents statuts et d'accomplir toutes les formalités légales d'immatriculation auprès du Guichet Unique CEPICI, du Registre du Commerce et du Crédit Mobilier (RCCM) et de l'Administration Fiscale (DGI).`,
+          ``,
+          `Fait en quatre (04) exemplaires originaux, le ${todayStr}.`,
+          ``,
+          `Signatures des Associés Fondateurs & du Gérant :`,
+          `${s.associe}                                        ${s.gerant}`
+        ].join("\n");
+      }
+
+      // Modèle Unipersonnel (SARLU — 25 Articles complets)
+      return [
+        `STATUTS DE LA SOCIETE A RESPONSABILITE LIMITEE UNIPERSONNELLE (SARLU)`,
+        `DENOMMEE « ${s.denom.toUpperCase()} »`,
+        `================================================================================`,
+        `L'An Deux Mille Vingt-Six, le ${todayStr}`,
+        ``,
+        `LE SOUSSIGNE :`,
+        `${s.associe}`,
+        `${s.naissance}`,
+        `Titulaire de : ${s.cni}`,
+        `Domicile & Téléphone : ${s.domicileTel}`,
+        ``,
+        `A établi par les présentes, les statuts de la Société à Responsabilité Limitée Unipersonnelle dont la teneur suit :`,
+        ``,
+        `TITRE I : DISPOSITIONS GENERALES — FORME — DENOMINATION — OBJET — SIEGE — DUREE`,
+        ``,
+        `ARTICLE 1 – FORME`,
+        `Il est constitué par le soussigné, propriétaire des parts sociales ci-après créées, une Société à Responsabilité Limitée Unipersonnelle (SARLU) régie par l'Acte Uniforme révisé de l'OHADA du 30 janvier 2014 relatif au droit des Sociétés commerciales et du Groupement d'Intérêt Economique (AUSCGIE), ainsi que par toutes autres dispositions légales ou réglementaires applicables en République de Côte d'Ivoire et par les présents statuts.`,
+        ``,
+        `ARTICLE 2 – DENOMINATION`,
+        `La société a pour dénomination sociale : ${s.denom}.`,
+        `La dénomination sociale doit figurer sur tous les actes et documents émanant de la société et destinés aux tiers, notamment les lettres, les factures, les annonces et publications diverses. Elle doit être précédée ou suivie immédiatement en caractères lisibles de l'indication « Société à Responsabilité Limitée Unipersonnelle » ou « SARLU » (ou « SARL »), du montant de son capital social, de l'adresse de son siège social et de la mention de son immatriculation au Registre du Commerce et du Crédit Mobilier (RCCM).`,
+        ``,
+        `ARTICLE 3 – OBJET SOCIAL`,
+        `La société a pour objet en République de Côte d'Ivoire et à l'étranger :`,
+        `${s.objet}`,
+        `Et plus généralement, toutes opérations industrielles, commerciales, financières, mobilières ou immobilières pouvant se rattacher directement ou indirectement à l'objet social ci-dessus spécifié ou à tout autre objet similaire ou connexe susceptible d'en favoriser l'extension ou le développement.`,
+        ``,
+        `ARTICLE 4 – SIEGE SOCIAL`,
+        `Le siège social est fixé à : ${s.siege}.`,
+        `Il peut être transféré en tout autre endroit du territoire de la République de Côte d'Ivoire par décision de la gérance sous réserve de ratification par décision de l'Associé Unique, et partout ailleurs par décision extraordinaire de l'Associé Unique.`,
+        ``,
+        `ARTICLE 5 – DUREE`,
+        `La durée de la société est fixée à ${s.duree} à compter de son immatriculation au Registre du Commerce et du Crédit Mobilier, sauf dissolution anticipée ou prorogation décidée par l'Associé Unique.`,
+        ``,
+        `ARTICLE 6 – EXERCICE SOCIAL`,
+        `L'exercice social commence le premier (1er) janvier et se termine le trente et un (31) décembre de chaque année. Par exception, le premier exercice social sera clos le trente et un décembre de l'année en cours ou de l'année suivante conformément aux dispositions de l'Acte Uniforme OHADA.`,
+        ``,
+        `ARTICLE 7 – APPORTS`,
+        `Lors de la constitution de la société, l'Associé Unique (${s.associe}) a fait un apport en numéraire de ${s.capital} FCFA correspondant à ${s.parts}, entièrement souscrites et libérées conformément à la loi. La somme correspondante a été déposée pour le compte de la société en formation auprès d'un établissement bancaire agréé ou chez un Notaire contre attestation de dépôt de fonds.`,
+        ``,
+        `ARTICLE 8 – CAPITAL SOCIAL`,
+        `Le capital social est fixé à la somme de ${s.capital} FCFA, divisé en ${s.parts}, entièrement souscrites, libérées et attribuées en totalité à l'Associé Unique (${s.associe}).`,
+        ``,
+        `ARTICLE 9 – MODIFICATION DU CAPITAL SOCIAL`,
+        `Le capital social peut être augmenté, par décision extraordinaire de l'Associé Unique, soit par émission de parts nouvelles, soit par majoration du nominal des parts existantes. Les parts nouvelles sont libérées soit en espèces, soit par compensation avec des créances certaines, liquides et exigibles sur la société, soit par incorporation de réserves ou bénéfices, soit par apport en nature. Le capital social peut également être réduit par décision de l'Associé Unique dans les limites prévues par la loi.`,
+        ``,
+        `ARTICLE 10 – DROITS ATTACHES AUX PARTS SOCIALES`,
+        `Chaque part sociale confère à son propriétaire un droit égal dans les bénéfices de la société et dans tout l'actif social.`,
+        ``,
+        `ARTICLE 11 – CESSION ET NANTISSEMENT DES PARTS SOCIALES`,
+        `Les cessions ou transmissions de parts sociales détenues par l'Associé Unique sont libres et doivent être constatées par écrit enregistré. Le nantissement des parts est constaté par acte notarié ou sous seing privé enregistré, signifié à la société et publié au Registre du Commerce et du Crédit Mobilier.`,
+        ``,
+        `TITRE II : FONCTIONNEMENT — GERANCE — COMPTES SOCIAUX — DISSOLUTION`,
+        ``,
+        `ARTICLE 12 – COMPTES COURANTS`,
+        `L'Associé Unique peut laisser ou mettre à la disposition de la société toutes sommes dont celle-ci peut avoir besoin. Les conditions de retrait, de remboursement et de rémunération de ces avances sont déterminées par décision de l'Associé Unique ou par accord écrit avec la gérance.`,
+        ``,
+        `ARTICLE 13 – GERANCE`,
+        `1. La société est gérée par une ou plusieurs personnes physiques nommées par l'Associé Unique pour une durée déterminée ou indéterminée. Est nommé Gérant statutaire de la société : ${s.gerant}, qui déclare accepter ces fonctions. Le Gérant est nommé pour une durée de deux (02) années renouvelables.`,
+        `2. Au cours de la vie sociale, le Gérant est nommé et révoqué par décision de l'Associé Unique. Le Gérant peut démissionner de son mandat en prévenant l'Associé Unique au moins trois (03) mois à l'avance par lettre recommandée avec accusé de réception ou lettre au porteur contre récépissé. La rémunération du Gérant est fixée par décision de l'Associé Unique.`,
+        ``,
+        `ARTICLE 14 – POUVOIRS DU GERANT`,
+        `Le Gérant peut accomplir tous les actes de gestion dans l'intérêt de la société. Dans les rapports avec les tiers, le Gérant est investi des pouvoirs les plus étendus pour agir en toute circonstance au nom de la société, sous réserve des pouvoirs expressément attribués à l'Associé Unique par l'Acte Uniforme OHADA.`,
+        ``,
+        `ARTICLE 15 – RESPONSABILITE DU GERANT`,
+        `Le Gérant est responsable envers la société ou envers les tiers des infractions aux dispositions législatives ou réglementaires applicables aux sociétés à responsabilité limitée, des violations des présents statuts et des fautes commises dans sa gestion.`,
+        ``,
+        `ARTICLE 16 – DECISIONS DE L'ASSOCIE UNIQUE`,
+        `L'Associé Unique exerce seul les pouvoirs dévolus par l'Acte Uniforme OHADA à la collectivité des associés. Il ne peut déléguer ses pouvoirs. Ses décisions sont constatées par des procès-verbaux signés par lui et répertoriés dans un registre spécial coté et paraphé.`,
+        ``,
+        `ARTICLE 17 – COMPTES SOCIAUX`,
+        `A la clôture de chaque exercice, le Gérant établit et arrête les états financiers de synthèse (Bilan, Compte de Résultat, Tableau des Flux de Trésorerie et Notes Annexes) conformément aux dispositions de l'Acte Uniforme portant organisation et harmonisation des comptabilités des entreprises (SYSCOHADA révisé), ainsi qu'un rapport de gestion annuel. L'Associé Unique statue sur les comptes de l'exercice écoulé dans les six (06) mois de la clôture de l'exercice.`,
+        ``,
+        `ARTICLE 18 – AFFECTATION DES RESULTATS`,
+        `Après approbation des comptes et constatation de l'existence d'un bénéfice distribuable, l'Associé Unique détermine la part attribuée sous forme de dividende. Il est pratiqué sur le bénéfice de l'exercice diminué, le cas échéant, des pertes antérieures, une dotation égale à un dixième (10%) au moins affectée à la formation d'un fonds de réserve dit « Réserve Légale ». Cette dotation cesse d'être obligatoire lorsque la réserve légale atteint le cinquième (20%) du montant du capital social. La société dépose ses états financiers au Greffe du RCCM dans le mois suivant leur approbation.`,
+        ``,
+        `ARTICLE 19 – VARIATION DES CAPITAUX PROPRES`,
+        `Si, du fait des pertes constatées dans les états financiers de synthèse, les capitaux propres de la société deviennent inférieurs à la moitié du capital social, le Gérant doit dans les quatre (04) mois qui suivent l'approbation des comptes consulter l'Associé Unique sur l'opportunité de prononcer la dissolution anticipée de la société ou de reconstituer les capitaux propres dans un délai de deux (02) ans.`,
+        ``,
+        `ARTICLE 20 – CONTROLE DES COMPTES`,
+        `Un ou plusieurs Commissaires aux Comptes titulaires et suppléants seront désignés lorsque, à la clôture d'un exercice social, la société remplit deux des trois seuils fixés par l'Acte Uniforme OHADA : total du bilan supérieur à 125 000 000 FCFA, chiffre d'affaires annuel supérieur à 250 000 000 FCFA, ou effectif permanent supérieur à 50 personnes.`,
+        ``,
+        `ARTICLE 21 – DISSOLUTION ET LIQUIDATION`,
+        `La société à responsabilité limitée unipersonnelle est dissoute pour les causes communes à toutes les sociétés prévues par l'Acte Uniforme OHADA. Lorsque l'Associé Unique est une personne physique, la dissolution de la société entraîne sa mise en liquidation conformément aux dispositions légales.`,
+        ``,
+        `ARTICLE 22 – ENGAGEMENTS POUR LE COMPTE DE LA SOCIETE`,
+        `Un état des actes accomplis par le fondateur pour le compte de la société en formation, avec l'indication de l'engagement qui en résulterait pour la société, est annexé aux présents statuts et repris automatiquement par la société dès son immatriculation au RCCM.`,
+        ``,
+        `ARTICLE 23 – FRAIS`,
+        `Les frais, droits et honoraires des présents statuts et de leurs suites sont à la charge exclusive de la société.`,
+        ``,
+        `ARTICLE 24 – ELECTION DE DOMICILE`,
+        `Pour l'exécution des présentes et de leurs suites, le soussigné déclare faire élection de domicile au siège social de la société.`,
+        ``,
+        `ARTICLE 25 – POUVOIRS`,
+        `L'Associé Unique donne tous pouvoirs à ${s.gerant} ou au porteur d'un original des présentes à l'effet de procéder à l'enregistrement des présents statuts, d'accomplir toutes les formalités d'immatriculation au Registre du Commerce et du Crédit Mobilier (RCCM) et auprès du Guichet Unique CEPICI / DGI, de signer tout acte et d'en donner bonne et valable décharge.`,
+        ``,
+        `Fait en quatre (04) exemplaires originaux, le ${todayStr}.`,
+        ``,
+        `Signature de l'Associé Unique :                    Signature du Gérant :`,
+        `${s.associe}                                        ${s.gerant}`
+      ].join("\n");
+    }
+
+    function buildCepiciDossierText() {
+      const s = getStatutFormValues();
+      return [
+        `DOSSIER COMPLET D'IMMATRICULATION GUICHET UNIQUE CEPICI / RCCM / DGI`,
+        `================================================================================`,
+        `1. FICHE DE RENSEIGNEMENTS DE L'ENTREPRISE :`,
+        `- Dénomination sociale : ${s.denom}`,
+        `- Forme juridique : ${s.forme}`,
+        `- Capital social : ${s.capital} FCFA (${s.parts})`,
+        `- Siège social : ${s.siege}`,
+        `- Activité principale : ${s.objet}`,
+        `- Dirigeant / Gérant : ${s.gerant}`,
+        `- Associé(s) fondateur(s) : ${s.associe} (${s.cni})`,
+        ``,
+        `2. DECLARATION SUR L'HONNEUR (ARTICLE 47 AUDCG OHADA) :`,
+        `Je soussigné(e) ${s.gerant}, déclare sur l'honneur n'avoir fait l'objet d'aucune condamnation pénale ni sanction administrative m'interdisant de gérer ou d'administrer une société commerciale en République de Côte d'Ivoire.`,
+        ``,
+        `3. MANDAT DE FORMALITES CEPICI / RCCM / DGI :`,
+        `Mandat est donné au porteur du présent dossier pour déposer la demande d'immatriculation au Registre du Commerce et du Crédit Mobilier (RCCM), la Déclaration Fiscale d'Existence (DFE) et l'immatriculation sociale CNPS.`,
+        ``,
+        `4. ACTE CONSTITUTIF INTEGRAL :`,
+        buildStatutsFullText()
+      ].join("\n");
+    }
+
+    function updateStatutsPreview() {
+      const preEl = document.getElementById("statuts-live-preview");
+      if (preEl) {
+        preEl.textContent = buildStatutsFullText();
+      }
+    }
+
+    function initiateStatutDownload(format) {
+      pendingStatutFormat = format || "pdf";
+      const validationBox = document.getElementById("statut-form-validation-msg");
+      const denomVal = document.getElementById("statut-denomination")?.value.trim();
+      const associeVal = document.getElementById("statut-associe")?.value.trim();
+      const capitalVal = document.getElementById("statut-capital")?.value.trim();
+      const siegeVal = document.getElementById("statut-siege")?.value.trim();
+      const objetVal = document.getElementById("statut-objet")?.value.trim();
+
+      if (!denomVal || !associeVal || !capitalVal || !siegeVal || !objetVal) {
+        if (validationBox) {
+          validationBox.textContent = "⚠️ Veuillez renseigner les informations obligatoires de votre société (Dénomination, Associé(s), Capital, Siège et Objet social) avant de passer au paiement et au téléchargement.";
+          validationBox.classList.remove("hidden");
+        }
+        return;
+      }
+      if (validationBox) validationBox.classList.add("hidden");
+
+      const s = getStatutFormValues();
+
+      if (isStatutPaymentVerified) {
+        executeStatutDownload(pendingStatutFormat);
+        return;
+      }
+
+      hasLaunchedPaymentAppStatut = false;
+      const denomEl = document.getElementById("modal-statut-denom");
+      if (denomEl) denomEl.textContent = s.denom;
+      const errEl = document.getElementById("statut-pay-error");
+      if (errEl) errEl.classList.add("hidden");
+      const stEl = document.getElementById("statut-app-launch-status");
+      if (stEl) {
+        stEl.className = "text-[11px] font-semibold text-amber-800 bg-amber-50/80 border border-amber-200 px-3 py-1.5 rounded-lg";
+        stEl.textContent = "⚠️ Le téléchargement est bloqué tant que vous n'avez pas ouvert l'application de paiement et saisi votre référence authentifiée.";
+      }
+
+      document.getElementById("statut-payment-modal").classList.remove("hidden");
+      logVisitorActivity(`Ouverture paiement obligatoire Statuts (${pendingStatutFormat.toUpperCase()}) — ${s.denom}`);
+    }
+
+    function closeStatutPaymentModal() {
+      const modal = document.getElementById("statut-payment-modal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function payStatutOrangeMoney() {
+      const targetPhone = atob(CONFIG.encodedPayPhone);
+      markPaymentAppLaunched("statut", "Orange Money");
+      const ussd = encodeURIComponent(`#144*1*1*${targetPhone}*25000#`);
+      window.location.href = `tel:${ussd}`;
+    }
+
+    function payStatutTresorMoney() {
+      markPaymentAppLaunched("statut", "Trésor Money");
+      window.location.href = `tel:${encodeURIComponent("*760#")}`;
+    }
+
+    function confirmStatutPaymentAndUnlock(event) {
+      event.preventDefault();
+      const s = getStatutFormValues();
+      const operator = document.getElementById("statut-pay-operator").value;
+      const payerPhone = document.getElementById("statut-pay-phone").value.trim();
+      const payRef = document.getElementById("statut-pay-ref").value.trim();
+      const errorBox = document.getElementById("statut-pay-error");
+
+      const check = validateMobileMoneyReference(operator, payRef, payerPhone, "25000", hasLaunchedPaymentAppStatut);
+      if (!check.valid) {
+        if (errorBox) {
+          errorBox.textContent = check.reason;
+          errorBox.classList.remove("hidden");
+        }
+        logVisitorActivity(`Paiement frauduleux ou non authentifié bloqué (${payRef}) — ${s.denom}`);
+        return;
+      }
+
+      if (errorBox) errorBox.classList.add("hidden");
+      markReferenceAsConsumed(check.normalizedRef);
+      isStatutPaymentVerified = true;
+      lastStatutPaymentInfo = {
+        operator,
+        payerPhone,
+        payRef: check.normalizedRef,
+        denom: s.denom
+      };
+
+      try {
+        const orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.SAGE_ORDERS) || "[]");
+        orders.unshift({
+          id: "STATUT-" + Date.now(),
+          category: "STATUT_OHADA",
+          date: new Date().toLocaleString("fr-FR"),
+          pack: `Édition Statuts OHADA (${s.denom})`,
+          denom: s.denom,
+          price: "25 000 FCFA",
+          amountNum: 25000,
+          name: s.associe,
+          email: `Réf: ${check.normalizedRef}`,
+          phone: payerPhone,
+          method: operator,
+          proofName: `Format : ${pendingStatutFormat.toUpperCase()} • Capital : ${s.capital} FCFA • Siège : ${s.siege}`,
+          copyText: buildStatutsFullText()
+        });
+        localStorage.setItem(STORAGE_KEYS.SAGE_ORDERS, JSON.stringify(orders.slice(0, 100)));
+        renderAdminSageOrders();
+      } catch (e) {}
+
+      logVisitorActivity(`Paiement Statuts 25 000 F authentifié (Réf: ${check.normalizedRef}) — ${s.denom}`);
+      document.getElementById("statut-unlocked-downloads").classList.remove("hidden");
+      executeStatutDownload(pendingStatutFormat);
+    }
+
+    function executeStatutDownload(format) {
+      if (!isStatutPaymentVerified) {
+        initiateStatutDownload(format);
+        return;
+      }
+
+      const s = getStatutFormValues();
+      const safeName = s.denom.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 35) || "Societe_OHADA";
+
+      if (format === "word") {
+        const wordKey = isPluripersonnelForme(s.forme) ? "sarl_standard" : "sarlu_standard";
+        downloadGenuineWordDocument(wordKey, `Statuts_${safeName}_OHADA.doc`);
+        return;
+      }
+
+      const isCepici = format === "cepici";
+      const fullContent = isCepici ? buildCepiciDossierText() : buildStatutsFullText();
+      // Découpage calibré pour garantir au minimum 8 pages complètes sur le PDF officiel
+      const pdfBlob = createMultiPageMin8PdfBlob(
+        isCepici ? `DOSSIER CEPICI & STATUTS - ${s.denom}` : `STATUTS OFFICIELS OHADA - ${s.denom}`,
+        `${s.forme} | Capital : ${s.capital} FCFA`,
+        "Acte Constitutif Conforme AUSCGIE OHADA",
+        fullContent,
+        8
+      );
+      const url = URL.createObjectURL(pdfBlob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = isCepici ? `Dossier_CEPICI_${safeName}.pdf` : `Statuts_${safeName}_OHADA.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function createMultiPageMin8PdfBlob(title, subtitle, badgeText, bodyText, minPages = 8) {
+      const sanitize = (str) =>
+        String(str || "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^\x20-\x7E]/g, " ")
+          .replace(/\\/g, "\\\\")
+          .replace(/\(/g, "\\(")
+          .replace(/\)/g, "\\)");
+
+      const rawLines = String(bodyText || "").split("\n");
+      const wrappedLines = [];
+      rawLines.forEach((line) => {
+        const clean = sanitize(line);
+        if (clean.length <= 82) {
+          wrappedLines.push(clean);
+        } else {
+          for (let i = 0; i < clean.length; i += 82) {
+            wrappedLines.push(clean.slice(i, i + 82));
+          }
+        }
+      });
+
+      // Calibrage de lignes par page pour obtenir un document d'au moins 8 pages aérées et lisibles
+      const targetPages = Math.max(minPages, Math.ceil(wrappedLines.length / 26));
+      const linesPerPage = Math.max(18, Math.ceil(wrappedLines.length / targetPages));
+      const pages = [];
+      for (let i = 0; i < wrappedLines.length; i += linesPerPage) {
+        pages.push(wrappedLines.slice(i, i + linesPerPage));
+      }
+      while (pages.length < minPages) {
+        pages.push([
+          "ANNEXE AUX STATUTS — FEUILLE DE PARAPHES, SOUSCRIPTIONS ET MENTIONS LEGALES",
+          "--------------------------------------------------------------------------------",
+          "Page reservee aux paraphes des associes fondateurs, mentions d'enregistrement",
+          "fiscal (DGI), depot de fonds bancaire ou notarie et immatriculation RCCM/CEPICI."
+        ]);
+      }
+
+      const objects = [];
+      const pageObjectIds = [];
+      let nextId = 3;
+
+      const fontId = nextId++;
+      objects[fontId] = `${fontId} 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>\nendobj`;
+      const fontBoldId = nextId++;
+      objects[fontBoldId] = `${fontBoldId} 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold >>\nendobj`;
+
+      pages.forEach((pageLines, pageIndex) => {
+        const pageId = nextId++;
+        const contentId = nextId++;
+        pageObjectIds.push(pageId);
+
+        let stream = "BT\n";
+        stream += `/F2 12 Tf\n50 792 Td\n(${sanitize(title).slice(0, 74)}) Tj\n`;
+        stream += `/F1 9 Tf\n0 -16 Td\n(${sanitize(subtitle).slice(0, 82)} | Page ${pageIndex + 1} sur ${pages.length}) Tj\n`;
+        stream += "0 -26 Td\n/F1 11 Tf\n";
+
+        pageLines.forEach((ln) => {
+          stream += `(${ln}) Tj\n0 -21 Td\n`;
+        });
+        stream += "ET";
+
+        objects[contentId] = `${contentId} 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}\nendstream\nendobj`;
+        objects[pageId] = `${pageId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ${fontId} 0 R /F2 ${fontBoldId} 0 R >> >> /Contents ${contentId} 0 R >>\nendobj`;
+      });
+
+      objects[1] = "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj";
+      objects[2] = `2 0 obj\n<< /Type /Pages /Kids [${pageObjectIds.map((id) => `${id} 0 R`).join(" ")}] /Count ${pageObjectIds.length} >>\nendobj`;
+
+      let pdf = "%PDF-1.4\n";
+      const offsets = [0];
+      for (let i = 1; i < objects.length; i++) {
+        if (!objects[i]) continue;
+        offsets[i] = pdf.length;
+        pdf += objects[i] + "\n";
+      }
+
+      const xrefPos = pdf.length;
+      pdf += `xref\n0 ${objects.length}\n0000000000 65535 f \n`;
+      for (let i = 1; i < objects.length; i++) {
+        const off = String(offsets[i] || 0).padStart(10, "0");
+        pdf += `${off} 00000 n \n`;
+      }
+      pdf += `trailer\n<< /Size ${objects.length} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+
+      return new Blob([pdf], { type: "application/pdf" });
+    }
+
+    function notifyCabinetSmsOrange() {
+      const alertNumber = atob(CONFIG.encodedAlertSms);
+      const info = lastStatutPaymentInfo || { denom: getStatutFormValues().denom, operator: "Mobile Money", payRef: "N/A", payerPhone: "" };
+      const body = encodeURIComponent(
+        `REGLEMENT STATUTS OHADA (25 000 FCFA) : Societe ${info.denom} | Operateur: ${info.operator} | Ref: ${info.payRef} | Tel: ${info.payerPhone}`
+      );
+      window.location.href = `sms:${alertNumber}?body=${body}`;
+    }
+
+    function notifyCabinetWhatsApp() {
+      const waNum = atob(CONFIG.encodedWhatsApp);
+      const info = lastStatutPaymentInfo || { denom: getStatutFormValues().denom, operator: "Mobile Money", payRef: "N/A", payerPhone: "" };
+      const msg = encodeURIComponent(
+        `✅ NOTIFICATION REGLEMENT STATUTS OHADA (25 000 FCFA)\n\n` +
+        `🏢 Société : ${info.denom}\n` +
+        `💳 Opérateur : ${info.operator}\n` +
+        `🔢 Référence : ${info.payRef}\n` +
+        `📱 Payeur : ${info.payerPhone}`
+      );
+      window.open(`https://wa.me/${waNum}?text=${msg}`, "_blank", "noopener,noreferrer");
+    }
+
+    function downloadGenuineWordDocument(wordKey, fileName) {
+      let content = "";
+      if (wordKey === "sarl_standard") {
+        content = buildStatutsFullText("pluri");
+      } else {
+        content = buildStatutsFullText("uni");
+      }
+
+      const paragraphsHtml = content
+        .split("\n")
+        .map((line) => {
+          const trimmed = line.trim();
+          if (!trimmed) return `<p style="margin: 8pt 0;">&nbsp;</p>`;
+          if (trimmed.startsWith("ARTICLE ") || trimmed.startsWith("TITRE ") || trimmed.startsWith("STATUTS DE LA")) {
+            return `<p style="font-weight: bold; margin-top: 14pt; margin-bottom: 6pt; text-transform: uppercase;">${trimmed}</p>`;
+          }
+          return `<p style="text-align: justify; line-height: 1.65; margin: 6pt 0;">${trimmed}</p>`;
+        })
+        .join("");
+
+      const htmlDoc = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>${fileName}</title></head>
+        <body style="font-family: 'Times New Roman', serif; font-size: 12pt; line-height: 1.65; padding: 36pt 42pt;">
+          ${paragraphsHtml}
+        </body>
+        </html>
+      `;
+      const blob = new Blob(["\ufeff", htmlDoc], { type: "application/msword" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showAdminFileFeedback(`Document Word "${fileName}" (8+ pages) généré et téléchargé !`);
+    }
+
     function renderAcademicLevels() {
       const container = document.getElementById("academic-level-buttons");
-      if (!container) return;
-
-      container.innerHTML = ACADEMIC_LEVELS.map((lvl, idx) => {
-        const isActive = idx === selectedAcademicLevelIndex;
-        return `
+      if (container) {
+        container.innerHTML = ACADEMIC_LEVELS.map((lvl, idx) => `
           <button type="button" onclick="selectAcademicLevel(${idx})"
             class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-              isActive
+              idx === selectedAcademicLevelIndex
                 ? "bg-[#0f172a] text-amber-400 shadow-xs"
-                : "bg-white border border-slate-200 text-slate-700 hover:border-[#0f172a]"
+                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
             }">
             ${lvl.label}
           </button>
-        `;
-      }).join("");
+        `).join("");
+      }
 
-      const active = ACADEMIC_LEVELS[selectedAcademicLevelIndex] || ACADEMIC_LEVELS[0];
+      const active = ACADEMIC_LEVELS[selectedAcademicLevelIndex] || ACADEMIC_LEVELS[2];
       const titleEl = document.getElementById("active-level-title");
       const descEl = document.getElementById("active-level-desc");
       if (titleEl) titleEl.textContent = active.label;
@@ -3149,220 +3573,6 @@
     function clearSageOrders() {
       localStorage.removeItem(STORAGE_KEYS.SAGE_ORDERS);
       renderAdminSageOrders();
-    }
-
-    // =========================================================================
-    // 4B. GÉNÉRATEUR DE STATUTS OHADA (25 ARTICLES) & TÉLÉCHARGEMENT FICHIERS
-    // =========================================================================
-    function getStatutFormValues() {
-      return {
-        forme: document.getElementById("statut-forme")?.value || "SOCIETE A RESPONSABILITE LIMITEE UNIPERSONNELLE (SARLU)",
-        denom: document.getElementById("statut-denomination")?.value.trim() || "DEM-BAT en abrégé DMBAT",
-        associe: document.getElementById("statut-associe")?.value.trim() || "Monsieur DEMBA MODIBO",
-        naissance: document.getElementById("statut-naissance")?.value.trim() || "Né le 05/05/1982 à MAN",
-        cni: document.getElementById("statut-cni")?.value.trim() || "CNI N° C0112 0062 45 DU 14/01/2016 A ABIDJAN",
-        domicileTel: document.getElementById("statut-domicile-tel")?.value.trim() || "MAN – QUARTIER CAMP-SEA • 07 08 08 91 04",
-        capital: document.getElementById("statut-capital")?.value.trim() || "3 000 000",
-        parts: document.getElementById("statut-parts")?.value.trim() || "300 parts de 10 000 FCFA",
-        duree: document.getElementById("statut-duree")?.value.trim() || "99 années",
-        siege: document.getElementById("statut-siege")?.value.trim() || "MAN, quartier COMMERCE, route CHR de MAN",
-        gerant: document.getElementById("statut-gerant")?.value.trim() || "M. DEMBA Alou",
-        objet: document.getElementById("statut-objet")?.value.trim() || "Prestation de services et commerce général."
-      };
-    }
-
-    function buildStatutsFullText() {
-      const s = getStatutFormValues();
-      const todayStr = new Date().toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
-
-      return [
-        `STATUTS DE LA ${s.forme}`,
-        `DENOMMEE « ${s.denom.toUpperCase()} »`,
-        `====================================================================`,
-        `L'An Deux Mille Vingt-Six, le ${todayStr}`,
-        `Le soussigné :`,
-        `${s.associe}, ${s.naissance}, titulaire de la ${s.cni}, demeurant à ${s.domicileTel}.`,
-        `A établi par les présentes les statuts de la société dont la teneur suit :`,
-        ``,
-        `TITRE I : DISPOSITIONS GENERALES`,
-        `ARTICLE 1 - FORME : Il est constitué une ${s.forme} régie par l'Acte Uniforme révisé de l'OHADA relatif au droit des Sociétés commerciales et du GIE (AUSCGIE).`,
-        `ARTICLE 2 - DENOMINATION : La société a pour dénomination : ${s.denom}.`,
-        `ARTICLE 3 - OBJET SOCIAL : La société a pour objet en République de Côte d'Ivoire et à l'étranger : ${s.objet}`,
-        `ARTICLE 4 - SIEGE SOCIAL : Le siège social est fixé à ${s.siege}.`,
-        `ARTICLE 5 - DUREE : La durée de la société est fixée à ${s.duree} à compter de son immatriculation au RCCM.`,
-        `ARTICLE 6 - EXERCICE SOCIAL : L'exercice social commence le 1er janvier et se termine le 31 décembre de chaque année.`,
-        `ARTICLE 7 - APPORTS : Lors de la constitution, ${s.associe} fait un apport en numéraire de ${s.capital} FCFA.`,
-        `ARTICLE 8 - CAPITAL SOCIAL : Le capital social est fixé à la somme de ${s.capital} FCFA divisé en ${s.parts}, entièrement souscrites et libérées.`,
-        `ARTICLE 9 - MODIFICATION DU CAPITAL : Le capital social peut être augmenté ou réduit par décision extraordinaire conformément aux dispositions de l'Acte Uniforme OHADA.`,
-        `ARTICLE 10 - DROITS DES PARTS : Chaque part sociale confère à son propriétaire un droit égal dans les bénéfices et dans tout l'actif social.`,
-        `ARTICLE 11 - CESSION ET NANTISSEMENT DES PARTS : Toute cession ou nantissement de parts sociales doit être constaté par acte notarié ou sous seing privé enregistré.`,
-        ``,
-        `TITRE II : FONCTIONNEMENT - COMPTES SOCIAUX - DISSOLUTION`,
-        `ARTICLE 12 - COMPTES COURANTS : L'associé peut mettre à la disposition de la société toutes sommes nécessaires à son fonctionnement.`,
-        `ARTICLE 13 - GERANCE : Est nommé Gérant statutaire de la société : ${s.gerant}, qui accepte ces fonctions.`,
-        `ARTICLE 14 - POUVOIRS DU GERANT : Dans les rapports avec les tiers, le Gérant est investi des pouvoirs les plus étendus pour agir en toute circonstance au nom de la société.`,
-        `ARTICLE 15 - RESPONSABILITE DU GERANT : Le Gérant est responsable envers la société ou envers les tiers des infractions aux lois et violations des statuts.`,
-        `ARTICLE 16 - DECISIONS DE L'ASSOCIE / ASSEMBLEES : Les décisions sont prises conformément aux dispositions de l'AUSCGIE OHADA.`,
-        `ARTICLE 17 - COMPTES SOCIAUX : A la clôture de chaque exercice, le Gérant établit les états financiers de synthèse conformément au SYSCOHADA révisé.`,
-        `ARTICLE 18 - AFFECTATION DES RESULTATS : Sur le bénéfice de l'exercice, il est prélevé 10% pour la formation de la réserve légale jusqu'à atteindre le cinquième du capital social.`,
-        `ARTICLE 19 - VARIATION DES CAPITAUX PROPRES : Si les capitaux propres deviennent inférieurs à la moitié du capital social, la procédure légale OHADA est appliquée.`,
-        `ARTICLE 20 - CONTROLE DES COMPTES : Un Commissaire aux Comptes est désigné dès franchissement des seuils légaux fixés par l'OHADA.`,
-        `ARTICLE 21 - DISSOLUTION ET LIQUIDATION : La société est dissoute pour les causes communes à toutes les sociétés prévues par l'Acte Uniforme.`,
-        `ARTICLE 22 - ENGAGEMENTS POUR LE COMPTE DE LA SOCIETE : L'état des actes accomplis pour le compte de la société en formation est repris par celle-ci dès son immatriculation.`,
-        `ARTICLE 23 - FRAIS : Les frais, droits et honoraires des présents statuts sont à la charge de la société.`,
-        `ARTICLE 24 - ELECTION DE DOMICILE : Pour l'exécution des présentes, il est fait élection de domicile au siège social.`,
-        `ARTICLE 25 - POUVOIRS : Tous pouvoirs sont donnés au porteur d'un original ou à ${s.gerant} à l'effet d'accomplir toutes les formalités d'enregistrement et d'immatriculation au RCCM / CEPICI.`,
-        ``,
-        `Fait en quatre (04) exemplaires originaux, le ${todayStr}.`,
-        `Signature de l'Associé Fondateur : ${s.associe}`
-      ].join("\n");
-    }
-
-    function buildCepiciDossierText() {
-      const s = getStatutFormValues();
-      return [
-        `DOSSIER D'IMMATRICULATION GUICHET UNIQUE CEPICI / RCCM / DGI`,
-        `====================================================================`,
-        `1. FICHE DE RENSEIGNEMENTS DE L'ENTREPRISE :`,
-        `- Dénomination sociale : ${s.denom}`,
-        `- Forme juridique : ${s.forme}`,
-        `- Capital social : ${s.capital} FCFA (${s.parts})`,
-        `- Siège social : ${s.siege}`,
-        `- Activité principale : ${s.objet}`,
-        `- Dirigeant / Gérant : ${s.gerant}`,
-        `- Associé fondateur : ${s.associe} (${s.cni})`,
-        ``,
-        `2. DECLARATION SUR L'HONNEUR (ARTICLE 47 AUDCG OHADA) :`,
-        `Je soussigné(e) ${s.gerant}, déclare sur l'honneur n'avoir fait l'objet d'aucune condamnation pénale ni sanction administrative m'interdisant de gérer ou d'administrer une société commerciale.`,
-        ``,
-        `3. ACTE CONSTITUTIF COMPLET :`,
-        buildStatutsFullText()
-      ].join("\n");
-    }
-
-    function updateStatutsPreview() {
-      const preEl = document.getElementById("statuts-live-preview");
-      if (preEl) {
-        preEl.textContent = buildStatutsFullText();
-      }
-    }
-
-    function initiateStatutDownload(format) {
-      pendingStatutFormat = format || "pdf";
-      const s = getStatutFormValues();
-
-      if (isStatutPaymentVerified) {
-        executeStatutDownload(pendingStatutFormat);
-        return;
-      }
-
-      const denomEl = document.getElementById("modal-statut-denom");
-      if (denomEl) denomEl.textContent = s.denom;
-      const errEl = document.getElementById("statut-pay-error");
-      if (errEl) errEl.classList.add("hidden");
-
-      document.getElementById("statut-payment-modal").classList.remove("hidden");
-      logVisitorActivity(`Demande téléchargement Statuts (${pendingStatutFormat.toUpperCase()}) — ${s.denom}`);
-    }
-
-    function closeStatutPaymentModal() {
-      const modal = document.getElementById("statut-payment-modal");
-      if (modal) modal.classList.add("hidden");
-    }
-
-    function payStatutOrangeMoney() {
-      const targetPhone = atob(CONFIG.encodedPayPhone);
-      const ussd = encodeURIComponent(`#144*1*1*${targetPhone}*25000#`);
-      window.location.href = `tel:${ussd}`;
-    }
-
-    function payStatutTresorMoney() {
-      window.location.href = `tel:${encodeURIComponent("*760#")}`;
-    }
-
-    function confirmStatutPaymentAndUnlock(event) {
-      event.preventDefault();
-      const s = getStatutFormValues();
-      const operator = document.getElementById("statut-pay-operator").value;
-      const payerPhone = document.getElementById("statut-pay-phone").value.trim();
-      const payRef = document.getElementById("statut-pay-ref").value.trim();
-      const errorBox = document.getElementById("statut-pay-error");
-
-      const check = validateMobileMoneyReference(operator, payRef, payerPhone, "25000");
-      if (!check.valid) {
-        if (errorBox) {
-          errorBox.textContent = check.reason;
-          errorBox.classList.remove("hidden");
-        }
-        logVisitorActivity(`Référence Statuts rejetée (${payRef}) — ${s.denom}`);
-        return;
-      }
-
-      if (errorBox) errorBox.classList.add("hidden");
-      markReferenceAsConsumed(check.normalizedRef);
-      isStatutPaymentVerified = true;
-      lastStatutPaymentInfo = {
-        operator,
-        payerPhone,
-        payRef: check.normalizedRef,
-        denom: s.denom
-      };
-
-      try {
-        const orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.SAGE_ORDERS) || "[]");
-        orders.unshift({
-          id: "STATUT-" + Date.now(),
-          category: "STATUT_OHADA",
-          date: new Date().toLocaleString("fr-FR"),
-          pack: `Édition Statuts OHADA (${s.denom})`,
-          denom: s.denom,
-          price: "25 000 FCFA",
-          amountNum: 25000,
-          name: s.associe,
-          email: `Réf: ${check.normalizedRef}`,
-          phone: payerPhone,
-          method: operator,
-          proofName: `Format : ${pendingStatutFormat.toUpperCase()} • Capital : ${s.capital} FCFA • Siège : ${s.siege}`,
-          copyText: buildStatutsFullText()
-        });
-        localStorage.setItem(STORAGE_KEYS.SAGE_ORDERS, JSON.stringify(orders.slice(0, 100)));
-        renderAdminSageOrders();
-      } catch (e) {}
-
-      logVisitorActivity(`Paiement Statuts 25 000 F vérifié (Réf: ${check.normalizedRef}) — ${s.denom}`);
-      document.getElementById("statut-unlocked-downloads").classList.remove("hidden");
-      executeStatutDownload(pendingStatutFormat);
-      notifyCabinetWhatsApp();
-    }
-
-    function downloadGenuineWordDocument(wordKey, fileName) {
-      let content = "";
-      if (wordKey === "custom_word") {
-        content = buildStatutsFullText();
-      } else if (wordKey === "sarl_standard") {
-        content = buildStatutsFullText().replace("UNIPERSONNELLE (SARLU)", "(SARL PLURIPERSONNELLE - 31 ARTICLES)");
-      } else {
-        content = buildStatutsFullText();
-      }
-
-      const htmlDoc = `
-        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
-        <head><meta charset='utf-8'><title>${fileName}</title></head>
-        <body style="font-family: 'Times New Roman', serif; font-size: 12pt; line-height: 1.5; padding: 30px;">
-          <pre style="font-family: 'Times New Roman', serif; white-space: pre-wrap;">${content}</pre>
-        </body>
-        </html>
-      `;
-      const blob = new Blob(["\ufeff", htmlDoc], { type: "application/msword" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = fileName;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-      showAdminFileFeedback(`Document Word "${fileName}" généré et téléchargé !`);
     }
 
     function downloadPhysicalFile(fileId) {
