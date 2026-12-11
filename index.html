@@ -1403,12 +1403,12 @@
     };
 
     const ACADEMIC_LEVELS = [
-      { id: "bep", label: "BEP Finance Compta", desc: "Bases de la comptabilité générale, documents commerciaux, facturation, TVA et opérations de trésorerie." },
-      { id: "bt", label: "BT Finance Compta", desc: "Comptabilité courante, travaux d'inventaire, initiation à la paie et gestion commerciale." },
-      { id: "bts", label: "BTS Finance Compta", desc: "Programme officiel complet : SYSCOHADA révisé, comptabilité analytique, gestion financière, fiscalité et annales corrigées." },
-      { id: "licence", label: "Licence 1 & 2", desc: "Approfondissement comptable, comptabilité des sociétés, diagnostic financier, contrôle budgétaire et droit des affaires OHADA." },
-      { id: "master", label: "Master 1 & 2", desc: "Ingénierie financière, audit légal et contractuel, consolidation des comptes, fiscalité approfondie et contrôle de gestion stratégique." },
-      { id: "doctorat", label: "Doctorat Sciences Éco.", desc: "Séminaires de recherche en finance d'entreprise, gouvernance, normes comptables internationales et modélisation économique." }
+      { id: "bep", label: "BEP Finance Compta", desc: "Comptabilité complète niveau BEP : principes fondamentaux, facturation, TVA, trésorerie et opérations courantes." },
+      { id: "bt", label: "BT Finance Compta", desc: "Comptabilité complète niveau BT : opérations d'inventaire, amortissements, provisions et initiation à la paie." },
+      { id: "bts", label: "BTS Finance Compta & Gestion des Entreprises", desc: "Programme officiel complet BTS FCGE : SYSCOHADA révisé, comptabilité analytique, gestion financière, fiscalité et annales corrigées." },
+      { id: "licence", label: "Licence (L1, L2, L3)", desc: "Comptabilité complète niveau Licence : comptabilité des sociétés, diagnostic financier, contrôle budgétaire et droit OHADA." },
+      { id: "master", label: "Master (M1, M2)", desc: "Comptabilité complète niveau Master : audit légal et contractuel, consolidation des comptes, ingénierie financière et fiscalité approfondie." },
+      { id: "doctorat", label: "Doctorat Sciences Éco. & Gestion", desc: "Comptabilité approfondie niveau Doctorat : normes IFRS/SYSCOHADA, gouvernance financière, modélisation et séminaires de recherche." }
     ];
 
     let selectedAcademicLevelIndex = 2;
@@ -1427,13 +1427,100 @@
 
     const DEFAULT_PHYSICAL_FILES = [
       {
-        id: "file-cours-compta-generale",
-        module: "Comptabilité Générale",
+        id: "file-liasse-syscohada-normale-vierge",
+        module: "SYSCOHADA & Bilans",
         price: "15 000 FCFA",
         amountRaw: "15000",
-        fileName: "Cours_Complet_Comptabilite_Generale_SYSCOHADA_Tous_Niveaux.pdf",
-        fileType: "Cours Magistral + 35 Exercices Corrigés (PDF)",
-        contentSummary: "COURS COMPLET DE COMPTABILITE GENERALE SYSCOHADA REVISE (BEP, BT, BTS, LICENCE, MASTER, DOCTORAT)\n\nChapitre 1 : Cadre conceptuel AUDCIF et principes comptables fondamentaux.\nChapitre 2 : Enregistrement des opérations courantes (Achats, Ventes, TVA 18%, Emballages, Effets de commerce).\nChapitre 3 : Opérations de trésorerie et état de rapprochement bancaire.\nChapitre 4 : Travaux d'inventaire (Amortissements linéaires/dégressifs, Dépréciations des stocks et clients, Provisions pour risques et charges, Régularisations des charges et produits).\nChapitre 5 : Elaboration des états financiers annuels (Bilan, Compte de Résultat, Tableau des Flux de Trésorerie et Notes Annexes) + 35 exercices intégralement corrigés."
+        fileName: "Liasse_Fiscale_SYSCOHADA_Systeme_Normal_Vierge_Automatisee.xlsx",
+        fileType: "Classeur Excel (.XLSX) • Balance Vierge + Bilan + Résultat + TFT",
+        isExcel: true,
+        excelKey: "liasse_normale_vierge",
+        contentSummary: "Liasse Fiscale SYSCOHADA Système Normal 100 % vierge (sans aucun chiffre pré-saisi) avec Balance à 6 colonnes automatisée, Bilan Actif/Passif, Compte de Résultat et TFT liés par formules dynamiques."
+      },
+      {
+        id: "file-liasse-smt-dgi-vierge",
+        module: "SYSCOHADA & Bilans",
+        price: "15 000 FCFA",
+        amountRaw: "15000",
+        fileName: "Liasse_SMT_DGI_SYSCOHADA_Vierge_Automatisee.xlsx",
+        fileType: "Classeur Excel (.XLSX) • Liasse SMT Vierge Sans Chiffre",
+        isExcel: true,
+        excelKey: "liasse_smt_dgi_vierge",
+        contentSummary: "Liasse complète du Système Minimal de Trésorerie (SMT / DGI) 100 % vierge sans aucun chiffre saisi, avec formules automatiques de totalisation et calcul du résultat."
+      },
+      {
+        id: "file-cours-compta-bep",
+        module: "Comptabilité Complète • Niveau BEP",
+        price: "10 000 FCFA",
+        amountRaw: "10000",
+        fileName: "Comptabilite_Complete_Niveau_BEP_Finance_Comptabilite.pdf",
+        fileType: "Cours Complet + Exercices Corrigés BEP (PDF)",
+        contentSummary: "COMPTABILITE COMPLETE — NIVEAU BEP FINANCE COMPTABILITE\n\nModule 1 : L'entreprise, les flux économiques et le patrimoine (Actif / Passif).\nModule 2 : Le compte, la partie double et le Plan Comptable SYSCOHADA.\nModule 3 : Les documents commerciaux et la facturation (Réductions commerciales et financières, TVA 18%, Transport, Emballages).\nModule 4 : Les règlements au comptant et à terme (Caisse 571, Banque 521, Effets de commerce 412/402).\nModule 5 : Exercices d'application et sujets d'examen BEP intégralement corrigés."
+      },
+      {
+        id: "file-cours-compta-bts-fcge",
+        module: "Comptabilité Complète • BTS FCGE",
+        price: "15 000 FCFA",
+        amountRaw: "15000",
+        fileName: "Comptabilite_Complete_BTS_Finance_Comptabilite_Gestion_Entreprises.pdf",
+        fileType: "Cours Intégral + Annales BTS FCGE Corrigées (PDF)",
+        contentSummary: "COMPTABILITE COMPLETE — BTS FINANCE COMPTABILITE ET GESTION DES ENTREPRISES (FCGE)\n\nPartie 1 : Comptabilité Générale Approfondie SYSCOHADA Révisé (Opérations courantes, Rapprochement bancaire, Amortissements, Dépréciations, Provisions, Régularisations, États Financiers).\nPartie 2 : Comptabilité des Sociétés Commerciales (Constitution SARL/SA, Affectation des résultats, Évaluation des titres, Augmentation et réduction de capital).\nPartie 3 : Comptabilité Analytique de Gestion & Budgets (Coûts complets, Prestations réciproques, Seuil de rentabilité, Imputation rationnelle, Budgets).\nPartie 4 : Gestion Financière (Bilan fonctionnel, FRNG, BFR, CAF, Choix d'investissement VAN/TRI).\nPartie 5 : Sujets officiels BTS FCGE avec corrigés détaillés."
+      },
+      {
+        id: "file-cours-compta-licence",
+        module: "Comptabilité Complète • Niveau Licence",
+        price: "15 000 FCFA",
+        amountRaw: "15000",
+        fileName: "Comptabilite_Complete_Niveau_Licence_L1_L2_L3_SYSCOHADA.pdf",
+        fileType: "Cours Universitaire Complet + TD Corrigés Licence (PDF)",
+        contentSummary: "COMPTABILITE COMPLETE — NIVEAU LICENCE (L1, L2, L3) SCIENCES ECONOMIQUES ET DE GESTION\n\nTitre 1 : Cadre conceptuel AUDCIF, évaluation des actifs et passifs à l'entrée et à la clôture.\nTitre 2 : Opérations spécifiques SYSCOHADA (Crédit-bail, contrats pluri-exercices, subventions d'investissement, opérations en devises, réévaluation des bilans).\nTitre 3 : Ingénierie des sociétés (Fusions, scissions, apports partiels d'actif, liquidation).\nTitre 4 : Analyse financière approfondie, diagnostic de solvabilité et tableau des flux de trésorerie (TFT).\nTitre 5 : Travaux dirigés et examens universitaires de Licence corrigés."
+      },
+      {
+        id: "file-cours-compta-master",
+        module: "Comptabilité Complète • Niveau Master",
+        price: "15 000 FCFA",
+        amountRaw: "15000",
+        fileName: "Comptabilite_Complete_Niveau_Master_M1_M2_Audit_Consolidation.pdf",
+        fileType: "Cours Supérieur Master + Études de Cas (PDF)",
+        contentSummary: "COMPTABILITE COMPLETE — NIVEAU MASTER (M1, M2) COMPTABILITE, CONTROLE, AUDIT\n\nChapitre 1 : Consolidation des comptes des groupes (Périmètre de consolidation, Intégration globale, Intégration proportionnelle, Mise en équivalence, Retraitements et éliminations).\nChapitre 2 : Audit financier et commissariat aux comptes (Normes ISA, contrôle interne, circularisation, revue analytique et certification des comptes).\nChapitre 3 : Convergence SYSCOHADA Révisé et Normes Internationales IFRS.\nChapitre 4 : Fiscalité approfondie des groupes et optimisation fiscale légale.\nChapitre 5 : Études de cas complexes de Master corrigées."
+      },
+      {
+        id: "file-cours-compta-doctorat",
+        module: "Comptabilité Complète • Niveau Doctorat",
+        price: "15 000 FCFA",
+        amountRaw: "15000",
+        fileName: "Comptabilite_Approfondie_Niveau_Doctorat_Normes_Gouvernance.pdf",
+        fileType: "Séminaire Doctoral & Recherche Financière (PDF)",
+        contentSummary: "COMPTABILITE APPROFONDIE & FINANCE — NIVEAU DOCTORAT SCIENCES ECONOMIQUES ET DE GESTION\n\nAxe 1 : Théorie positive de la comptabilité, gouvernance d'entreprise et asymétrie d'information.\nAxe 2 : Normalisation comptable internationale (IAS/IFRS, IPSAS, AUDCIF OHADA) et qualité de l'information financière.\nAxe 3 : Évaluation financière avancée des actifs complexes, instruments financiers et goodwill.\nAxe 4 : Méthodologie de recherche empirique en comptabilité, audit et contrôle de gestion."
+      },
+      {
+        id: "file-plan-syscohada-2026",
+        module: "SYSCOHADA & Bilans",
+        price: "10 000 FCFA",
+        amountRaw: "10000",
+        fileName: "Plan_Comptable_General_SYSCOHADA_Revise_2026.pdf",
+        fileType: "PDF Officiel • Plan Comptable Classes 1 à 8",
+        contentSummary: "Plan Comptable Général SYSCOHADA Révisé (AUDCIF) — Nomenclature intégrale des comptes des classes 1 à 8 avec règles de fonctionnement."
+      },
+      {
+        id: "file-plan-syscohada-excel",
+        module: "SYSCOHADA & Bilans",
+        price: "10 000 FCFA",
+        amountRaw: "10000",
+        fileName: "Plan_Comptable_SYSCOHADA_Revise_2026.xlsx",
+        fileType: "Classeur Excel (.XLSX) • Plan Comptable Classes 1 à 8",
+        isExcel: true,
+        excelKey: "plan_syscohada_excel",
+        contentSummary: "Nomenclature complète des comptes SYSCOHADA révisé au format Excel exploitable."
+      },
+      {
+        id: "file-cgi-2026",
+        module: "Paie & Fiscalité",
+        price: "15 000 FCFA",
+        amountRaw: "15000",
+        fileName: "Code_General_Des_Impots_CGI_Actualise_2026.pdf",
+        fileType: "PDF Officiel • Code Général des Impôts 2026",
+        contentSummary: "Code Général des Impôts Actualisé 2026 (Côte d'Ivoire) : BIC/IS 25%, IMF, Régime de l'Entreprenant, Microentreprise, TVA 18%/9%, ITS réformé, AIRSI, BNC et Patente."
       },
       {
         id: "file-cours-compta-gestion",
@@ -1442,7 +1529,7 @@
         amountRaw: "12000",
         fileName: "Cours_Complet_Comptabilite_De_Gestion_Budgetaire.pdf",
         fileType: "Cours Magistral + Cas Corrigés (PDF)",
-        contentSummary: "COURS COMPLET DE COMPTABILITE DE GESTION ET CONTROLE BUDGETAIRE\n\nModule 1 : Incorporation des charges et traitement des différences d'incorporation.\nModule 2 : Méthode des coûts complets — Centres d'analyse, répartition primaire et prestations réciproques.\nModule 3 : Inventaire permanent des stocks (CMUP après chaque entrée, CMUP fin de période, PEPS/FIFO).\nModule 4 : Coûts partiels (Direct Costing simple et évolué), Marge sur Coût Variable et Seuil de Rentabilité.\nModule 5 : Imputation rationnelle des charges fixes et gestion budgétaire (Budgets des ventes, production, approvisionnements et trésorerie)."
+        contentSummary: "COURS COMPLET DE COMPTABILITE DE GESTION ET CONTROLE BUDGETAIRE\n\nModule 1 : Incorporation des charges et traitement des différences d'incorporation.\nModule 2 : Méthode des coûts complets — Centres d'analyse, répartition primaire et prestations réciproques.\nModule 3 : Inventaire permanent des stocks (CMUP après chaque entrée, CMUP fin de période, PEPS/FIFO).\nModule 4 : Coûts partiels (Direct Costing simple et évolué), Marge sur Coût Variable et Seuil de Rentabilité.\nModule 5 : Imputation rationnelle des charges fixes et gestion budgétaire."
       },
       {
         id: "file-cours-gestion-financiere",
@@ -1451,7 +1538,7 @@
         amountRaw: "12000",
         fileName: "Cours_Complet_Gestion_Financiere_Analyse_Investissements.pdf",
         fileType: "Cours Magistral + Études de Cas (PDF)",
-        contentSummary: "COURS COMPLET DE GESTION FINANCIERE ET ANALYSE DES INVESTISSEMENTS\n\nTitre 1 : Analyse de l'activité et de la rentabilité — Soldes Intermédiaires de Gestion (SIG) et Capacité d'Autofinancement (CAF).\nTitre 2 : Analyse statique de la structure financière — Bilan fonctionnel, Fonds de Roulement Net Global (FRNG), Besoin en Fonds de Roulement (BFR) et Trésorerie Nette.\nTitre 3 : Ratios financiers de liquidité, solvabilité, rotation et rentabilité économique/financière.\nTitre 4 : Choix des investissements en avenir certain — Flux Nets de Trésorerie (FNT), Valeur Actuelle Nette (VAN), Taux Interne de Rentabilité (TRI), Indice de Profitabilité (IP) et Délai de Récupération.\nTitre 5 : Plan de financement prévisionnel et modalités de financement (Emprunt indivis, Crédit-bail)."
+        contentSummary: "COURS COMPLET DE GESTION FINANCIERE ET ANALYSE DES INVESTISSEMENTS\n\nTitre 1 : Soldes Intermédiaires de Gestion (SIG) et Capacité d'Autofinancement (CAF).\nTitre 2 : Bilan fonctionnel, FRNG, BFR et Trésorerie Nette.\nTitre 3 : Ratios financiers de liquidité, solvabilité, rotation et rentabilité.\nTitre 4 : Choix des investissements (FNT, VAN, TRI, IP, Délai de Récupération) et Plan de financement."
       },
       {
         id: "file-cours-compta-societes",
@@ -1460,7 +1547,7 @@
         amountRaw: "15000",
         fileName: "Cours_Complet_Comptabilite_Des_Societes_OHADA.pdf",
         fileType: "Cours Magistral + Cas Pratiques OHADA (PDF)",
-        contentSummary: "COURS COMPLET DE COMPTABILITE DES SOCIETES COMMERCIALES (AUSCGIE OHADA)\n\nChapitre 1 : Constitution des sociétés commerciales (SARLU, SARL, SA, SAS) — Apports en numéraire, apports en nature, libération intégrale ou partielle, versements anticipés et actionnaires défaillants.\nChapitre 2 : Affectation des résultats — Réserve légale (10% jusqu'à 20% du capital), réserves statutaires/facultatives, report à nouveau et calcul des dividendes.\nChapitre 3 : Evaluation des titres sociaux (Valeur mathématique comptable et intrinsèque, valeur financière et de rendement).\nChapitre 4 : Augmentation et réduction du capital social — Droit Préférentiel de Souscription (DPS) et Droit d'Attribution (DA).\nChapitre 5 : Fusions, scissions, apports partiels d'actif et liquidation des sociétés."
+        contentSummary: "COURS COMPLET DE COMPTABILITE DES SOCIETES COMMERCIALES (AUSCGIE OHADA)\n\nChapitre 1 : Constitution des sociétés commerciales (SARLU, SARL, SA, SAS).\nChapitre 2 : Affectation des résultats (Réserve légale, réserves statutaires, dividendes).\nChapitre 3 : Évaluation des titres sociaux.\nChapitre 4 : Augmentation et réduction du capital social (DPS et DA).\nChapitre 5 : Fusions, scissions et liquidation."
       },
       {
         id: "file-cours-rh-paie-comm",
@@ -1469,18 +1556,51 @@
         amountRaw: "10000",
         fileName: "Cours_Complet_RH_Paie_CNPS_ITS_Communication.pdf",
         fileType: "Cours Magistral + 20 Cas Paie (PDF)",
-        contentSummary: "COURS COMPLET DE RESSOURCES HUMAINES, PAIE (CNPS/ITS/FDFP) & COMMUNICATION PROFESSIONNELLE\n\nPartie 1 : Gestion des Ressources Humaines — Recrutement, contrats de travail (CDD, CDI), gestion des congés payés, heures supplémentaires et rupture du contrat.\nPartie 2 : Technique de la Paie et Fiscalité Salariale — Salaire de base, primes et indemnités, avantages en nature, cotisations CNPS (Retraite 6,3% salarié / 7,7% employeur, PF, AT), Impôt sur les Traitements et Salaires (ITS réformé) et taxes FDFP.\nPartie 3 : Communication Professionnelle et Managériale — Rédaction administrative (notes de service, lettres professionnelles, comptes rendus, rapports d'activité), communication interne et conduite de réunion."
+        contentSummary: "COURS COMPLET DE RESSOURCES HUMAINES, PAIE (CNPS/ITS/FDFP) & COMMUNICATION PROFESSIONNELLE"
       },
       {
         id: "file-cours-excel-comptable",
         module: "Excel Comptable",
         price: "10 000 FCFA",
         amountRaw: "10000",
-        fileName: "Pack_Modeles_Excel_Avance_Comptables_Audit.xlsx",
-        fileType: "Classeur Excel (.XLSX) • Balance & Audit",
+        fileName: "Balance_Generale_Vierge_Automatisee_6_Colonnes.xlsx",
+        fileType: "Classeur Excel (.XLSX) • Balance Vierge Sans Chiffre",
         isExcel: true,
-        excelKey: "pack_audit",
-        contentSummary: "Classeur Excel Avancé pour Comptables, Auditeurs et Contrôleurs de Gestion avec Balance à 6 colonnes automatisée et formules dynamiques."
+        excelKey: "balance_vierge",
+        contentSummary: "Classeur Excel de Balance Générale à 6 colonnes 100 % vierge (aucun chiffre pré-saisi) avec calcul automatique des soldes débiteurs et créditeurs."
+      },
+      {
+        id: "file-amortissement-excel",
+        module: "Excel Comptable",
+        price: "10 000 FCFA",
+        amountRaw: "10000",
+        fileName: "Calcul_Amortissements_Vierge_Automatise_SYSCOHADA.xlsx",
+        fileType: "Classeur Excel (.XLSX) • Modèle Vierge Sans Chiffre",
+        isExcel: true,
+        excelKey: "amortissement_auto",
+        contentSummary: "Tableau d'amortissement linéaire vierge (0 pré-rempli) avec formules automatiques de calcul des dotations (681), amortissements cumulés (28) et VNC."
+      },
+      {
+        id: "file-provision-excel",
+        module: "Excel Comptable",
+        price: "10 000 FCFA",
+        amountRaw: "10000",
+        fileName: "Calcul_Provisions_Clients_Vierge_Automatise.xlsx",
+        fileType: "Classeur Excel (.XLSX) • Modèle Vierge Sans Chiffre",
+        isExcel: true,
+        excelKey: "provision_auto",
+        contentSummary: "État vierge des dépréciations des créances clients douteux (416/491) sans chiffre pré-saisi, avec formules automatiques de dotation (6594) et reprise (7594)."
+      },
+      {
+        id: "file-rapprochement-excel",
+        module: "Excel Comptable",
+        price: "10 000 FCFA",
+        amountRaw: "10000",
+        fileName: "Etat_Rapprochement_Bancaire_Vierge_Automatise.xlsx",
+        fileType: "Classeur Excel (.XLSX) • Modèle Vierge Sans Chiffre",
+        isExcel: true,
+        excelKey: "rapprochement_auto",
+        contentSummary: "État de rapprochement bancaire vierge (aucun chiffre pré-saisi) avec contrôle automatique d'écart entre le compte 521 et le relevé bancaire."
       },
       {
         id: "file-statuts-sarlu-word",
@@ -1503,90 +1623,6 @@
         isWord: true,
         wordKey: "sarl_standard",
         contentSummary: "Modèle standard complet de Statuts SARL Pluripersonnelle conforme à l'Acte Uniforme OHADA (31 Articles, minimum 8 pages)."
-      },
-      {
-        id: "file-plan-syscohada-2026",
-        module: "SYSCOHADA & Bilans",
-        price: "10 000 FCFA",
-        amountRaw: "10000",
-        fileName: "Plan_Comptable_General_SYSCOHADA_Revise_2026.pdf",
-        fileType: "PDF Officiel • Classes 1 à 8",
-        contentSummary: "Plan Comptable Général SYSCOHADA Révisé (AUDCIF) — Nomenclature intégrale des comptes des classes 1 à 8 avec règles de fonctionnement."
-      },
-      {
-        id: "file-plan-syscohada-excel",
-        module: "SYSCOHADA & Bilans",
-        price: "10 000 FCFA",
-        amountRaw: "10000",
-        fileName: "Plan_Comptable_SYSCOHADA_Revise_2026.xlsx",
-        fileType: "Classeur Excel (.XLSX) • Recherche & Comptes",
-        isExcel: true,
-        excelKey: "plan_syscohada_excel",
-        contentSummary: "Nomenclature complète des comptes SYSCOHADA révisé au format Excel exploitable."
-      },
-      {
-        id: "file-cgi-2026",
-        module: "Paie & Fiscalité",
-        price: "15 000 FCFA",
-        amountRaw: "15000",
-        fileName: "Code_General_Des_Impots_CGI_Actualise_2026.pdf",
-        fileType: "PDF Officiel • Annexe Fiscale 2026 DGI",
-        contentSummary: "Code Général des Impôts Actualisé 2026 (Côte d'Ivoire) : BIC/IS 25%, IMF, Régime de l'Entreprenant, Microentreprise, TVA 18%/9%, ITS réformé, AIRSI, BNC et Patente."
-      },
-      {
-        id: "file-amortissement-excel",
-        module: "Excel Comptable",
-        price: "10 000 FCFA",
-        amountRaw: "10000",
-        fileName: "Calcul_Amortissements_Automatise_SYSCOHADA.xlsx",
-        fileType: "Classeur Excel (.XLSX) • Formules Actives",
-        isExcel: true,
-        excelKey: "amortissement_auto",
-        contentSummary: "Tableau d'amortissement linéaire automatisé avec calcul des dotations (compte 681), amortissements cumulés (28) et VNC."
-      },
-      {
-        id: "file-provision-excel",
-        module: "Excel Comptable",
-        price: "10 000 FCFA",
-        amountRaw: "10000",
-        fileName: "Calcul_Provisions_Depreciations_Clients.xlsx",
-        fileType: "Classeur Excel (.XLSX) • Formules Actives",
-        isExcel: true,
-        excelKey: "provision_auto",
-        contentSummary: "État automatisé des dépréciations des créances clients douteux (416/491) avec calcul automatique des dotations (6594) et reprises (7594)."
-      },
-      {
-        id: "file-rapprochement-excel",
-        module: "Excel Comptable",
-        price: "10 000 FCFA",
-        amountRaw: "10000",
-        fileName: "Etat_Rapprochement_Bancaire_Automatise.xlsx",
-        fileType: "Classeur Excel (.XLSX) • Contrôle Écart",
-        isExcel: true,
-        excelKey: "rapprochement_auto",
-        contentSummary: "État de rapprochement bancaire automatisé comparant le compte 521 Banque et le relevé bancaire avec contrôle d'équilibre."
-      },
-      {
-        id: "file-liasse-smt-excel",
-        module: "SYSCOHADA & Bilans",
-        price: "15 000 FCFA",
-        amountRaw: "15000",
-        fileName: "Liasse_SMT_Automatisee_SYSCOHADA.xlsx",
-        fileType: "Classeur Excel (.XLSX) • Journal + Résultat SMT",
-        isExcel: true,
-        excelKey: "liasse_smt_auto",
-        contentSummary: "Liasse complète du Système Minimal de Trésorerie (SMT) automatisée avec formules dynamiques."
-      },
-      {
-        id: "file-liasse-smt-dgi-vierge",
-        module: "SYSCOHADA & Bilans",
-        price: "15 000 FCFA",
-        amountRaw: "15000",
-        fileName: "Liasse_SMT_DGI_Automatisee_Vierge.xlsx",
-        fileType: "Classeur Excel (.XLSX) • Modèle Vierge DGI",
-        isExcel: true,
-        excelKey: "liasse_smt_dgi_vierge",
-        contentSummary: "Modèle vierge officiel DGI de Liasse SMT automatisée prêt à remplir."
       }
     ];
 
@@ -2143,69 +2179,182 @@
 
       if (excelKey === "amortissement_auto") {
         const wsData = [
-          ["TABLEAU D'AMORTISSEMENT AUTOMATISE — CONFORME SYSCOHADA REVISE (COMPTE 681 / 28)"],
-          ["Désignation du bien :", "Véhicule Utilitaire Toyota Hilux", "", "Valeur d'Origine (VO) :", 15000000],
-          ["Date de mise en service :", "01/01/2025", "", "Durée d'utilité (ans) :", 5],
-          ["Mode d'amortissement :", "Linéaire (Constant)", "", "Taux linéaire (%) :", { f: "1/E3" }],
+          ["TABLEAU D'AMORTISSEMENT AUTOMATISE VIERGE — CONFORME SYSCOHADA REVISE (COMPTE 681 / 28)"],
+          ["Désignation du bien :", "", "", "Valeur d'Origine (VO) :", 0],
+          ["Date de mise en service :", "", "", "Durée d'utilité (ans) :", 0],
+          ["Mode d'amortissement :", "Linéaire (Constant)", "", "Taux linéaire (%) :", { f: "IF(E3>0,1/E3,0)" }],
           [],
           ["Année", "Base Amortissable", "Taux Appliqué", "Annuité (Dotation 681)", "Amortissements Cumulés (28)", "Valeur Nette Comptable (VNC)"],
-          [2025, { f: "E2" }, { f: "E4" }, { f: "ROUND(B7*C7,0)" }, { f: "D7" }, { f: "B7-E7" }],
-          [2026, { f: "E2" }, { f: "E4" }, { f: "ROUND(B8*C8,0)" }, { f: "E7+D8" }, { f: "B8-E8" }],
-          [2027, { f: "E2" }, { f: "E4" }, { f: "ROUND(B9*C9,0)" }, { f: "E8+D9" }, { f: "B9-E9" }],
-          [2028, { f: "E2" }, { f: "E4" }, { f: "ROUND(B10*C10,0)" }, { f: "E9+D10" }, { f: "B10-E10" }],
-          [2029, { f: "E2" }, { f: "E4" }, { f: "ROUND(B11*C11,0)" }, { f: "E10+D11" }, { f: "B11-E11" }],
+          ["Année 1", { f: "E2" }, { f: "E4" }, { f: "ROUND(B7*C7,0)" }, { f: "D7" }, { f: "B7-E7" }],
+          ["Année 2", { f: "E2" }, { f: "E4" }, { f: "ROUND(B8*C8,0)" }, { f: "E7+D8" }, { f: "B8-E8" }],
+          ["Année 3", { f: "E2" }, { f: "E4" }, { f: "ROUND(B9*C9,0)" }, { f: "E8+D9" }, { f: "B9-E9" }],
+          ["Année 4", { f: "E2" }, { f: "E4" }, { f: "ROUND(B10*C10,0)" }, { f: "E9+D10" }, { f: "B10-E10" }],
+          ["Année 5", { f: "E2" }, { f: "E4" }, { f: "ROUND(B11*C11,0)" }, { f: "E10+D11" }, { f: "B11-E11" }],
           ["TOTAL", "", "", { f: "SUM(D7:D11)" }, { f: "MAX(E7:E11)" }, { f: "F11" }]
         ];
         const ws = XLSX.utils.aoa_to_sheet(wsData);
         ws["!cols"] = [{ wch: 14 }, { wch: 22 }, { wch: 16 }, { wch: 24 }, { wch: 28 }, { wch: 28 }];
-        XLSX.utils.book_append_sheet(wb, ws, "Amortissement_Lineaire");
+        XLSX.utils.book_append_sheet(wb, ws, "Amortissement_Vierge");
       } else if (excelKey === "provision_auto") {
         const wsData = [
-          ["ETAT DES DEPRECIATIONS DES CREANCES CLIENTS DOUTEUX — SYSCOHADA (COMPTE 416 / 491)"],
+          ["ETAT VIERGE DES DEPRECIATIONS DES CREANCES CLIENTS DOUTEUX — SYSCOHADA (COMPTE 416 / 491)"],
           ["Client Douteux", "Créance TTC", "TVA 18%", "Créance HT", "Taux Dépréc. %", "Dépréciation N", "Dépréciation N-1", "Dotation (6594)", "Reprise (7594)"],
-          ["ETS KOUAME & FILS", 3540000, { f: "ROUND(B3-B3/1.18,0)" }, { f: "B3-C3" }, 0.40, { f: "ROUND(D3*E3,0)" }, 900000, { f: "IF(F3>G3,F3-G3,0)" }, { f: "IF(G3>F3,G3-F3,0)" }],
-          ["STE IVOIRE NEGOCE", 2360000, { f: "ROUND(B4-B4/1.18,0)" }, { f: "B4-C4" }, 0.25, { f: "ROUND(D4*E4,0)" }, 800000, { f: "IF(F4>G4,F4-G4,0)" }, { f: "IF(G4>F4,G4-F4,0)" }],
-          ["SARL TRAORE BAT", 1770000, { f: "ROUND(B5-B5/1.18,0)" }, { f: "B5-C5" }, 0.60, { f: "ROUND(D5*E5,0)" }, 500000, { f: "IF(F5>G5,F5-G5,0)" }, { f: "IF(G5>F5,G5-F5,0)" }],
+          ["Client 1", 0, { f: "ROUND(B3-B3/1.18,0)" }, { f: "B3-C3" }, 0, { f: "ROUND(D3*E3,0)" }, 0, { f: "IF(F3>G3,F3-G3,0)" }, { f: "IF(G3>F3,G3-F3,0)" }],
+          ["Client 2", 0, { f: "ROUND(B4-B4/1.18,0)" }, { f: "B4-C4" }, 0, { f: "ROUND(D4*E4,0)" }, 0, { f: "IF(F4>G4,F4-G4,0)" }, { f: "IF(G4>F4,G4-F4,0)" }],
+          ["Client 3", 0, { f: "ROUND(B5-B5/1.18,0)" }, { f: "B5-C5" }, 0, { f: "ROUND(D5*E5,0)" }, 0, { f: "IF(F5>G5,F5-G5,0)" }, { f: "IF(G5>F5,G5-F5,0)" }],
           ["TOTAUX", { f: "SUM(B3:B5)" }, { f: "SUM(C3:C5)" }, { f: "SUM(D3:D5)" }, "", { f: "SUM(F3:F5)" }, { f: "SUM(G3:G5)" }, { f: "SUM(H3:H5)" }, { f: "SUM(I3:I5)" }]
         ];
         const ws = XLSX.utils.aoa_to_sheet(wsData);
         ws["!cols"] = [{ wch: 22 }, { wch: 15 }, { wch: 13 }, { wch: 15 }, { wch: 14 }, { wch: 16 }, { wch: 16 }, { wch: 16 }, { wch: 16 }];
-        XLSX.utils.book_append_sheet(wb, ws, "Depreciations_Clients");
+        XLSX.utils.book_append_sheet(wb, ws, "Depreciations_Vierge");
       } else if (excelKey === "rapprochement_auto") {
         const wsData = [
-          ["ETAT DE RAPPROCHEMENT BANCAIRE AUTOMATISE — COMPTE 521 BANQUE"],
+          ["ETAT VIERGE DE RAPPROCHEMENT BANCAIRE AUTOMATISE — COMPTE 521 BANQUE"],
           ["COMPTE 521 CHEZ L'ENTREPRISE", "", "", "RELEVE BANCAIRE (BANQUE)", "", ""],
           ["Libellé", "Débit (+)", "Crédit (-)", "Libellé", "Débit (-)", "Crédit (+)"],
-          ["Solde avant rapprochement", 4850000, 0, "Solde sur relevé bancaire", 0, 5120000],
-          ["Virement client reçu", 350000, 0, "Chèque n°408 non présenté", 420000, 0],
-          ["Frais tenus de compte TTC", 0, 17700, "Chèque n°412 en circulation", 0, 182300],
+          ["Solde avant rapprochement", 0, 0, "Solde sur relevé bancaire", 0, 0],
+          ["Opération 1", 0, 0, "Opération 1", 0, 0],
+          ["Opération 2", 0, 0, "Opération 2", 0, 0],
           ["Sous-totaux", { f: "SUM(B4:B6)" }, { f: "SUM(C4:C6)" }, "Sous-totaux", { f: "SUM(E4:E6)" }, { f: "SUM(F4:F6)" }],
           ["SOLDE RAPPROCHE ENTREPRISE", { f: "B7-C7" }, "", "SOLDE RAPPROCHE BANQUE", "", { f: "F7-E7" }],
           ["CONTROLE D'ECART", { f: "IF(B8=F8,\"RAPPROCHEMENT EQUILIBRE\",\"ECART A VERIFIER\")" }, "", "", "", ""]
         ];
         const ws = XLSX.utils.aoa_to_sheet(wsData);
         ws["!cols"] = [{ wch: 30 }, { wch: 16 }, { wch: 16 }, { wch: 30 }, { wch: 16 }, { wch: 16 }];
-        XLSX.utils.book_append_sheet(wb, ws, "Rapprochement_521");
+        XLSX.utils.book_append_sheet(wb, ws, "Rapprochement_521_Vierge");
       } else if (excelKey === "liasse_smt_auto" || excelKey === "liasse_smt_dgi_vierge") {
-        const isVierge = excelKey === "liasse_smt_dgi_vierge";
         const wsJournal = XLSX.utils.aoa_to_sheet([
-          ["LIASSE SMT SYSCOHADA / DGI — JOURNAL DE TRESORERIE AUTOMATISE"],
+          ["LIASSE SMT SYSCOHADA / DGI VIERGE — JOURNAL DE TRESORERIE AUTOMATISE"],
           ["Date", "Réf. Pièce", "Libellé de l'opération", "Recettes (Encaissements)", "Dépenses (Décaissements)", "Solde Cumulé"],
-          ["02/01/2026", "PC-001", "Apport initial / Report caisse", isVierge ? 0 : 2500000, 0, { f: "D3-E3" }],
-          ["10/01/2026", "FC-014", "Ventes de marchandises / Prestations", isVierge ? 0 : 1850000, 0, { f: "F3+D4-E4" }],
-          ["15/01/2026", "FA-008", "Achats de marchandises et fournitures", 0, isVierge ? 0 : 920000, { f: "F4+D5-E5" }],
-          ["28/01/2026", "LOY-01", "Loyer, électricité et charges externes", 0, isVierge ? 0 : 280000, { f: "F5+D6-E6" }],
-          ["TOTAUX", "", "", { f: "SUM(D3:D6)" }, { f: "SUM(E3:E6)" }, { f: "D7-E7" }]
+          ["", "", "", 0, 0, { f: "D3-E3" }],
+          ["", "", "", 0, 0, { f: "F3+D4-E4" }],
+          ["", "", "", 0, 0, { f: "F4+D5-E5" }],
+          ["", "", "", 0, 0, { f: "F5+D6-E6" }],
+          ["", "", "", 0, 0, { f: "F6+D7-E7" }],
+          ["", "", "", 0, 0, { f: "F7+D8-E8" }],
+          ["TOTAUX", "", "", { f: "SUM(D3:D8)" }, { f: "SUM(E3:E8)" }, { f: "D9-E9" }]
         ]);
+        wsJournal["!cols"] = [{ wch: 14 }, { wch: 16 }, { wch: 36 }, { wch: 24 }, { wch: 24 }, { wch: 20 }];
         const wsResultat = XLSX.utils.aoa_to_sheet([
-          ["COMPTE DE RESULTAT SIMPLIFIE — SYSTEME MINIMAL DE TRESORERIE (SMT)"],
+          ["COMPTE DE RESULTAT SIMPLIFIE VIERGE — SYSTEME MINIMAL DE TRESORERIE (SMT / DGI)"],
           ["Rubriques", "Montant (FCFA)"],
-          ["Total des Recettes sur ventes et prestations", { f: "Journal_SMT!D7" }],
-          ["Total des Dépenses sur achats et frais généraux", { f: "Journal_SMT!E7" }],
+          ["Total des Recettes sur ventes et prestations", { f: "Journal_SMT!D9" }],
+          ["Total des Dépenses sur achats et frais généraux", { f: "Journal_SMT!E9" }],
           ["RESULTAT NET DE L'EXERCICE (Recettes - Dépenses)", { f: "B3-B4" }]
         ]);
+        wsResultat["!cols"] = [{ wch: 48 }, { wch: 22 }];
         XLSX.utils.book_append_sheet(wb, wsJournal, "Journal_SMT");
         XLSX.utils.book_append_sheet(wb, wsResultat, "Resultat_SMT");
+      } else if (excelKey === "liasse_normale_vierge") {
+        const balanceRows = [
+          ["BALANCE GENERALE A 6 COLONNES VIERGE — LIASSE SYSCOHADA SYSTEME NORMAL"],
+          ["Compte", "Intitulé du Compte", "Débit Ouv.", "Crédit Ouv.", "Mvt Débit", "Mvt Crédit", "Solde Débiteur", "Solde Créditeur"]
+        ];
+        const planComptesLiasse = [
+          ["101", "Capital social"],
+          ["111", "Réserve légale"],
+          ["121", "Report à nouveau créditeur"],
+          ["129", "Report à nouveau débiteur"],
+          ["131", "Résultat net : Bénéfice"],
+          ["139", "Résultat net : Perte"],
+          ["162", "Emprunts et dettes auprès des établissements de crédit"],
+          ["213", "Logiciels et sites internet"],
+          ["222", "Terrains nus"],
+          ["231", "Bâtiments industriels, agricoles, administratifs et commerciaux"],
+          ["244", "Matériel et mobilier"],
+          ["245", "Matériel de transport"],
+          ["281", "Amortissements des immobilisations incorporelles"],
+          ["283", "Amortissements des bâtiments"],
+          ["284", "Amortissements du matériel"],
+          ["311", "Marchandises"],
+          ["321", "Matières premières"],
+          ["361", "Produits finis"],
+          ["401", "Fournisseurs"],
+          ["411", "Clients"],
+          ["422", "Personnel, rémunérations dues"],
+          ["431", "Sécurité sociale (CNPS)"],
+          ["443", "État, TVA facturée"],
+          ["445", "État, TVA récupérable"],
+          ["447", "État, impôts retenus à la source"],
+          ["521", "Banques locales"],
+          ["571", "Caisse siège social"],
+          ["601", "Achats de marchandises"],
+          ["602", "Achats de matières premières"],
+          ["605", "Autres achats"],
+          ["611", "Transports sur achats"],
+          ["622", "Locations et charges locatives"],
+          ["624", "Entretien, réparations et maintenance"],
+          ["627", "Publicité, publications, relations publiques"],
+          ["628", "Frais de télécommunications"],
+          ["631", "Frais bancaires"],
+          ["632", "Rémunérations d'intermédiaires et de conseils"],
+          ["641", "Impôts et taxes directs"],
+          ["661", "Rémunérations directes versées au personnel national"],
+          ["664", "Charges sociales"],
+          ["671", "Intérêts des emprunts"],
+          ["681", "Dotations aux amortissements d'exploitation"],
+          ["701", "Ventes de marchandises"],
+          ["706", "Services vendus"],
+          ["707", "Produits accessoires"],
+          ["771", "Intérêts de prêts et créances diverses"],
+          ["891", "Impôts sur les bénéfices de l'exercice"]
+        ];
+        planComptesLiasse.forEach((c, idx) => {
+          const r = idx + 3;
+          balanceRows.push([
+            c[0],
+            c[1],
+            0,
+            0,
+            0,
+            0,
+            { f: `IF((C${r}+E${r})>(D${r}+F${r}),(C${r}+E${r})-(D${r}+F${r}),0)` },
+            { f: `IF((D${r}+F${r})>(C${r}+E${r}),(D${r}+F${r})-(C${r}+E${r}),0)` }
+          ]);
+        });
+        const lastRow = planComptesLiasse.length + 2;
+        balanceRows.push([
+          "TOTAUX",
+          "EQUILIBRE GENERAL DE LA BALANCE",
+          { f: `SUM(C3:C${lastRow})` },
+          { f: `SUM(D3:D${lastRow})` },
+          { f: `SUM(E3:E${lastRow})` },
+          { f: `SUM(F3:F${lastRow})` },
+          { f: `SUM(G3:G${lastRow})` },
+          { f: `SUM(H3:H${lastRow})` }
+        ]);
+        const wsBal = XLSX.utils.aoa_to_sheet(balanceRows);
+        wsBal["!cols"] = [{ wch: 10 }, { wch: 46 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 16 }, { wch: 16 }];
+
+        const wsBilan = XLSX.utils.aoa_to_sheet([
+          ["BILAN SYSCOHADA SYSTEME NORMAL (VIERGE AUTOMATISE)", "", "", ""],
+          ["ACTIF", "Montant Net (FCFA)", "PASSIF", "Montant Net (FCFA)"],
+          ["Immobilisations incorporelles (21-281)", { f: "Balance_Vierge!G10-Balance_Vierge!H15" }, "Capital social (101)", { f: "Balance_Vierge!H3" }],
+          ["Immobilisations corporelles (22 à 24 - 283/284)", { f: "SUM(Balance_Vierge!G11:G14)-SUM(Balance_Vierge!H16:H17)" }, "Réserves & Report à nouveau (11/12)", { f: "Balance_Vierge!H4+Balance_Vierge!H5-Balance_Vierge!G6" }],
+          ["Stocks et en-cours (Classe 3)", { f: "SUM(Balance_Vierge!G18:G20)" }, "Résultat net de l'exercice (131/139)", { f: "Compte_Resultat!B9" }],
+          ["Clients et comptes rattachés (411)", { f: "Balance_Vierge!G22" }, "Emprunts et dettes financières (162)", { f: "Balance_Vierge!H9" }],
+          ["Autres créances et TVA récupérable (445)", { f: "Balance_Vierge!G26" }, "Fournisseurs et dettes sociales/fiscales (401/42/43/44)", { f: "Balance_Vierge!H21+SUM(Balance_Vierge!H23:H25)+Balance_Vierge!H27" }],
+          ["Trésorerie-Actif : Banques & Caisse (521/571)", { f: "Balance_Vierge!G28+Balance_Vierge!G29" }, "Trésorerie-Passif (Découverts)", 0],
+          ["TOTAL GENERAL ACTIF", { f: "SUM(B3:B8)" }, "TOTAL GENERAL PASSIF", { f: "SUM(D3:D8)" }]
+        ]);
+        wsBilan["!cols"] = [{ wch: 44 }, { wch: 20 }, { wch: 46 }, { wch: 20 }];
+
+        const wsRes = XLSX.utils.aoa_to_sheet([
+          ["COMPTE DE RESULTAT SYSCOHADA SYSTEME NORMAL (VIERGE AUTOMATISE)", ""],
+          ["Rubriques d'Exploitation, Financières & HAO", "Montant (FCFA)"],
+          ["Chiffre d'affaires & Produits d'exploitation (Classe 70)", { f: "SUM(Balance_Vierge!H45:H47)" }],
+          ["Achats et charges externes (60 à 63)", { f: "SUM(Balance_Vierge!G30:G39)" }],
+          ["Impôts et taxes (64)", { f: "Balance_Vierge!G40" }],
+          ["Charges de personnel (66)", { f: "Balance_Vierge!G41+Balance_Vierge!G42" }],
+          ["Dotations aux amortissements et provisions (681)", { f: "Balance_Vierge!G44" }],
+          ["Résultat Financier (771 - 671)", { f: "Balance_Vierge!H48-Balance_Vierge!G43" }],
+          ["RESULTAT NET DE L'EXERCICE (Après Impôt 891)", { f: "B3-B4-B5-B6-B7+B8-Balance_Vierge!G49" }]
+        ]);
+        wsRes["!cols"] = [{ wch: 52 }, { wch: 22 }];
+
+        XLSX.utils.book_append_sheet(wb, wsBal, "Balance_Vierge");
+        XLSX.utils.book_append_sheet(wb, wsBilan, "Bilan_SYSCOHADA");
+        XLSX.utils.book_append_sheet(wb, wsRes, "Compte_Resultat");
       } else if (excelKey === "plan_syscohada_excel") {
         const rows = [
           ["PLAN COMPTABLE GENERAL SYSCOHADA REVISE (AUDCIF) — EDITION 2026"],
@@ -2219,15 +2368,20 @@
         XLSX.utils.book_append_sheet(wb, wsPlan, "Plan_SYSCOHADA_2026");
       } else {
         const wsBalance = XLSX.utils.aoa_to_sheet([
-          ["BALANCE GENERALE A 6 COLONNES — SYSCOHADA REVISE"],
+          ["BALANCE GENERALE A 6 COLONNES VIERGE — SYSCOHADA REVISE"],
           ["Compte", "Intitulé du Compte", "Débit Ouv.", "Crédit Ouv.", "Mvt Débit", "Mvt Crédit", "Solde Débiteur", "Solde Créditeur"],
-          ["101", "Capital social", 0, 5000000, 0, 0, { f: "IF((C3+E3)>(D3+F3),(C3+E3)-(D3+F3),0)" }, { f: "IF((D3+F3)>(C3+E3),(D3+F3)-(C3+E3),0)" }],
-          ["244", "Matériel et mobilier", 2500000, 0, 500000, 0, { f: "IF((C4+E4)>(D4+F4),(C4+E4)-(D4+F4),0)" }, { f: "IF((D4+F4)>(C4+E4),(D4+F4)-(C4+E4),0)" }],
-          ["411", "Clients", 1200000, 0, 3400000, 2900000, { f: "IF((C5+E5)>(D5+F5),(C5+E5)-(D5+F5),0)" }, { f: "IF((D5+F5)>(C5+E5),(D5+F5)-(C5+E5),0)" }],
-          ["521", "Banques locales", 1300000, 0, 2900000, 500000, { f: "IF((C6+E6)>(D6+F6),(C6+E6)-(D6+F6),0)" }, { f: "IF((D6+F6)>(C6+E6),(D6+F6)-(C6+E6),0)" }],
-          ["TOTAUX", "", { f: "SUM(C3:C6)" }, { f: "SUM(D3:D6)" }, { f: "SUM(E3:E6)" }, { f: "SUM(F3:F6)" }, { f: "SUM(G3:G6)" }, { f: "SUM(H3:H6)" }]
+          ["101", "Capital social", 0, 0, 0, 0, { f: "IF((C3+E3)>(D3+F3),(C3+E3)-(D3+F3),0)" }, { f: "IF((D3+F3)>(C3+E3),(D3+F3)-(C3+E3),0)" }],
+          ["244", "Matériel et mobilier", 0, 0, 0, 0, { f: "IF((C4+E4)>(D4+F4),(C4+E4)-(D4+F4),0)" }, { f: "IF((D4+F4)>(C4+E4),(D4+F4)-(C4+E4),0)" }],
+          ["401", "Fournisseurs", 0, 0, 0, 0, { f: "IF((C5+E5)>(D5+F5),(C5+E5)-(D5+F5),0)" }, { f: "IF((D5+F5)>(C5+E5),(D5+F5)-(C5+E5),0)" }],
+          ["411", "Clients", 0, 0, 0, 0, { f: "IF((C6+E6)>(D6+F6),(C6+E6)-(D6+F6),0)" }, { f: "IF((D6+F6)>(C6+E6),(D6+F6)-(C6+E6),0)" }],
+          ["521", "Banques locales", 0, 0, 0, 0, { f: "IF((C7+E7)>(D7+F7),(C7+E7)-(D7+F7),0)" }, { f: "IF((D7+F7)>(C7+E7),(D7+F7)-(C7+E7),0)" }],
+          ["571", "Caisse siège social", 0, 0, 0, 0, { f: "IF((C8+E8)>(D8+F8),(C8+E8)-(D8+F8),0)" }, { f: "IF((D8+F8)>(C8+E8),(D8+F8)-(C8+E8),0)" }],
+          ["601", "Achats de marchandises", 0, 0, 0, 0, { f: "IF((C9+E9)>(D9+F9),(C9+E9)-(D9+F9),0)" }, { f: "IF((D9+F9)>(C9+E9),(D9+F9)-(C9+E9),0)" }],
+          ["701", "Ventes de marchandises", 0, 0, 0, 0, { f: "IF((C10+E10)>(D10+F10),(C10+E10)-(D10+F10),0)" }, { f: "IF((D10+F10)>(C10+E10),(D10+F10)-(C10+E10),0)" }],
+          ["TOTAUX", "", { f: "SUM(C3:C10)" }, { f: "SUM(D3:D10)" }, { f: "SUM(E3:E10)" }, { f: "SUM(F3:F10)" }, { f: "SUM(G3:G10)" }, { f: "SUM(H3:H10)" }]
         ]);
-        XLSX.utils.book_append_sheet(wb, wsBalance, "Balance_6_Colonnes");
+        wsBalance["!cols"] = [{ wch: 10 }, { wch: 34 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 16 }, { wch: 16 }];
+        XLSX.utils.book_append_sheet(wb, wsBalance, "Balance_6_Colonnes_Vierge");
       }
 
       XLSX.writeFile(wb, fileName);
