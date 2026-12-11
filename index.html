@@ -109,7 +109,8 @@
         <nav class="flex flex-wrap items-center justify-center gap-2 pt-3 border-t border-white/10 text-xs font-semibold">
           <a href="#disciplines-section" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 transition">Cours & Niveaux</a>
           <a href="#syscohada-cgi-section" class="px-3.5 py-1.5 rounded-full bg-emerald-400/20 hover:bg-emerald-400/30 text-emerald-300 border border-emerald-400/30 transition">Plan SYSCOHADA & CGI 2026</a>
-          <a href="#demo-section" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 transition">Extraits & Inscription</a>
+          <a href="#demo-section" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 transition">Cours Complets & Fiscalité</a>
+          <a href="#rh-com-videos-section" class="px-3.5 py-1.5 rounded-full bg-rose-500/25 hover:bg-rose-500/35 text-rose-200 border border-rose-400/40 transition">🎬 Vidéos Pratiques RH COM</a>
           <a href="#sage-software-section" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 transition">Logiciels & Vidéos Sage</a>
           <a href="#cabinet-comptable-section" class="px-3.5 py-1.5 rounded-full bg-amber-400/20 hover:bg-amber-400/30 text-amber-300 border border-amber-400/30 transition">Cabinet & Statuts OHADA</a>
         </nav>
@@ -173,20 +174,20 @@
               </p>
             </div>
             <button type="button" onclick="selectModuleById('syscohada')" class="mt-3 text-[11px] font-bold text-amber-800 hover:underline text-left cursor-pointer">
-              Choisir ce programme →
+              Ouvrir le cours complet →
             </button>
           </div>
 
           <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 hover:border-[#0f172a] hover:shadow-md transition-all flex flex-col justify-between">
             <div>
               <div class="w-9 h-9 rounded-xl bg-amber-600 text-white flex items-center justify-center font-bold text-sm mb-3">02</div>
-              <h3 class="font-bold text-slate-900 text-sm mb-1.5">Comptabilité de Gestion</h3>
+              <h3 class="font-bold text-slate-900 text-sm mb-1.5">Comptabilité Analytique</h3>
               <p class="text-xs text-slate-600 leading-relaxed">
-                Calcul des coûts complets (centres d'analyse), coûts partiels, seuil de rentabilité, imputation rationnelle et gestion budgétaire.
+                Coûts complets (centres d'analyse, prestations réciproques), coûts partiels, seuil de rentabilité, imputation rationnelle et budgets.
               </p>
             </div>
             <button type="button" onclick="selectModuleById('gestion_analytique')" class="mt-3 text-[11px] font-bold text-amber-800 hover:underline text-left cursor-pointer">
-              Choisir ce programme →
+              Ouvrir le cours complet →
             </button>
           </div>
 
@@ -199,7 +200,7 @@
               </p>
             </div>
             <button type="button" onclick="selectModuleById('gestion_financiere')" class="mt-3 text-[11px] font-bold text-amber-800 hover:underline text-left cursor-pointer">
-              Choisir ce programme →
+              Ouvrir le cours complet →
             </button>
           </div>
 
@@ -212,20 +213,20 @@
               </p>
             </div>
             <button type="button" onclick="selectModuleById('societes')" class="mt-3 text-[11px] font-bold text-amber-800 hover:underline text-left cursor-pointer">
-              Choisir ce programme →
+              Ouvrir le cours complet →
             </button>
           </div>
 
           <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 hover:border-[#0f172a] hover:shadow-md transition-all flex flex-col justify-between">
             <div>
               <div class="w-9 h-9 rounded-xl bg-[#0f172a] text-amber-400 flex items-center justify-center font-bold text-sm mb-3">05</div>
-              <h3 class="font-bold text-slate-900 text-sm mb-1.5">RH & Communication</h3>
+              <h3 class="font-bold text-slate-900 text-sm mb-1.5">RH COM, Paie, CNPS, ITS & Impôts</h3>
               <p class="text-xs text-slate-600 leading-relaxed">
-                Gestion des ressources humaines, contrats, paie CNPS/ITS, communication professionnelle écrite, rapports managériaux et conduite de réunion.
+                RH & Communication, bulletins de paie, cotisations CNPS, barème ITS, FDFP et fiscalité complète des régimes RSI, RNI, TEE et ME.
               </p>
             </div>
             <button type="button" onclick="selectModuleById('paie')" class="mt-3 text-[11px] font-bold text-amber-800 hover:underline text-left cursor-pointer">
-              Choisir ce programme →
+              Ouvrir le cours complet →
             </button>
           </div>
         </div>
@@ -450,6 +451,90 @@
           </div>
 
           <div id="public-course-files-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+        </div>
+      </section>
+
+      <!-- 2C. STUDIO VIDÉOS DE FORMATION PRATIQUE EN RH & COMMUNICATION (RH COM) -->
+      <section id="rh-com-videos-section" class="rounded-2xl border-2 border-rose-300 bg-gradient-to-br from-slate-900 via-[#0f172a] to-slate-900 text-white shadow-xl overflow-hidden scroll-mt-6">
+        <div class="px-5 py-5 sm:px-8 border-b border-white/10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider bg-rose-500 text-white px-3 py-0.5 rounded-full">
+              🎬 Studio Pratique RH COM • Vidéos HD Interactives
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">
+              Vidéos de Formation Pratique en RH & Communication Professionnelle (RH COM)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-3xl">
+              Apprenez en conditions réelles d'entreprise et de cabinet : recrutement, contrats de travail, calcul pratique du bulletin de paie (CNPS, ITS, FDFP), télédéclaration e-CNPS, conduite d'entretien, notes de service et gestion des conflits sociaux.
+            </p>
+          </div>
+          <button type="button" onclick="initiateCourseFileDownload('file-pack-videos-rh-com')" class="px-4 py-3 rounded-xl font-extrabold text-xs bg-amber-400 hover:bg-amber-300 text-slate-950 transition cursor-pointer shadow-md shrink-0">
+            📥 Télécharger le Pack Vidéos RH COM + Guide PDF
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Lecteur vidéo pratique interactif -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="rounded-2xl overflow-hidden border-2 border-amber-400/50 bg-slate-950 shadow-2xl">
+              <div class="relative aspect-video bg-gradient-to-br from-slate-900 via-[#0c192c] to-black flex flex-col justify-between p-5 sm:p-6">
+                <div class="flex items-center justify-between gap-2">
+                  <span id="rh-video-badge" class="text-[10px] font-extrabold uppercase tracking-wider bg-rose-600 text-white px-2.5 py-1 rounded-md">
+                    MODULE VIDÉO 01 • ATELIER PRATIQUE
+                  </span>
+                  <span id="rh-video-duration" class="text-xs font-mono font-bold text-amber-300 bg-white/10 px-2.5 py-1 rounded-md">
+                    Durée : 42 min 15 s
+                  </span>
+                </div>
+
+                <div class="my-auto text-center space-y-3 py-4">
+                  <button type="button" onclick="toggleRhVideoPlayback()" id="rh-video-play-btn"
+                    class="w-16 h-16 mx-auto rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 flex items-center justify-center shadow-xl transition-transform active:scale-95 cursor-pointer">
+                    <svg class="w-8 h-8 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </button>
+                  <h3 id="rh-video-title" class="text-base sm:text-xl font-extrabold text-white max-w-xl mx-auto">
+                    Atelier 1 : Élaboration Pratique d'un Bulletin de Paie Complet (Brut, CNPS 6,3%, ITS, FDFP & Net à Payer)
+                  </h3>
+                  <p id="rh-video-subtitle" class="text-xs text-slate-300 max-w-lg mx-auto">
+                    Cas réel pas à pas : primes imposables et non imposables, avantages en nature, plafond CNPS et calcul du Quotient Familial (RICF).
+                  </p>
+                </div>
+
+                <!-- Barre de progression simulée & chapitrage -->
+                <div class="space-y-2">
+                  <div class="w-full h-2 rounded-full bg-white/15 overflow-hidden">
+                    <div id="rh-video-progress-bar" class="h-full bg-amber-400 transition-all duration-300" style="width: 28%;"></div>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px] text-slate-300">
+                    <span id="rh-video-status-label">Aperçu pédagogique prêt • Cliquez sur Lecture</span>
+                    <span class="font-bold text-amber-300">HD 1080p • Support Inclus</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Fiche technique & transcription pratique de la vidéo sélectionnée -->
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-4 sm:p-5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">📋 Plan Détaillé de la Séance Pratique</span>
+                <button type="button" onclick="initiateCourseFileDownload('file-cours-rh-paie-comm')" class="text-xs font-bold text-emerald-300 hover:underline cursor-pointer">
+                  Télécharger le support PDF associé →
+                </button>
+              </div>
+              <div id="rh-video-outline" class="text-xs text-slate-200 leading-relaxed space-y-1.5"></div>
+            </div>
+          </div>
+
+          <!-- Playlist des 6 vidéos pratiques RH COM -->
+          <div class="lg:col-span-5 space-y-2.5">
+            <div class="flex items-center justify-between pb-1">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Programme des 6 Vidéos Pratiques RH COM</span>
+              <span class="text-[11px] font-bold text-amber-300">Tous Niveaux</span>
+            </div>
+            <div id="rh-videos-playlist" class="space-y-2.5"></div>
+          </div>
         </div>
       </section>
 
@@ -1424,6 +1509,268 @@
     let pendingCourseFileId = null;
     let hasLaunchedPaymentAppStatut = false;
     let hasLaunchedPaymentAppCourse = false;
+    let selectedModuleIndex = 0;
+    let activePreviewTab = "cours";
+
+    // =========================================================================
+    // FONCTIONS DE VERROUILLAGE, PIN & LANCEMENT PAIEMENT
+    // =========================================================================
+    function isSiteLocked() {
+      return localStorage.getItem(STORAGE_KEYS.LOCKED) === "true";
+    }
+
+    function getStoredPin() {
+      return localStorage.getItem(STORAGE_KEYS.PIN) || CONFIG.defaultPin;
+    }
+
+    function applyLockState() {
+      const locked = isSiteLocked();
+      const lockedScreen = document.getElementById("locked-screen");
+      const storeContent = document.getElementById("store-content");
+      const headerDot = document.getElementById("header-status-dot");
+      const headerText = document.getElementById("header-status-text");
+      const adminBadge = document.getElementById("admin-lock-badge");
+      const adminTitle = document.getElementById("admin-lock-title");
+      const toggleBtn = document.getElementById("toggle-lock-btn");
+
+      if (locked) {
+        if (lockedScreen) lockedScreen.classList.remove("hidden");
+        if (storeContent) storeContent.classList.add("hidden");
+        if (headerDot) headerDot.className = "w-2 h-2 rounded-full bg-rose-500";
+        if (headerText) headerText.textContent = "Maintenance Pédagogique en Cours • Portail Temporairement Verrouillé";
+        if (adminBadge) adminBadge.className = "inline-block w-2.5 h-2.5 rounded-full bg-rose-500";
+        if (adminTitle) adminTitle.textContent = "Site Actuellement Verrouillé";
+        if (toggleBtn) {
+          toggleBtn.className = "px-5 py-3 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer shrink-0 shadow-xs";
+          toggleBtn.textContent = "🔓 Déverrouiller le site";
+        }
+      } else {
+        if (lockedScreen) lockedScreen.classList.add("hidden");
+        if (storeContent) storeContent.classList.remove("hidden");
+        if (headerDot) headerDot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
+        if (headerText) headerText.textContent = "Session Ouverte • Supports SYSCOHADA Révisé, Logiciels Sage & Cabinet";
+        if (adminBadge) adminBadge.className = "inline-block w-2.5 h-2.5 rounded-full bg-emerald-500";
+        if (adminTitle) adminTitle.textContent = "Site Actuellement Ouvert";
+        if (toggleBtn) {
+          toggleBtn.className = "px-5 py-3 rounded-xl font-bold text-xs sm:text-sm bg-rose-600 hover:bg-rose-700 text-white transition cursor-pointer shrink-0 shadow-xs";
+          toggleBtn.textContent = "🔒 Verrouiller le site";
+        }
+      }
+    }
+
+    function markPaymentAppLaunched(context, operatorName) {
+      if (context === "statut") {
+        hasLaunchedPaymentAppStatut = true;
+        const opSelect = document.getElementById("statut-pay-operator");
+        if (opSelect) opSelect.value = operatorName;
+        const stEl = document.getElementById("statut-app-launch-status");
+        if (stEl) {
+          stEl.className = "text-[11px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg";
+          stEl.textContent = `✅ Application ${operatorName} ouverte. Saisissez maintenant l'ID de transaction reçu pour débloquer le téléchargement.`;
+        }
+      } else {
+        hasLaunchedPaymentAppCourse = true;
+        const opSelect = document.getElementById("cf-pay-operator");
+        if (opSelect) opSelect.value = operatorName;
+        const cfStatus = document.getElementById("cf-app-launch-status");
+        if (cfStatus) {
+          cfStatus.className = "text-[11px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg";
+          cfStatus.textContent = `✅ Application ${operatorName} ouverte. Saisissez l'ID de transaction pour lancer le téléchargement.`;
+        }
+      }
+      logVisitorActivity(`Lancement application paiement ${operatorName} (${context})`);
+    }
+
+    // =========================================================================
+    // RÉFÉRENTIEL PLAN COMPTABLE SYSCOHADA RÉVISÉ (CLASSES 1 À 8)
+    // =========================================================================
+    const SYSCOHADA_ACCOUNTS = [
+      { cls: "1", code: "101", label: "Capital social", desc: "Apports en numéraire et en nature effectués par les associés ou actionnaires." },
+      { cls: "1", code: "111", label: "Réserve légale", desc: "Dotation obligatoire de 10% du bénéfice net jusqu'à 20% du capital social." },
+      { cls: "1", code: "121 / 129", label: "Report à nouveau (créditeur / débiteur)", desc: "Bénéfices non affectés ou pertes antérieures en attente d'imputation." },
+      { cls: "1", code: "131 / 139", label: "Résultat net de l'exercice (Bénéfice / Perte)", desc: "Solde des comptes de produits (7 et 8) et de charges (6 et 8) de l'exercice." },
+      { cls: "1", code: "162", label: "Emprunts et dettes auprès des établissements de crédit", desc: "Dettes financières à moyen et long terme contractées auprès des banques." },
+      { cls: "2", code: "213", label: "Logiciels et sites internet", desc: "Immobilisations incorporelles amortissables." },
+      { cls: "2", code: "222", label: "Terrains nus", desc: "Terrains non amortissables inscrits à l'actif immobilisé." },
+      { cls: "2", code: "231", label: "Bâtiments industriels, agricoles et commerciaux", desc: "Constructions amortissables sur leur durée d'utilité." },
+      { cls: "2", code: "244 / 245", label: "Matériel et mobilier / Matériel de transport", desc: "Équipements de bureau, informatique et véhicules de l'entreprise." },
+      { cls: "2", code: "281 à 284", label: "Amortissements des immobilisations", desc: "Constatation de la dépréciation irréversible des immobilisations." },
+      { cls: "3", code: "311", label: "Marchandises", desc: "Biens achetés pour être revendus en l'état sans transformation." },
+      { cls: "3", code: "321 / 361", label: "Matières premières / Produits finis", desc: "Éléments entrant dans le cycle de production et produits fabriqués." },
+      { cls: "4", code: "401 / 408", label: "Fournisseurs / Fournisseurs, factures non parvenues", desc: "Dettes d'exploitation envers les fournisseurs de biens et services." },
+      { cls: "4", code: "411 / 416", label: "Clients / Créances clients litigieuses ou douteuses", desc: "Créances sur ventes à crédit et reclassement des clients insolvables." },
+      { cls: "4", code: "421 / 422", label: "Personnel, avances et acomptes / Rémunérations dues", desc: "Suivi des salaires nets à payer et acomptes versés aux salariés." },
+      { cls: "4", code: "431", label: "Sécurité sociale (CNPS)", desc: "Cotisations sociales salariales (6,3%) et patronales dues à la CNPS." },
+      { cls: "4", code: "443 / 445", label: "État, TVA facturée / TVA récupérable", desc: "TVA collectée sur ventes (18% ou 9%) et TVA déductible sur achats." },
+      { cls: "4", code: "4441 / 447", label: "État, TVA due / Impôts retenus à la source (ITS, AIRSI, BNC)", desc: "Dettes fiscales envers le Trésor Public et la DGI." },
+      { cls: "5", code: "521", label: "Banques locales", desc: "Avoirs disponibles sur les comptes bancaires de l'entité." },
+      { cls: "5", code: "571", label: "Caisse siège social", desc: "Disponibilités en espèces détenues en caisse." },
+      { cls: "6", code: "601 / 602", label: "Achats de marchandises / Matières premières", desc: "Coût d'achat hors taxes récupérables des biens stockés." },
+      { cls: "6", code: "622 à 628", label: "Services extérieurs (Loyers, Entretien, Publicité, Télécoms)", desc: "Charges externes liées au fonctionnement courant de l'entité." },
+      { cls: "6", code: "641 / 661 / 664", label: "Impôts et taxes / Rémunérations / Charges sociales", desc: "Charges fiscales (FDFP, Patente) et masse salariale." },
+      { cls: "6", code: "681", label: "Dotations aux amortissements d'exploitation", desc: "Charge calculée d'amortissement de l'exercice." },
+      { cls: "7", code: "701 / 706 / 707", label: "Ventes de marchandises / Services vendus / Produits accessoires", desc: "Chiffre d'affaires hors taxes réalisé par l'entreprise." },
+      { cls: "8", code: "812 / 822 / 891", label: "VNC des cessions / Produits des cessions / Impôts sur les bénéfices", desc: "Opérations hors activités ordinaires (HAO) et impôt BIC/IS." }
+    ];
+
+    function filterSyscohadaAccounts() {
+      const listEl = document.getElementById("syscohada-accounts-list");
+      if (!listEl) return;
+
+      const query = (document.getElementById("syscohada-search-input")?.value || "").trim().toLowerCase();
+      const clsFilter = document.getElementById("syscohada-class-filter")?.value || "ALL";
+
+      const filtered = SYSCOHADA_ACCOUNTS.filter((acc) => {
+        const matchCls = clsFilter === "ALL" || acc.cls === clsFilter;
+        const matchQuery = !query || acc.code.toLowerCase().includes(query) || acc.label.toLowerCase().includes(query) || acc.desc.toLowerCase().includes(query);
+        return matchCls && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<p class="p-4 text-xs text-slate-400 text-center">Aucun compte SYSCOHADA ne correspond à votre recherche.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((acc) => `
+        <div class="p-3 hover:bg-slate-50 transition">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono font-extrabold text-xs text-[#0f172a]">Compte ${acc.code} — ${acc.label}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800 shrink-0">Classe ${acc.cls}</span>
+          </div>
+          <p class="text-[11px] text-slate-600 mt-1">${acc.desc}</p>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // MODULES PÉDAGOGIQUES INTERACTIFS (DÉMONSTRATION & APERÇUS)
+    // =========================================================================
+    const MODULES = [
+      {
+        id: "syscohada",
+        shortTitle: "Compta Générale",
+        badge: "Discipline 01 • SYSCOHADA Révisé",
+        title: "Comptabilité Générale SYSCOHADA & États Financiers",
+        desc: "Maîtrisez intégralement la comptabilité générale (BEP à Doctorat) : opérations courantes, TVA, rapprochement bancaire, amortissements, provisions et montage complet des liasses fiscales.",
+        priceLabel: "15 000 FCFA",
+        amountRaw: "15000",
+        includes: [
+          "Cours complet PDF multi-niveaux (BEP, BT, BTS FCGE, Licence, Master, Doctorat)",
+          "40 exercices et sujets d'examen intégralement corrigés",
+          "Liasse Fiscale SYSCOHADA Système Normal & Liasse SMT Vierges Automatisées (.XLSX)",
+          "Modèles Excel automatisés : Amortissements, Provisions et Rapprochement bancaire"
+        ],
+        previews: {
+          cours: `<h4 class="font-extrabold text-slate-900 text-sm">Extrait du Cours : Principe de la Partie Double & Travaux d'Inventaire</h4>
+                  <p class="text-xs text-slate-700 leading-relaxed">En système comptable OHADA révisé (AUDCIF), toute opération affecte au moins deux comptes : un ou plusieurs comptes débités (Emplois) et un ou plusieurs comptes crédités (Ressources) pour un montant strictement égal.</p>
+                  <div class="p-3 rounded-xl bg-white border border-slate-200 text-xs font-mono text-slate-800">
+                    Débit 681 Dotations aux amortissements d'exploitation<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;Crédit 284 Amortissements du matériel (Dotation annuelle = VO × Taux × n/12)
+                  </div>`,
+          exercices: `<h4 class="font-extrabold text-slate-900 text-sm">Cas Pratique Corrigé : État de Rapprochement & Régularisations</h4>
+                      <p class="text-xs text-slate-700 leading-relaxed"><strong>Énoncé :</strong> Le compte 521 Banque présente un solde débiteur de 2 450 000 F au 31/12. Le relevé bancaire affiche 2 890 000 F (virement client non enregistré : 500 000 F ; agios bancaires TTC : 60 000 F).</p>
+                      <p class="text-xs text-emerald-800 font-semibold">✓ Solution détaillée incluse dans le manuel complet PDF.</p>`,
+          fichiers: `<h4 class="font-extrabold text-slate-900 text-sm">Classeurs Excel Automatisés Inclus :</h4>
+                     <ul class="text-xs text-slate-700 space-y-1">
+                       <li>• Liasse_Fiscale_SYSCOHADA_Systeme_Normal_Vierge_Automatisee.xlsx</li>
+                       <li>• Liasse_SMT_DGI_SYSCOHADA_Vierge_Automatisee.xlsx (8 feuilles officielles)</li>
+                       <li>• Calcul_Amortissements_Vierge_Automatise_SYSCOHADA.xlsx</li>
+                     </ul>`
+        }
+      },
+      {
+        id: "gestion_analytique",
+        shortTitle: "Compta Analytique",
+        badge: "Discipline 02 • Coûts & Budgets",
+        title: "Comptabilité Analytique de Gestion & Contrôle Budgétaire",
+        desc: "Cours complet et cas pratiques corrigés : coûts complets (centres d'analyse, prestations réciproques), coûts partiels, seuil de rentabilité, imputation rationnelle des charges fixes et coûts préétablis.",
+        priceLabel: "15 000 FCFA",
+        amountRaw: "15000",
+        includes: [
+          "Manuel complet de Comptabilité Analytique (BEP, BT, BTS, Licence, Master)",
+          "Méthode des centres d'analyse, prestations réciproques et inventaires permanents (CMUP / PEPS)",
+          "Seuil de rentabilité, point mort, levier opérationnel et imputation rationnelle",
+          "Analyse des écarts sur coûts préétablis et gestion budgétaire"
+        ],
+        previews: {
+          cours: `<h4 class="font-extrabold text-slate-900 text-sm">Extrait : Tableau de Répartition Secondaire & Prestations Réciproques</h4>
+                  <p class="text-xs text-slate-700 leading-relaxed">Lorsque deux centres auxiliaires (Entretien E et Énergie G) se fournissent mutuellement des prestations, on résout le système linéaire : E = E0 + a·G et G = G0 + b·E avant de calculer le Coût d'Unité d'Oeuvre (CUO).</p>`,
+          exercices: `<h4 class="font-extrabold text-slate-900 text-sm">Exercice Corrigé : Seuil de Rentabilité & Point Mort</h4>
+                      <p class="text-xs text-slate-700">Chiffre d'affaires : 80 000 000 F | Charges variables : 48 000 000 F | Charges fixes : 16 000 000 F.<br>Taux de MCV = 40% → Seuil de Rentabilité = 16 000 000 / 0,40 = 40 000 000 FCFA.</p>`,
+          fichiers: `<h4 class="font-extrabold text-slate-900 text-sm">Supports Téléchargeables :</h4>
+                     <p class="text-xs text-slate-700">• Cours_Complet_Comptabilite_Analytique_Gestion_Tous_Niveaux.pdf</p>`
+        }
+      },
+      {
+        id: "gestion_financiere",
+        shortTitle: "Gestion Financière",
+        badge: "Discipline 03 • Diagnostic & Investissement",
+        title: "Gestion Financière, Analyse des Bilans & Choix d'Investissement",
+        desc: "Maîtrisez l'analyse financière des entreprises : Soldes Intermédiaires de Gestion (SIG), CAF, Bilan fonctionnel (FRNG, BFR, Trésorerie Nette), effet de levier et critères VAN, TRI, IP, DRCI.",
+        priceLabel: "15 000 FCFA",
+        amountRaw: "15000",
+        includes: [
+          "Cours complet de Gestion Financière (BTS FCGE, Licence, Master, Doctorat)",
+          "Analyse complète par les SIG SYSCOHADA, la CAFG et les ratios financiers",
+          "Bilan fonctionnel, bilan financier et plan de financement pluriannuel",
+          "Études de cas d'investissement (VAN, TRI, Indice de Profitabilité, Emprunts indivis)"
+        ],
+        previews: {
+          cours: `<h4 class="font-extrabold text-slate-900 text-sm">Extrait : Équilibre Financier Fondamental (FRNG - BFR = TN)</h4>
+                  <p class="text-xs text-slate-700 leading-relaxed">Le Fonds de Roulement Net Global (FRNG = Ressources Stables - Emplois Stables) doit financer le Besoin en Fonds de Roulement (BFR) afin de dégager une Trésorerie Nette (TN) positive.</p>`,
+          exercices: `<h4 class="font-extrabold text-slate-900 text-sm">Cas Pratique : Calcul de la VAN et du TRI d'un Projet</h4>
+                      <p class="text-xs text-slate-700">Investissement initial I0 = 50 000 000 F, durée 5 ans, taux d'actualisation 10%. Détermination des Flux Nets de Trésorerie (FNT) actualisés et décision d'investissement.</p>`,
+          fichiers: `<h4 class="font-extrabold text-slate-900 text-sm">Supports Téléchargeables :</h4>
+                     <p class="text-xs text-slate-700">• Cours_Complet_Gestion_Financiere_Diagnostic_Investissement_Tous_Niveaux.pdf</p>`
+        }
+      },
+      {
+        id: "societes",
+        shortTitle: "Compta Sociétés",
+        badge: "Discipline 04 • AUSCGIE OHADA",
+        title: "Comptabilité des Sociétés Commerciales (OHADA)",
+        desc: "Constitution des SARLU, SARL, SA et SAS, libération du capital, affectation des résultats, évaluation des titres (VMC, VMI, VF), augmentation/réduction de capital, fusions et liquidation.",
+        priceLabel: "15 000 FCFA",
+        amountRaw: "15000",
+        includes: [
+          "Cours complet de Comptabilité des Sociétés conforme à l'AUSCGIE OHADA",
+          "Écritures de constitution, versements anticipés et actionnaires défaillants",
+          "Tableau d'affectation des bénéfices (Réserve légale 10%, intérêt statutaire, superdividende, IRVM)",
+          "Augmentations de capital (DPS, DA), fusions et liquidation des sociétés"
+        ],
+        previews: {
+          cours: `<h4 class="font-extrabold text-slate-900 text-sm">Extrait : Affectation du Résultat & Réserve Légale OHADA</h4>
+                  <p class="text-xs text-slate-700 leading-relaxed">Sur le bénéfice net de l'exercice diminué des pertes antérieures, il est prélevé 10% pour la réserve légale (compte 111) jusqu'à ce qu'elle atteigne 20% du capital social.</p>`,
+          exercices: `<h4 class="font-extrabold text-slate-900 text-sm">Cas Pratique : Augmentation de Capital & Calcul du DPS</h4>
+                      <p class="text-xs text-slate-700">Calcul de la valeur mathématique avant et après augmentation de capital, détermination du Droit Préférentiel de Souscription (DPS) et comptabilisation de la prime d'émission (1051).</p>`,
+          fichiers: `<h4 class="font-extrabold text-slate-900 text-sm">Supports Téléchargeables :</h4>
+                     <p class="text-xs text-slate-700">• Cours_Complet_Comptabilite_Des_Societes_OHADA_Tous_Niveaux.pdf</p>`
+        }
+      },
+      {
+        id: "paie",
+        shortTitle: "RH COM, Paie & Impôts",
+        badge: "Discipline 05 • Paie, CNPS, ITS & RSI/RNI/TEE/ME",
+        title: "RH COM, Paie, CNPS, ITS & Fiscalité Complète (RSI, RNI, TEE, ME)",
+        desc: "Maîtrisez la gestion des Ressources Humaines & Communication (RH COM), le bulletin de paie (CNPS, ITS réformé, FDFP) et tous les régimes fiscaux DGI 2026 : TEE, ME, RSI et RNI.",
+        priceLabel: "15 000 FCFA",
+        amountRaw: "15000",
+        includes: [
+          "Cours complet RH COM, Paie, CNPS (6,3% / 7,7% / PF / AT), ITS progressif et FDFP",
+          "Cours intégral sur la fiscalité des régimes TEE (4%/5%), ME (6%/4%), RSI et RNI (BIC/IS 25%, IMF, TVA 18%)",
+          "6 Ateliers Vidéo Pratiques en RH COM (Bulletin de paie, e-CNPS, Contrats, Recrutement, Notes & PV)",
+          "Code Général des Impôts (CGI) Actualisé 2026 en PDF"
+        ],
+        previews: {
+          cours: `<h4 class="font-extrabold text-slate-900 text-sm">Extrait : Régimes Fiscaux (TEE, ME, RSI, RNI) & Barème ITS 2026</h4>
+                  <p class="text-xs text-slate-700 leading-relaxed">• TEE (CA ≤ 50 M) : 4% commerce / 5% services.<br>• ME (50 M &lt; CA ≤ 200 M) : 6% (ou 4% CGA).<br>• RSI (200 M &lt; CA ≤ 500 M) & RNI (CA &gt; 500 M) : TVA 18%, IS 25%, IMF 0,5%.</p>`,
+          exercices: `<h4 class="font-extrabold text-slate-900 text-sm">Cas Pratique : Établissement d'un Bulletin de Paie & Résultat Fiscal</h4>
+                      <p class="text-xs text-slate-700">Calcul du salaire brut imposable, retenue CNPS 6,3%, ITS par tranches avec Quotient Familial (RICF) et détermination du bénéfice fiscal imposable à 25%.</p>`,
+          fichiers: `<h4 class="font-extrabold text-slate-900 text-sm">Supports & Vidéos Inclus :</h4>
+                     <p class="text-xs text-slate-700">• Cours_Complet_RH_COM_Paie_CNPS_ITS_FDFP_Tous_Niveaux.pdf<br>• Cours_Complet_Fiscalite_Regimes_RSI_RNI_TEE_ME_CGI_2026.pdf</p>`
+        }
+      }
+    ];
 
     const DEFAULT_PHYSICAL_FILES = [
       {
@@ -1449,13 +1796,292 @@
         contentSummary: "Liasse complète officielle du Système Minimal de Trésorerie (SMT / DGI / SYSCOHADA) 100 % vierge (Page de garde, Fiche R1, Bilan SMT, Compte de Résultat SMT, Journal de Trésorerie Recettes/Dépenses, État des Stocks, Créances & Dettes, Notes Annexes) avec en-têtes, pieds de page et formules dynamiques."
       },
       {
+        id: "file-cours-compta-generale-integral",
+        module: "Comptabilité Générale • Tous Niveaux",
+        price: "15 000 FCFA",
+        amountRaw: "15000",
+        fileName: "Cours_Complet_Comptabilite_Generale_SYSCOHADA_Tous_Niveaux.pdf",
+        fileType: "Cours Intégral + 40 Exercices Corrigés (BEP à Doctorat)",
+        contentSummary: [
+          "COURS COMPLET DE COMPTABILITE GENERALE (SYSCOHADA REVISE) — TOUS NIVEAUX D'ETUDES (BEP, BT, BTS, LICENCE, MASTER, DOCTORAT)",
+          "====================================================================================================================",
+          "",
+          "PARTIE I : CADRE CONCEPTUEL, PATRIMOINE ET PARTIE DOUBLE (NIVEAUX BEP / BT / BTS 1)",
+          "1. L'entité économique, les flux réels et financiers, l'équation fondamentale : Actif = Passif (Capitaux Propres + Dettes).",
+          "2. Le Plan Comptable Général SYSCOHADA (AUDCIF) : Classes 1 à 5 (Comptes de Bilan), Classes 6 et 7 (Comptes de Gestion AO), Classe 8 (Comptes HAO).",
+          "3. Fonctionnement des comptes : Débit = Emplois / Augmentation d'Actif ou de Charges ; Crédit = Ressources / Augmentation de Passif ou de Produits.",
+          "4. Organisation comptable : Pièces justificatives -> Journal Général -> Grand-Livre -> Balance Générale à 6 colonnes -> États Financiers.",
+          "",
+          "PARTIE II : OPERATIONS COURANTES D'EXPLOITATION",
+          "1. La facturation des achats et ventes : Réductions commerciales (Rabais, Remise, Ristourne -> Net Commercial) et réduction financière (Escompte de règlement -> Net Financier).",
+          "2. La Taxe sur la Valeur Ajoutée (TVA 18% et taux réduit 9%) : TVA facturée (443), TVA récupérable sur achats et immobilisations (445), TVA due ou crédit de TVA (4441 / 4449).",
+          "3. Les frais accessoires d'achat et de vente : Port payé, port facturé (7071), débours (613 / 411).",
+          "4. Les emballages commerciaux : Emballages perdus (6081), emballages récupérables identifiables (248) et non identifiables (6082), consignation (4194 / 4094), restitution et mali/boni sur emballages (6224 / 7074).",
+          "5. Les règlements : Espèces (571), Chèques et virements (521), Effets de commerce (Création 412/402, Remise à l'encaissement 512, Remise à l'escompte 415/565, Effets impayés).",
+          "",
+          "PARTIE III : TRAVAUX DE FIN D'EXERCICE ET D'INVENTAIRE (NIVEAUX BTS / LICENCE / MASTER)",
+          "1. L'état de rapprochement bancaire (Compte 521 vs Relevé bancaire) et écritures de régularisation.",
+          "2. Les amortissements des immobilisations : Amortissement linéaire (constant), amortissement dégressif fiscal, amortissement accéléré et amortissement par unités d'oeuvre (Comptes 681 / 28).",
+          "3. Les cessions d'immobilisations : Sortie du bien (Débit 812 et 28 / Crédit 24) et prix de cession (Débit 485 ou 521 / Crédit 822 et 4431).",
+          "4. Les dépréciations et provisions : Créances clients douteux (416 / 491 / 6594 / 7594), stocks (39 / 6593 / 7593), titres de placement (590) et provisions pour risques et charges (19 / 691 / 791).",
+          "5. Régularisation des charges et produits : Charges constatées d'avance (476), Produits constatés d'avance (477), Charges à payer (408 / 428 / 448), Produits à recevoir (418).",
+          "",
+          "PARTIE IV : OPERATIONS SPECIFIQUES & ETATS FINANCIERS (LICENCE / MASTER / DOCTORAT)",
+          "1. Subventions d'investissement (14 / 799), crédit-bail (location-acquisition), contrats pluri-exercices et opérations libellées en monnaies étrangères (478 / 479 Ecarts de conversion).",
+          "2. Établissement complet du Bilan, du Compte de Résultat, du Tableau des Flux de Trésorerie (TFT) et des Notes Annexes.",
+          "3. Cas pratiques corrigés d'examens BEP, BT, BTS FCGE, Licence et Master."
+        ].join("\n")
+      },
+      {
+        id: "file-cours-compta-analytique-integral",
+        module: "Comptabilité Analytique • Tous Niveaux",
+        price: "15 000 FCFA",
+        amountRaw: "15000",
+        fileName: "Cours_Complet_Comptabilite_Analytique_Gestion_Tous_Niveaux.pdf",
+        fileType: "Cours Intégral + Cas Pratiques Corrigés (BEP à Doctorat)",
+        contentSummary: [
+          "COURS COMPLET DE COMPTABILITE ANALYTIQUE DE GESTION (CAGE) — TOUS NIVEAUX D'ETUDES",
+          "====================================================================================",
+          "",
+          "CHAPITRE 1 : PASSAGE DE LA COMPTABILITE GENERALE A LA COMPTABILITE ANALYTIQUE",
+          "1. Charges incorporables = Charges de la comptabilité générale - Charges non incorporables (67/83/dotations HAO) + Charges supplétives (rémunération du travail de l'exploitant et des capitaux propres).",
+          "2. Différences d'incorporation et concordance entre le résultat analytique et le résultat de la comptabilité générale.",
+          "",
+          "CHAPITRE 2 : LA METHODE DES COUTS COMPLETS (CENTRES D'ANALYSE)",
+          "1. Affectation des charges directes et répartition des charges indirectes dans les centres auxiliaires (Administration, Entretien, Énergie) et centres principaux (Approvisionnement, Production, Distribution).",
+          "2. Répartition secondaire et résolution algébrique des prestations réciproques entre centres auxiliaires (Système d'équations linéaires).",
+          "3. Calcul du coût d'unité d'oeuvre (CUO = Total répartition secondaire / Nombre d'unités d'oeuvre).",
+          "4. Hiérarchie des coûts : Coût d'achat -> Inventaire permanent des matières (CMUP après chaque entrée, CMUP fin de période, PEPS/FIFO) -> Coût de production (avec en-cours initiaux et finals, déchets et rebuts) -> Coût de revient -> Résultat analytique.",
+          "",
+          "CHAPITRE 3 : LES COUTS PARTIELS ET L'ANALYSE COUT-VOLUME-PROFIT",
+          "1. Coût variable et Marge sur Coût Variable (MCV = Chiffre d'Affaires - Charges Variables).",
+          "2. Seuil de Rentabilité (SR = Charges Fixes / Taux de MCV), Point Mort en jours et Marge de Sécurité.",
+          "3. Direct Costing évolué (Coûts spécifiques) : Distinction entre charges fixes directes et charges fixes communes.",
+          "4. Coût marginal (Coût de la dernière unité produite) et optimum économique (Recette marginale = Coût marginal).",
+          "",
+          "CHAPITRE 4 : L'IMPUTATION RATIONNELLE DES CHARGES FIXES (IRCF) & GESTION BUDGETAIRE",
+          "1. Coefficient d'imputation rationnelle (CIR = Activité Réelle / Activité Normale).",
+          "2. Charges fixes imputées = Charges fixes réelles x CIR ; Différence d'imputation = Mali de sous-activité ou Boni de suractivité.",
+          "3. Coûts préétablis et analyse des écarts (Écart global = Écart sur quantité + Écart sur prix ; Écarts sur charges indirectes : budget, activité, rendement).",
+          "4. Méthode ABC (Activity-Based Costing) et budgets (Ventes, Production, Approvisionnements, Trésorerie).",
+          "5. Exercices et sujets d'examen BTS, Licence, Master intégralement corrigés."
+        ].join("\n")
+      },
+      {
+        id: "file-cours-gestion-financiere-integral",
+        module: "Gestion Financière • Tous Niveaux",
+        price: "15 000 FCFA",
+        amountRaw: "15000",
+        fileName: "Cours_Complet_Gestion_Financiere_Diagnostic_Investissement_Tous_Niveaux.pdf",
+        fileType: "Cours Intégral + Études de Cas Corrigées (BTS à Doctorat)",
+        contentSummary: [
+          "COURS COMPLET DE GESTION FINANCIERE & INGENIERIE FINANCIERE — TOUS NIVEAUX",
+          "==========================================================================",
+          "",
+          "TITRE 1 : ANALYSE DE L'ACTIVITE ET DE LA RENTABILITE (SIG & CAF)",
+          "1. Soldes Intermédiaires de Gestion (SIG) SYSCOHADA : Marge Commerciale, Valeur Ajoutée (VA), Excédent Brut d'Exploitation (EBE), Résultat d'Exploitation, Résultat Financier, Résultat des Activités Ordinaires (RAO), Résultat HAO et Résultat Net.",
+          "2. Capacité d'Autofinancement Globale (CAFG) : Méthode soustractive (EBE + Produits encaissables - Charges décaissables) et Méthode additive (Résultat Net + Dotations - Reprises - Produits de cession + VNC).",
+          "3. Autofinancement = CAFG - Dividendes distribués.",
+          "",
+          "TITRE 2 : ANALYSE STATIQUE ET DYNAMIQUE DE LA STRUCTURE FINANCIERE",
+          "1. Bilan Fonctionnel : Emplois Stables, Actif Circulant (Exploitation et HAO), Trésorerie-Actif / Ressources Stables, Passif Circulant, Trésorerie-Passif.",
+          "2. Équilibre financier : Fonds de Roulement Net Global (FRNG = Ressources Stables - Emplois Stables), Besoin en Fonds de Roulement (BFR = BFRE + BFRHAO), Trésorerie Nette (TN = FRNG - BFR = TA - TP).",
+          "3. Bilan Financier (Liquidité - Exigibilité) : Fonds de Roulement Financier, Ratios de liquidité générale, réduite et immédiate, Autonomie financière, Capacité de remboursement (Dettes financières / CAFG < 3 ou 4 ans).",
+          "4. Effet de levier financier : Rentabilité financière = Rentabilité économique + (Rentabilité économique - Coût de la dette) x (Dettes / Capitaux Propres).",
+          "",
+          "TITRE 3 : CHOIX DES INVESTISSEMENTS ET DES MODES DE FINANCEMENT",
+          "1. Flux Nets de Trésorerie (FNT / Cash-Flows) : Investissement initial (I0 + Variation BFR), Recettes - Dépenses - Impôt BIC + Dotations aux amortissements + Récupération du BFR + Valeur résiduelle nette.",
+          "2. Critères en avenir certain : Valeur Actuelle Nette (VAN > 0), Taux Interne de Rentabilité (TRI > Coût du capital), Indice de Profitabilité (IP > 1), Délai de Récupération du Capital Investi (DRCI).",
+          "3. Choix du financement : Autofinancement, Emprunt indivis (Tableau d'amortissement par annuités constantes ou amortissements constants), Crédit-bail (Leasing), Augmentation de capital.",
+          "4. Plan de financement pluriannuel (3 à 5 ans) et gestion de trésorerie à court terme (Escompte, Découvert, Billet de trésorerie)."
+        ].join("\n")
+      },
+      {
+        id: "file-cours-compta-societes-integral",
+        module: "Comptabilité des Sociétés • Tous Niveaux",
+        price: "15 000 FCFA",
+        amountRaw: "15000",
+        fileName: "Cours_Complet_Comptabilite_Des_Societes_OHADA_Tous_Niveaux.pdf",
+        fileType: "Cours Intégral + Cas Pratiques AUSCGIE (BTS à Doctorat)",
+        contentSummary: [
+          "COURS COMPLET DE COMPTABILITE DES SOCIETES COMMERCIALES (AUSCGIE OHADA) — TOUS NIVEAUX",
+          "======================================================================================",
+          "",
+          "CHAPITRE 1 : CONSTITUTION DES SOCIETES COMMERCIALES (SARLU, SARL, SA, SAS)",
+          "1. Règles juridiques OHADA : Capital minimum, libération intégrale des apports en nature, libération d'au moins 1/4 pour les SA et 1/2 pour les SARL en numéraire.",
+          "2. Promesse d'apport (4611 Apporteurs, apports en nature ; 4612 Apporteurs, apports en numéraire / 1011 Capital souscrit non appelé).",
+          "3. Réalisation des apports : Apports purs et simples, apports à titre onéreux (prise en charge de passif), versements anticipés (4616) et actionnaires défaillants (4617 : vente forcée des titres, intérêts de retard, frais).",
+          "",
+          "CHAPITRE 2 : AFFECTATION DES RESULTATS",
+          "1. Constitution de la Réserve Légale (111) : 10% du bénéfice net diminué des pertes antérieures (129), obligatoire jusqu'à 20% du capital social.",
+          "2. Intérêt statutaire (Premier dividende calculé sur le capital libéré et non amorti), Réserves statutaires (112), Réserves facultatives (118) et Superdividende.",
+          "3. Comptabilisation : Débit 131 Résultat net (et 121 RAN antérieur) / Crédit 111, 112, 118, 465 Associés dividendes à payer, 447 IRVM (15% ou 10%), 121 Report à nouveau.",
+          "",
+          "CHAPITRE 3 : EVALUATION DES TITRES SOCIAUX",
+          "1. Valeur Mathématique Comptable (VMC = Actif Net Comptable / Nombre de titres) et Valeur Mathématique Intrinsèque (VMI = Actif Net Comptable Corrigé ANCC / Nombre de titres, ex-coupon et coupon attaché).",
+          "2. Valeur Financière (VF = Dividende / Taux), Valeur de Rendement (VR = Bénéfice par action / Taux) et Goodwill.",
+          "",
+          "CHAPITRE 4 : MODIFICATIONS DU CAPITAL SOCIAL",
+          "1. Augmentation de capital par apports nouveaux en numéraire : Prix d'émission (E), Prime d'émission (1051), Droit Préférentiel de Souscription (DPS = V avant - V après).",
+          "2. Augmentation de capital par incorporation de réserves : Attribution d'actions gratuites et Droit d'Attribution (DA).",
+          "3. Double augmentation simultanée ou successive, réduction de capital (par pertes ou remboursement) et amortissement du capital.",
+          "",
+          "CHAPITRE 5 : FUSIONS, SCISSIONS, APPORTS PARTIELS D'ACTIF & LIQUIDATION",
+          "1. Parité d'échange des titres, fusion-renonciation, fusion-allotissement, prime de fusion et mali/boni de fusion.",
+          "2. Opérations de dissolution et liquidation amiable ou judiciaire (Compte 1384 Résultat de liquidation, partage de l'actif net)."
+        ].join("\n")
+      },
+      {
+        id: "file-cours-rh-paie-cnps-its",
+        module: "RH COM, Paie, CNPS & ITS • Tous Niveaux",
+        price: "15 000 FCFA",
+        amountRaw: "15000",
+        fileName: "Cours_Complet_RH_COM_Paie_CNPS_ITS_FDFP_Tous_Niveaux.pdf",
+        fileType: "Cours Intégral + 25 Cas Pratiques Paie & RH COM (PDF)",
+        contentSummary: [
+          "COURS COMPLET DE RESSOURCES HUMAINES, COMMUNICATION (RH COM), PAIE, CNPS, ITS & FDFP",
+          "=====================================================================================",
+          "",
+          "PARTIE I : GESTION DES RESSOURCES HUMAINES & COMMUNICATION PROFESSIONNELLE (RH COM)",
+          "1. Processus de recrutement, fiche de poste, entretien d'embauche, intégration et gestion prévisionnelle des emplois et compétences (GPEC).",
+          "2. Contrats de travail (CDI, CDD, Stage, Intérim), période d'essai, suspension, modification et rupture du contrat (Démission, Licenciement économique ou pour faute, Calcul des indemnités de licenciement, préavis, congés payés et solde de tout compte).",
+          "3. Communication professionnelle écrite et orale : Rédaction de notes de service, notes d'information, comptes rendus, procès-verbaux de réunion, rapports d'activité, lettres administratives et gestion des conflits sociaux.",
+          "",
+          "PARTIE II : TECHNIQUE COMPLETE DE LA PAIE (COTE D'IVOIRE / ESPACE OHADA)",
+          "1. Éléments du Salaire Brut : Salaire de base, sursalaire, heures supplémentaires (Majorations légales : +15%, +50%, +75%, +100%), primes imposables (ancienneté, rendement, responsabilité) et primes exonérées dans les limites légales (prime de transport).",
+          "2. Avantages en nature (Logement, véhicule, domestique, eau, électricité, téléphone) évalués selon le barème fiscal officiel.",
+          "",
+          "PARTIE III : COTISATIONS SOCIALES CNPS & TAXE FDFP",
+          "1. Cotisations à la charge du salarié : Régime de Retraite CNPS = 6,3% du salaire brut plafonné (Plafond mensuel = 45 fois le SMIG horaire / plafond réglementaire CNPS).",
+          "2. Cotisations à la charge de l'employeur :",
+          "   - Régime de Retraite CNPS : 7,7% du salaire brut plafonné ;",
+          "   - Prestations Familiales : 5,75% du salaire plafonné (70 000 FCFA/mois) ;",
+          "   - Accidents du Travail et Maladies Professionnelles (AT/MP) : 2% à 5% selon le secteur d'activité (plafonné à 70 000 FCFA/mois).",
+          "3. Taxes de formation professionnelle (FDFP) à la charge de l'employeur : Taxe d'Apprentissage (TA = 0,4%) + Taxe Additionnelle à la Formation Professionnelle Continue (FPC = 0,6% ou 1,2%).",
+          "",
+          "PARTIE IV : IMPOT SUR LES TRAITEMENTS ET SALAIRES (ITS REFORME - CGI 2026)",
+          "1. Assiette de l'ITS : Salaire Brut Imposable (après déduction des éléments exonérés).",
+          "2. Calcul de l'impôt brut par tranches progressives mensuelles :",
+          "   - De 0 à 75 000 FCFA : 0%",
+          "   - De 75 001 à 240 000 FCFA : 16%",
+          "   - De 240 001 à 800 000 FCFA : 21%",
+          "   - De 800 001 à 2 400 000 FCFA : 24%",
+          "   - De 2 400 001 à 8 000 000 FCFA : 28%",
+          "   - Au-delà de 8 000 000 FCFA : 32%",
+          "3. Déduction de la Réduction d'Impôt pour Charges de Famille (RICF) selon le nombre de parts fiscales (1 part à 5 parts maximum).",
+          "4. Contribution employeur sur salaires : 1,2% pour le personnel local et 10,4% pour le personnel expatrié.",
+          "5. Comptabilisation complète de la paie (Comptes 661, 664, 421, 422, 431, 4472, 6413) et 25 bulletins de paie intégralement corrigés."
+        ].join("\n")
+      },
+      {
+        id: "file-cours-impots-rsi-rni-tee-me",
+        module: "Fiscalité • Régimes RSI, RNI, TEE, ME",
+        price: "15 000 FCFA",
+        amountRaw: "15000",
+        fileName: "Cours_Complet_Fiscalite_Regimes_RSI_RNI_TEE_ME_CGI_2026.pdf",
+        fileType: "Cours Intégral + Cas Pratiques DGI (RSI, RNI, TEE, ME)",
+        contentSummary: [
+          "COURS COMPLET DE FISCALITE DES ENTREPRISES : REGIMES RSI, RNI, TEE ET ME (CGI ACTUALISE 2026)",
+          "===========================================================================================",
+          "",
+          "CHAPITRE 1 : CLASSIFICATION DES REGIMES D'IMPOSITION EN COTE D'IVOIRE (DGI / CGI 2026)",
+          "1. Taxe d'État de l'Entreprenant (TEE) : Chiffre d'affaires annuel TTC inférieur ou égal à 50 000 000 FCFA.",
+          "2. Régime des Microentreprises (ME) : Chiffre d'affaires annuel TTC compris entre 50 000 001 FCFA et 200 000 000 FCFA.",
+          "3. Régime du Réel Simplifié d'Imposition (RSI) : Chiffre d'affaires annuel TTC compris entre 200 000 001 FCFA et 500 000 000 FCFA.",
+          "4. Régime du Réel Normal d'Imposition (RNI) : Chiffre d'affaires annuel TTC supérieur à 500 000 000 FCFA.",
+          "",
+          "CHAPITRE 2 : TAXE D'ETAT DE L'ENTREPRENANT (TEE)",
+          "1. Base d'imposition : Chiffre d'affaires annuel prévisionnel ou réalisé.",
+          "2. Taux applicables : 4% pour les activités de commerce/négoce et 5% pour les prestations de services et artisans.",
+          "3. Modalités de paiement : Paiement mensuel ou trimestriel libératoire de la patente, de la TVA et de l'impôt BIC. Obligations comptables : Système Minimal de Trésorerie (SMT).",
+          "",
+          "CHAPITRE 3 : REGIME DES MICROENTREPRISES (ME)",
+          "1. Base d'imposition : Chiffre d'affaires annuel TTC réalisé.",
+          "2. Taux d'imposition : 6% du chiffre d'affaires annuel TTC (réduit à 4% pour les contribuables adhérents à un Centre de Gestion Agréé - CGA).",
+          "3. Déclaration mensuelle sur e-Impôts et tenue d'une comptabilité simplifiée (SMT ou Système Normal sur option).",
+          "",
+          "CHAPITRE 4 : REGIME DU REEL SIMPLIFIE D'IMPOSITION (RSI)",
+          "1. Assujettissement à la TVA (18% ou 9%), à l'impôt BIC/IS (25%) et à l'Impôt Minimum Forfaitaire (IMF = 0,5% du CA TTC avec un minimum de 500 000 FCFA).",
+          "2. Obligations comptables : Tenue d'une comptabilité complète selon le Système Normal SYSCOHADA avec allègements sur certaines annexes.",
+          "3. Déclarations périodiques (TVA, ITS, CNPS, AIRSI, Patente, Impôt Foncier) et dépôt de la liasse fiscale annuelle.",
+          "",
+          "CHAPITRE 5 : REGIME DU REEL NORMAL D'IMPOSITION (RNI)",
+          "1. Détermination du Résultat Fiscal : Résultat Comptable + Réintégrations fiscales (amendes, pénalités, amortissements excédentaires, cadeaux non déductibles, charges somptuaires) - Déductions fiscales (dividendes filiales, plus-values exonérées, déficits reportables).",
+          "2. Calcul de l'Impôt BIC / IS : 25% du bénéfice fiscal arrondi au millier de francs inférieur (30% pour les entreprises de télécommunications et TIC).",
+          "3. Impôt Minimum Forfaitaire (IMF) : 0,5% du chiffre d'affaires TTC (minimum de perception : 3 000 000 FCFA ; maximum : 35 000 000 FCFA). L'impôt dû est le plus élevé entre l'IS (25%) et l'IMF.",
+          "4. Acomptes provisionnels (paiement en 3 fractions : avril, juin, septembre), TVA mensuelle avant le 15, retenues à la source (BNC 7,5%, AIRSI 5%, IRVM 15%).",
+          "5. 20 études de cas fiscales corrigées couvrant intégralement les régimes TEE, ME, RSI et RNI."
+        ].join("\n")
+      },
+      {
+        id: "file-pack-videos-rh-com",
+        module: "Vidéos Pratiques RH COM • Tous Niveaux",
+        price: "15 000 FCFA",
+        amountRaw: "15000",
+        fileName: "Pack_Formation_Pratique_RH_COM_6_Ateliers_Video_Et_Supports.pdf",
+        fileType: "Manuel Pratique des 6 Ateliers Vidéo RH COM + Modèles (PDF)",
+        contentSummary: [
+          "GUIDE PRATIQUE DES 6 ATELIERS VIDEO DE FORMATION EN RH & COMMUNICATION (RH COM)",
+          "================================================================================",
+          "",
+          "ATELIER VIDEO 1 : ELABORATION PRATIQUE D'UN BULLETIN DE PAIE COMPLET (CNPS, ITS, FDFP)",
+          "- Paramétrage du salaire de base, sursalaire, heures supplémentaires, indemnité de transport exonérée et primes imposables.",
+          "- Calcul de la retenue salariale CNPS Retraite (6,3%) et des charges patronales (Retraite 7,7%, PF 5,75%, AT 2%-5%, FDFP 1,2%).",
+          "- Application du barème progressif ITS et déduction du Quotient Familial (RICF).",
+          "",
+          "ATELIER VIDEO 2 : TELEDECLARATION MENSUELLE E-CNPS, DISA ANNUELLE & DECLARATION ITS DGI",
+          "- Préparation de l'état nominatif des cotisations CNPS, imputation des matricules assurés et télépaiement.",
+          "- Établissement de la Déclaration Individuelle des Salaires Annuels (DISA) et contrôle de cohérence avec le livre de paie.",
+          "",
+          "ATELIER VIDEO 3 : REDACTION DES CONTRATS DE TRAVAIL (CDI, CDD, STAGE) & CALCUL DU SOLDE DE TOUT COMPTE",
+          "- Clauses obligatoires du Code du Travail, période d'essai et formalités de déclaration d'embauche.",
+          "- Méthode de calcul de l'indemnité compensatrice de congés payés, de préavis, de l'indemnité de licenciement et de la prime de précarité CDD.",
+          "",
+          "ATELIER VIDEO 4 : PROCESSUS DE RECRUTEMENT & CONDUITE D'ENTRETIEN PROFESSIONNEL",
+          "- Rédaction d'une offre d'emploi attractive, tri de CV, grille d'évaluation des candidats et conduite d'entretien structuré.",
+          "",
+          "ATELIER VIDEO 5 : REDACTION DES ACTES ADMINISTRATIFS RH (NOTES DE SERVICE, PV, RAPPORTS)",
+          "- Structure normative et rédaction pratique d'une note de service, d'une demande d'explication, d'un avertissement, d'un compte rendu et d'un procès-verbal de réunion.",
+          "",
+          "ATELIER VIDEO 6 : COMMUNICATION MANAGERIALE, LEADERSHIP & GESTION DES CONFLITS SOCIAUX",
+          "- Techniques de prise de parole en réunion, négociation avec les délégués du personnel et prévention des litiges devant l'Inspection du Travail."
+        ].join("\n")
+      },
+      {
         id: "file-cours-compta-bep",
         module: "Comptabilité Complète • Niveau BEP",
         price: "10 000 FCFA",
         amountRaw: "10000",
         fileName: "Comptabilite_Complete_Niveau_BEP_Finance_Comptabilite.pdf",
         fileType: "Cours Complet + Exercices Corrigés BEP (PDF)",
-        contentSummary: "COMPTABILITE COMPLETE — NIVEAU BEP FINANCE COMPTABILITE\n\nModule 1 : L'entreprise, les flux économiques et le patrimoine (Actif / Passif).\nModule 2 : Le compte, la partie double et le Plan Comptable SYSCOHADA.\nModule 3 : Les documents commerciaux et la facturation (Réductions commerciales et financières, TVA 18%, Transport, Emballages).\nModule 4 : Les règlements au comptant et à terme (Caisse 571, Banque 521, Effets de commerce 412/402).\nModule 5 : Exercices d'application et sujets d'examen BEP intégralement corrigés."
+        contentSummary: [
+          "COMPTABILITE COMPLETE — NIVEAU BEP FINANCE COMPTABILITE (PROGRAMME INTEGRAL)",
+          "============================================================================",
+          "Module 1 : L'entreprise, les flux économiques et le patrimoine (Actif / Passif / Situation Nette).",
+          "Module 2 : Le compte, la partie double et le Plan Comptable SYSCOHADA révisé (Classes 1 à 8).",
+          "Module 3 : Les documents commerciaux et la facturation (Rabais, Remise, Ristourne, Escompte, TVA 18%, Transport, Emballages).",
+          "Module 4 : Les règlements au comptant et à terme (Caisse 571, Banque 521, Effets de commerce 412/402).",
+          "Module 5 : Initiation à la paie (Salaire de base, heures supplémentaires, CNPS 6,3%, ITS) et aux amortissements linéaires.",
+          "Module 6 : 20 exercices d'application et sujets officiels d'examen BEP intégralement corrigés."
+        ].join("\n")
+      },
+      {
+        id: "file-cours-compta-bt",
+        module: "Comptabilité Complète • Niveau BT",
+        price: "12 000 FCFA",
+        amountRaw: "12000",
+        fileName: "Comptabilite_Complete_Niveau_BT_Finance_Comptabilite.pdf",
+        fileType: "Cours Complet + Exercices Corrigés BT (PDF)",
+        contentSummary: [
+          "COMPTABILITE COMPLETE — NIVEAU BREVET DE TECHNICIEN (BT) FINANCE COMPTABILITE",
+          "==============================================================================",
+          "Module 1 : Maîtrise des opérations courantes SYSCOHADA (Achats/Ventes, TVA, Emballages consignés, Effets escomptés).",
+          "Module 2 : État de rapprochement bancaire (Compte 521) et écritures de régularisation.",
+          "Module 3 : Travaux d'inventaire complets : Amortissements linéaires et dégressifs, cessions d'immobilisations (812/822), dépréciations des créances (416/491) et des stocks (39).",
+          "Module 4 : Régularisation des charges et produits (476, 477, 408, 418) et établissement du Bilan et Compte de Résultat.",
+          "Module 5 : Comptabilité analytique d'exploitation (Coûts complets et seuil de rentabilité) et Paie complète (CNPS/ITS).",
+          "Module 6 : Annales officielles d'examen BT intégralement corrigées."
+        ].join("\n")
       },
       {
         id: "file-cours-compta-bts-fcge",
@@ -1464,7 +2090,7 @@
         amountRaw: "15000",
         fileName: "Comptabilite_Complete_BTS_Finance_Comptabilite_Gestion_Entreprises.pdf",
         fileType: "Cours Intégral + Annales BTS FCGE Corrigées (PDF)",
-        contentSummary: "COMPTABILITE COMPLETE — BTS FINANCE COMPTABILITE ET GESTION DES ENTREPRISES (FCGE)\n\nPartie 1 : Comptabilité Générale Approfondie SYSCOHADA Révisé (Opérations courantes, Rapprochement bancaire, Amortissements, Dépréciations, Provisions, Régularisations, États Financiers).\nPartie 2 : Comptabilité des Sociétés Commerciales (Constitution SARL/SA, Affectation des résultats, Évaluation des titres, Augmentation et réduction de capital).\nPartie 3 : Comptabilité Analytique de Gestion & Budgets (Coûts complets, Prestations réciproques, Seuil de rentabilité, Imputation rationnelle, Budgets).\nPartie 4 : Gestion Financière (Bilan fonctionnel, FRNG, BFR, CAF, Choix d'investissement VAN/TRI).\nPartie 5 : Sujets officiels BTS FCGE avec corrigés détaillés."
+        contentSummary: "COMPTABILITE COMPLETE — BTS FINANCE COMPTABILITE ET GESTION DES ENTREPRISES (FCGE)\n\nPartie 1 : Comptabilité Générale Approfondie SYSCOHADA Révisé (Opérations courantes, Rapprochement bancaire, Amortissements, Dépréciations, Provisions, Régularisations, États Financiers).\nPartie 2 : Comptabilité des Sociétés Commerciales (Constitution SARL/SA, Affectation des résultats, Évaluation des titres, Augmentation et réduction de capital).\nPartie 3 : Comptabilité Analytique de Gestion & Budgets (Coûts complets, Prestations réciproques, Seuil de rentabilité, Imputation rationnelle, Budgets).\nPartie 4 : Gestion Financière (Bilan fonctionnel, FRNG, BFR, CAF, Choix d'investissement VAN/TRI).\nPartie 5 : Fiscalité des entreprises (TEE, ME, RSI, RNI, TVA, BIC, ITS, CNPS) et sujets officiels BTS FCGE avec corrigés détaillés."
       },
       {
         id: "file-cours-compta-licence",
@@ -1482,7 +2108,7 @@
         amountRaw: "15000",
         fileName: "Comptabilite_Complete_Niveau_Master_M1_M2_Audit_Consolidation.pdf",
         fileType: "Cours Supérieur Master + Études de Cas (PDF)",
-        contentSummary: "COMPTABILITE COMPLETE — NIVEAU MASTER (M1, M2) COMPTABILITE, CONTROLE, AUDIT\n\nChapitre 1 : Consolidation des comptes des groupes (Périmètre de consolidation, Intégration globale, Intégration proportionnelle, Mise en équivalence, Retraitements et éliminations).\nChapitre 2 : Audit financier et commissariat aux comptes (Normes ISA, contrôle interne, circularisation, revue analytique et certification des comptes).\nChapitre 3 : Convergence SYSCOHADA Révisé et Normes Internationales IFRS.\nChapitre 4 : Fiscalité approfondie des groupes et optimisation fiscale légale.\nChapitre 5 : Études de cas complexes de Master corrigées."
+        contentSummary: "COMPTABILITE COMPLETE — NIVEAU MASTER (M1, M2) COMPTABILITE, CONTROLE, AUDIT\n\nChapitre 1 : Consolidation des comptes des groupes (Périmètre de consolidation, Intégration globale, Intégration proportionnelle, Mise en équivalence, Retraitements et éliminations).\nChapitre 2 : Audit financier et commissariat aux comptes (Normes ISA, contrôle interne, circularisation, revue analytique et certification des comptes).\nChapitre 3 : Convergence SYSCOHADA Révisé et Normes Internationales IFRS.\nChapitre 4 : Fiscalité approfondie des groupes (RNI, prix de transfert, intégration fiscale) et optimisation fiscale légale.\nChapitre 5 : Études de cas complexes de Master corrigées."
       },
       {
         id: "file-cours-compta-doctorat",
@@ -1520,43 +2146,7 @@
         amountRaw: "15000",
         fileName: "Code_General_Des_Impots_CGI_Actualise_2026.pdf",
         fileType: "PDF Officiel • Code Général des Impôts 2026",
-        contentSummary: "Code Général des Impôts Actualisé 2026 (Côte d'Ivoire) : BIC/IS 25%, IMF, Régime de l'Entreprenant, Microentreprise, TVA 18%/9%, ITS réformé, AIRSI, BNC et Patente."
-      },
-      {
-        id: "file-cours-compta-gestion",
-        module: "Comptabilité de Gestion",
-        price: "12 000 FCFA",
-        amountRaw: "12000",
-        fileName: "Cours_Complet_Comptabilite_De_Gestion_Budgetaire.pdf",
-        fileType: "Cours Magistral + Cas Corrigés (PDF)",
-        contentSummary: "COURS COMPLET DE COMPTABILITE DE GESTION ET CONTROLE BUDGETAIRE\n\nModule 1 : Incorporation des charges et traitement des différences d'incorporation.\nModule 2 : Méthode des coûts complets — Centres d'analyse, répartition primaire et prestations réciproques.\nModule 3 : Inventaire permanent des stocks (CMUP après chaque entrée, CMUP fin de période, PEPS/FIFO).\nModule 4 : Coûts partiels (Direct Costing simple et évolué), Marge sur Coût Variable et Seuil de Rentabilité.\nModule 5 : Imputation rationnelle des charges fixes et gestion budgétaire."
-      },
-      {
-        id: "file-cours-gestion-financiere",
-        module: "Gestion Financière",
-        price: "12 000 FCFA",
-        amountRaw: "12000",
-        fileName: "Cours_Complet_Gestion_Financiere_Analyse_Investissements.pdf",
-        fileType: "Cours Magistral + Études de Cas (PDF)",
-        contentSummary: "COURS COMPLET DE GESTION FINANCIERE ET ANALYSE DES INVESTISSEMENTS\n\nTitre 1 : Soldes Intermédiaires de Gestion (SIG) et Capacité d'Autofinancement (CAF).\nTitre 2 : Bilan fonctionnel, FRNG, BFR et Trésorerie Nette.\nTitre 3 : Ratios financiers de liquidité, solvabilité, rotation et rentabilité.\nTitre 4 : Choix des investissements (FNT, VAN, TRI, IP, Délai de Récupération) et Plan de financement."
-      },
-      {
-        id: "file-cours-compta-societes",
-        module: "Comptabilité des Sociétés",
-        price: "15 000 FCFA",
-        amountRaw: "15000",
-        fileName: "Cours_Complet_Comptabilite_Des_Societes_OHADA.pdf",
-        fileType: "Cours Magistral + Cas Pratiques OHADA (PDF)",
-        contentSummary: "COURS COMPLET DE COMPTABILITE DES SOCIETES COMMERCIALES (AUSCGIE OHADA)\n\nChapitre 1 : Constitution des sociétés commerciales (SARLU, SARL, SA, SAS).\nChapitre 2 : Affectation des résultats (Réserve légale, réserves statutaires, dividendes).\nChapitre 3 : Évaluation des titres sociaux.\nChapitre 4 : Augmentation et réduction du capital social (DPS et DA).\nChapitre 5 : Fusions, scissions et liquidation."
-      },
-      {
-        id: "file-cours-rh-paie-comm",
-        module: "RH, Paie & Communication",
-        price: "10 000 FCFA",
-        amountRaw: "10000",
-        fileName: "Cours_Complet_RH_Paie_CNPS_ITS_Communication.pdf",
-        fileType: "Cours Magistral + 20 Cas Paie (PDF)",
-        contentSummary: "COURS COMPLET DE RESSOURCES HUMAINES, PAIE (CNPS/ITS/FDFP) & COMMUNICATION PROFESSIONNELLE"
+        contentSummary: "Code Général des Impôts Actualisé 2026 (Côte d'Ivoire) : BIC/IS 25%, IMF, Régime de l'Entreprenant (TEE), Microentreprise (ME), Réel Simplifié (RSI), Réel Normal (RNI), TVA 18%/9%, ITS réformé, AIRSI, BNC et Patente."
       },
       {
         id: "file-cours-excel-comptable",
@@ -1626,308 +2216,159 @@
       }
     ];
 
-    function markPaymentAppLaunched(context, operatorName) {
-      if (context === "statut") {
-        hasLaunchedPaymentAppStatut = true;
-        const stEl = document.getElementById("statut-app-launch-status");
-        if (stEl) {
-          stEl.className = "text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg";
-          stEl.textContent = `✅ Application ${operatorName} ouverte. Une fois le transfert validé, saisissez la référence officielle reçue ci-dessous.`;
-        }
-        const opSel = document.getElementById("statut-pay-operator");
-        if (opSel) opSel.value = operatorName;
-      } else {
-        hasLaunchedPaymentAppCourse = true;
-        const cfEl = document.getElementById("cf-app-launch-status");
-        if (cfEl) {
-          cfEl.className = "text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg";
-          cfEl.textContent = `✅ Application ${operatorName} ouverte. Une fois le transfert validé, saisissez la référence officielle reçue ci-dessous.`;
-        }
-        const opSel = document.getElementById("cf-pay-operator");
-        if (opSel) opSel.value = operatorName;
-      }
-      logVisitorActivity(`Ouverture appli de paiement (${operatorName}) — ${context}`);
-    }
-
-    const MODULES = [
+    // =========================================================================
+    // VIDÉOS DE FORMATION PRATIQUE EN RH & COMMUNICATION (RH COM)
+    // =========================================================================
+    const RH_COM_VIDEOS = [
       {
-        id: "syscohada",
-        shortTitle: "Comptabilité Générale",
-        title: "Cours Complet Comptabilité Générale SYSCOHADA",
-        badge: "Tous Niveaux • BEP au Doctorat",
-        priceLabel: "15 000 FCFA",
-        amountRaw: "15000",
-        desc: "Maîtrisez la comptabilité générale de A à Z : opérations courantes, TVA, amortissements, provisions et montage complet de la liasse fiscale SYSCOHADA révisé.",
-        includes: [
-          "Support de cours complet PDF (240 pages illustrées)",
-          "35 exercices d'application avec corrigés détaillés",
-          "Liasses SMT automatisées & Liasses SMT DGI automatisées vierges (.XLSX)",
-          "Modèle Excel automatisé : Balance, Bilan, Compte de Résultat & TFT"
-        ],
-        previews: {
-          cours: `
-            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
-              <div class="flex items-center justify-between text-[11px] font-bold text-amber-700">
-                <span>CHAPITRE 4 — TRAVAUX D'INVENTAIRE SYSCOHADA</span>
-                <span>Page 84 / 240</span>
-              </div>
-              <h4 class="font-bold text-slate-900 text-sm">1. Évaluation et comptabilisation des amortissements</h4>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Conformément à l'article 45 de l'Acte Uniforme relatif au Droit Comptable et à l'Information Financière (AUDCIF), l'amortissement consiste à répartir le montant amortissable du bien sur sa durée d'utilité selon un plan prédéfini...
-              </p>
-              <div class="bg-slate-900 text-amber-300 font-mono text-[11px] p-3 rounded-lg">
-                Débit : 6813 Dotations aux amortissements des immob. corporelles<br>
-                Crédit : 2845 Amortissements du matériel de transport
-              </div>
-            </div>
-          `,
-          exercices: `
-            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2">
-              <span class="text-[11px] font-bold text-blue-900">CAS PRATIQUE N°12 — RAPPROCHEMENT BANCAIRE & TVA</span>
-              <p class="text-xs text-slate-700 font-medium">
-                Énoncé : Au 31/12/2025, le compte 521 Banque présente un solde débiteur de 4 850 000 FCFA tandis que le relevé bancaire affiche 5 120 000 FCFA...
-              </p>
-              <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
-                <strong>Extrait du corrigé :</strong> Chèque n°408 non encore présenté (+420 000 FCFA) ; Frais de tenue de compte TTC (-17 700 FCFA dont TVA 2 700 FCFA au compte 4454)...
-              </div>
-            </div>
-          `,
-          fichiers: `
-            <div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2.5">
-              <span class="text-[11px] font-bold text-emerald-700">CLASSEUR EXCEL AUTOMATISÉ (.XLSX)</span>
-              <div class="grid grid-cols-3 gap-2 text-[11px] font-semibold text-center">
-                <div class="p-2.5 rounded-lg bg-slate-100 border border-slate-200">Journal Général</div>
-                <div class="p-2.5 rounded-lg bg-slate-100 border border-slate-200">Balance 6 Colonnes</div>
-                <div class="p-2.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-900">Liasse Fiscale Auto</div>
-              </div>
-              <p class="text-xs text-slate-600">
-                Saisissez simplement vos écritures dans l'onglet Journal : la Balance, le Bilan Actif/Passif et le Compte de Résultat s'équilibrent automatiquement.
-              </p>
-            </div>
-          `
-        }
+        id: "rh-vid-1",
+        badge: "MODULE VIDÉO 01 • PAIE, CNPS & ITS",
+        duration: "42 min 15 s",
+        title: "Atelier 1 : Élaboration Pratique d'un Bulletin de Paie Complet (Brut, CNPS 6,3%, ITS, FDFP & Net à Payer)",
+        subtitle: "Cas réel pas à pas : primes imposables et non imposables, avantages en nature, plafond CNPS et calcul du Quotient Familial (RICF).",
+        outline: [
+          "00:00 – 09:30 : Détermination du Salaire Brut Total et du Salaire Brut Imposable (Base, Sursalaire, Heures Sup. +15%/+50%/+75%/+100%, Transport).",
+          "09:30 – 21:45 : Calcul des cotisations sociales CNPS (Part salariale Retraite 6,3% ; Parts patronales Retraite 7,7%, PF 5,75%, AT 2%-5%) et taxes FDFP (0,4% + 0,6%).",
+          "21:45 – 34:10 : Application du barème progressif ITS réformé (0%, 16%, 21%, 24%, 28%, 32%) et déduction de la Réduction d'Impôt pour Charges de Famille (RICF).",
+          "34:10 – 42:15 : Écritures comptables complètes de la paie (Comptes 661, 664, 421, 422, 431, 4472) et contrôle du livre de paie."
+        ]
       },
       {
-        id: "gestion_analytique",
-        shortTitle: "Compta de Gestion",
-        title: "Cours Complet Comptabilité de Gestion & Contrôle Budgétaire",
-        badge: "BEP / BT / BTS / Licence / Master",
-        priceLabel: "12 000 FCFA",
-        amountRaw: "12000",
-        desc: "Maîtrisez le calcul des coûts complets, des coûts partiels, du seuil de rentabilité, de l'imputation rationnelle des charges fixes et des budgets.",
-        includes: [
-          "Cours magistral complet PDF (Coûts complets, directs, marginaux & ABC)",
-          "Tableaux de répartition secondaire avec prestations réciproques corrigés",
-          "Exercices corrigés sur le Seuil de Rentabilité et l'Imputation Rationnelle",
-          "Fiches méthodologiques d'examen pour BTS, Licence et Master"
-        ],
-        previews: {
-          cours: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-amber-700">SEUIL DE RENTABILITÉ</span><h4 class="font-bold text-slate-900 text-sm">Détermination du chiffre d'affaires critique</h4><p class="text-xs text-slate-600">SR = Charges Fixes / Taux de Marge sur Coût Variable.</p></div>`,
-          exercices: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-blue-900">PRESTATIONS RÉCIPROQUES</span><p class="text-xs text-slate-700">Résolution matricielle des centres auxiliaires Entretien et Énergie.</p></div>`,
-          fichiers: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-emerald-700">INVENTAIRE PERMANENT CMUP</span><p class="text-xs text-slate-600">Valorisation automatique des entrées et sorties de stocks.</p></div>`
-        }
+        id: "rh-vid-2",
+        badge: "MODULE VIDÉO 02 • TÉLÉDÉCLARATIONS",
+        duration: "35 min 40 s",
+        title: "Atelier 2 : Télédéclaration Mensuelle e-CNPS, DISA Annuelle & Déclaration ITS sur e-Impôts",
+        subtitle: "Démonstration pratique sur portail : préparation de l'état nominatif des travailleurs, immatriculation et contrôle des bordereaux.",
+        outline: [
+          "00:00 – 12:00 : Immatriculation d'un nouvel employeur et déclaration d'embauche d'un salarié sur la plateforme e-CNPS.",
+          "12:00 – 25:30 : Saisie de l'appel de cotisations mensuelles CNPS, gestion des entrées/sorties en cours de mois et édition du bordereau.",
+          "25:30 – 35:40 : Montage de la DISA annuelle (Déclaration Individuelle des Salaires Annuels) et déclaration mensuelle ITS / Contribution employeur (1,2% / 10,4%)."
+        ]
       },
       {
-        id: "gestion_financiere",
-        shortTitle: "Gestion Financière",
-        title: "Cours Complet Gestion Financière & Analyse des Investissements",
-        badge: "BTS / Licence / Master / Doctorat",
-        priceLabel: "12 000 FCFA",
-        amountRaw: "12000",
-        desc: "Analysez la santé financière d'une entreprise (FRNG, BFR, CAF, ratios) et évaluez la rentabilité des projets d'investissement (VAN, TRI, IP).",
-        includes: [
-          "Support complet PDF : Diagnostic financier & Choix d'investissement",
-          "Méthodologie du Bilan Fonctionnel et calcul de la Capacité d'Autofinancement",
-          "Études de cas corrigées : VAN, TRI, Indice de Profitabilité et Plan de Financement",
-          "Modèle Excel de simulation d'emprunt et de rentabilité de projet"
-        ],
-        previews: {
-          cours: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-amber-700">BILAN FONCTIONNEL</span><h4 class="font-bold text-slate-900 text-sm">Trésorerie Nette = FRNG - BFR</h4><p class="text-xs text-slate-600">Analyse des équilibres financiers à long et court terme.</p></div>`,
-          exercices: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-blue-900">VAN & TRI</span><p class="text-xs text-slate-700">Actualisation des flux nets de trésorerie sur 5 ans.</p></div>`,
-          fichiers: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-emerald-700">SIMULATEUR D'EMPRUNT EXCEL</span><p class="text-xs text-slate-600">Calcul des annuités constantes avec la fonction VPM().</p></div>`
-        }
+        id: "rh-vid-3",
+        badge: "MODULE VIDÉO 03 • DROIT SOCIAL & CONTRATS",
+        duration: "38 min 50 s",
+        title: "Atelier 3 : Rédaction des Contrats de Travail (CDI, CDD, Stage) & Calcul du Solde de Tout Compte",
+        subtitle: "Maîtrise du Code du Travail : clauses essentielles, période d'essai, rupture du contrat et calcul des indemnités de fin de contrat.",
+        outline: [
+          "00:00 – 14:20 : Rédaction pratique d'un CDI et d'un CDD conforme au Code du Travail (durée, renouvellement, période d'essai, rémunération).",
+          "14:20 – 28:00 : Calcul détaillé de l'indemnité compensatrice de congés payés (2,2 jours ouvrables/mois), de préavis et de l'indemnité de licenciement (30%, 35%, 40%).",
+          "28:00 – 38:50 : Établissement du bulletin de solde de tout compte, du certificat de travail et du reçu pour solde de tout compte."
+        ]
       },
       {
-        id: "societes",
-        shortTitle: "Compta des Sociétés",
-        title: "Cours Complet Comptabilité des Sociétés Commerciales (OHADA)",
-        badge: "BTS / Licence / Master / Expertise",
-        priceLabel: "15 000 FCFA",
-        amountRaw: "15000",
-        desc: "Maîtrisez toutes les opérations juridiques et comptables des SARL et SA : constitution, affectation des résultats, augmentation de capital et fusions.",
-        includes: [
-          "Cours intégral PDF conforme à l'Acte Uniforme OHADA (AUSCGIE)",
-          "Schémas d'écritures de constitution (apports purs, mixtes, appels différés)",
-          "Tableaux d'affectation des résultats et calcul de la réserve légale",
-          "Cas pratiques corrigés sur les DPS, DA, réduction de capital et fusions"
-        ],
-        previews: {
-          cours: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-amber-700">AFFECTATION DU RÉSULTAT</span><h4 class="font-bold text-slate-900 text-sm">Réserve Légale (10%)</h4><p class="text-xs text-slate-600">Dotation obligatoire dans la limite de 20% du capital social.</p></div>`,
-          exercices: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-blue-900">AUGMENTATION DE CAPITAL</span><p class="text-xs text-slate-700">Calcul du Droit Préférentiel de Souscription (DPS).</p></div>`,
-          fichiers: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-emerald-700">MODÈLES STATUTS OHADA</span><p class="text-xs text-slate-600">Actes constitutifs SARLU et SARL prêts à éditer.</p></div>`
-        }
+        id: "rh-vid-4",
+        badge: "MODULE VIDÉO 04 • RECRUTEMENT & GPEC",
+        duration: "31 min 20 s",
+        title: "Atelier 4 : Processus de Recrutement de A à Z & Conduite d'Entretien Professionnel",
+        subtitle: "De l'analyse du besoin à l'intégration : fiche de poste, grille de notation des candidats et techniques d'entretien structuré.",
+        outline: [
+          "00:00 – 10:15 : Élaboration de la fiche de poste (missions, compétences techniques, savoir-être) et rédaction de l'annonce de recrutement.",
+          "10:15 – 22:40 : Présélection objective des CV et construction d'une grille d'évaluation multicritères.",
+          "22:40 – 31:20 : Simulation filmée d'un entretien d'embauche, techniques de questionnement STAR et parcours d'intégration (Onboarding)."
+        ]
       },
       {
-        id: "paie",
-        shortTitle: "RH, Paie & Comm.",
-        title: "Cours Complet Ressources Humaines, Paie & Communication",
-        badge: "RH / Gestion / Tous Niveaux",
-        priceLabel: "10 000 FCFA",
-        amountRaw: "10000",
-        desc: "Maîtrisez l'administration du personnel, le calcul complet de la paie (CNPS, ITS, FDFP) et les techniques de communication professionnelle.",
-        includes: [
-          "Cours complet GRH & Communication Professionnelle (PDF)",
-          "Guide complet de la paie et fiscalité salariale + 20 études de cas",
-          "Simulateur Excel de bulletin de paie automatique (.XLSX)",
-          "Modèles de notes de service, comptes rendus, rapports et contrats"
-        ],
-        previews: {
-          cours: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-amber-700">GRH & PAIE</span><h4 class="font-bold text-slate-900 text-sm">Cotisations CNPS, ITS & FDFP</h4><p class="text-xs text-slate-600">Barèmes officiels et rédaction des actes RH.</p></div>`,
-          exercices: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-blue-900">BULLETIN DE SALAIRE</span><p class="text-xs text-slate-700">Calcul du salaire brut imposable, CNPS 6,3% et net à payer.</p></div>`,
-          fichiers: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-emerald-700">SIMULATEUR PAIE EXCEL</span><p class="text-xs text-slate-600">Génération automatique des bulletins individuels.</p></div>`
-        }
+        id: "rh-vid-5",
+        badge: "MODULE VIDÉO 05 • COMMUNICATION ÉCRITE",
+        duration: "29 min 45 s",
+        title: "Atelier 5 : Rédaction des Actes RH & Communication Administrative (Notes de Service, PV, Rapports)",
+        subtitle: "Maîtrise des écrits professionnels en entreprise : structure normative, ton managérial et valeur juridique des documents internes.",
+        outline: [
+          "00:00 – 11:00 : Rédaction d'une Note de Service et d'une Note d'Information interne (en-tête, objet, diffusion, signature).",
+          "11:00 – 21:30 : Procédure disciplinaire écrite : demande d'explication, réponse du salarié, avertissement et mise à pied.",
+          "21:30 – 29:45 : Prise de notes efficace et rédaction d'un Compte Rendu et d'un Procès-Verbal (PV) de réunion de direction."
+        ]
       },
       {
-        id: "excel",
-        shortTitle: "Excel Comptable",
-        title: "Excel Avancé pour Comptables & Contrôleurs de Gestion",
-        badge: "Productivité & Audit Financier",
-        priceLabel: "10 000 FCFA",
-        amountRaw: "10000",
-        desc: "Automatisez vos analyses de balances, vos tableaux de bord de trésorerie et vos contrôles comptables grâce aux fonctions avancées d'Excel.",
-        includes: [
-          "Classeur Excel automatisé complet (.XLSX) avec formules SOMME.SI, VPM, EQUIV",
-          "5 onglets financiers prêts à l'emploi (Journal, Balance, Bilan, Emprunt, Lettrage)",
-          "Outil Excel de lettrage automatique des comptes tiers (401 / 411)",
-          "Exercices pratiques avec données et formules dynamiques"
-        ],
-        previews: {
-          cours: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-amber-700">BALANCE AUTOMATISÉE</span><h4 class="font-bold text-slate-900 text-sm">Fonctions SOMME.SI & SI</h4><p class="text-xs text-slate-600">Contrôle instantané des soldes débiteurs et créditeurs.</p></div>`,
-          exercices: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-blue-900">PLAN DE TRÉSORERIE</span><p class="text-xs text-slate-700">Suivi prévisionnel sur 12 mois avec alertes automatiques.</p></div>`,
-          fichiers: `<div class="bg-white/95 rounded-xl p-4 border border-slate-200 space-y-2"><span class="text-[11px] font-bold text-emerald-700">CLASSEUR EXCEL .XLSX</span><p class="text-xs text-slate-600">Téléchargeable directement depuis l'administration.</p></div>`
-        }
+        id: "rh-vid-6",
+        badge: "MODULE VIDÉO 06 • COMMUNICATION ORALE & CONFLITS",
+        duration: "33 min 10 s",
+        title: "Atelier 6 : Communication Managériale, Animation de Réunion & Gestion des Conflits Sociaux",
+        subtitle: "Techniques de communication interpersonnelle, négociation sociale et prévention des litiges devant l'Inspection du Travail.",
+        outline: [
+          "00:00 – 11:30 : Préparation, animation et clôture d'une réunion d'équipe efficace.",
+          "11:30 – 23:00 : Gestion des tensions internes, écoute active, reformulation et communication non violente (CNV) en milieu professionnel.",
+          "23:00 – 33:10 : Dialogue social avec les délégués du personnel et conduite d'une conciliation devant l'Inspecteur du Travail."
+        ]
       }
     ];
 
-    let selectedModuleIndex = 0;
-    let activePreviewTab = "cours";
+    let activeRhVideoIndex = 0;
+    let isRhVideoPlaying = false;
+    let rhVideoTimer = null;
+    let rhVideoProgress = 28;
 
-    // Nomenclature complète des comptes SYSCOHADA Révisé pour l'explorateur interactif
-    const SYSCOHADA_ACCOUNTS = [
-      { cls: "1", code: "101", label: "Capital social", desc: "Apports en numéraire et en nature souscrits par les associés ou actionnaires." },
-      { cls: "1", code: "111", label: "Réserve légale", desc: "Dotation obligatoire de 10% du bénéfice net jusqu'à 20% du capital social." },
-      { cls: "1", code: "121 / 129", label: "Report à nouveau (Créditeur / Débiteur)", desc: "Bénéfices non affectés ou pertes antérieures en attente d'imputation." },
-      { cls: "1", code: "131 / 139", label: "Résultat net de l'exercice", desc: "Bénéfice net (131) ou Perte nette (139) dégagé à la clôture." },
-      { cls: "1", code: "162", label: "Emprunts et dettes auprès des établissements de crédit", desc: "Dettes financières à moyen et long terme contractées auprès des banques." },
-      { cls: "2", code: "213", label: "Logiciels et sites internet", desc: "Immobilisations incorporelles acquises ou créées pour les besoins de l'entreprise." },
-      { cls: "2", code: "222 / 231", label: "Terrains nus & Bâtiments industriels/commerciaux", desc: "Immobilisations corporelles immobilières détenues en pleine propriété." },
-      { cls: "2", code: "244 / 245", label: "Matériel et mobilier & Matériel de transport", desc: "Équipements de bureau, matériel informatique et véhicules d'exploitation." },
-      { cls: "2", code: "281 à 284", label: "Amortissements des immobilisations", desc: "Constatation comptable de la dépréciation irréversible des actifs immobilisés." },
-      { cls: "3", code: "311", label: "Marchandises", desc: "Biens achetés pour être revendus en l'état sans transformation." },
-      { cls: "3", code: "321 / 361", label: "Matières premières & Produits finis", desc: "Stocks destinés à la production et produits fabriqués prêts à la vente." },
-      { cls: "3", code: "391", label: "Dépréciations des stocks de marchandises", desc: "Perte de valeur probable constatée lors de l'inventaire physique." },
-      { cls: "4", code: "401 / 408", label: "Fournisseurs & Factures non parvenues", desc: "Dettes d'exploitation envers les fournisseurs de biens et services." },
-      { cls: "4", code: "411 / 416", label: "Clients & Créances clients litigieuses ou douteuses", desc: "Créances détenues sur les clients ordinaires (411) ou insolvables (416)." },
-      { cls: "4", code: "421 / 422", label: "Personnel — Avances, acomptes & Rémunérations dues", desc: "Salaires nets à payer aux employés après retenues sociales et fiscales." },
-      { cls: "4", code: "431", label: "Sécurité sociale (CNPS)", desc: "Cotisations sociales salariales et patronales (Retraite, Prestations familiales, AT)." },
-      { cls: "4", code: "443 / 445", label: "État — TVA facturée & TVA récupérable", desc: "TVA collectée sur ventes (443) et TVA déductible sur achats/immobilisations (445)." },
-      { cls: "4", code: "447", label: "État — Impôts retenus à la source (ITS, AIRSI, BNC)", desc: "Impôts précomptés pour le compte du Trésor Public / DGI." },
-      { cls: "4", code: "491", label: "Dépréciations des comptes clients", desc: "Provisions pour créances douteuses dotées au compte 6594." },
-      { cls: "5", code: "521", label: "Banques locales", desc: "Disponibilités en comptes courants bancaires de l'entreprise." },
-      { cls: "5", code: "571", label: "Caisse siège social", desc: "Espèces détenues en caisse et mouvements de recettes/dépenses au comptant." },
-      { cls: "6", code: "601 / 602", label: "Achats de marchandises & Matières premières", desc: "Achats stockés consommés durant l'exercice comptable." },
-      { cls: "6", code: "611 à 638", label: "Transports & Services extérieurs (Loyers, Entretien, Honoraires)", desc: "Charges externes liées au fonctionnement courant de l'entreprise." },
-      { cls: "6", code: "641 / 646", label: "Impôts et taxes directs & Droits d'enregistrement", desc: "Patente, contribution foncière, taxe d'apprentissage et formation FDFP." },
-      { cls: "6", code: "661 / 664", label: "Rémunérations directes & Charges sociales", desc: "Salaires bruts et cotisations patronales CNPS." },
-      { cls: "6", code: "681", label: "Dotations aux amortissements d'exploitation", desc: "Charge calculée d'amortissement annuel des immobilisations." },
-      { cls: "7", code: "701 / 706", label: "Ventes de marchandises & Services vendus", desc: "Chiffre d'affaires hors taxes réalisé sur les activités ordinaires." },
-      { cls: "7", code: "759 / 791", label: "Reprises de charges pour dépréciations et provisions", desc: "Annulation ou ajustement à la baisse des provisions antérieures." },
-      { cls: "8", code: "812 / 822", label: "Valeurs comptables & Produits des cessions d'immobilisations", desc: "Sortie du patrimoine (812) et prix de vente (822) d'un bien immobilisé cédé." },
-      { cls: "8", code: "891", label: "Impôts sur les bénéfices de l'exercice", desc: "Impôt BIC / IS ou Impôt Minimum Forfaitaire (IMF) dû à la DGI." }
-    ];
+    function renderRhComVideos() {
+      const playlistEl = document.getElementById("rh-videos-playlist");
+      if (!playlistEl) return;
 
-    function filterSyscohadaAccounts() {
-      const container = document.getElementById("syscohada-accounts-list");
-      if (!container) return;
+      playlistEl.innerHTML = RH_COM_VIDEOS.map((v, idx) => {
+        const active = idx === activeRhVideoIndex;
+        return `
+          <button type="button" onclick="selectRhComVideo(${idx})"
+            class="w-full text-left rounded-xl p-3.5 border transition cursor-pointer ${
+              active
+                ? "bg-amber-400/15 border-amber-400 shadow-md"
+                : "bg-white/5 border-white/10 hover:bg-white/10"
+            }">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider ${active ? "text-amber-300" : "text-rose-300"}">
+                ${v.badge}
+              </span>
+              <span class="text-[11px] font-mono text-slate-300">${v.duration}</span>
+            </div>
+            <p class="text-xs font-extrabold text-white leading-snug">${v.title}</p>
+          </button>
+        `;
+      }).join("");
 
-      const query = (document.getElementById("syscohada-search-input")?.value || "").trim().toLowerCase();
-      const clsFilter = document.getElementById("syscohada-class-filter")?.value || "ALL";
+      const current = RH_COM_VIDEOS[activeRhVideoIndex] || RH_COM_VIDEOS[0];
+      const badgeEl = document.getElementById("rh-video-badge");
+      const durEl = document.getElementById("rh-video-duration");
+      const titleEl = document.getElementById("rh-video-title");
+      const subEl = document.getElementById("rh-video-subtitle");
+      const outlineEl = document.getElementById("rh-video-outline");
 
-      const filtered = SYSCOHADA_ACCOUNTS.filter((acc) => {
-        const matchesClass = clsFilter === "ALL" || acc.cls === clsFilter;
-        const matchesText =
-          !query ||
-          acc.code.toLowerCase().includes(query) ||
-          acc.label.toLowerCase().includes(query) ||
-          acc.desc.toLowerCase().includes(query);
-        return matchesClass && matchesText;
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<p class="p-4 text-xs text-slate-500 text-center">Aucun compte trouvé pour « ${query} ».</p>`;
-        return;
+      if (badgeEl) badgeEl.textContent = current.badge;
+      if (durEl) durEl.textContent = `Durée : ${current.duration}`;
+      if (titleEl) titleEl.textContent = current.title;
+      if (subEl) subEl.textContent = current.subtitle;
+      if (outlineEl) {
+        outlineEl.innerHTML = current.outline.map((line) => `<p>• ${line}</p>`).join("");
       }
-
-      container.innerHTML = filtered.map((acc) => `
-        <div class="p-3 hover:bg-slate-50 transition">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-mono font-extrabold text-xs text-[#0f172a] bg-amber-100 border border-amber-200 px-2 py-0.5 rounded-md">
-              Compte ${acc.code}
-            </span>
-            <span class="text-[10px] font-bold text-slate-400">Classe ${acc.cls}</span>
-          </div>
-          <p class="font-bold text-xs text-slate-900 mt-1">${acc.label}</p>
-          <p class="text-[11px] text-slate-600 mt-0.5">${acc.desc}</p>
-        </div>
-      `).join("");
     }
 
-    // =========================================================================
-    // 2. GESTION DU VERROUILLAGE, PIN & JOURNAL D'ACTIVITÉ VISITEURS
-    // =========================================================================
-    function isSiteLocked() {
-      return localStorage.getItem(STORAGE_KEYS.LOCKED) === "true";
+    function selectRhComVideo(idx) {
+      activeRhVideoIndex = idx;
+      isRhVideoPlaying = false;
+      clearInterval(rhVideoTimer);
+      rhVideoProgress = 15;
+      const bar = document.getElementById("rh-video-progress-bar");
+      const statusLabel = document.getElementById("rh-video-status-label");
+      if (bar) bar.style.width = "15%";
+      if (statusLabel) statusLabel.textContent = "Séance sélectionnée • Cliquez sur Lecture";
+      renderRhComVideos();
+      logVisitorActivity(`Consultation vidéo RH COM : ${RH_COM_VIDEOS[idx]?.title || ""}`);
     }
 
-    function getStoredPin() {
-      return localStorage.getItem(STORAGE_KEYS.PIN) || CONFIG.defaultPin;
-    }
+    function toggleRhVideoPlayback() {
+      const statusLabel = document.getElementById("rh-video-status-label");
+      const bar = document.getElementById("rh-video-progress-bar");
+      isRhVideoPlaying = !isRhVideoPlaying;
 
-    function applyLockState() {
-      const locked = isSiteLocked();
-      const lockedScreen = document.getElementById("locked-screen");
-      const storeContent = document.getElementById("store-content");
-      const statusDot = document.getElementById("header-status-dot");
-      const statusText = document.getElementById("header-status-text");
-
-      const adminBadge = document.getElementById("admin-lock-badge");
-      const adminTitle = document.getElementById("admin-lock-title");
-      const toggleBtn = document.getElementById("toggle-lock-btn");
-
-      if (locked) {
-        if (lockedScreen) lockedScreen.classList.remove("hidden");
-        if (storeContent) storeContent.classList.add("hidden");
-        if (statusDot) statusDot.className = "w-2 h-2 rounded-full bg-rose-500";
-        if (statusText) statusText.textContent = "Portail Temporairement Verrouillé • Maintenance Pédagogique";
-
-        if (adminBadge) adminBadge.className = "inline-block w-2.5 h-2.5 rounded-full bg-rose-500";
-        if (adminTitle) adminTitle.textContent = "Site Verrouillé (Mode Maintenance)";
-        if (toggleBtn) {
-          toggleBtn.className = "px-5 py-3 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer shrink-0 shadow-xs";
-          toggleBtn.textContent = "🔓 Déverrouiller le site";
-        }
+      if (isRhVideoPlaying) {
+        if (statusLabel) statusLabel.textContent = "▶️ Lecture de la séance pratique en cours...";
+        logVisitorActivity(`Lecture vidéo RH COM : ${RH_COM_VIDEOS[activeRhVideoIndex]?.title || ""}`);
+        clearInterval(rhVideoTimer);
+        rhVideoTimer = setInterval(() => {
+          rhVideoProgress = rhVideoProgress >= 100 ? 10 : rhVideoProgress + 4;
+          if (bar) bar.style.width = `${rhVideoProgress}%`;
+        }, 700);
       } else {
-        if (lockedScreen) lockedScreen.classList.add("hidden");
-        if (storeContent) storeContent.classList.remove("hidden");
-        if (statusDot) statusDot.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
-        if (statusText) statusText.textContent = "Session Ouverte • Supports SYSCOHADA Révisé, Logiciels Sage & Cabinet";
-
-        if (adminBadge) adminBadge.className = "inline-block w-2.5 h-2.5 rounded-full bg-emerald-500";
-        if (adminTitle) adminTitle.textContent = "Site Actuellement Ouvert";
-        if (toggleBtn) {
-          toggleBtn.className = "px-5 py-3 rounded-xl font-bold text-xs sm:text-sm bg-rose-600 hover:bg-rose-700 text-white transition cursor-pointer shrink-0 shadow-xs";
-          toggleBtn.textContent = "🔒 Verrouiller le site";
-        }
+        clearInterval(rhVideoTimer);
+        if (statusLabel) statusLabel.textContent = "⏸️ Séance en pause";
       }
     }
 
@@ -4126,6 +4567,7 @@
       filterSyscohadaAccounts();
       selectModule(0);
       renderPublicCourseFiles();
+      renderRhComVideos();
       updateStatutsPreview();
       logVisitorActivity("Arrivée d'un visiteur sur E-learning Comptabilité");
       checkUrlAdminTrigger();
