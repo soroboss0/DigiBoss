@@ -267,7 +267,7 @@
         </div>
       </section>
 
-        <!DOCTYPE html>
+       <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
@@ -304,29 +304,40 @@
         }
     </script>
     <style>
-        /* Styles d'impression pour exporter un bulletin de paie propre en PDF */
+        /* Styles d'impression stricts : uniquement le bulletin de paie (#bulletin-paie) */
         @media print {
-            body {
-                background-color: #ffffff !important;
-                color: #000000 !important;
-                font-size: 11pt;
+            body * {
+                visibility: hidden !important;
             }
+
+            #bulletin-paie,
+            #bulletin-paie * {
+                visibility: visible !important;
+            }
+
             .no-print {
                 display: none !important;
             }
-            .print-only-container {
+
+            #bulletin-paie {
+                position: fixed !important;
+                left: 0 !important;
+                top: 0 !important;
                 width: 100% !important;
                 max-width: 100% !important;
                 margin: 0 !important;
-                padding: 0 !important;
+                padding: 16px !important;
+                background-color: #ffffff !important;
+                color: #000000 !important;
                 box-shadow: none !important;
-                border: none !important;
+                border: 1px solid #cbd5e1 !important;
+                border-radius: 0 !important;
+                z-index: 99999 !important;
             }
-            .tab-content-hidden-print {
-                display: none !important;
-            }
-            #panel-bulletin {
-                display: block !important;
+
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
             }
         }
 
@@ -381,7 +392,7 @@
                         <svg class="w-4 h-4 text-navy-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
                         </svg>
-                        Imprimer / PDF
+                        Imprimer le bulletin uniquement
                     </button>
                 </div>
             </div>
@@ -558,7 +569,7 @@
             </section>
 
             <!-- COLONNE DROITE : RÉSULTATS, BULLETIN DE PAIE & COMPTABILISATION (7 colonnes sur desktop) -->
-            <section class="lg:col-span-7 space-y-5 print-only-container">
+            <section class="lg:col-span-7 space-y-5">
 
                 <!-- Cartes KPI Synthèse (4 indicateurs clés) -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 no-print">
@@ -603,73 +614,75 @@
                     </button>
                 </div>
 
-                <!-- ONGLET 1 : BULLETIN DE PAIE PROFESSIONNEL -->
-                <div id="panel-bulletin" class="tab-panel bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-                    <!-- En-tête officiel du bulletin -->
-                    <div class="bg-slate-900 text-white px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                        <div>
-                            <span class="text-[11px] uppercase tracking-widest text-emerald-400 font-bold">République de Côte d'Ivoire</span>
-                            <h3 class="text-lg font-extrabold tracking-tight mt-0.5">BULLETIN DE PAIE</h3>
-                            <p id="bp-company" class="text-xs text-slate-300 mt-0.5">MONTAGNES SERVICES SARL</p>
-                        </div>
-                        <div class="sm:text-right bg-white/10 px-3.5 py-2 rounded-xl border border-white/10">
-                            <span class="text-[11px] text-slate-300 block">Période de paie</span>
-                            <span id="bp-period" class="text-sm font-bold text-white">Décembre 2026</span>
-                        </div>
-                    </div>
-
-                    <!-- Encart identité salarié -->
-                    <div class="px-6 py-3.5 bg-slate-50 border-b border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                        <div>
-                            <span class="text-slate-500 block">Salarié :</span>
-                            <strong id="bp-emp-name" class="text-navy-900 text-sm">Koné Moussa</strong>
-                        </div>
-                        <div>
-                            <span class="text-slate-500 block">Emploi / Fonction :</span>
-                            <strong id="bp-emp-role" class="text-slate-800">Comptable Confirmé</strong>
-                        </div>
-                        <div>
-                            <span class="text-slate-500 block">Parts fiscales (RICF) :</span>
-                            <strong id="bp-parts-info" class="text-emerald-700">3 parts (22 000 F/mois)</strong>
-                        </div>
-                    </div>
-
-                    <!-- Tableau du bulletin -->
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-xs sm:text-sm text-left border-collapse">
-                            <thead>
-                                <tr class="bg-slate-100 text-slate-600 border-b border-slate-200 text-[11px] uppercase tracking-wider">
-                                    <th class="py-2.5 px-4 font-bold">Rubriques</th>
-                                    <th class="py-2.5 px-3 font-bold text-right">Base</th>
-                                    <th class="py-2.5 px-3 font-bold text-right">Taux Sal.</th>
-                                    <th class="py-2.5 px-3 font-bold text-right">Gains (+)</th>
-                                    <th class="py-2.5 px-3 font-bold text-right">Retenues (-)</th>
-                                    <th class="py-2.5 px-4 font-bold text-right bg-slate-200/60">Part Pat.</th>
-                                </tr>
-                            </thead>
-                            <tbody id="bulletin-tbody" class="divide-y divide-slate-100 font-mono text-xs">
-                                <!-- Rempli dynamiquement en JS -->
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <!-- Pied du bulletin : Net à payer & Coût employeur -->
-                    <div class="p-5 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                        <div class="text-xs text-slate-500 space-y-1">
-                            <p><strong>Salaire Brut Global :</strong> <span id="bp-foot-brut-global" class="font-mono font-semibold text-slate-800">405 000 F CFA</span></p>
-                            <p><strong>Salaire Brut Imposable :</strong> <span id="bp-foot-brut-imp" class="font-mono font-semibold text-slate-800">375 000 F CFA</span></p>
-                            <p><strong>Coût Total Employeur :</strong> <span id="bp-foot-cout-emp" class="font-mono font-semibold text-navy-900">452 050 F CFA</span></p>
+                <!-- ONGLET 1 : BULLETIN DE PAIE PROFESSIONNEL (Zone unique imprimable #bulletin-paie) -->
+                <div id="panel-bulletin" class="tab-panel">
+                    <div id="bulletin-paie" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                        <!-- En-tête officiel du bulletin -->
+                        <div class="bg-slate-900 text-white px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                            <div>
+                                <span class="text-[11px] uppercase tracking-widest text-emerald-400 font-bold">République de Côte d'Ivoire</span>
+                                <h3 class="text-lg font-extrabold tracking-tight mt-0.5">BULLETIN DE PAIE</h3>
+                                <p id="bp-company" class="text-xs text-slate-300 mt-0.5">MONTAGNES SERVICES SARL</p>
+                            </div>
+                            <div class="sm:text-right bg-white/10 px-3.5 py-2 rounded-xl border border-white/10">
+                                <span class="text-[11px] text-slate-300 block">Période de paie</span>
+                                <span id="bp-period" class="text-sm font-bold text-white">Décembre 2026</span>
+                            </div>
                         </div>
 
-                        <div class="bg-emerald-600 text-white px-5 py-3.5 rounded-xl shadow-sm text-right">
-                            <span class="text-[11px] uppercase tracking-wider font-semibold text-emerald-100 block">Net à Payer au Salarié</span>
-                            <span id="bp-foot-net" class="text-xl sm:text-2xl font-mono font-extrabold">348 125 F CFA</span>
+                        <!-- Encart identité salarié -->
+                        <div class="px-6 py-3.5 bg-slate-50 border-b border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                            <div>
+                                <span class="text-slate-500 block">Salarié :</span>
+                                <strong id="bp-emp-name" class="text-navy-900 text-sm">Koné Moussa</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-500 block">Emploi / Fonction :</span>
+                                <strong id="bp-emp-role" class="text-slate-800">Comptable Confirmé</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-500 block">Parts fiscales (RICF) :</span>
+                                <strong id="bp-parts-info" class="text-emerald-700">3 parts (22 000 F/mois)</strong>
+                            </div>
+                        </div>
+
+                        <!-- Tableau du bulletin -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-600 border-b border-slate-200 text-[11px] uppercase tracking-wider">
+                                        <th class="py-2.5 px-4 font-bold">Rubriques</th>
+                                        <th class="py-2.5 px-3 font-bold text-right">Base</th>
+                                        <th class="py-2.5 px-3 font-bold text-right">Taux Sal.</th>
+                                        <th class="py-2.5 px-3 font-bold text-right">Gains (+)</th>
+                                        <th class="py-2.5 px-3 font-bold text-right">Retenues (-)</th>
+                                        <th class="py-2.5 px-4 font-bold text-right bg-slate-200/60">Part Pat.</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bulletin-tbody" class="divide-y divide-slate-100 font-mono text-xs">
+                                    <!-- Rempli dynamiquement en JS -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Pied du bulletin : Net à payer & Coût employeur -->
+                        <div class="p-5 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                            <div class="text-xs text-slate-500 space-y-1">
+                                <p><strong>Salaire Brut Global :</strong> <span id="bp-foot-brut-global" class="font-mono font-semibold text-slate-800">405 000 F CFA</span></p>
+                                <p><strong>Salaire Brut Imposable :</strong> <span id="bp-foot-brut-imp" class="font-mono font-semibold text-slate-800">375 000 F CFA</span></p>
+                                <p><strong>Coût Total Employeur :</strong> <span id="bp-foot-cout-emp" class="font-mono font-semibold text-navy-900">452 050 F CFA</span></p>
+                            </div>
+
+                            <div class="bg-emerald-600 text-white px-5 py-3.5 rounded-xl shadow-sm text-right">
+                                <span class="text-[11px] uppercase tracking-wider font-semibold text-emerald-100 block">Net à Payer au Salarié</span>
+                                <span id="bp-foot-net" class="text-xl sm:text-2xl font-mono font-extrabold">348 125 F CFA</span>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- ONGLET 2 : DÉTAIL PÉDAGOGIQUE DU CALCUL DE L'ITS PAR TRANCHES -->
-                <div id="panel-its-detail" class="tab-panel hidden tab-content-hidden-print bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+                <div id="panel-its-detail" class="tab-panel hidden no-print bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
                         <div>
                             <h3 class="text-base font-bold text-navy-900">Détail pas à pas : Calcul de l'ITS & de la RICF</h3>
@@ -716,7 +729,7 @@
                 </div>
 
                 <!-- ONGLET 3 : ÉCRITURE COMPTABLE SYSCOHADA RÉVISÉ -->
-                <div id="panel-compta" class="tab-panel hidden tab-content-hidden-print bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+                <div id="panel-compta" class="tab-panel hidden no-print bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
                         <div>
                             <h3 class="text-base font-bold text-navy-900">Comptabilisation de la paie (SYSCOHADA révisé)</h3>
@@ -1264,8 +1277,10 @@
                 showToast("Simulateur réinitialisé.");
             });
 
-            // Bouton Imprimer / Exporter PDF
+            // Bouton Imprimer : bascule sur l'onglet bulletin puis lance window.print()
             document.getElementById('btn-print').addEventListener('click', () => {
+                const bulletinBtn = document.querySelector('.tab-btn[data-tab="bulletin"]');
+                if (bulletinBtn) bulletinBtn.click();
                 window.print();
             });
 
