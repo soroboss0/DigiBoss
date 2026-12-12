@@ -267,9 +267,1044 @@
         </div>
       </section>
 
-        <a href="calculateur_paie_ci.html" target="_blank" rel="noopener noreferrer" style="display:inline-block; padding:12px 20px; background:#d4af37; color:#0f172a; font-weight:bold; border-radius:8px; text-decoration:none;">
-  🧮 Ouvrir le Simulateur de Paie CI (ITS / CNPS)
-</a>
+        <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculateur Interactif de Paie — Côte d'Ivoire | E-learning Comptabilité</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono pour les montants -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e3a5f',
+                            900: '#0f2342',
+                            950: '#09152b',
+                        },
+                        emerald: {
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Styles d'impression pour exporter un bulletin de paie propre en PDF */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                font-size: 11pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only-container {
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .tab-content-hidden-print {
+                display: none !important;
+            }
+            #panel-bulletin {
+                display: block !important;
+            }
+        }
+
+        /* Transitions fluides */
+        .smooth-transition {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Style personnalisé pour les inputs numériques */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- En-tête de la plateforme E-learning -->
+    <header class="bg-navy-900 text-white shadow-lg border-b border-navy-800 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="bg-emerald-500/20 border border-emerald-400/30 p-2.5 rounded-xl">
+                        <svg class="w-7 h-7 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-semibold uppercase tracking-wider bg-emerald-600 text-white px-2.5 py-0.5 rounded-full">E-learning Comptabilité & Paie</span>
+                            <span class="text-xs text-slate-300 hidden sm:inline">• Législation Côte d'Ivoire (CGI & CNPS)</span>
+                        </div>
+                        <h1 class="text-xl sm:text-2xl font-bold tracking-tight mt-1">Simulateur & Calculateur de Paie CI</h1>
+                    </div>
+                </div>
+
+                <!-- Boutons d'actions rapides -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button type="button" id="btn-load-example" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium px-3.5 py-2 rounded-xl shadow-sm smooth-transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                        Exemple du cours (M. Koné)
+                    </button>
+                    <button type="button" id="btn-reset" class="inline-flex items-center gap-1.5 bg-navy-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-sm font-medium px-3.5 py-2 rounded-xl smooth-transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        Réinitialiser
+                    </button>
+                    <button type="button" id="btn-print" class="inline-flex items-center gap-1.5 bg-white text-navy-900 hover:bg-slate-100 text-sm font-semibold px-3.5 py-2 rounded-xl shadow-sm smooth-transition cursor-pointer">
+                        <svg class="w-4 h-4 text-navy-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                        </svg>
+                        Imprimer / PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notification toast (remplace alert) -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none smooth-transition no-print">
+        <div class="bg-navy-900 text-white px-4 py-3 rounded-xl shadow-xl border border-emerald-500/40 flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <p id="toast-message" class="text-sm font-medium">Action effectuée.</p>
+        </div>
+    </div>
+
+    <!-- Contenu Principal -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- COLONNE GAUCHE : PARAMÈTRES & SAISIES (5 colonnes sur desktop) -->
+            <section class="lg:col-span-5 space-y-5 no-print">
+                
+                <!-- Carte 1 : Identification Salarié & Entreprise -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5">
+                    <div class="flex items-center gap-2.5 pb-3 mb-4 border-b border-slate-100">
+                        <span class="w-7 h-7 rounded-lg bg-navy-900 text-white text-xs font-bold flex items-center justify-center">1</span>
+                        <h2 class="text-base font-bold text-navy-900">Salarié & Période de paie</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label for="emp-name" class="block text-xs font-semibold text-slate-600 mb-1">Nom & Prénoms du salarié</label>
+                            <input type="text" id="emp-name" value="Koné Moussa" placeholder="Ex: Koné Moussa"
+                                class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white">
+                        </div>
+                        <div>
+                            <label for="pay-period" class="block text-xs font-semibold text-slate-600 mb-1">Période / Mois de paie</label>
+                            <input type="text" id="pay-period" value="Décembre 2026" placeholder="Ex: Décembre 2026"
+                                class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white">
+                        </div>
+                        <div>
+                            <label for="company-name" class="block text-xs font-semibold text-slate-600 mb-1">Entreprise / Employeur</label>
+                            <input type="text" id="company-name" value="MONTAGNES SERVICES SARL" placeholder="Nom de l'entreprise"
+                                class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white">
+                        </div>
+                        <div>
+                            <label for="emp-role" class="block text-xs font-semibold text-slate-600 mb-1">Emploi / Catégorie</label>
+                            <input type="text" id="emp-role" value="Comptable Confirmé" placeholder="Ex: Comptable"
+                                class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carte 2 : Éléments de rémunération -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5">
+                    <div class="flex items-center gap-2.5 pb-3 mb-4 border-b border-slate-100">
+                        <span class="w-7 h-7 rounded-lg bg-navy-900 text-white text-xs font-bold flex items-center justify-center">2</span>
+                        <h2 class="text-base font-bold text-navy-900">Éléments de rémunération (F CFA)</h2>
+                    </div>
+
+                    <div class="space-y-3.5">
+                        <div>
+                            <label for="base-salary" class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                                <span>Salaire de base mensuel</span>
+                                <span class="text-emerald-700 font-normal">Imposable</span>
+                            </label>
+                            <div class="relative">
+                                <input type="number" id="base-salary" value="350000" min="0" step="1000"
+                                    class="w-full pl-3 pr-16 py-2.5 text-sm font-mono font-semibold bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white">
+                                <span class="absolute right-3 top-2.5 text-xs font-semibold text-slate-400">F CFA</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="taxable-primes" class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                                <span>Primes & indemnités imposables</span>
+                                <span class="text-slate-400 font-normal">Ancienneté, rendement...</span>
+                            </label>
+                            <div class="relative">
+                                <input type="number" id="taxable-primes" value="25000" min="0" step="500"
+                                    class="w-full pl-3 pr-16 py-2.5 text-sm font-mono font-semibold bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white">
+                                <span class="absolute right-3 top-2.5 text-xs font-semibold text-slate-400">F CFA</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="exempt-allowances" class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                                <span>Indemnités non imposables (exonérées)</span>
+                                <span class="text-slate-400 font-normal">Ex: Transport légal</span>
+                            </label>
+                            <div class="relative">
+                                <input type="number" id="exempt-allowances" value="30000" min="0" step="500"
+                                    class="w-full pl-3 pr-16 py-2.5 text-sm font-mono font-semibold bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white">
+                                <span class="absolute right-3 top-2.5 text-xs font-semibold text-slate-400">F CFA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carte 3 : Situation familiale (RICF), CNPS, CMU & Taxes patronales -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5">
+                    <div class="flex items-center gap-2.5 pb-3 mb-4 border-b border-slate-100">
+                        <span class="w-7 h-7 rounded-lg bg-navy-900 text-white text-xs font-bold flex items-center justify-center">3</span>
+                        <h2 class="text-base font-bold text-navy-900">Paramètres fiscaux & sociaux</h2>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Nombre de parts fiscales (RICF) -->
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="fiscal-parts" class="text-xs font-bold text-navy-900">Nombre de parts fiscales (RICF)</label>
+                                <span id="badge-ricf" class="text-xs font-mono font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-lg">RICF : 22 000 F</span>
+                            </div>
+                            <select id="fiscal-parts" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <option value="1">1 part — Célibataire / divorcé sans enfant (0 F)</option>
+                                <option value="1.5">1,5 part — Célibataire avec 1 enfant ou cas spécifique (5 500 F)</option>
+                                <option value="2">2 parts — Marié sans enfant / Célibataire 1 enfant à charge (11 000 F)</option>
+                                <option value="2.5">2,5 parts — Marié avec 1 enfant (16 500 F)</option>
+                                <option value="3" selected>3 parts — Marié avec 2 enfants (22 000 F)</option>
+                                <option value="3.5">3,5 parts — Marié avec 3 enfants (27 500 F)</option>
+                                <option value="4">4 parts — Marié avec 4 enfants (33 000 F)</option>
+                                <option value="4.5">4,5 parts — Marié avec 5 enfants (38 500 F)</option>
+                                <option value="5">5 parts — Marié avec 6 enfants et + [Plafond] (44 000 F)</option>
+                            </select>
+                            <p class="text-[11px] text-slate-500 mt-1.5">Art. 120 CGI : 5 500 F/mois par demi-part au-delà de 1 part (plafonné à 44 000 F).</p>
+                        </div>
+
+                        <!-- Taux AT & Plafond PF/AT/Mat CNPS -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="at-rate" class="block text-xs font-semibold text-slate-700 mb-1">Taux Accident Travail (AT)</label>
+                                <select id="at-rate" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white">
+                                    <option value="2" selected>2 % (Services / Commerce)</option>
+                                    <option value="3">3 % (Transport / Industrie lég.)</option>
+                                    <option value="5">5 % (BTP / Industrie à risque)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="cnps-ceiling-pf" class="block text-xs font-semibold text-slate-700 mb-1">Plafond PF / Mat / AT</label>
+                                <select id="cnps-ceiling-pf" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white">
+                                    <option value="75000" selected>75 000 F/mois (En vigueur)</option>
+                                    <option value="70000">70 000 F/mois (Ancien plafond)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Régime CMU -->
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+                            <div class="flex items-center justify-between">
+                                <label for="cmu-active" class="inline-flex items-center gap-2 cursor-pointer">
+                                    <input type="checkbox" id="cmu-active" checked class="w-4 h-4 text-emerald-600 rounded border-slate-300 focus:ring-emerald-500">
+                                    <span class="text-xs font-bold text-navy-900">Cotisation CMU (500 F / personne)</span>
+                                </label>
+                                <span class="text-[11px] font-medium text-slate-500">Salarié 500 F + Employeur</span>
+                            </div>
+                            <div id="cmu-details" class="mt-2.5 flex items-center justify-between gap-3">
+                                <label for="cmu-persons" class="text-xs text-slate-600">Nombre total de personnes couvertes (salarié inclus) :</label>
+                                <input type="number" id="cmu-persons" value="4" min="1" max="15"
+                                    class="w-20 px-2.5 py-1.5 text-sm font-mono font-bold text-center bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            </div>
+                        </div>
+
+                        <!-- Option Contributions fiscales patronales -->
+                        <div class="bg-blue-50/70 p-3.5 rounded-xl border border-blue-200/70">
+                            <label for="include-employer-taxes" class="flex items-start gap-2.5 cursor-pointer">
+                                <input type="checkbox" id="include-employer-taxes" checked class="mt-0.5 w-4 h-4 text-navy-900 rounded border-slate-300 focus:ring-navy-800">
+                                <div>
+                                    <span class="block text-xs font-bold text-navy-900">Inclure les contributions fiscales patronales (2,8 %)</span>
+                                    <span class="block text-[11px] text-slate-600 mt-0.5">Contribution employeur (1,2 %), Taxe d'Apprentissage (0,4 %), Formation Professionnelle Continue (1,2 %) sur brut imposable.</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COLONNE DROITE : RÉSULTATS, BULLETIN DE PAIE & COMPTABILISATION (7 colonnes sur desktop) -->
+            <section class="lg:col-span-7 space-y-5 print-only-container">
+
+                <!-- Cartes KPI Synthèse (4 indicateurs clés) -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 no-print">
+                    <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200/80">
+                        <span class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Brut Imposable</span>
+                        <p id="kpi-brut-imposable" class="text-base sm:text-lg font-mono font-bold text-navy-900 mt-1">375 000 F</p>
+                        <span id="kpi-brut-global" class="text-[11px] text-slate-400 block mt-0.5">Global : 405 000 F</span>
+                    </div>
+
+                    <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200/80">
+                        <span class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">ITS Net Retenu</span>
+                        <p id="kpi-its-net" class="text-base sm:text-lg font-mono font-bold text-amber-600 mt-1">32 750 F</p>
+                        <span id="kpi-its-brut" class="text-[11px] text-slate-400 block mt-0.5">Brut : 54 750 F</span>
+                    </div>
+
+                    <div class="bg-emerald-600 text-white p-3.5 rounded-2xl shadow-md">
+                        <span class="text-[11px] font-semibold uppercase tracking-wide text-emerald-100">Net à Payer</span>
+                        <p id="kpi-net-pay" class="text-base sm:text-lg font-mono font-extrabold mt-1">348 125 F</p>
+                        <span id="kpi-retenues-sal" class="text-[11px] text-emerald-100 block mt-0.5">Retenues : 56 875 F</span>
+                    </div>
+
+                    <div class="bg-navy-900 text-white p-3.5 rounded-2xl shadow-md">
+                        <span class="text-[11px] font-semibold uppercase tracking-wide text-slate-300">Coût Employeur</span>
+                        <p id="kpi-total-cost" class="text-base sm:text-lg font-mono font-extrabold text-emerald-400 mt-1">452 050 F</p>
+                        <span id="kpi-charges-pat" class="text-[11px] text-slate-300 block mt-0.5">Charges pat. : 47 050 F</span>
+                    </div>
+                </div>
+
+                <!-- Navigation par onglets pédagogiques -->
+                <div class="bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200/80 flex flex-wrap gap-1 no-print" role="tablist">
+                    <button type="button" data-tab="bulletin" class="tab-btn active flex-1 py-2.5 px-3 text-xs sm:text-sm font-semibold rounded-xl bg-navy-900 text-white shadow-sm smooth-transition cursor-pointer flex items-center justify-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        Bulletin de Paie
+                    </button>
+                    <button type="button" data-tab="its-detail" class="tab-btn flex-1 py-2.5 px-3 text-xs sm:text-sm font-semibold rounded-xl text-slate-600 hover:bg-slate-100 smooth-transition cursor-pointer flex items-center justify-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        Détail ITS par tranches
+                    </button>
+                    <button type="button" data-tab="compta" class="tab-btn flex-1 py-2.5 px-3 text-xs sm:text-sm font-semibold rounded-xl text-slate-600 hover:bg-slate-100 smooth-transition cursor-pointer flex items-center justify-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                        Écriture SYSCOHADA
+                    </button>
+                </div>
+
+                <!-- ONGLET 1 : BULLETIN DE PAIE PROFESSIONNEL -->
+                <div id="panel-bulletin" class="tab-panel bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+                    <!-- En-tête officiel du bulletin -->
+                    <div class="bg-slate-900 text-white px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div>
+                            <span class="text-[11px] uppercase tracking-widest text-emerald-400 font-bold">République de Côte d'Ivoire</span>
+                            <h3 class="text-lg font-extrabold tracking-tight mt-0.5">BULLETIN DE PAIE</h3>
+                            <p id="bp-company" class="text-xs text-slate-300 mt-0.5">MONTAGNES SERVICES SARL</p>
+                        </div>
+                        <div class="sm:text-right bg-white/10 px-3.5 py-2 rounded-xl border border-white/10">
+                            <span class="text-[11px] text-slate-300 block">Période de paie</span>
+                            <span id="bp-period" class="text-sm font-bold text-white">Décembre 2026</span>
+                        </div>
+                    </div>
+
+                    <!-- Encart identité salarié -->
+                    <div class="px-6 py-3.5 bg-slate-50 border-b border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                        <div>
+                            <span class="text-slate-500 block">Salarié :</span>
+                            <strong id="bp-emp-name" class="text-navy-900 text-sm">Koné Moussa</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block">Emploi / Fonction :</span>
+                            <strong id="bp-emp-role" class="text-slate-800">Comptable Confirmé</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 block">Parts fiscales (RICF) :</span>
+                            <strong id="bp-parts-info" class="text-emerald-700">3 parts (22 000 F/mois)</strong>
+                        </div>
+                    </div>
+
+                    <!-- Tableau du bulletin -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-600 border-b border-slate-200 text-[11px] uppercase tracking-wider">
+                                    <th class="py-2.5 px-4 font-bold">Rubriques</th>
+                                    <th class="py-2.5 px-3 font-bold text-right">Base</th>
+                                    <th class="py-2.5 px-3 font-bold text-right">Taux Sal.</th>
+                                    <th class="py-2.5 px-3 font-bold text-right">Gains (+)</th>
+                                    <th class="py-2.5 px-3 font-bold text-right">Retenues (-)</th>
+                                    <th class="py-2.5 px-4 font-bold text-right bg-slate-200/60">Part Pat.</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bulletin-tbody" class="divide-y divide-slate-100 font-mono text-xs">
+                                <!-- Rempli dynamiquement en JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pied du bulletin : Net à payer & Coût employeur -->
+                    <div class="p-5 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div class="text-xs text-slate-500 space-y-1">
+                            <p><strong>Salaire Brut Global :</strong> <span id="bp-foot-brut-global" class="font-mono font-semibold text-slate-800">405 000 F CFA</span></p>
+                            <p><strong>Salaire Brut Imposable :</strong> <span id="bp-foot-brut-imp" class="font-mono font-semibold text-slate-800">375 000 F CFA</span></p>
+                            <p><strong>Coût Total Employeur :</strong> <span id="bp-foot-cout-emp" class="font-mono font-semibold text-navy-900">452 050 F CFA</span></p>
+                        </div>
+
+                        <div class="bg-emerald-600 text-white px-5 py-3.5 rounded-xl shadow-sm text-right">
+                            <span class="text-[11px] uppercase tracking-wider font-semibold text-emerald-100 block">Net à Payer au Salarié</span>
+                            <span id="bp-foot-net" class="text-xl sm:text-2xl font-mono font-extrabold">348 125 F CFA</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ONGLET 2 : DÉTAIL PÉDAGOGIQUE DU CALCUL DE L'ITS PAR TRANCHES -->
+                <div id="panel-its-detail" class="tab-panel hidden tab-content-hidden-print bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-base font-bold text-navy-900">Détail pas à pas : Calcul de l'ITS & de la RICF</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Barème progressif mensuel en vigueur en Côte d'Ivoire (Base = Salaire Brut Imposable)</p>
+                        </div>
+                        <span id="its-base-badge" class="text-xs font-mono font-bold bg-navy-900 text-white px-3 py-1.5 rounded-xl">Assiette : 375 000 F</span>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200">
+                                    <th class="py-2.5 px-3 font-bold">Tranche de revenu mensuel (F CFA)</th>
+                                    <th class="py-2.5 px-3 font-bold text-center">Taux</th>
+                                    <th class="py-2.5 px-3 font-bold text-right">Fraction imposable</th>
+                                    <th class="py-2.5 px-3 font-bold text-right">Impôt de la tranche</th>
+                                </tr>
+                            </thead>
+                            <tbody id="its-tranches-tbody" class="divide-y divide-slate-100 font-mono text-xs">
+                                <!-- Rempli dynamiquement en JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Récapitulatif ITS brut -> RICF -> ITS net -->
+                    <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+                        <div class="bg-white p-3 rounded-xl border border-slate-200">
+                            <span class="text-[11px] text-slate-500 block">1. Somme des tranches (ITS Brut)</span>
+                            <span id="detail-its-brut" class="text-base font-mono font-bold text-navy-900 mt-1 block">54 750 F CFA</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-emerald-200">
+                            <span class="text-[11px] text-emerald-700 block">2. Déduction RICF (<span id="detail-parts-label">3 parts</span>)</span>
+                            <span id="detail-ricf-val" class="text-base font-mono font-bold text-emerald-600 mt-1 block">- 22 000 F CFA</span>
+                        </div>
+                        <div class="bg-amber-50 p-3 rounded-xl border border-amber-200">
+                            <span class="text-[11px] text-amber-800 font-semibold block">3. ITS Net à retenir</span>
+                            <span id="detail-its-net" class="text-base font-mono font-extrabold text-amber-700 mt-1 block">32 750 F CFA</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 p-3.5 bg-blue-50/70 rounded-xl border border-blue-200/70 text-xs text-slate-700 leading-relaxed">
+                        <strong class="text-navy-900">Rappel méthodologique :</strong> L'ITS est un impôt progressif par tranches. On découpe uniquement le <strong>Salaire Brut Imposable</strong> (hors indemnités exonérées comme le transport légal) dans chaque tranche, puis on soustrait la <strong>RICF</strong> correspondant au nombre de parts du salarié (sans jamais descendre en dessous de 0 F).
+                    </div>
+                </div>
+
+                <!-- ONGLET 3 : ÉCRITURE COMPTABLE SYSCOHADA RÉVISÉ -->
+                <div id="panel-compta" class="tab-panel hidden tab-content-hidden-print bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 mb-4 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-base font-bold text-navy-900">Comptabilisation de la paie (SYSCOHADA révisé)</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Journal des Opérations Diverses (OD de Paie) généré automatiquement</p>
+                        </div>
+                        <button type="button" id="btn-copy-accounting" class="inline-flex items-center gap-1.5 bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold px-3.5 py-2 rounded-xl smooth-transition cursor-pointer self-start">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                            Copier l'écriture
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs sm:text-sm text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200">
+                                    <th class="py-2.5 px-3 font-bold">Compte</th>
+                                    <th class="py-2.5 px-3 font-bold">Intitulé du compte SYSCOHADA</th>
+                                    <th class="py-2.5 px-3 font-bold text-right">Débit (F)</th>
+                                    <th class="py-2.5 px-3 font-bold text-right">Crédit (F)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="compta-tbody" class="divide-y divide-slate-100 font-mono text-xs">
+                                <!-- Rempli dynamiquement en JS -->
+                            </tbody>
+                            <tfoot>
+                                <tr class="bg-navy-900 text-white font-mono text-xs font-bold">
+                                    <td colspan="2" class="py-3 px-3 rounded-bl-xl">
+                                        TOTAUX DU JOURNAL (ÉQUILIBRE DÉBIT = CRÉDIT)
+                                        <span id="balance-badge" class="ml-2 inline-block bg-emerald-500 text-white text-[10px] px-2 py-0.5 rounded-full">ÉQUILIBRÉ</span>
+                                    </td>
+                                    <td id="compta-total-debit" class="py-3 px-3 text-right">441 300</td>
+                                    <td id="compta-total-credit" class="py-3 px-3 text-right rounded-br-xl">441 300</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600">
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/70">
+                            <strong class="text-navy-900 block mb-1">Comptes de charges (Classe 6) :</strong>
+                            Les rémunérations brutes sont ventilées entre <strong>6611</strong> (salaire de base), <strong>6612</strong> (primes) et <strong>6614</strong> (indemnités). Les charges sociales patronales vont en <strong>6641</strong> et les taxes fiscales sur salaires en <strong>6413/6414</strong>.
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/70">
+                            <strong class="text-navy-900 block mb-1">Comptes de tiers (Classe 4) :</strong>
+                            Le net à payer est crédité au <strong>422</strong>, l'ensemble des cotisations CNPS (salariales + patronales) au <strong>431</strong>, la CMU au <strong>4313</strong>, et les impôts/taxes sur salaires (ITS + impôts patronaux) au <strong>4472 / 442</strong>.
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- Pied de page pédagogique -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p><strong>E-learning Comptabilité & Paie</strong> — Outil pédagogique conforme au CGI et à la CNPS de Côte d'Ivoire.</p>
+            <p>Plafond retraite CNPS : 3 375 000 F/mois • Barème ITS mensuel réformé + RICF (Art. 120 CGI).</p>
+        </div>
+    </footer>
+
+    <!-- Script de calcul temps réel & interactions -->
+    <script>
+        (function() {
+            // Constantes légales Côte d'Ivoire
+            const CNPS_RETIREMENT_CEILING = 3375000;
+            const CNPS_RETIREMENT_EMP_RATE = 0.063; // 6,3 % salarié
+            const CNPS_RETIREMENT_PAT_RATE = 0.077; // 7,7 % employeur
+            const CNPS_PF_RATE = 0.05;              // 5,0 % prestations familiales
+            const CNPS_MAT_RATE = 0.0075;           // 0,75 % assurance maternité
+            const CMU_UNIT_COST = 500;              // 500 F/mois par personne
+
+            // Contributions fiscales patronales sur salaires (régime général local)
+            const TAX_IS_EMPLOYER_RATE = 0.012;     // 1,2 % contribution employeur
+            const TAX_APPRENTICE_RATE = 0.004;      // 0,4 % taxe d'apprentissage
+            const TAX_FPC_RATE = 0.012;             // 1,2 % formation professionnelle continue
+
+            // Barème progressif mensuel de l'ITS en Côte d'Ivoire
+            const ITS_BRACKETS = [
+                { min: 0,       max: 75000,    rate: 0.00, label: "De 0 à 75 000 F" },
+                { min: 75000,   max: 240000,   rate: 0.16, label: "De 75 001 à 240 000 F" },
+                { min: 240000,  max: 800000,   rate: 0.21, label: "De 240 001 à 800 000 F" },
+                { min: 800000,  max: 2400000,  rate: 0.24, label: "De 800 001 à 2 400 000 F" },
+                { min: 2400000, max: 8000000,  rate: 0.28, label: "De 2 400 001 à 8 000 000 F" },
+                { min: 8000000, max: Infinity, rate: 0.32, label: "Au-delà de 8 000 000 F" }
+            ];
+
+            // Barème RICF selon nombre de parts (5 500 F par demi-part au-delà de 1 part, max 44 000 F)
+            function getRicfAmount(parts) {
+                if (parts <= 1) return 0;
+                const halfPartsAboveOne = Math.round((parts - 1) * 2);
+                return Math.min(44000, halfPartsAboveOne * 5500);
+            }
+
+            // Formatage des montants avec espaces (ex: 350 000)
+            function formatNumber(num) {
+                const rounded = Math.round(num);
+                return rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+            }
+
+            function formatCFA(num) {
+                return formatNumber(num) + " F";
+            }
+
+            function formatCFAComplete(num) {
+                return formatNumber(num) + " F CFA";
+            }
+
+            // Notification Toast non-bloquante
+            let toastTimer = null;
+            function showToast(message) {
+                const toast = document.getElementById('toast-notification');
+                const msgEl = document.getElementById('toast-message');
+                msgEl.textContent = message;
+                toast.classList.remove('translate-y-20', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.add('translate-y-20', 'opacity-0');
+                    toast.classList.remove('translate-y-0', 'opacity-100');
+                }, 3000);
+            }
+
+            // Calcul tranche par tranche de l'ITS brut
+            function calculateITSBrackets(taxableGross) {
+                let totalItsBrut = 0;
+                const details = ITS_BRACKETS.map(bracket => {
+                    let taxableSlice = 0;
+                    if (taxableGross > bracket.min) {
+                        const upperBound = Math.min(taxableGross, bracket.max);
+                        taxableSlice = Math.max(0, upperBound - bracket.min);
+                    }
+                    const taxForSlice = Math.round(taxableSlice * bracket.rate);
+                    totalItsBrut += taxForSlice;
+                    return {
+                        label: bracket.label,
+                        ratePercent: Math.round(bracket.rate * 100),
+                        taxableSlice,
+                        taxForSlice
+                    };
+                });
+
+                return { totalItsBrut, details };
+            }
+
+            // Fonction principale de calcul et mise à jour de l'interface
+            function recalculateAll() {
+                // Lecture des entrées
+                const empName = document.getElementById('emp-name').value.trim() || "Salarié";
+                const payPeriod = document.getElementById('pay-period').value.trim() || "Période en cours";
+                const companyName = document.getElementById('company-name').value.trim() || "ENTREPRISE SARL";
+                const empRole = document.getElementById('emp-role').value.trim() || "Employé";
+
+                const baseSalary = Math.max(0, parseFloat(document.getElementById('base-salary').value) || 0);
+                const taxablePrimes = Math.max(0, parseFloat(document.getElementById('taxable-primes').value) || 0);
+                const exemptAllowances = Math.max(0, parseFloat(document.getElementById('exempt-allowances').value) || 0);
+
+                const fiscalParts = parseFloat(document.getElementById('fiscal-parts').value) || 1;
+                const atRatePercent = parseFloat(document.getElementById('at-rate').value) || 2;
+                const atRate = atRatePercent / 100;
+                const pfCeiling = parseFloat(document.getElementById('cnps-ceiling-pf').value) || 75000;
+
+                const cmuActive = document.getElementById('cmu-active').checked;
+                const cmuPersonsInput = document.getElementById('cmu-persons');
+                cmuPersonsInput.disabled = !cmuActive;
+                const cmuPersons = cmuActive ? Math.max(1, parseInt(cmuPersonsInput.value, 10) || 1) : 0;
+
+                const includeEmployerTaxes = document.getElementById('include-employer-taxes').checked;
+
+                // 1. Bruts
+                const brutImposable = baseSalary + taxablePrimes;
+                const brutGlobal = brutImposable + exemptAllowances;
+
+                // 2. ITS & RICF
+                const { totalItsBrut, details: itsDetails } = calculateITSBrackets(brutImposable);
+                const ricfAmount = getRicfAmount(fiscalParts);
+                const itsNet = Math.max(0, totalItsBrut - ricfAmount);
+
+                // 3. Cotisations CNPS
+                const baseRetraite = Math.min(brutImposable, CNPS_RETIREMENT_CEILING);
+                const basePfAtMat = Math.min(brutImposable, pfCeiling);
+
+                const cnpsRetraiteSal = Math.round(baseRetraite * CNPS_RETIREMENT_EMP_RATE);
+                const cnpsRetraitePat = Math.round(baseRetraite * CNPS_RETIREMENT_PAT_RATE);
+                const cnpsPfPat = Math.round(basePfAtMat * CNPS_PF_RATE);
+                const cnpsMatPat = Math.round(basePfAtMat * CNPS_MAT_RATE);
+                const cnpsAtPat = Math.round(basePfAtMat * atRate);
+
+                const totalCnpsPat = cnpsRetraitePat + cnpsPfPat + cnpsMatPat + cnpsAtPat;
+
+                // 4. CMU
+                const cmuSal = cmuActive ? CMU_UNIT_COST : 0;
+                const cmuPat = cmuActive ? (CMU_UNIT_COST * cmuPersons) : 0;
+
+                // 5. Contributions fiscales patronales sur salaires (si activées)
+                const taxIsPat = includeEmployerTaxes ? Math.round(brutImposable * TAX_IS_EMPLOYER_RATE) : 0;
+                const taxTaPat = includeEmployerTaxes ? Math.round(brutImposable * TAX_APPRENTICE_RATE) : 0;
+                const taxFpcPat = includeEmployerTaxes ? Math.round(brutImposable * TAX_FPC_RATE) : 0;
+                const totalFiscalTaxesPat = taxIsPat + taxTaPat + taxFpcPat;
+
+                // 6. Totaux finaux
+                const totalRetenuesSal = cnpsRetraiteSal + cmuSal + itsNet;
+                const netAPayer = Math.max(0, brutGlobal - totalRetenuesSal);
+                const totalChargesPatronales = totalCnpsPat + cmuPat + totalFiscalTaxesPat;
+                const coutTotalEmployeur = brutGlobal + totalChargesPatronales;
+
+                // --- MISE À JOUR DE L'INTERFACE ---
+
+                // Badge RICF dans le formulaire
+                document.getElementById('badge-ricf').textContent = `RICF : ${formatCFA(ricfAmount)}`;
+
+                // Cartes KPI
+                document.getElementById('kpi-brut-imposable').textContent = formatCFA(brutImposable);
+                document.getElementById('kpi-brut-global').textContent = `Global : ${formatCFA(brutGlobal)}`;
+                document.getElementById('kpi-its-net').textContent = formatCFA(itsNet);
+                document.getElementById('kpi-its-brut').textContent = `Brut : ${formatCFA(totalItsBrut)}`;
+                document.getElementById('kpi-net-pay').textContent = formatCFA(netAPayer);
+                document.getElementById('kpi-retenues-sal').textContent = `Retenues : ${formatCFA(totalRetenuesSal)}`;
+                document.getElementById('kpi-total-cost').textContent = formatCFA(coutTotalEmployeur);
+                document.getElementById('kpi-charges-pat').textContent = `Charges pat. : ${formatCFA(totalChargesPatronales)}`;
+
+                // En-têtes Bulletin de Paie
+                document.getElementById('bp-company').textContent = companyName;
+                document.getElementById('bp-period').textContent = payPeriod;
+                document.getElementById('bp-emp-name').textContent = empName;
+                document.getElementById('bp-emp-role').textContent = empRole;
+                document.getElementById('bp-parts-info').textContent = `${fiscalParts.toString().replace('.', ',')} part${fiscalParts > 1 ? 's' : ''} (RICF : ${formatCFA(ricfAmount)})`;
+
+                // Corps du tableau Bulletin de Paie
+                const bulletinRows = [];
+
+                // Gains
+                bulletinRows.push(`
+                    <tr>
+                        <td class="py-2.5 px-4 font-sans font-medium text-slate-800">Salaire de base</td>
+                        <td class="py-2.5 px-3 text-right text-slate-500">${formatNumber(baseSalary)}</td>
+                        <td class="py-2.5 px-3 text-right text-slate-400">—</td>
+                        <td class="py-2.5 px-3 text-right font-semibold text-slate-900">${formatNumber(baseSalary)}</td>
+                        <td class="py-2.5 px-3 text-right text-slate-300"></td>
+                        <td class="py-2.5 px-4 text-right bg-slate-50/70 text-slate-300"></td>
+                    </tr>
+                `);
+
+                if (taxablePrimes > 0) {
+                    bulletinRows.push(`
+                        <tr>
+                            <td class="py-2.5 px-4 font-sans font-medium text-slate-800">Primes et indemnités imposables</td>
+                            <td class="py-2.5 px-3 text-right text-slate-500">${formatNumber(taxablePrimes)}</td>
+                            <td class="py-2.5 px-3 text-right text-slate-400">—</td>
+                            <td class="py-2.5 px-3 text-right font-semibold text-slate-900">${formatNumber(taxablePrimes)}</td>
+                            <td class="py-2.5 px-3 text-right text-slate-300"></td>
+                            <td class="py-2.5 px-4 text-right bg-slate-50/70 text-slate-300"></td>
+                        </tr>
+                    `);
+                }
+
+                if (exemptAllowances > 0) {
+                    bulletinRows.push(`
+                        <tr>
+                            <td class="py-2.5 px-4 font-sans font-medium text-slate-800">Indemnités non imposables (transport)</td>
+                            <td class="py-2.5 px-3 text-right text-slate-500">${formatNumber(exemptAllowances)}</td>
+                            <td class="py-2.5 px-3 text-right text-slate-400">Exonéré</td>
+                            <td class="py-2.5 px-3 text-right font-semibold text-slate-900">${formatNumber(exemptAllowances)}</td>
+                            <td class="py-2.5 px-3 text-right text-slate-300"></td>
+                            <td class="py-2.5 px-4 text-right bg-slate-50/70 text-slate-300"></td>
+                        </tr>
+                    `);
+                }
+
+                // Sous-total Brut Global
+                bulletinRows.push(`
+                    <tr class="bg-slate-100/90 font-bold text-navy-900">
+                        <td class="py-2.5 px-4 font-sans">TOTAL SALAIRE BRUT GLOBAL</td>
+                        <td class="py-2.5 px-3 text-right text-xs font-sans font-normal text-slate-500">Imp: ${formatNumber(brutImposable)}</td>
+                        <td class="py-2.5 px-3 text-right"></td>
+                        <td class="py-2.5 px-3 text-right">${formatNumber(brutGlobal)}</td>
+                        <td class="py-2.5 px-3 text-right"></td>
+                        <td class="py-2.5 px-4 text-right bg-slate-200/50"></td>
+                    </tr>
+                `);
+
+                // Cotisations CNPS
+                bulletinRows.push(`
+                    <tr>
+                        <td class="py-2.5 px-4 font-sans text-slate-700">CNPS — Régime de Retraite (6,3 % / 7,7 %)</td>
+                        <td class="py-2.5 px-3 text-right text-slate-500">${formatNumber(baseRetraite)}</td>
+                        <td class="py-2.5 px-3 text-right text-slate-500">6,30 %</td>
+                        <td class="py-2.5 px-3 text-right"></td>
+                        <td class="py-2.5 px-3 text-right text-rose-700 font-medium">${formatNumber(cnpsRetraiteSal)}</td>
+                        <td class="py-2.5 px-4 text-right bg-slate-50/70 text-slate-700">${formatNumber(cnpsRetraitePat)}</td>
+                    </tr>
+                    <tr>
+                        <td class="py-2.5 px-4 font-sans text-slate-700">CNPS — Prestations Familiales (5,0 %)</td>
+                        <td class="py-2.5 px-3 text-right text-slate-500">${formatNumber(basePfAtMat)}</td>
+                        <td class="py-2.5 px-3 text-right text-slate-400">—</td>
+                        <td class="py-2.5 px-3 text-right"></td>
+                        <td class="py-2.5 px-3 text-right"></td>
+                        <td class="py-2.5 px-4 text-right bg-slate-50/70 text-slate-700">${formatNumber(cnpsPfPat)}</td>
+                    </tr>
+                    <tr>
+                        <td class="py-2.5 px-4 font-sans text-slate-700">CNPS — Assurance Maternité (0,75 %)</td>
+                        <td class="py-2.5 px-3 text-right text-slate-500">${formatNumber(basePfAtMat)}</td>
+                        <td class="py-2.5 px-3 text-right text-slate-400">—</td>
+                        <td class="py-2.5 px-3 text-right"></td>
+                        <td class="py-2.5 px-3 text-right"></td>
+                        <td class="py-2.5 px-4 text-right bg-slate-50/70 text-slate-700">${formatNumber(cnpsMatPat)}</td>
+                    </tr>
+                    <tr>
+                        <td class="py-2.5 px-4 font-sans text-slate-700">CNPS — Accidents du Travail (${atRatePercent} %)</td>
+                        <td class="py-2.5 px-3 text-right text-slate-500">${formatNumber(basePfAtMat)}</td>
+                        <td class="py-2.5 px-3 text-right text-slate-400">—</td>
+                        <td class="py-2.5 px-3 text-right"></td>
+                        <td class="py-2.5 px-3 text-right"></td>
+                        <td class="py-2.5 px-4 text-right bg-slate-50/70 text-slate-700">${formatNumber(cnpsAtPat)}</td>
+                    </tr>
+                `);
+
+                // CMU
+                if (cmuActive) {
+                    bulletinRows.push(`
+                        <tr>
+                            <td class="py-2.5 px-4 font-sans text-slate-700">CMU — Couverture Maladie (${cmuPersons} pers.)</td>
+                            <td class="py-2.5 px-3 text-right text-slate-500">500 × ${cmuPersons}</td>
+                            <td class="py-2.5 px-3 text-right text-slate-500">Forfait</td>
+                            <td class="py-2.5 px-3 text-right"></td>
+                            <td class="py-2.5 px-3 text-right text-rose-700 font-medium">${formatNumber(cmuSal)}</td>
+                            <td class="py-2.5 px-4 text-right bg-slate-50/70 text-slate-700">${formatNumber(cmuPat)}</td>
+                        </tr>
+                    `);
+                }
+
+                // ITS Net
+                bulletinRows.push(`
+                    <tr>
+                        <td class="py-2.5 px-4 font-sans text-slate-700">Impôt sur Traitements et Salaires (ITS net)</td>
+                        <td class="py-2.5 px-3 text-right text-slate-500">${formatNumber(brutImposable)}</td>
+                        <td class="py-2.5 px-3 text-right text-slate-500">Barème</td>
+                        <td class="py-2.5 px-3 text-right"></td>
+                        <td class="py-2.5 px-3 text-right text-rose-700 font-semibold">${formatNumber(itsNet)}</td>
+                        <td class="py-2.5 px-4 text-right bg-slate-50/70 text-slate-400">—</td>
+                    </tr>
+                `);
+
+                // Taxes patronales fiscales si cochées
+                if (includeEmployerTaxes) {
+                    bulletinRows.push(`
+                        <tr>
+                            <td class="py-2.5 px-4 font-sans text-slate-700">Taxes fiscales patronales (IS 1,2% + TA 0,4% + FPC 1,2%)</td>
+                            <td class="py-2.5 px-3 text-right text-slate-500">${formatNumber(brutImposable)}</td>
+                            <td class="py-2.5 px-3 text-right text-slate-400">—</td>
+                            <td class="py-2.5 px-3 text-right"></td>
+                            <td class="py-2.5 px-3 text-right"></td>
+                            <td class="py-2.5 px-4 text-right bg-slate-50/70 text-slate-700">${formatNumber(totalFiscalTaxesPat)}</td>
+                        </tr>
+                    `);
+                }
+
+                // Totaux retenues et charges patronales
+                bulletinRows.push(`
+                    <tr class="bg-slate-100/90 font-bold text-slate-800">
+                        <td colspan="3" class="py-2.5 px-4 font-sans">TOTAL RETENUES & CHARGES PATRONALES</td>
+                        <td class="py-2.5 px-3 text-right">${formatNumber(brutGlobal)}</td>
+                        <td class="py-2.5 px-3 text-right text-rose-700">${formatNumber(totalRetenuesSal)}</td>
+                        <td class="py-2.5 px-4 text-right bg-slate-200/60 text-navy-900">${formatNumber(totalChargesPatronales)}</td>
+                    </tr>
+                `);
+
+                document.getElementById('bulletin-tbody').innerHTML = bulletinRows.join('');
+                document.getElementById('bp-foot-brut-global').textContent = formatCFAComplete(brutGlobal);
+                document.getElementById('bp-foot-brut-imp').textContent = formatCFAComplete(brutImposable);
+                document.getElementById('bp-foot-cout-emp').textContent = formatCFAComplete(coutTotalEmployeur);
+                document.getElementById('bp-foot-net').textContent = formatCFAComplete(netAPayer);
+
+                // --- ONGLET 2 : DÉTAIL ITS PAR TRANCHES ---
+                document.getElementById('its-base-badge').textContent = `Assiette : ${formatCFAComplete(brutImposable)}`;
+                const tranchesHtml = itsDetails.map(item => {
+                    const isActive = item.taxableSlice > 0;
+                    return `
+                        <tr class="${isActive ? 'bg-white' : 'bg-slate-50/50 text-slate-400'}">
+                            <td class="py-2.5 px-3 font-sans ${isActive ? 'font-medium text-slate-800' : ''}">${item.label}</td>
+                            <td class="py-2.5 px-3 text-center">${item.ratePercent} %</td>
+                            <td class="py-2.5 px-3 text-right">${formatNumber(item.taxableSlice)} F</td>
+                            <td class="py-2.5 px-3 text-right font-semibold ${isActive ? 'text-navy-900' : ''}">${formatNumber(item.taxForSlice)} F</td>
+                        </tr>
+                    `;
+                }).join('');
+
+                document.getElementById('its-tranches-tbody').innerHTML = tranchesHtml;
+                document.getElementById('detail-its-brut').textContent = formatCFAComplete(totalItsBrut);
+                document.getElementById('detail-parts-label').textContent = `${fiscalParts.toString().replace('.', ',')} part${fiscalParts > 1 ? 's' : ''}`;
+                document.getElementById('detail-ricf-val').textContent = `- ${formatCFAComplete(ricfAmount)}`;
+                document.getElementById('detail-its-net').textContent = formatCFAComplete(itsNet);
+
+                // --- ONGLET 3 : ÉCRITURE COMPTABLE SYSCOHADA RÉVISÉ ---
+                const accountingEntries = [];
+
+                // Débits (Charges)
+                if (baseSalary > 0) {
+                    accountingEntries.push({ account: "6611", label: "Appointements, salaires et commissions", debit: baseSalary, credit: 0 });
+                }
+                if (taxablePrimes > 0) {
+                    accountingEntries.push({ account: "6612", label: "Primes et gratifications", debit: taxablePrimes, credit: 0 });
+                }
+                if (exemptAllowances > 0) {
+                    accountingEntries.push({ account: "6614", label: "Indemnités et avantages divers (transport)", debit: exemptAllowances, credit: 0 });
+                }
+                const totalSocialPat = totalCnpsPat + cmuPat;
+                if (totalSocialPat > 0) {
+                    accountingEntries.push({ account: "6641", label: "Charges sociales sur rémunérations (CNPS + CMU pat.)", debit: totalSocialPat, credit: 0 });
+                }
+                if (totalFiscalTaxesPat > 0) {
+                    accountingEntries.push({ account: "6413", label: "Taxes sur appointements et salaires (IS, TA, FPC)", debit: totalFiscalTaxesPat, credit: 0 });
+                }
+
+                // Crédits (Tiers & Organismes)
+                if (netAPayer > 0) {
+                    accountingEntries.push({ account: "422", label: `Personnel, rémunérations dues (${empName})`, debit: 0, credit: netAPayer });
+                }
+                const totalCnpsGlobal = cnpsRetraiteSal + totalCnpsPat;
+                if (totalCnpsGlobal > 0) {
+                    accountingEntries.push({ account: "431", label: "Sécurité sociale — CNPS (parts salariale + patronale)", debit: 0, credit: totalCnpsGlobal });
+                }
+                const totalCmuGlobal = cmuSal + cmuPat;
+                if (totalCmuGlobal > 0) {
+                    accountingEntries.push({ account: "4313", label: "Organismes sociaux — CMU (salarié + employeur)", debit: 0, credit: totalCmuGlobal });
+                }
+                if (itsNet > 0) {
+                    accountingEntries.push({ account: "4472", label: "État, impôts sur salaires retenus à la source (ITS)", debit: 0, credit: itsNet });
+                }
+                if (totalFiscalTaxesPat > 0) {
+                    accountingEntries.push({ account: "442", label: "État, autres impôts et taxes sur salaires (part pat.)", debit: 0, credit: totalFiscalTaxesPat });
+                }
+
+                let sumDebit = 0;
+                let sumCredit = 0;
+
+                const comptaHtml = accountingEntries.map(row => {
+                    sumDebit += row.debit;
+                    sumCredit += row.credit;
+                    const isDebit = row.debit > 0;
+                    return `
+                        <tr class="hover:bg-slate-50">
+                            <td class="py-2.5 px-3 font-bold ${isDebit ? 'text-navy-900' : 'text-emerald-700 pl-6'}">${row.account}</td>
+                            <td class="py-2.5 px-3 font-sans ${isDebit ? 'text-slate-800' : 'text-slate-700 pl-6'}">${row.label}</td>
+                            <td class="py-2.5 px-3 text-right font-semibold text-slate-900">${row.debit > 0 ? formatNumber(row.debit) : ''}</td>
+                            <td class="py-2.5 px-3 text-right font-semibold text-slate-900">${row.credit > 0 ? formatNumber(row.credit) : ''}</td>
+                        </tr>
+                    `;
+                }).join('');
+
+                document.getElementById('compta-tbody').innerHTML = comptaHtml;
+                document.getElementById('compta-total-debit').textContent = formatNumber(sumDebit);
+                document.getElementById('compta-total-credit').textContent = formatNumber(sumCredit);
+
+                const badgeBalance = document.getElementById('balance-badge');
+                if (sumDebit === sumCredit) {
+                    badgeBalance.textContent = "ÉQUILIBRÉ";
+                    badgeBalance.className = "ml-2 inline-block bg-emerald-500 text-white text-[10px] px-2 py-0.5 rounded-full";
+                } else {
+                    badgeBalance.textContent = "ÉCART";
+                    badgeBalance.className = "ml-2 inline-block bg-rose-500 text-white text-[10px] px-2 py-0.5 rounded-full";
+                }
+            }
+
+            // Gestion des onglets
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = btn.getAttribute('data-tab');
+
+                    tabButtons.forEach(b => {
+                        b.classList.remove('bg-navy-900', 'text-white', 'shadow-sm', 'active');
+                        b.classList.add('text-slate-600', 'hover:bg-slate-100');
+                    });
+
+                    btn.classList.add('bg-navy-900', 'text-white', 'shadow-sm', 'active');
+                    btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+
+                    tabPanels.forEach(panel => {
+                        if (panel.id === `panel-${target}`) {
+                            panel.classList.remove('hidden');
+                        } else {
+                            panel.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // Écouteurs temps réel sur tous les champs du formulaire
+            const inputIds = [
+                'emp-name', 'pay-period', 'company-name', 'emp-role',
+                'base-salary', 'taxable-primes', 'exempt-allowances',
+                'fiscal-parts', 'at-rate', 'cnps-ceiling-pf',
+                'cmu-active', 'cmu-persons', 'include-employer-taxes'
+            ];
+
+            inputIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('input', recalculateAll);
+                    el.addEventListener('change', recalculateAll);
+                }
+            });
+
+            // Bouton Charger l'exemple du cours (M. Koné Moussa)
+            document.getElementById('btn-load-example').addEventListener('click', () => {
+                document.getElementById('emp-name').value = "Koné Moussa";
+                document.getElementById('pay-period').value = "Décembre 2026";
+                document.getElementById('company-name').value = "MONTAGNES SERVICES SARL";
+                document.getElementById('emp-role').value = "Comptable Confirmé";
+                document.getElementById('base-salary').value = 350000;
+                document.getElementById('taxable-primes').value = 25000;
+                document.getElementById('exempt-allowances').value = 30000;
+                document.getElementById('fiscal-parts').value = "3";
+                document.getElementById('at-rate').value = "2";
+                document.getElementById('cnps-ceiling-pf').value = "70000";
+                document.getElementById('cmu-active').checked = true;
+                document.getElementById('cmu-persons').value = 4;
+                document.getElementById('include-employer-taxes').checked = true;
+
+                recalculateAll();
+                showToast("Exemple du cours (M. Koné Moussa) chargé !");
+            });
+
+            // Bouton Réinitialiser
+            document.getElementById('btn-reset').addEventListener('click', () => {
+                document.getElementById('emp-name').value = "";
+                document.getElementById('pay-period').value = "Janvier 2027";
+                document.getElementById('company-name').value = "ENTREPRISE SARL";
+                document.getElementById('emp-role').value = "Salarié";
+                document.getElementById('base-salary').value = 0;
+                document.getElementById('taxable-primes').value = 0;
+                document.getElementById('exempt-allowances').value = 0;
+                document.getElementById('fiscal-parts').value = "1";
+                document.getElementById('at-rate').value = "2";
+                document.getElementById('cnps-ceiling-pf').value = "75000";
+                document.getElementById('cmu-active').checked = true;
+                document.getElementById('cmu-persons').value = 1;
+                document.getElementById('include-employer-taxes').checked = true;
+
+                recalculateAll();
+                showToast("Simulateur réinitialisé.");
+            });
+
+            // Bouton Imprimer / Exporter PDF
+            document.getElementById('btn-print').addEventListener('click', () => {
+                window.print();
+            });
+
+            // Bouton Copier l'écriture comptable
+            document.getElementById('btn-copy-accounting').addEventListener('click', () => {
+                const rows = document.querySelectorAll('#compta-tbody tr');
+                const period = document.getElementById('pay-period').value;
+                const emp = document.getElementById('emp-name').value;
+                let text = `ÉCRITURE DE PAIE SYSCOHADA — ${emp} (${period})\n`;
+                text += `Compte | Intitulé | Débit | Crédit\n`;
+                text += `--------------------------------------------------------\n`;
+
+                rows.forEach(tr => {
+                    const cells = tr.querySelectorAll('td');
+                    if (cells.length === 4) {
+                        text += `${cells[0].textContent.trim()} | ${cells[1].textContent.trim()} | ${cells[2].textContent.trim() || '0'} | ${cells[3].textContent.trim() || '0'}\n`;
+                    }
+                });
+
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast("Écriture comptable SYSCOHADA copiée dans le presse-papiers !");
+                } catch (err) {
+                    showToast("Impossible de copier automatiquement.");
+                }
+                document.body.removeChild(textarea);
+            });
+
+            // Initialisation au chargement de la page
+            window.addEventListener('DOMContentLoaded', recalculateAll);
+            recalculateAll();
+        })();
+    </script>
+</body>
+</html>
       
       <!-- 1B. PLAN COMPTABLE GÉNÉRAL SYSCOHADA RÉVISÉ & CODE GÉNÉRAL DES IMPÔTS ACTUALISÉ 2026 -->
       <section id="syscohada-cgi-section" class="rounded-2xl border-2 border-slate-300 bg-white shadow-md overflow-hidden scroll-mt-6">
